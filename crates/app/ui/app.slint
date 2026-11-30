@@ -51,6 +51,15 @@ export component AppWindow inherits Window {
     in-out property <bool> suggerimento-sopra: true;
     in property <bool> senza-primo-piano: false;
     in property <string> notizia;
+    in property <string> notizia-titolo;
+    // #30: which voices of the menu were made from a recording, and the dialog that renames or removes one
+    in property <[bool]> voci-proprie;
+    in-out property <int> modifica-indice: -1;
+    in-out property <string> nome-modifica;
+    in-out property <string> messaggio-modifica;
+    in-out property <int> togli-indice: -1;
+    callback rinomina-voce(int, string) -> bool;
+    callback togli-voce(int);
     // which words the voice has said (-1: all) and how far the next one has darkened: from the engine's pieces (avanzamento.rs)
     in property <int> dette-vere: -1;
     in property <float> sfumatura-vera: 0;
@@ -72,6 +81,7 @@ export component AppWindow inherits Window {
     public function scrivi() { finestra.metti-a-fuoco(); }
     public function mostra-informazioni() { finestra.apri-informazioni(); }
     public function mostra-conferma() { finestra.apri-conferma(); }
+    public function mostra-menu-voce() { finestra.apri-menu-voce(); }
 
     pure callback has-speech-text(string) -> bool;
     // the bubble darkens the words one by one: how many words a phrase has, and its beginning up to a number of words
@@ -109,6 +119,15 @@ export component AppWindow inherits Window {
         sfumatura-vera: root.sfumatura-vera;
         senza-primo-piano: root.senza-primo-piano;
         notizia: root.notizia;
+        notizia-titolo: root.notizia-titolo;
+        voci-proprie: root.voci-proprie;
+        modifica-indice <=> root.modifica-indice;
+        nome-modifica <=> root.nome-modifica;
+        messaggio-modifica: root.messaggio-modifica;
+        togli-indice <=> root.togli-indice;
+        rinomina-voce(i, nome) => { return root.rinomina-voce(i, nome); }
+        togli-voce(i) => { root.togli-voce(i); }
+        nome-cambiato => { root.messaggio-modifica = ""; }
         parole: root.history.length > 0 ? root.conta-parole(root.history[0]) : 0;
         prefisso(t, n) => { return root.prefisso(t, n); }
         da-destra(t) => { return root.da-destra(t); }

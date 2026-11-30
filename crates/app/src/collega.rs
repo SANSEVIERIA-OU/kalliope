@@ -175,6 +175,47 @@ fn voices_model(session: &Session) -> ModelRc<SharedString> {
     ))
 }
 
+fn own_model(session: &Session) -> ModelRc<bool> {
+    ModelRc::new(VecModel::from(session.own_voices_model()))
+}
+
+/// The voice menu as the session has it now: the names, which ones are personal, and the voice in use.
+fn metti_voci(ui: &AppWindow, session: &Session) {
+    ui.set_voices(voices_model(session));
+    ui.set_voci_proprie(own_model(session));
+}
+
+/// A short piece of news under the bar, which goes by itself.
+fn notizia(ui: &AppWindow, title: String, text: String) {
+    ui.set_notizia_titolo(title.into());
+    ui.set_notizia(text.into());
+    NEWS.with(|t| {
+        let weak = ui.as_weak();
+        t.start(TimerMode::SingleShot, NEWS_FOR, move || {
+            if let Some(ui) = weak.upgrade() {
+                ui.set_notizia("".into());
+            }
+        });
+    });
+}
+
+/// The title of the status line after a voice was removed.
+pub fn removed_title() -> String {
+    // TRANSLATORS: The title of the status line just after a voice made from a recording was removed. Two words.
+    tr!("programma.stato.voce-tolta" => "Voce tolta")
+}
+
+/// What the window says once a voice made from a recording is removed (#30): if it was speaking, which voice speaks now.
+pub fn removed_notice(name: &str, was_speaking: bool) -> String {
+    if was_speaking {
+        // TRANSLATORS: A voice made from a recording was removed while it was the one speaking: {nome} is its name; Giulia is Kalliope's first voice
+        tr!("programma.voci.tolta-ora-giulia" => "La voce «{nome}» non c'è più: adesso parla Giulia.", nome = name)
+    } else {
+        // TRANSLATORS: A voice made from a recording was removed: {nome} is its name
+        tr!("programma.voci.tolta" => "La voce «{nome}» non c'è più.", nome = name)
+    }
+}
+
 fn history_items(session: &Session) -> Vec<SharedString> {
     session.history_model()
 }
@@ -189,7 +230,7 @@ pub fn primo_piano_negato(wayland_display: Option<&std::ffi::OsStr>, forced_x11:
 pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
     let history = Rc::new(VecModel::from(history_items(&session.borrow())));
     ui.set_history(ModelRc::from(history.clone()));
-    ui.set_voices(voices_model(&session.borrow()));
+    metti_voci(ui, &session.borrow());
     ui.set_voice_index(session.borrow().voice_index() as i32);
     ui.set_monitor(session.borrow().settings.monitor);
 
@@ -247,6 +288,44 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         }
     });
     ui.on_suggerimento_letto(settings::save_hint_seen);
+    // #30: rename or remove a voice made from a recording
+    let app = session.clone();
+    // a name that is also Giulia's or Marco's, already explained: the same name saved again keeps it
+    let explained: Rc<RefCell<Option<(i32, String)>>> = Rc::default();
+    ui.on_rinomina_voce(move |index, name| {
+        let Some(ui) = ui_of_thread() else {
+            return false;
+        };
+        let mut s = app.borrow_mut();
+        let confirmed = explained.borrow().as_ref() == Some(&(index, name.to_string()));
+        match s.rename_voice(index as usize, &name, confirmed) {
+            Ok(()) => {
+                *explained.borrow_mut() = None;
+                metti_voci(&ui, &s);
+                ui.set_voice_index(s.voice_index_now() as i32);
+                true
+            }
+            Err(refused) => {
+                *explained.borrow_mut() = refused.confirmable.then(|| (index, name.to_string()));
+                ui.set_messaggio_modifica(refused.message.into());
+                false
+            }
+        }
+    });
+    let app = session.clone();
+    ui.on_togli_voce(move |index| {
+        let Some(ui) = ui_of_thread() else { return };
+        let mut s = app.borrow_mut();
+        let name = s.voices.get(index as usize).cloned().unwrap_or_default();
+        match s.remove_voice(index as usize) {
+            Ok(was_speaking) => {
+                metti_voci(&ui, &s);
+                ui.set_voice_index(s.voice_index_now() as i32);
+                notizia(&ui, removed_title(), removed_notice(&name, was_speaking));
+            }
+            Err(message) => notizia(&ui, removed_title(), message),
+        }
+    });
     let app = session.clone();
     let model = history.clone();
     ui.on_svuota_cronologia(move || {
@@ -554,7 +633,7 @@ impl Ctl {
         let (position, notice) = {
             let mut s = self.session.borrow_mut();
             s.refresh_voices();
-            ui.set_voices(voices_model(&s));
+            metti_voci(&ui, &s);
             let position = s.voice_position(&id);
             if let Some(i) = position {
                 s.change_voice(i);
@@ -565,15 +644,7 @@ impl Ctl {
             ui.set_voice_index(i as i32);
         }
         self.close();
-        ui.set_notizia(notice.into());
-        NEWS.with(|t| {
-            let weak = ui.as_weak();
-            t.start(TimerMode::SingleShot, NEWS_FOR, move || {
-                if let Some(ui) = weak.upgrade() {
-                    ui.set_notizia("".into());
-                }
-            });
-        });
+        notizia(&ui, String::new(), notice);
     }
 }
 

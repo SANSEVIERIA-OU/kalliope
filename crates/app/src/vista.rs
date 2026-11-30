@@ -389,6 +389,45 @@ pub fn demo(scena: &str) -> ExitCode {
         "grande" => {
             ui.global::<crate::Aspetto>().set_scala(1.5);
         }
+        // #30: the dialog of a voice made from a recording, renaming it (with a name another voice has) and removing it
+        s if s.starts_with("voci-") => {
+            ui.set_voices(modello(vec![
+                "Giulia".into(),
+                "Marco".into(),
+                "La voce di Anna".into(),
+                "Anna, vocali del 2023".into(),
+            ]));
+            ui.set_voci_proprie(ModelRc::new(VecModel::from(vec![false, false, true, true])));
+            ui.set_voice_index(2);
+            ui.set_nome_modifica("La voce di Anna".into());
+            ui.set_modifica_indice(2);
+            match s {
+                "voci-modifica" => {}
+                // the voice menu with «Modifica» beside the voices made from a recording
+                "voci-menu" => ui.set_modifica_indice(-1),
+                "voci-nome-preso" => {
+                    ui.set_nome_modifica("Anna, vocali del 2023".into());
+                    ui.set_messaggio_modifica(
+                        crate::own_voice::rename_message_taken("Anna, vocali del 2023").into(),
+                    );
+                }
+                "voci-togli" => ui.set_togli_indice(2),
+                "voci-togli-altra" => {
+                    ui.set_modifica_indice(3);
+                    ui.set_togli_indice(3);
+                }
+                "voci-tolta" => {
+                    ui.set_modifica_indice(-1);
+                    ui.set_voice_index(0);
+                    ui.set_notizia_titolo(crate::collega::removed_title().into());
+                    ui.set_notizia(crate::collega::removed_notice("La voce di Anna", true).into());
+                }
+                other => {
+                    eprintln!("scena sconosciuta: {other}");
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
         "" => {}
         other => {
             eprintln!("scena sconosciuta: {other}");
@@ -473,6 +512,7 @@ pub fn demo(scena: &str) -> ExitCode {
                 match opens.as_str() {
                     "info" => ui.invoke_mostra_informazioni(),
                     "conferma" => ui.invoke_mostra_conferma(),
+                    "voci-menu" => ui.invoke_mostra_menu_voce(),
                     _ => {}
                 }
             }

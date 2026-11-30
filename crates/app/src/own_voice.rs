@@ -506,6 +506,80 @@ pub fn check_name(name: &str, voices_dir: &Path) -> NameCheck {
     NameCheck::Free { file }
 }
 
+/// Gives the personal voice saved as `file` the name `name` (#30); returns its new file name. A name that only changes its
+/// capitals is the same voice and is renamed; the name of another personal voice is refused (renaming never replaces a voice);
+/// a name that is also Giulia's or Marco's is explained first and kept when `confirmed`, and the menu says «(voce propria)».
+pub fn rename_voice(
+    voices_dir: &Path,
+    file: &str,
+    name: &str,
+    confirmed: bool,
+) -> Result<String, Refused> {
+    let check = check_name(name, voices_dir);
+    let new = match &check {
+        // Giulia's or Marco's name: kept once the person says so again, as when a voice is made
+        NameCheck::SameAsKalliope { .. } if !confirmed => {
+            return Err(Refused {
+                message: check.message().unwrap_or_default(),
+                confirmable: true,
+            });
+        }
+        NameCheck::Empty | NameCheck::TooLong => {
+            return Err(Refused::plain(check.message().unwrap_or_default()));
+        }
+        NameCheck::Exists { file: existing, .. } if existing != file => {
+            return Err(Refused::plain(rename_message_taken(existing)));
+        }
+        // free, Giulia's or Marco's, or this same voice with other capitals
+        _ => file_stem(name),
+    };
+    if new == file {
+        return Ok(new);
+    }
+    let from = voices_dir.join(format!("{file}.safetensors"));
+    let to = voices_dir.join(format!("{new}.safetensors"));
+    std::fs::rename(&from, &to).map_err(|e| {
+        eprintln!("kalliope: renaming {} to {}: {e}", from.display(), to.display());
+        Refused::plain(tr!("programma.voce.nome-non-cambiato" => "Non sono riuscita a cambiare il nome. Riprova."))
+    })?;
+    Ok(new)
+}
+
+/// Why a voice was not renamed: what to tell the person, and whether giving the same name again keeps it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Refused {
+    pub message: String,
+    pub confirmable: bool,
+}
+
+impl Refused {
+    fn plain(message: String) -> Refused {
+        Refused {
+            message,
+            confirmable: false,
+        }
+    }
+}
+
+/// Renaming a voice with the name of another one the person has.
+pub fn rename_message_taken(name: &str) -> String {
+    // TRANSLATORS: Renaming a voice: {nome} is the name of another voice the person already has
+    tr!("programma.nome.esiste-gia" => "C'è già una voce che si chiama «{nome}»: scegli un altro nome.", nome = name)
+}
+
+/// Removes the personal voice saved as `file` (#30). A voice already gone is not an error. `Err` is what to tell the person.
+pub fn remove_voice(voices_dir: &Path, file: &str) -> Result<(), String> {
+    let path = voices_dir.join(format!("{file}.safetensors"));
+    match std::fs::remove_file(&path) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => {
+            eprintln!("kalliope: removing {}: {e}", path.display());
+            Err(tr!("programma.voce.non-tolta" => "Non sono riuscita a togliere la voce. Riprova."))
+        }
+    }
+}
+
 /// What making a voice reports.
 #[derive(Debug, Clone, PartialEq)]
 pub enum CreateEvent {
@@ -686,6 +760,71 @@ mod tests {
         ] {
             assert!(c.message().is_some_and(|m| !m.is_empty()));
         }
+    }
+
+    #[test]
+    fn a_voice_is_renamed_without_ever_replacing_another() {
+        let d = voices("rename", &["Anna", "Marta"]);
+        let rename_voice =
+            |d: &Path, f: &str, n: &str| rename_voice(d, f, n, false).map_err(|r| r.message);
+        assert_eq!(
+            rename_voice(&d, "Anna", "La voce di Anna").unwrap(),
+            "La voce di Anna"
+        );
+        assert_eq!(
+            crate::catalog::voice_files(&d),
+            ["La voce di Anna", "Marta"]
+        );
+        // another voice's name, in any capitals, is refused and nothing moves
+        assert!(
+            rename_voice(&d, "Marta", "la voce di anna")
+                .is_err_and(|m| m.contains("La voce di Anna"))
+        );
+        assert_eq!(
+            crate::catalog::voice_files(&d),
+            ["La voce di Anna", "Marta"]
+        );
+        // only the capitals change: the same voice
+        assert_eq!(rename_voice(&d, "Marta", "MARTA").unwrap(), "MARTA");
+        assert_eq!(rename_voice(&d, "MARTA", "  MARTA ").unwrap(), "MARTA");
+        // Giulia's name is explained first, then kept (the menu says «(voce propria)»); an empty name says why
+        let first = super::rename_voice(&d, "MARTA", "giulia", false).unwrap_err();
+        assert!(first.confirmable && first.message.contains("Giulia"));
+        assert_eq!(
+            crate::catalog::voice_files(&d),
+            ["La voce di Anna", "MARTA"]
+        );
+        assert_eq!(
+            super::rename_voice(&d, "MARTA", "giulia", true).unwrap(),
+            "giulia"
+        );
+        assert!(
+            !super::rename_voice(&d, "giulia", "", true)
+                .unwrap_err()
+                .confirmable
+        );
+        assert!(rename_voice(&d, "giulia", "  ").is_err_and(|m| !m.is_empty()));
+        assert_eq!(
+            crate::catalog::voice_files(&d),
+            ["La voce di Anna", "giulia"]
+        );
+        // a voice whose file went away says so, and makes nothing
+        assert!(rename_voice(&d, "Paola", "Paola 2").is_err());
+        assert_eq!(
+            crate::catalog::voice_files(&d),
+            ["La voce di Anna", "giulia"]
+        );
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn a_voice_is_removed_and_one_already_gone_is_no_error() {
+        let d = voices("remove", &["Anna", "Marta"]);
+        remove_voice(&d, "Anna").unwrap();
+        assert_eq!(crate::catalog::voice_files(&d), ["Marta"]);
+        remove_voice(&d, "Anna").unwrap();
+        assert_eq!(crate::catalog::voice_files(&d), ["Marta"]);
+        std::fs::remove_dir_all(&d).unwrap();
     }
 
     fn take(seconds: f32) -> Take {

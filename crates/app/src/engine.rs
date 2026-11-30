@@ -111,6 +111,11 @@ pub enum Command {
     Speak(String),
     Stop,
     Voice(VoiceId),
+    /// A personal voice changed its name (#30): if it is the one in use it goes on, under the new name, without loading again.
+    Renamed {
+        from: VoiceId,
+        to: VoiceId,
+    },
     Monitor(bool),
     Quit,
 }
@@ -1080,6 +1085,14 @@ impl Thread {
                 }
             }
             Command::Voice(id) => self.change_voice(id),
+            Command::Renamed { from, to } => {
+                if let Some((current, _)) = self.speaker.as_mut()
+                    && *current == from
+                {
+                    *current = to.clone();
+                    self.emit(Event::Voice(to));
+                }
+            }
             Command::Monitor(on) => {
                 self.monitor = on;
                 if let Some(e) = self.line.with(|o| o.set_monitor(on).err()) {

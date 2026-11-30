@@ -11,6 +11,7 @@ import { RigaStato } from "stato.slint";
 import { BollaVoce, FraseDetta } from "bolla.slint";
 import { Scrittura } from "scrittura.slint";
 import { CreaVoce } from "voce-propria.slint";
+import { ModificaVoce } from "voci-proprie.slint";
 import { Menu } from "menu.slint";
 import { Informazioni, Conferma } from "modali.slint";
 import { Creazione } from "creazione.slint";
@@ -39,6 +40,7 @@ export component Finestra inherits Rectangle {
     in property <bool> senza-primo-piano: false;
     // a short piece of news (a voice was made), which goes by itself
     in property <string> notizia;
+    in property <string> notizia-titolo;
     callback speak(string) -> bool;
     callback stop();
     callback voice-changed(int);
@@ -49,6 +51,11 @@ export component Finestra inherits Rectangle {
     callback notizia-chiusa();
     callback apri-crea-voce();
     callback svuota-cronologia();
+    // #30: gives the voice at an index a new name; false (and `messaggio-modifica` says why) when it cannot be given
+    callback rinomina-voce(int, string) -> bool;
+    callback togli-voce(int);
+    // the name in the dialog changed: an old message about it goes
+    callback nome-cambiato();
     callback apri-sito();
     // the page of the guide that answers the state the status line names (Rust builds the address, guida.rs)
     callback apri-guida(Situazione);
@@ -97,6 +104,13 @@ export component Finestra inherits Rectangle {
     property <bool> menu-altro-aperto: false;
     property <bool> info-aperta: false;
     property <bool> conferma-aperta: false;
+    // #30: which voices of the menu were made from a recording (they can be renamed and removed), the one being edited, and
+    // the one about to be removed
+    in property <[bool]> voci-proprie;
+    in-out property <int> modifica-indice: -1;
+    in-out property <string> nome-modifica;
+    in property <string> messaggio-modifica;
+    in-out property <int> togli-indice: -1;
 
     function ferma() {
         root.stop();
@@ -123,6 +137,15 @@ export component Finestra inherits Rectangle {
     function chiudi-informazioni() { root.info-aperta = false; altro.focus(); }
     public function apri-conferma() { root.conferma-aperta = true; conferma-svuota.apri(); }
     function chiudi-conferma() { root.conferma-aperta = false; altro.focus(); }
+    function apri-modifica(i: int) {
+        root.menu-voce-aperto = false;
+        root.nome-modifica = root.voices[i];
+        root.nome-cambiato();
+        root.modifica-indice = i;
+        modifica.apri();
+    }
+    public function apri-menu-voce() { root.apri-voce(); }
+    function chiudi-modifica() { root.modifica-indice = -1; voce-chiave.focus(); }
     function in-fondo() { storia.content-y = min(0px, storia.height - storia.content-height); }
     public function metti-a-fuoco() { scrittura.focus(); }
 
@@ -401,6 +424,7 @@ export component Finestra inherits Rectangle {
             RigaStato {
                 situazione: root.situazione;
                 notizia: root.notizia;
+                notizia-titolo: root.notizia-titolo;
                 spiegazione: root.spiegazione;
                 compatta: root.raccolta;
                 // the state above, its words across the whole width below, wherever the words would need more than three lines beside
@@ -490,6 +514,8 @@ export component Finestra inherits Rectangle {
     }
     menu-voce := Menu {
         aperto: root.menu-voce-aperto;
+        modificabili: root.voci-proprie;
+        modifica(i) => { root.apri-modifica(i); }
         // TRANSLATORS(programma.finestra.con-quale-voce-parli): The title of the menu where the person chooses the voice that speaks for them.
         titolo: @tr("programma.finestra.con-quale-voce-parli" => "Con quale voce parli");
         voci: root.voices;
@@ -497,7 +523,8 @@ export component Finestra inherits Rectangle {
         in-uso: root.voice-index;
         x: root.width - self.width - Token.spazio-medio * Aspetto.scala;
         y: Token.altezza-barra * Aspetto.scala - Token.spostamento-entrata / 2 * (1 - self.fase);
-        width: min(root.width - 2 * Token.spazio-medio * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala / 2);
+        // with voices made from a recording each row also has «Modifica»: the menu grows by a third, so their names stay whole
+        width: min(root.width - 2 * Token.spazio-medio * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala / 2 * (root.voices.length > 2 ? 4 / 3 : 1));
         scelta(i) => { root.voice-index = i; root.voice-changed(i); root.chiudi-voce(); }
         chiudi => { root.chiudi-voce(); }
         Rectangle { height: Token.filo; background: Token.bordo; }
@@ -550,6 +577,31 @@ export component Finestra inherits Rectangle {
         conferma-testo: @tr("programma.finestra.svuota" => "Svuota");
         confermato => { root.svuota-cronologia(); root.chiudi-conferma(); scrittura.focus(); }
         annullato => { root.chiudi-conferma(); }
+    }
+    modifica := ModificaVoce {
+        x: 0; y: 0; width: root.width; height: root.height;
+        aperta: root.modifica-indice >= 0 && root.togli-indice < 0;
+        voce: root.modifica-indice >= 0 && root.modifica-indice < root.voices.length ? root.voices[root.modifica-indice] : "";
+        nome <=> root.nome-modifica;
+        messaggio: root.messaggio-modifica;
+        nome-modificato => { root.nome-cambiato(); }
+        annullato => { root.chiudi-modifica(); }
+        salva => { if (root.rinomina-voce(root.modifica-indice, root.nome-modifica)) { root.chiudi-modifica(); } }
+        togli => { root.togli-indice = root.modifica-indice; conferma-togli.apri(); }
+    }
+    conferma-togli := Conferma {
+        x: 0; y: 0; width: root.width; height: root.height;
+        aperta: root.togli-indice >= 0;
+        // TRANSLATORS(programma.voci.togliere): The question asked before removing a voice made from a recording: {} is its name.
+        titolo: root.togli-indice >= 0 && root.togli-indice < root.voices.length ? @tr("programma.voci.togliere" => "Togliere «{}»?", root.voices[root.togli-indice]) : "";
+        // TRANSLATORS(programma.voci.torna-a-giulia): Added before the explanation when the voice to remove is the one speaking now: Kalliope goes back to its first voice, Giulia.
+        testo: (root.togli-indice >= 0 && root.togli-indice == root.voice-index ? @tr("programma.voci.torna-a-giulia" => "Adesso parli con questa voce: Kalliope torna a Giulia.") + " " : "")
+            // TRANSLATORS(programma.voci.sparisce): Before removing a voice made from a recording: it goes from this computer for good; to have it again, the person creates it again from the recording.
+            + @tr("programma.voci.sparisce" => "La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione.");
+        // TRANSLATORS(programma.voci.togli-la-voce): The button that confirms removing a voice made from a recording. A verb.
+        conferma-testo: @tr("programma.voci.togli-la-voce" => "Togli la voce");
+        confermato => { root.togli-voce(root.togli-indice); root.togli-indice = -1; root.modifica-indice = -1; voce-chiave.focus(); }
+        annullato => { root.togli-indice = -1; modifica.torna-a-togli(); }
     }
     }
 }

@@ -213,6 +213,8 @@ pub struct Session {
     report: Report,
     /// `choices` as the status reports see them, so a new voice gets its place in the menu.
     menu: Arc<Mutex<Vec<VoiceId>>>,
+    /// The voice that speaks now, as the engine last said ([`Event::Voice`]).
+    current: Arc<Mutex<Option<VoiceId>>>,
     history_file: PathBuf,
     making: Making,
 }
@@ -246,10 +248,13 @@ impl Session {
         let mut state = Status::default();
         let menu = Arc::new(Mutex::new(choices.clone()));
         let shared = menu.clone();
+        let current: Arc<Mutex<Option<VoiceId>>> = Arc::default();
+        let speaking = current.clone();
         let report: Report = Arc::new(Mutex::new(Box::new(move |event: Event| {
             // The voice is remembered only once it has loaded.
             if let Event::Voice(id) = &event {
                 settings::save_voice(id);
+                *speaking.lock().unwrap_or_else(|e| e.into_inner()) = Some(id.clone());
             }
             state.update(event, &shared.lock().unwrap_or_else(|e| e.into_inner()));
             on_status(state.clone());
@@ -273,6 +278,7 @@ impl Session {
             choices,
             report,
             menu,
+            current,
             history_file,
             making: Making::default(),
         }
@@ -369,6 +375,90 @@ impl Session {
         *self.menu.lock().unwrap_or_else(|e| e.into_inner()) = choices.clone();
         self.choices = choices;
         true
+    }
+
+    /// The voice that speaks now: the engine's, or the one it is starting with.
+    fn speaking(&self) -> VoiceId {
+        self.current
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
+            .unwrap_or_else(|| self.settings.voice.clone())
+    }
+
+    /// The place in the menu of the voice that speaks now.
+    pub fn voice_index_now(&self) -> usize {
+        self.voice_position(&self.speaking()).unwrap_or(0)
+    }
+
+    /// Whether the voice at `index` in the menu is a personal one, which can be renamed and removed.
+    pub fn own_voices_model(&self) -> Vec<bool> {
+        self.choices
+            .iter()
+            .map(|v| matches!(v, VoiceId::Own(_)))
+            .collect()
+    }
+
+    /// The menu changed under the voice in use: the engine says again which voice speaks, so its place is found again.
+    fn menu_changed(&mut self) {
+        self.refresh_voices();
+        self.send(Command::Voice(self.speaking()));
+    }
+
+    /// Renames the personal voice at `index` in the menu (#30); the voice in use goes on speaking under its new name. `Err`
+    /// says why not ([`own_voice::rename_voice`]).
+    pub fn rename_voice(
+        &mut self,
+        index: usize,
+        name: &str,
+        confirmed: bool,
+    ) -> Result<(), own_voice::Refused> {
+        let Some(VoiceId::Own(file)) = self.choices.get(index).cloned() else {
+            return Ok(());
+        };
+        let from = VoiceId::Own(file.clone());
+        let to = VoiceId::Own(own_voice::rename_voice(
+            &catalog::voices_dir(),
+            &file,
+            name,
+            confirmed,
+        )?);
+        if to == from {
+            return Ok(());
+        }
+        if self.speaking() == from {
+            self.settings.voice = to.clone();
+            settings::save_voice(&to);
+            *self.current.lock().unwrap_or_else(|e| e.into_inner()) = Some(to.clone());
+            self.refresh_voices();
+            if !self.send(Command::Renamed { from, to }) {
+                return Ok(());
+            }
+        } else {
+            self.menu_changed();
+        }
+        Ok(())
+    }
+
+    /// Removes the personal voice at `index` in the menu (#30). If it was speaking, Giulia speaks instead and the settings say
+    /// so at once, so they never name a voice that is gone; returns whether that happened. `Err` is what to tell the person.
+    pub fn remove_voice(&mut self, index: usize) -> Result<bool, String> {
+        let Some(VoiceId::Own(file)) = self.choices.get(index).cloned() else {
+            return Err(String::new());
+        };
+        let id = VoiceId::Own(file.clone());
+        let in_use = self.speaking() == id;
+        if in_use {
+            // the default voice first: the engine has the file in memory and never reads it again
+            let fallback = VoiceId::default();
+            self.send(Command::Voice(fallback.clone()));
+            self.settings.voice = fallback.clone();
+            settings::save_voice(&fallback);
+            *self.current.lock().unwrap_or_else(|e| e.into_inner()) = Some(fallback);
+        }
+        own_voice::remove_voice(&catalog::voices_dir(), &file)?;
+        self.menu_changed();
+        Ok(in_use)
     }
 
     /// The position of `id` in the voice menu.
@@ -554,6 +644,7 @@ mod tests {
             choices: vec![],
             report,
             menu: Arc::default(),
+            current: Arc::default(),
             history_file: std::env::temp_dir()
                 .join(format!("kalliope-session-{}", std::process::id()))
                 .join("history.txt"),

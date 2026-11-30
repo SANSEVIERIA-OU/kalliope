@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1
+// A voice made from a recording, after it is made (#30): «Modifica» beside it in the voice menu opens this dialog, where it
+// is renamed or removed. Removing asks first, in a `Conferma`.
+import { Token } from "token.slint";
+import { Aspetto } from "aspetto.slint";
+import { Pulsante, Tipo, Tratteggio } from "forme.slint";
+import { Modale } from "modali.slint";
+
+export component ModificaVoce inherits Modale {
+    // the voice's name as it is now, for the title
+    in property <string> voce;
+    in-out property <string> nome;
+    // why the name cannot be given (another voice has it, it is empty): shown under the field
+    in property <string> messaggio;
+    callback salva();
+    callback togli();
+    callback annullato();
+    callback nome-modificato();
+    chiudi => { root.annullato(); }
+    // Tab goes round the field and the three commands
+    // the order seen: field, «Togli questa voce», «Annulla», «Salva»; in a narrow window «Togli questa voce» comes last
+    property <bool> stretta: root.width < Token.soglia-minima * Aspetto.scala;
+    public function torna-a-togli() { if (root.stretta) { togli-stretto.focus(); } else { togli-largo.focus(); } }
+    giro(avanti) => {
+        if (root.stretta) {
+            if (campo.has-focus) { if (avanti) { annulla-comando.focus(); } else { togli-stretto.focus(); } }
+            else if (annulla-comando.ha-fuoco) { if (avanti) { salva-comando.focus(); } else { campo.focus(); } }
+            else if (salva-comando.ha-fuoco) { if (avanti) { togli-stretto.focus(); } else { annulla-comando.focus(); } }
+            else { if (avanti) { campo.focus(); } else { salva-comando.focus(); } }
+        } else {
+            if (campo.has-focus) { if (avanti) { togli-largo.focus(); } else { salva-comando.focus(); } }
+            else if (togli-largo.ha-fuoco) { if (avanti) { annulla-comando.focus(); } else { campo.focus(); } }
+            else if (annulla-comando.ha-fuoco) { if (avanti) { salva-comando.focus(); } else { togli-largo.focus(); } }
+            else { if (avanti) { campo.focus(); } else { annulla-comando.focus(); } }
+        }
+    }
+    public function apri() { campo.focus(); campo.select-all(); }
+    larghezza: Token.bolla-larghezza * Aspetto.scala * 0.75;
+    altezza: corpo.preferred-height;
+    // the arrows and page keys scroll what does not fit a low window
+    scorri(passo) => {
+        scorre.content-y = clamp(
+            scorre.content-y - (passo < 0 ? -1 : 1) * (abs(passo) == 2 ? scorre.height * 0.8 : Token.altezza-comando * Aspetto.scala),
+            min(0px, scorre.height - scorre.content-height), 0px);
+    }
+    // in a low window (360 × 320, or a large text) the dialog is higher than the window: it scrolls, and the command that
+    // takes the focus comes into view by itself
+    scorre := Flickable {
+        width: 100%; height: 100%;
+        content-height: corpo.preferred-height;
+    corpo := VerticalLayout {
+        width: scorre.width;
+        padding: Token.spazio-largo * Aspetto.scala;
+        spacing: Token.spazio-medio * Aspetto.scala;
+        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            text: root.voce;
+            color: Token.testo;
+            font-size: Token.corpo-bolla * Aspetto.scala;
+            font-weight: Token.peso-titolo;
+            wrap: word-wrap;
+        }
+        VerticalLayout {
+            spacing: Token.spazio-stretto * Aspetto.scala;
+            Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                // TRANSLATORS(programma.voci.nome): The label over the field where a voice made from a recording gets a new name. One word.
+                text: @tr("programma.voci.nome" => "Nome");
+                color: Token.testo-tenue;
+                font-size: Token.corpo-nota * Aspetto.scala;
+            }
+            Rectangle {
+                height: Token.altezza-comando * 1.3 * Aspetto.scala;
+                border-radius: Token.raggio-pannello * Aspetto.scala;
+                background: Token.campo;
+                Tratteggio { width: 100%; height: 100%; raggio: Token.raggio-pannello * Aspetto.scala; colore: root.messaggio != "" ? Token.attenzione : campo.has-focus ? Token.tratteggio-fuoco : Token.tratteggio; }
+                campo := TextInput { transform-scale-x: Token.verso;
+                    x: Token.spazio-medio * Aspetto.scala;
+                    width: parent.width - 2 * self.x;
+                    vertical-alignment: center;
+                    horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                    single-line: true;
+                    text <=> root.nome;
+                    font-size: Token.corpo-bolla * Aspetto.scala;
+                    color: Token.testo;
+                    accessible-label: @tr("programma.crea.nome-voce" => "Nome della voce");
+                    edited => { root.nome-modificato(); }
+                    accepted => { root.salva(); }
+                }
+            }
+            if root.messaggio != "": Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                text: root.messaggio;
+                wrap: word-wrap;
+                font-size: Token.corpo-stato * Aspetto.scala;
+                color: Token.attenzione;
+            }
+        }
+        HorizontalLayout {
+            spacing: Token.spazio-controlli * Aspetto.scala;
+            // TRANSLATORS(programma.voci.togli-questa-voce): In the dialog of a voice made from a recording: removes the voice from this computer (it asks first).
+            togli-largo := Pulsante { visible: !root.stretta; abilitato: !root.stretta; width: root.stretta ? 0 : self.min-width; testo: @tr("programma.voci.togli-questa-voce" => "Togli questa voce"); tipo: Tipo.nudo; premuto => { root.togli(); } }
+            Rectangle { horizontal-stretch: 1; }
+            annulla-comando := Pulsante { testo: @tr("programma.comune.annulla" => "Annulla"); tipo: Tipo.quieto; premuto => { root.annullato(); } }
+            // TRANSLATORS(programma.voci.salva): In the dialog of a voice made from a recording: keeps the new name. A verb.
+            salva-comando := Pulsante { testo: @tr("programma.voci.salva" => "Salva"); tipo: Tipo.pieno; premuto => { root.salva(); } }
+        }
+        // in a narrow window «Togli questa voce» goes on its own line, under the two commands
+        HorizontalLayout {
+            visible: root.stretta;
+            height: root.stretta ? self.preferred-height : 0;
+            togli-stretto := Pulsante { visible: root.stretta; abilitato: root.stretta; testo: @tr("programma.voci.togli-questa-voce" => "Togli questa voce"); tipo: Tipo.nudo; premuto => { root.togli(); } }
+            Rectangle { horizontal-stretch: 1; }
+        }
+    }
+    }
+}

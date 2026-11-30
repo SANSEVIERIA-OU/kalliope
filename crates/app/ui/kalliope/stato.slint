@@ -33,6 +33,8 @@ export component RigaStato inherits Rectangle {
     in property <bool> compatta: false;
     // a piece of good news (a voice was made) says itself in the line's place, in the colour of the action, and goes by itself
     in property <string> notizia;
+    // the news's title, when it is not about a new voice (a voice removed)
+    in property <string> notizia-titolo;
     // a narrow window: the name of the state above, its explanation below, wrapped at the whole width
     in property <bool> impilata: false;
     property <bool> male: root.situazione == Situazione.nessuno-ascolta || root.situazione == Situazione.senza-microfono
@@ -40,7 +42,7 @@ export component RigaStato inherits Rectangle {
     property <bool> bene: root.notizia != "" && !root.male;
     property <string> titolo:
         // TRANSLATORS(programma.stato.voce-nuova): The title of the status line just after a new voice is ready.
-        root.bene ? @tr("programma.stato.voce-nuova" => "Voce nuova")
+        root.bene ? (root.notizia-titolo != "" ? root.notizia-titolo : @tr("programma.stato.voce-nuova" => "Voce nuova"))
         // TRANSLATORS(programma.stato.preparo-la-voce): The name of the state while the voice loads, said by Kalliope: «I am getting the voice ready». Two or three words, no dots.
         : root.situazione == Situazione.preparazione ? @tr("programma.stato.preparo-la-voce" => "Preparo la voce")
         // TRANSLATORS(programma.stato.pronta): The name of the state when the voice is ready to speak. One word; it refers to the voice (feminine in Italian).

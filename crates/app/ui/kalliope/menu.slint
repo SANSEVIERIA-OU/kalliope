@@ -3,7 +3,7 @@
 // that opened it. It comes in and goes out with a visible movement.
 import { Token } from "token.slint";
 import { Aspetto } from "aspetto.slint";
-import { Punto } from "forme.slint";
+import { Punto, Pulsante, Tipo } from "forme.slint";
 
 component VoceDelMenu inherits Rectangle {
     in property <string> nome;
@@ -11,7 +11,10 @@ component VoceDelMenu inherits Rectangle {
     in property <bool> con-tinta;
     in property <bool> in-uso;
     in property <bool> evidenziata;
+    in property <bool> modificabile;
     callback premuta();
+    callback modifica();
+    property <length> modifica-largo: root.modificabile ? modifica-comando.width + Token.spazio-minimo * Aspetto.scala : 0px;
     accessible-role: button;
     accessible-label: root.nome;
     accessible-action-default => { root.premuta(); }
@@ -22,7 +25,7 @@ component VoceDelMenu inherits Rectangle {
     border-color: Token.voce;
     HorizontalLayout {
         padding-left: Token.spazio-controlli * Aspetto.scala;
-        padding-right: Token.spazio-medio * Aspetto.scala;
+        padding-right: root.modificabile ? Token.spazio-medio * Aspetto.scala + root.modifica-largo : Token.spazio-medio * Aspetto.scala;
         spacing: Token.spazio-controlli * Aspetto.scala;
         if root.con-tinta: Punto { colore: root.tinta; lato: Token.punto * 1.8 * Aspetto.scala; y: (parent.height - self.height) / 2; }
         Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.nome; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; color: Token.testo; font-size: Token.corpo-comando * Aspetto.scala; font-weight: root.in-uso ? Token.peso-forte : Token.peso-testo; }
@@ -30,6 +33,22 @@ component VoceDelMenu inherits Rectangle {
         if root.in-uso: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: @tr("programma.menu.uso" => "in uso"); vertical-alignment: center; color: Token.azione; font-size: Token.corpo-nota * Aspetto.scala; }
     }
     tocco := TouchArea { mouse-cursor: pointer; clicked => { root.premuta(); } }
+    // a voice made from a recording can be renamed or removed: «Modifica» opens its dialog; from the keyboard, the arrow
+    // toward the end of the line on the highlighted voice does the same, and the command shows that arrow
+    modifica-comando := Pulsante {
+        visible: root.modificabile;
+        abilitato: root.modificabile;
+        x: parent.width - self.width - Token.spazio-minimo * Aspetto.scala;
+        y: (parent.height - self.height) / 2;
+        width: self.min-width;
+        // TRANSLATORS(programma.menu.modifica): In the voice menu, beside a voice made from a recording: opens a small window to rename or remove it. Short.
+        testo: @tr("programma.menu.modifica" => "Modifica");
+        // TRANSLATORS(programma.menu.modifica-voce): The same command read by screen readers: {} is the name of the voice.
+        accessible-label: @tr("programma.menu.modifica-voce" => "Modifica {}", root.nome);
+        tasto: root.evidenziata ? (Token.rtl ? "←" : "→") : "";
+        tipo: Tipo.quieto; piccolo: true;
+        premuto => { root.modifica(); }
+    }
 }
 
 export component Menu inherits Rectangle {
@@ -38,8 +57,10 @@ export component Menu inherits Rectangle {
     in property <[string]> voci;
     in property <[color]> tinte;
     in property <int> in-uso: -1;
+    in property <[bool]> modificabili;
     in-out property <int> evidenziata: 0;
     callback scelta(int);
+    callback modifica(int);
     callback chiudi();
     out property <float> fase: root.aperto ? 1 : 0;
     // the focus goes into the menu when it opens, on the item in use
@@ -69,6 +90,10 @@ export component Menu inherits Rectangle {
             if (root.voci.length > 0 && e.text == Key.DownArrow) { root.evidenziata = mod(root.evidenziata + 1, root.voci.length); return accept; }
             if (root.voci.length > 0 && e.text == Key.UpArrow) { root.evidenziata = mod(root.evidenziata - 1 + root.voci.length, root.voci.length); return accept; }
             if (e.text == Key.Return || e.text == " ") { root.scelta(root.evidenziata); return accept; }
+            if ((e.text == Key.RightArrow && !Token.rtl) || (e.text == Key.LeftArrow && Token.rtl)) {
+                if (root.modificabili.length > root.evidenziata && root.modificabili[root.evidenziata]) { root.modifica(root.evidenziata); }
+                return accept;
+            }
             if (e.text == Key.Escape) { root.chiudi(); return accept; }
             return reject;
         }
@@ -87,7 +112,9 @@ export component Menu inherits Rectangle {
             tinta: root.tinte.length > i ? root.tinte[i] : Token.bordo;
             in-uso: i == root.in-uso;
             evidenziata: i == root.evidenziata && chiavi.has-focus;
+            modificabile: root.modificabili.length > i && root.modificabili[i];
             premuta => { root.scelta(i); }
+            modifica => { root.modifica(i); }
         }
         @children
     }
