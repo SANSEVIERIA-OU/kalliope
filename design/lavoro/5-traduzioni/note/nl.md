@@ -77,3 +77,7 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Verwijderen» perché
 ## Windows and macOS suspended (30/11)
 
 «Tol» ritorna in «een tolvrije weg» per la condizione di ripresa. «Stuurprogramma» conserva il termine tecnico usato nella pagina.
+
+## Licence texts (30/11)
+
+«Waarvan de code openbaar is» riprende la pagina Windows e macOS. «Tegen betaling aanbieden» comprende l’offerta di un servizio a pagamento.

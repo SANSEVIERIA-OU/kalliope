@@ -89,3 +89,7 @@ Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar
 ## Windows and macOS suspended (30/11)
 
 «Portagem» segue l’uso portoghese europeo. «Cujo código é público» precisa che il codice del programma è consultabile.
+
+## Licence texts (30/11)
+
+«Cujo código é público» riprende la pagina Windows e macOS. Nel piè di pagina «podes» mantiene il tu del sito.

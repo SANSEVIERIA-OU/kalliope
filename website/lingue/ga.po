@@ -104,8 +104,8 @@ msgstr "Teangacha"
 #: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
-msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Codice sorgente disponibile, licenza SANSEVIERIA 1.1 (non «open source» nel senso dell'OSI). Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
-msgstr "Leagan {{kalliope.version}}, {{kalliope.date}}. Tá an cód foinseach ar fáil faoi cheadúnas SANSEVIERIA 1.1 (ní “foinse oscailte” é de réir an tsainmhínithe a úsáideann an OSI). Is é SANSEVIERIA OÜ a dhéanann Kalliope. Ní úsáideann an suíomh seo fianáin ná staitisticí."
+msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
+msgstr "Leagan {{kalliope.version}}, {{kalliope.date}}. Tá Kalliope saor in aisce agus tá a chód ar fáil don phobal. Is féidir leat é a úsáid, staidéar a dhéanamh air, é a athrú agus é a roinnt. Ní cheadaítear é a dhíol. An tsamhail fair-code, ceadúnas SANSEVIERIA 1.1. Is é SANSEVIERIA OÜ a dhéanann Kalliope. Ní úsáideann an suíomh seo fianáin ná staitisticí."
 
 #: index.html
 #, kalliope-markup
@@ -3492,15 +3492,17 @@ msgctxt "st.licenze.titolo"
 msgid "Licenze"
 msgstr "Ceadúnais"
 
+#. «fair-code» is the name of a licensing model (faircode.io): keep it as it is, in Latin letters. «con il codice pubblico» means its code is public: never write «open source», the licence is not OSI open source.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
-#.   <1> = <span class="fonte">
-#.   <2> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
-#.   <3> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
+#.   <1> = <a href="https://faircode.io/" title="faircode.io" data-t-no="il nome di un modello di lic
+#.   <2> = <span class="fonte">
+#.   <3> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
+#.   <4> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.licenze.testo"
-msgid "Kalliope: licenza SANSEVIERIA 1.1, codice sorgente disponibile; non è «open source» nel senso dell'OSI. Uso personale, di ricerca e interno a un'azienda: senza compenso. Per offrirlo a pagamento serve l'autorizzazione scritta di SANSEVIERIA OÜ; chi lo distribuisce o lo offre in rete deve dare il sorgente. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
-msgstr "Tá cód foinseach Kalliope ar fáil faoi cheadúnas SANSEVIERIA 1.1. Ní “foinse oscailte” é de réir an tsainmhínithe a úsáideann an OSI. Níl táille ar úsáid phearsanta, ar úsáid le haghaidh taighde ná ar úsáid laistigh de chomhlacht. Chun táille a ghearradh as, teastaíonn cead i scríbhinn ó SANSEVIERIA OÜ. Ní mór do dhuine ar bith a dháileann é nó a chuireann ar fáil ar líne é an cód foinseach a chur ar fáil freisin. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
+msgid "Kalliope è gratis e ha il codice pubblico: chiunque può usarlo, studiarlo, modificarlo e condividerlo, a casa, per ricerca o dentro un'azienda. Senza l'autorizzazione scritta di SANSEVIERIA OÜ non si può rivendere né offrire a pagamento; chi lo distribuisce o lo offre in rete deve dare il sorgente. È il modello <1>fair-code</1>, con la licenza SANSEVIERIA 1.1: non è «open source» nel senso dell'OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
+msgstr "Tá Kalliope saor in aisce agus tá a chód ar fáil don phobal. Is féidir le duine ar bith é a úsáid, staidéar a dhéanamh air, é a athrú agus é a roinnt sa bhaile, le haghaidh taighde nó laistigh de chomhlacht. Teastaíonn cead i scríbhinn ó SANSEVIERIA OÜ chun é a dhíol nó é a chur ar fáil ar tháille. Ní mór do dhuine ar bith a dháileann é nó a chuireann ar fáil ar líne é an cód foinseach a chur ar fáil freisin. Leanann Kalliope an tsamhail <1>fair-code</1> faoi cheadúnas SANSEVIERIA 1.1. Ní “foinse oscailte” é de réir an tsainmhínithe a úsáideann an OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
 
 #: stato/index.html
 #, kalliope-markup

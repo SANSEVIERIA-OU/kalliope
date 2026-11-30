@@ -86,3 +86,7 @@ Review: Ho snellito la conferma a 360 px. *Bo spet govorila Giulia* riprende il 
 ## Windows and macOS suspended (30/11)
 
 *Cestnina* torna nella frase sulla strada libera dal pedaggio. *Javno dostopna izvorna koda* indica che il codice sorgente è pubblico.
+
+## Licence texts (30/11)
+
+*Z javno dostopno izvorno kodo* riprende la pagina Windows e macOS. *Deliš z drugimi* dà del tu a chi legge e descrive la possibilità di condividere il programma.

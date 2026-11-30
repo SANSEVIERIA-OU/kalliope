@@ -77,3 +77,7 @@ Review: Ho accorciato la conferma per la finestra minima. «Este equipo» ripren
 ## Windows and macOS suspended (30/11)
 
 «Peaje» ritorna dal titolo alle condizioni per riprendere il lavoro. «Por eso nos plantamos» esprime la decisione di fermarsi per protesta.
+
+## Licence texts (30/11)
+
+«Cuyo código es público» riprende la pagina Windows e macOS. «Venderlo u ofrecerlo de pago» distingue la vendita dall’offerta di un servizio a pagamento.

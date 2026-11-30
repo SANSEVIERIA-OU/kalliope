@@ -84,3 +84,7 @@ Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memaka
 ## Windows and macOS suspended (30/11)
 
 «Biaya tol» conserva l’immagine del pedaggio. «Kami» identifica chi ha deciso la sospensione e «kodenya bisa dilihat siapa saja» indica che tutti possono vedere il codice.
+
+## Licence texts (30/11)
+
+«Kodenya bisa dilihat siapa saja» riprende la pagina su Windows e macOS. «Boleh» introduce ciò che la licenza permette e «menjualnya» indica la vendita del programma.

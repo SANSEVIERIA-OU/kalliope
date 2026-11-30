@@ -104,8 +104,8 @@ msgstr "Languages"
 #: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
-msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Codice sorgente disponibile, licenza SANSEVIERIA 1.1 (non «open source» nel senso dell'OSI). Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
-msgstr "Version {{kalliope.version}}, released {{kalliope.date}}. The source code is available under the SANSEVIERIA 1.1 license. It does not meet the OSI definition of open source. Made by SANSEVIERIA OÜ. This site uses no cookies or analytics."
+msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
+msgstr "Version {{kalliope.version}}, released {{kalliope.date}}. Kalliope is a free program whose code is public. You can use, study, change and share it, but you can’t sell it. It follows the fair-code model under the SANSEVIERIA 1.1 license. Made by SANSEVIERIA OÜ. This site uses no cookies or analytics."
 
 #: index.html
 #, kalliope-markup
@@ -3489,15 +3489,17 @@ msgctxt "st.licenze.titolo"
 msgid "Licenze"
 msgstr "Licenses"
 
+#. «fair-code» is the name of a licensing model (faircode.io): keep it as it is, in Latin letters. «con il codice pubblico» means its code is public: never write «open source», the licence is not OSI open source.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
-#.   <1> = <span class="fonte">
-#.   <2> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
-#.   <3> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
+#.   <1> = <a href="https://faircode.io/" title="faircode.io" data-t-no="il nome di un modello di lic
+#.   <2> = <span class="fonte">
+#.   <3> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
+#.   <4> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.licenze.testo"
-msgid "Kalliope: licenza SANSEVIERIA 1.1, codice sorgente disponibile; non è «open source» nel senso dell'OSI. Uso personale, di ricerca e interno a un'azienda: senza compenso. Per offrirlo a pagamento serve l'autorizzazione scritta di SANSEVIERIA OÜ; chi lo distribuisce o lo offre in rete deve dare il sorgente. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
-msgstr "Kalliope’s source code is available under the SANSEVIERIA 1.1 license. It does not meet the OSI definition of open source. Personal use, research and use within a company are free. To offer Kalliope for a fee, you need written permission from SANSEVIERIA OÜ. Anyone who distributes it or offers it over a network must provide the source code. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
+msgid "Kalliope è gratis e ha il codice pubblico: chiunque può usarlo, studiarlo, modificarlo e condividerlo, a casa, per ricerca o dentro un'azienda. Senza l'autorizzazione scritta di SANSEVIERIA OÜ non si può rivendere né offrire a pagamento; chi lo distribuisce o lo offre in rete deve dare il sorgente. È il modello <1>fair-code</1>, con la licenza SANSEVIERIA 1.1: non è «open source» nel senso dell'OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
+msgstr "Kalliope is a free program whose code is public. Anyone can use, study, change and share it at home, for research or within a company. You need written permission from SANSEVIERIA OÜ to sell it or offer it for a fee. Anyone who distributes it or offers it over a network must provide the source code. Kalliope follows the <1>fair-code</1> model under the SANSEVIERIA 1.1 license. It does not meet the OSI definition of open source. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
 
 #: stato/index.html
 #, kalliope-markup

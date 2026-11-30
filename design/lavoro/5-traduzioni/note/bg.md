@@ -87,3 +87,7 @@ Review: Ho accorciato le due frasi della conferma a 360 px. „Завинаги�
 ## Windows and macOS suspended (30/11)
 
 «Такса за преминаване» riprende l’immagine del pedaggio. «С публично достъпен код» indica che il codice del programma è pubblico.
+
+## Licence texts (30/11)
+
+«Безплатна програма с публично достъпен код» riprende la pagina su Windows e macOS. «Срещу заплащане» comprende anche l’offerta del programma come servizio a pagamento.

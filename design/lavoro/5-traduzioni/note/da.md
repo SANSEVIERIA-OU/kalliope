@@ -85,3 +85,7 @@ Review: Ho accorciato la conferma per la finestra minima. «Fjerner du den, tale
 ## Windows and macOS suspended (30/11)
 
 «Vejafgift» rende esplicita l’immagine del pedaggio. «Offentligt tilgængelig kode» precisa che il codice è accessibile al pubblico.
+
+## Licence texts (30/11)
+
+«Gratis program med offentligt tilgængelig kode» riprende la pagina Windows e macOS. «Tilbyde det mod betaling» include i servizi a pagamento.

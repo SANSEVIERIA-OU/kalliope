@@ -85,3 +85,7 @@ Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pul
 ## Windows and macOS suspended (30/11)
 
 *Útdíj* conserva l’immagine del pedaggio. *Nyilvános a forráskódja* dice che il codice sorgente del programma è pubblico.
+
+## Licence texts (30/11)
+
+*Nyilvános a forráskódja* riprende la pagina Windows e macOS. In *a fair-code modellt követi* la desinenza ungherese si lega a *modell*, lasciando intatto il nome del modello.

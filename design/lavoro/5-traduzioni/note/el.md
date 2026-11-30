@@ -95,3 +95,7 @@ Review: Nella foto a 360 px i pulsanti erano fuori vista. Ho abbreviato il titol
 ## Windows and macOS suspended (30/11)
 
 «Διόδια» è la parola comune per il pedaggio stradale. «Σε αναστολή» indica la sospensione nell’elenco delle versioni.
+
+## Licence texts (30/11)
+
+«Δημόσια διαθέσιμο κώδικα» riprende la pagina su Windows e macOS. Nel piede «να τη μοιράζεσαι» indica la condivisione consentita e «να την πουλάς» indica la vendita.

@@ -88,3 +88,7 @@ Review: Ho accorciato la conferma per la finestra minima. *Bude opäť hovoriť 
 ## Windows and macOS suspended (30/11)
 
 *Mýto* lega il titolo alla condizione per riprendere il lavoro. *Verejne dostupný zdrojový kód* descrive il codice pubblico.
+
+## Licence texts (30/11)
+
+*S verejne dostupným zdrojovým kódom* riprende la pagina Windows e macOS. *Môžete ho … zdieľať* mantiene la forma di cortesia anche quando si parla della condivisione.

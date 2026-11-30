@@ -81,3 +81,7 @@ Review: Nella finestra minima ho accorciato l’avviso. *Bude zase mluvit Giulia
 ## Windows and macOS suspended (30/11)
 
 *Mýto* è il pedaggio che il progetto rifiuta di pagare. *Veřejně dostupný zdrojový kód* indica che chiunque può leggere il codice.
+
+## Licence texts (30/11)
+
+*Bezplatný program s veřejně dostupným zdrojovým kódem* riprende la pagina Windows e macOS. *Sdílet* indica la condivisione consentita e *prodávat* la vendita che richiede il permesso scritto.

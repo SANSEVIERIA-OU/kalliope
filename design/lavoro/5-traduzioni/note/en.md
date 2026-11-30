@@ -79,3 +79,7 @@ Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indic
 ## Windows and macOS suspended (30/11)
 
 «A toll stands in our way» dà voce alla protesta. «On hold» è lo stato delle versioni e «whose code is public» descrive il codice.
+
+## Licence texts (30/11)
+
+«A free program whose code is public» riprende la pagina Windows e macOS. «Sell it or offer it for a fee» comprende sia la vendita sia il servizio a pagamento.

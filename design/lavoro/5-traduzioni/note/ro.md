@@ -86,3 +86,7 @@ Review: Nel foglio a 360×320 i pulsanti sporgono sotto il pannello. Ho ridotto 
 ## Windows and macOS suspended (30/11)
 
 *Taxă de trecere* rende il pedaggio anche nel titolo sul microfono. *Cu codul sursă public* descrive la disponibilità del codice.
+
+## Licence texts (30/11)
+
+*Gratuit, cu codul sursă public* riprende la pagina Windows e macOS. *Să îl vinzi* indica la vendita e *să îl oferi contra cost* copre anche il servizio a pagamento.

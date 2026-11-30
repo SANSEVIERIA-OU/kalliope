@@ -46,3 +46,14 @@ Quindici testi nuovi della finestra (`programma.menu.modifica*`, `programma.voci
   lingue spingeva i pulsanti oltre il bordo della finestra minima; la causa (la domanda non scorreva) è corretta nel componente
   `Conferma`. Le note di ogni lingua hanno in fondo la sezione `Personal voices (#30)`, con la revisione.
 - **Controlli di chi coordina**: solo i quindici testi cambiati, nessun segno di direzione, `check --complete`, `controlla.py`.
+
+## I testi della licenza: gratis, codice pubblico, fair-code (30/11/2026)
+
+Decisione del proprietario del 30/11/2026: descrivere la licenza per ciò che permette e nominare il modello **fair-code**
+(faircode.io), invece del solo «codice sorgente disponibile». Due testi cambiati: `piede.testo` (il piede di ogni pagina) e
+`st.licenze.testo` (la pagina «stato», con il collegamento a faircode.io).
+
+- **Traduzione**, tre sessioni di Codex per gruppo di lingue, pochi minuti: `licenza-brief-codex.md`. «fair-code» resta com'è
+  in ogni scrittura; «open source» compare solo per dire che la licenza non lo è nel senso dell'OSI.
+- **Controlli di chi coordina**: solo i due testi cambiati, nessun segno di direzione, «fair-code» presente in ogni lingua,
+  `check --complete`, `extract --check`, foto del piede e della pagina «stato» (it, en, ar, ur, zh; 1280 e 390 px).

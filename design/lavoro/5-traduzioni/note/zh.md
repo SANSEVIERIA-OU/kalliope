@@ -94,3 +94,7 @@ Review: Nel messaggio finale «现已切换到 Giulia 的声音» comunica che i
 ## Windows and macOS suspended (30/11)
 
 «过路费» è il pedaggio chiesto per passare. «代码公开» dice che il codice è pubblico. Il testo della home specifica che la voce parla soltanto italiano.
+
+## Licence texts (30/11)
+
+«免费» indica la gratuità e «代码公开» riprende la formula della pagina su Windows e macOS. «出售» indica la vendita e «收费提供» l’offerta a pagamento.

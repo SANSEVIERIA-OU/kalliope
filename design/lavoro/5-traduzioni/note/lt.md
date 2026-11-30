@@ -90,3 +90,7 @@ Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giuli
 ## Windows and macOS suspended (30/11)
 
 *Kelio mokestis* è il pedaggio che ferma il progetto. *Pirminis kodas viešai prieinamas* indica che il codice sorgente è pubblico.
+
+## Licence texts (30/11)
+
+*Pirminis kodas viešai prieinamas* riprende la pagina Windows e macOS. In *ja dalytis* il pronome è allo strumentale, il caso richiesto dal verbo «condividere».

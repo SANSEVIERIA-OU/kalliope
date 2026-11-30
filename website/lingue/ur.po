@@ -104,8 +104,8 @@ msgstr "زبانیں"
 #: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
-msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Codice sorgente disponibile, licenza SANSEVIERIA 1.1 (non «open source» nel senso dell'OSI). Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
-msgstr "ورژن {{kalliope.version}}، {{kalliope.date}} کو جاری ہوا۔ سورس کوڈ SANSEVIERIA 1.1 لائسنس کے تحت دستیاب ہے (OSI کی تعریف کے مطابق ”اوپن سورس“ نہیں ہے)۔ اسے SANSEVIERIA OÜ نے بنایا ہے۔ یہ ویب سائٹ کوکیز استعمال نہیں کرتی اور نہ ہی استعمال کے اعداد و شمار جمع کرتی ہے۔"
+msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
+msgstr "ورژن {{kalliope.version}}، {{kalliope.date}} کو جاری ہوا۔ یہ ایک مفت پروگرام ہے جس کا کوڈ سب دیکھ سکتے ہیں۔ آپ اسے استعمال کر سکتے ہیں، اس کا مطالعہ کر سکتے ہیں، اسے بدل سکتے ہیں اور دوسروں کو دے سکتے ہیں، مگر بیچ نہیں سکتے۔ ماڈل fair-code ہے اور لائسنس SANSEVIERIA 1.1 ہے۔ اسے SANSEVIERIA OÜ نے بنایا ہے۔ یہ ویب سائٹ کوکیز استعمال نہیں کرتی اور نہ ہی استعمال کے اعداد و شمار جمع کرتی ہے۔"
 
 #: index.html
 #, kalliope-markup
@@ -3489,15 +3489,17 @@ msgctxt "st.licenze.titolo"
 msgid "Licenze"
 msgstr "لائسنس"
 
+#. «fair-code» is the name of a licensing model (faircode.io): keep it as it is, in Latin letters. «con il codice pubblico» means its code is public: never write «open source», the licence is not OSI open source.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
-#.   <1> = <span class="fonte">
-#.   <2> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
-#.   <3> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
+#.   <1> = <a href="https://faircode.io/" title="faircode.io" data-t-no="il nome di un modello di lic
+#.   <2> = <span class="fonte">
+#.   <3> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
+#.   <4> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.licenze.testo"
-msgid "Kalliope: licenza SANSEVIERIA 1.1, codice sorgente disponibile; non è «open source» nel senso dell'OSI. Uso personale, di ricerca e interno a un'azienda: senza compenso. Per offrirlo a pagamento serve l'autorizzazione scritta di SANSEVIERIA OÜ; chi lo distribuisce o lo offre in rete deve dare il sorgente. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
-msgstr "Kalliope کا سورس کوڈ SANSEVIERIA 1.1 لائسنس کے تحت دستیاب ہے۔ یہ OSI کی تعریف کے مطابق ”اوپن سورس“ نہیں ہے۔ ذاتی استعمال، تحقیق اور کمپنی کے اندر استعمال کی کوئی فیس نہیں۔ اسے فیس لے کر فراہم کرنے کے لیے SANSEVIERIA OÜ کی تحریری اجازت چاہیے۔ جو بھی اسے تقسیم کرے یا نیٹ ورک پر فراہم کرے اسے سورس کوڈ بھی دینا ہوگا۔ <1><2>LICENSE</2>، <3>NOTICE</3></1>"
+msgid "Kalliope è gratis e ha il codice pubblico: chiunque può usarlo, studiarlo, modificarlo e condividerlo, a casa, per ricerca o dentro un'azienda. Senza l'autorizzazione scritta di SANSEVIERIA OÜ non si può rivendere né offrire a pagamento; chi lo distribuisce o lo offre in rete deve dare il sorgente. È il modello <1>fair-code</1>, con la licenza SANSEVIERIA 1.1: non è «open source» nel senso dell'OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
+msgstr "Kalliope ایک مفت پروگرام ہے جس کا کوڈ سب دیکھ سکتے ہیں۔ گھر پر، تحقیق کے لیے یا کسی کمپنی کے اندر کوئی بھی اسے استعمال کر سکتا ہے، اس کا مطالعہ کر سکتا ہے، اسے بدل سکتا ہے اور دوسروں کو دے سکتا ہے۔ اسے بیچنے یا فیس لے کر فراہم کرنے کے لیے SANSEVIERIA OÜ کی تحریری اجازت چاہیے۔ جو بھی اسے تقسیم کرے یا نیٹ ورک پر فراہم کرے اسے سورس کوڈ بھی دینا ہوگا۔ یہ پروگرام <1>fair-code</1> ماڈل پر عمل کرتا ہے اور اس کا لائسنس SANSEVIERIA 1.1 ہے۔ یہ OSI کی تعریف کے مطابق ”اوپن سورس“ نہیں ہے۔ <2><3>LICENSE</3>، <4>NOTICE</4></2>"
 
 #: stato/index.html
 #, kalliope-markup

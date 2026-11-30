@@ -78,3 +78,7 @@ Review: Ho abbreviato la conferma a 360 px usando «हमेशा के ल�
 ## Windows and macOS suspended (30/11)
 
 «टोल» richiama il pagamento per passare. «काम रोक दिया है» rende esplicita la decisione di fermare il lavoro sulle due versioni.
+
+## Licence texts (30/11)
+
+«मुफ़्त» e «कोड सार्वजनिक है» riprendono la pagina su Windows e macOS. «बाँट सकते हैं» dice che si può condividere il programma e «बेच» indica la vendita.

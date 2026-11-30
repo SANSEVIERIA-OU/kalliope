@@ -92,3 +92,7 @@ Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo sta
 ## Windows and macOS suspended (30/11)
 
 *Ceļa nodeva* mantiene la metafora del pedaggio. *Pirmkods ir publiski pieejams* spiega che il codice sorgente è accessibile a chiunque.
+
+## Licence texts (30/11)
+
+*Pirmkods ir publiski pieejams* riprende la pagina Windows e macOS. *Pārdot* indica la vendita e *piedāvāt par maksu* l’offerta a pagamento.

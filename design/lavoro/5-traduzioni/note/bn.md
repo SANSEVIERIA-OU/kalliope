@@ -87,3 +87,7 @@ Review: Ho accorciato la conferma a 360 px. «চিরতরে মুছে �
 ## Windows and macOS suspended (30/11)
 
 «টোল» riprende il pedaggio stradale. «যার কোড যে কেউ দেখতে পারেন» dice che chiunque può vedere il codice. La data nel testo usa le cifre bengalesi.
+
+## Licence texts (30/11)
+
+«যার কোড যে কেউ দেখতে পারেন» dice che chiunque può vedere il codice. «কীভাবে কাজ করে তা খতিয়ে দেখতে» rende concreto il diritto di studiare come funziona il programma.

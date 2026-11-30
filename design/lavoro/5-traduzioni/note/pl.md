@@ -89,3 +89,7 @@ Review: Ho accorciato la conferma a 360 px. Con *znów będzie mówić Giulia* i
 ## Windows and macOS suspended (30/11)
 
 *Myto za mikrofon* condensa la protesta nel titolo. *Publicznie dostępny kod źródłowy* precisa che chiunque può leggere il sorgente.
+
+## Licence texts (30/11)
+
+*Z publicznie dostępnym kodem źródłowym* riprende la pagina Windows e macOS. *Na wewnętrzne potrzeby firmy* precisa che la licenza consente anche l’uso interno in azienda.

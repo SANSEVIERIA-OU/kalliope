@@ -89,3 +89,7 @@ Review: no change. *Ukloni glas* indica la rimozione dal computer. L’avviso sp
 ## Windows and macOS suspended (30/11)
 
 *Cestarina* esprime il pedaggio, *obustavili smo razvoj* attribuisce la decisione al progetto. *Čiji je izvorni kod javan* precisa che il codice è pubblico.
+
+## Licence texts (30/11)
+
+*Čiji je izvorni kod javan* riprende la pagina Windows e macOS. *Prodavati* indica la vendita del programma e *nuditi uz naknadu* l’offerta a pagamento.

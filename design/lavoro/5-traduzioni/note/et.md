@@ -87,3 +87,7 @@ Review: Ho accorciato la conferma per far rientrare i pulsanti a 360×320. «Rä
 ## Windows and macOS suspended (30/11)
 
 «Teemaks» tiene insieme il titolo e la condizione per riprendere il lavoro. «Arendus peatatud» dice esplicitamente che lo sviluppo è sospeso.
+
+## Licence texts (30/11)
+
+«Tasuta programm, mille kood on avalik» riprende la pagina Windows e macOS. «Tasu eest pakkumiseks» comprende l’offerta a pagamento.

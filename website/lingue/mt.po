@@ -104,8 +104,8 @@ msgstr "Lingwi"
 #: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
-msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Codice sorgente disponibile, licenza SANSEVIERIA 1.1 (non «open source» nel senso dell'OSI). Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
-msgstr "Verżjoni {{kalliope.version}} ({{kalliope.date}}). Il-kodiċi sors huwa disponibbli bil-liċenzja SANSEVIERIA 1.1 (mhijiex “open source” skont id-definizzjoni tal-OSI). Prodott minn SANSEVIERIA OÜ. Dan is-sit ma jużax cookies u ma jiġborx statistika."
+msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
+msgstr "Verżjoni {{kalliope.version}} ({{kalliope.date}}). Kalliope huwa programm b’xejn li l-kodiċi tiegħu huwa pubbliku. Tista’ tużah, tistudjah, tibdlu u taqsmu ma’ ħaddieħor, imma ma tistax tbigħu. Mudell fair-code, liċenzja SANSEVIERIA 1.1. Prodott minn SANSEVIERIA OÜ. Dan is-sit ma jużax cookies u ma jiġborx statistika."
 
 #: index.html
 #, kalliope-markup
@@ -3492,15 +3492,17 @@ msgctxt "st.licenze.titolo"
 msgid "Licenze"
 msgstr "Liċenzji"
 
+#. «fair-code» is the name of a licensing model (faircode.io): keep it as it is, in Latin letters. «con il codice pubblico» means its code is public: never write «open source», the licence is not OSI open source.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
-#.   <1> = <span class="fonte">
-#.   <2> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
-#.   <3> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
+#.   <1> = <a href="https://faircode.io/" title="faircode.io" data-t-no="il nome di un modello di lic
+#.   <2> = <span class="fonte">
+#.   <3> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
+#.   <4> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.licenze.testo"
-msgid "Kalliope: licenza SANSEVIERIA 1.1, codice sorgente disponibile; non è «open source» nel senso dell'OSI. Uso personale, di ricerca e interno a un'azienda: senza compenso. Per offrirlo a pagamento serve l'autorizzazione scritta di SANSEVIERIA OÜ; chi lo distribuisce o lo offre in rete deve dare il sorgente. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
-msgstr "Kalliope tuża l-liċenzja SANSEVIERIA 1.1. Il-kodiċi sors huwa disponibbli, imma l-liċenzja mhijiex “open source” skont id-definizzjoni tal-OSI. L-użu personali, għar-riċerka u intern f’kumpanija huwa bla ħlas. Biex toffri l-programm bi ħlas, trid l-awtorizzazzjoni bil-miktub ta’ SANSEVIERIA OÜ. Min iqassmu jew joffrih online irid jipprovdi l-kodiċi sors. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
+msgid "Kalliope è gratis e ha il codice pubblico: chiunque può usarlo, studiarlo, modificarlo e condividerlo, a casa, per ricerca o dentro un'azienda. Senza l'autorizzazione scritta di SANSEVIERIA OÜ non si può rivendere né offrire a pagamento; chi lo distribuisce o lo offre in rete deve dare il sorgente. È il modello <1>fair-code</1>, con la licenza SANSEVIERIA 1.1: non è «open source» nel senso dell'OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
+msgstr "Kalliope huwa programm b’xejn li l-kodiċi tiegħu huwa pubbliku. Kulħadd jista’ jużah, jistudjah, jibdlu u jaqsmu ma’ ħaddieħor fid-dar, għar-riċerka jew fi ħdan kumpanija. Biex tbigħu jew toffrih bi ħlas, trid l-awtorizzazzjoni bil-miktub ta’ SANSEVIERIA OÜ. Min iqassmu jew joffrih online irid jipprovdi l-kodiċi sors. Il-programm isegwi l-mudell <1>fair-code</1> bil-liċenzja SANSEVIERIA 1.1. Din il-liċenzja mhijiex “open source” skont id-definizzjoni tal-OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
 
 #: stato/index.html
 #, kalliope-markup

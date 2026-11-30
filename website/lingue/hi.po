@@ -104,8 +104,8 @@ msgstr "भाषाएँ"
 #: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
-msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Codice sorgente disponibile, licenza SANSEVIERIA 1.1 (non «open source» nel senso dell'OSI). Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
-msgstr "वर्शन {{kalliope.version}}, {{kalliope.date}}। सोर्स कोड उपलब्ध है। लाइसेंस SANSEVIERIA 1.1 है (OSI की परिभाषा के अनुसार “ओपन सोर्स” नहीं है)। इसे SANSEVIERIA OÜ ने बनाया है। यह साइट कुकी का इस्तेमाल नहीं करती और न ही आने वालों के आँकड़े जुटाती है।"
+msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
+msgstr "वर्शन {{kalliope.version}}, {{kalliope.date}}। Kalliope मुफ़्त है और इसका कोड सार्वजनिक है। आप इसका इस्तेमाल और अध्ययन कर सकते हैं, इसे बदल और बाँट सकते हैं, लेकिन बेच नहीं सकते। मॉडल fair-code है और लाइसेंस SANSEVIERIA 1.1 है। इसे SANSEVIERIA OÜ ने बनाया है। यह साइट कुकी का इस्तेमाल नहीं करती और न ही आने वालों के आँकड़े जुटाती है।"
 
 #: index.html
 #, kalliope-markup
@@ -3489,15 +3489,17 @@ msgctxt "st.licenze.titolo"
 msgid "Licenze"
 msgstr "लाइसेंस"
 
+#. «fair-code» is the name of a licensing model (faircode.io): keep it as it is, in Latin letters. «con il codice pubblico» means its code is public: never write «open source», the licence is not OSI open source.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
-#.   <1> = <span class="fonte">
-#.   <2> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
-#.   <3> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
+#.   <1> = <a href="https://faircode.io/" title="faircode.io" data-t-no="il nome di un modello di lic
+#.   <2> = <span class="fonte">
+#.   <3> = <a href="{{kalliope.source.url}}/LICENSE" title="LICENSE" data-t-no="il percorso di un fil
+#.   <4> = <a href="{{kalliope.source.url}}/NOTICE" title="NOTICE" data-t-no="il percorso di un file 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.licenze.testo"
-msgid "Kalliope: licenza SANSEVIERIA 1.1, codice sorgente disponibile; non è «open source» nel senso dell'OSI. Uso personale, di ricerca e interno a un'azienda: senza compenso. Per offrirlo a pagamento serve l'autorizzazione scritta di SANSEVIERIA OÜ; chi lo distribuisce o lo offre in rete deve dare il sorgente. <1><2>LICENSE</2>, <3>NOTICE</3></1>"
-msgstr "Kalliope का सोर्स कोड SANSEVIERIA 1.1 लाइसेंस के तहत उपलब्ध है। OSI की परिभाषा के अनुसार यह “ओपन सोर्स” नहीं है। निजी इस्तेमाल, शोध और किसी कंपनी के अंदर इस्तेमाल के लिए कोई शुल्क नहीं है। पैसे लेकर इसे उपलब्ध कराने के लिए SANSEVIERIA OÜ की लिखित अनुमति चाहिए। जो इसे बाँटते हैं या ऑनलाइन उपलब्ध कराते हैं, उन्हें सोर्स कोड भी देना होगा। <1><2>LICENSE</2>, <3>NOTICE</3></1>"
+msgid "Kalliope è gratis e ha il codice pubblico: chiunque può usarlo, studiarlo, modificarlo e condividerlo, a casa, per ricerca o dentro un'azienda. Senza l'autorizzazione scritta di SANSEVIERIA OÜ non si può rivendere né offrire a pagamento; chi lo distribuisce o lo offre in rete deve dare il sorgente. È il modello <1>fair-code</1>, con la licenza SANSEVIERIA 1.1: non è «open source» nel senso dell'OSI. <2><3>LICENSE</3>, <4>NOTICE</4></2>"
+msgstr "Kalliope मुफ़्त है और इसका कोड सार्वजनिक है। घर पर, शोध के लिए या किसी कंपनी के भीतर कोई भी इसका इस्तेमाल और अध्ययन कर सकता है, इसे बदल सकता है और बाँट सकता है। इसे बेचने या पैसे लेकर उपलब्ध कराने के लिए SANSEVIERIA OÜ की लिखित अनुमति चाहिए। जो इसे बाँटते हैं या ऑनलाइन उपलब्ध कराते हैं, उन्हें सोर्स कोड भी देना होगा। Kalliope <1>fair-code</1> मॉडल अपनाता है और इसका लाइसेंस SANSEVIERIA 1.1 है। OSI की परिभाषा के अनुसार यह “ओपन सोर्स” नहीं है। <2><3>LICENSE</3>, <4>NOTICE</4></2>"
 
 #: stato/index.html
 #, kalliope-markup

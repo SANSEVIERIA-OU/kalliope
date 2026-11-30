@@ -98,6 +98,14 @@ export KALLIOPE_ORT_LIB=/path/to/libonnxruntime.so KALLIOPE_MODEL_DIR=/path/to/k
 [docs/virtual-microphone.md](docs/virtual-microphone.md) for the microphone, and
 [CONTRIBUTING.md](CONTRIBUTING.md) for the layout and the licence terms.
 
+## Licence
+
+Kalliope is free, and its code is public: anyone may use it, study it, change it and share it, at home, for research or
+inside a company. Without written permission from SANSEVIERIA OÜ no one may sell it or offer it for a fee, and whoever
+distributes it or offers it over a network must pass on the source. This is the [fair-code](https://faircode.io/) model,
+under the [SANSEVIERIA License 1.1](LICENSE); [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) list
+the parts that keep their own licences. It is not open source as the OSI defines it.
+
 ## Releases
 
 Website: https://sansevieria-ou.github.io/kalliope/

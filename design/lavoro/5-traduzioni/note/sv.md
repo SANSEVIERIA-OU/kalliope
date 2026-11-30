@@ -87,3 +87,7 @@ Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pa
 ## Windows and macOS suspended (30/11)
 
 «Vägavgift» lega la protesta alla possibilità di una «avgiftsfri väg». «Vars kod är offentlig» indica che il codice del programma è pubblico.
+
+## Licence texts (30/11)
+
+«Vars kod är offentlig» riprende la pagina Windows e macOS. «Får» esprime ciò che la licenza permette.

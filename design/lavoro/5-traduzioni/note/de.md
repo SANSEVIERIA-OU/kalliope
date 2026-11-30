@@ -91,3 +91,7 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo
 ## Windows and macOS suspended (30/11)
 
 «Maut» e «versperrt uns den Weg» rendono la protesta. «Öffentlich einsehbarer Code» descrive la possibilità di leggere il codice.
+
+## Licence texts (30/11)
+
+«Mit öffentlich einsehbarem Code» riprende la pagina Windows e macOS. «Gegen Bezahlung anbieten» comprende anche i servizi a pagamento.

@@ -89,3 +89,7 @@ Review: Ho accorciato l’avviso per la finestra minima. «Labhróidh Giulia ina
 ## Windows and macOS suspended (30/11)
 
 «Dola» è il pedaggio e «ar fionraí» indica lo stato delle versioni. «Ar fáil don phobal» spiega a chi è accessibile il codice.
+
+## Licence texts (30/11)
+
+«Saor in aisce» indica la gratuità e «tá a chód ar fáil don phobal» riprende la pagina Windows e macOS. «Ar tháille» indica un servizio a pagamento.

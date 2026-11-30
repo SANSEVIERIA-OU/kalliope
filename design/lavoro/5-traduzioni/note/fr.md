@@ -86,3 +86,7 @@ Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e
 ## Windows and macOS suspended (30/11)
 
 «Un péage nous barre la route» conserva l’immagine della strada sbarrata. «Micro virtuel» e «pilote» riprendono i termini della pagina.
+
+## Licence texts (30/11)
+
+«Gratuit dont le code est public» riprende la pagina Windows e macOS. «Le proposer contre paiement» copre l’offerta a pagamento.

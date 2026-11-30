@@ -96,3 +96,7 @@ Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem G
 ## Windows and macOS suspended (30/11)
 
 «Pedaġġ» ricorre sia nella protesta sia in «triq bla pedaġġ», la strada gratuita che permetterebbe di riprendere il lavoro.
+
+## Licence texts (30/11)
+
+«Programm b’xejn li l-kodiċi tiegħu huwa pubbliku» riprende la pagina Windows e macOS. «Toffrih bi ħlas» comprende l’offerta del programma a pagamento.
