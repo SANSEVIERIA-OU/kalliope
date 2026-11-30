@@ -13,6 +13,7 @@ import { Passi, Livello, Registra, Consenso, RigaMicrofono, RigaTratto } from "v
 import { Tratto } from "creazione.slint";
 import { Avviso, Attesa, Avanzamento } from "avvisi.slint";
 import { Informazioni, Conferma } from "modali.slint";
+import { ModificaVoce } from "voci-proprie.slint";
 import { Menu } from "menu.slint";
 
 component Titolo inherits Text {
@@ -288,6 +289,13 @@ export component Catalogo inherits Window {
                     }
                 }
                 Esempio {
+                    nome: "Menu della voce con le voci proprie · «Modifica» accanto a ognuna, con la freccia quando la voce è evidenziata";
+                    fonte: "#30, direzione A scelta dal proprietario il 30/11/2026: «Modifica» apre il riquadro della voce; da tastiera la freccia verso la fine della riga sulla voce evidenziata fa lo stesso. Con le voci proprie il menu cresce di un terzo.";
+                    Rectangle { height: catalogo-menu-proprie.height + Token.ombra-sfocatura * 2;
+                        catalogo-menu-proprie := Menu { x: Token.ombra-sfocatura; y: Token.ombra-sfocatura; width: Token.bolla-larghezza / 2 * 4 / 3; aperto: true; titolo: "Con quale voce parli"; voci: ["Giulia", "Marco", "La voce di Anna", "Anna, vocali del 2023"]; tinte: [Token.tinta-voce-1, Token.tinta-voce-2, Token.tinta-propria, Token.tinta-voce-3]; modificabili: [false, false, true, true]; in-uso: 2; evidenziata: 2; }
+                    }
+                }
+                Esempio {
                     nome: "Voci come partecipanti · punto della tinta · interruttore spento e acceso · freccia di un menu";
                     fonte: "Le tinte dei riquadri della riunione del sito: Giulia (Anna), Marco (Luca), la voce propria («Tu»), un'altra voce propria (il grigio verde delle barre spente). La tinta calda di Paola resta solo all'avviso.";
                     HorizontalLayout { alignment: start; spacing: Token.spazio-medio * Aspetto.scala;
@@ -338,9 +346,10 @@ export component Catalogo inherits Window {
                     RigaTratto { tratto: { titolo: "Tratto 3", dettaglio: "da 2:40 a 2:52 · 3 s di voce", messaggi: "C'è troppo poco parlato: servono almeno 4 secondi di voce, meglio 12.", utilizzabile: false }; scelto: false; }
                 }
                 Esempio {
-                    nome: "Notizia nella riga di stato · «Voce nuova»";
-                    fonte: "Costruzione: una voce creata si sceglie da sola e la finestra lo dice per dieci secondi, al posto del consiglio.";
+                    nome: "Notizia nella riga di stato · «Voce nuova» · «Voce tolta»";
+                    fonte: "Costruzione: una voce creata si sceglie da sola e la finestra lo dice per dieci secondi, al posto del consiglio. #30: una voce tolta lo dice allo stesso modo, e dice se adesso parla Giulia.";
                     RigaStato { situazione: Situazione.pronta; notizia: "La voce «La voce di Anna» è pronta, e adesso parla lei."; }
+                    RigaStato { situazione: Situazione.pronta; notizia-titolo: "Voce tolta"; notizia: "La voce «La voce di Anna» non c'è più: adesso parla Giulia."; }
                 }
                 Esempio {
                     nome: "Informazioni e la domanda prima di svuotare la cronologia · sopra un velo, con Tab che gira dentro e Esc che chiude";
@@ -350,6 +359,16 @@ export component Catalogo inherits Window {
                     }
                     Rectangle { height: Token.native-height * 0.4; clip: true; border-radius: Token.raggio-pannello * Aspetto.scala; background: Token.fondo;
                         Conferma { x: 0; y: 0; width: parent.width; height: parent.height; aperta: true; titolo: "Svuotare la cronologia?"; testo: "Le frasi già dette spariscono da questo computer. Non si può tornare indietro."; conferma-testo: "Svuota"; }
+                    }
+                }
+                Esempio {
+                    nome: "Il riquadro di una voce propria · rinominarla, con il nome di un'altra voce · togliere quella in uso";
+                    fonte: "#30: il nome si cambia nel campo tratteggiato della creazione; un nome già preso lo dice sotto il campo. «Togli questa voce» chiede prima, nominando la voce, con il fuoco su «Annulla»; se la voce parla adesso, dice che Kalliope torna a Giulia. Nella finestra stretta «Togli questa voce» va sotto, e ciò che non sta scorre.";
+                    Rectangle { height: Token.native-height * 0.5; clip: true; border-radius: Token.raggio-pannello * Aspetto.scala; background: Token.fondo;
+                        ModificaVoce { x: 0; y: 0; width: parent.width; height: parent.height; aperta: true; voce: "La voce di Anna"; nome: "Anna, vocali del 2023"; messaggio: "C'è già una voce che si chiama «Anna, vocali del 2023»: scegli un altro nome."; }
+                    }
+                    Rectangle { height: Token.native-height * 0.4; clip: true; border-radius: Token.raggio-pannello * Aspetto.scala; background: Token.fondo;
+                        Conferma { x: 0; y: 0; width: parent.width; height: parent.height; aperta: true; titolo: "Togliere «La voce di Anna»?"; testo: "Adesso parli con questa voce: Kalliope torna a Giulia. La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione."; conferma-testo: "Togli la voce"; }
                     }
                 }
             }

@@ -31,6 +31,9 @@ export component Modale inherits Rectangle {
     background: Token.velo-modale;
     TouchArea { clicked => { root.chiudi(); } }
     trappola := FocusScope {
+        // a click on the veil is for the veil: it closes at the first click (taking the focus here ate it, and only the second
+        // one closed the dialog)
+        focus-on-click: false;
         capture-key-pressed(e) => {
             if (!root.aperta) { return reject; }
             if (e.text == Key.Escape) { root.chiudi(); return accept; }

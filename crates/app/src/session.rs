@@ -391,6 +391,18 @@ impl Session {
         self.voice_position(&self.speaking()).unwrap_or(0)
     }
 
+    /// The name given to each personal voice of the menu (its file name), "" for Giulia and Marco: what renaming starts from,
+    /// since the menu may say «Marco (voce propria)».
+    pub fn own_names_model(&self) -> Vec<slint::SharedString> {
+        self.choices
+            .iter()
+            .map(|v| match v {
+                VoiceId::Own(name) => name.as_str().into(),
+                VoiceId::Klein(_) => "".into(),
+            })
+            .collect()
+    }
+
     /// Whether the voice at `index` in the menu is a personal one, which can be renamed and removed.
     pub fn own_voices_model(&self) -> Vec<bool> {
         self.choices

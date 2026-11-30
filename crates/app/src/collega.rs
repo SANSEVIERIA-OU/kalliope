@@ -183,6 +183,7 @@ fn own_model(session: &Session) -> ModelRc<bool> {
 fn metti_voci(ui: &AppWindow, session: &Session) {
     ui.set_voices(voices_model(session));
     ui.set_voci_proprie(own_model(session));
+    ui.set_nomi_propri(ModelRc::new(VecModel::from(session.own_names_model())));
 }
 
 /// A short piece of news under the bar, which goes by itself.

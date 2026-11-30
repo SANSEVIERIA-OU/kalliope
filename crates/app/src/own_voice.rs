@@ -515,6 +515,10 @@ pub fn rename_voice(
     name: &str,
     confirmed: bool,
 ) -> Result<String, Refused> {
+    // the name it already has: nothing to ask, nothing to move
+    if file_stem(name) == file {
+        return Ok(file.to_string());
+    }
     let check = check_name(name, voices_dir);
     let new = match &check {
         // Giulia's or Marco's name: kept once the person says so again, as when a voice is made

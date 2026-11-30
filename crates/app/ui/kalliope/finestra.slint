@@ -107,6 +107,8 @@ export component Finestra inherits Rectangle {
     // #30: which voices of the menu were made from a recording (they can be renamed and removed), the one being edited, and
     // the one about to be removed
     in property <[bool]> voci-proprie;
+    // their names as given (the menu may say «Marco (voce propria)»): what the name field starts from
+    in property <[string]> nomi-propri;
     in-out property <int> modifica-indice: -1;
     in-out property <string> nome-modifica;
     in property <string> messaggio-modifica;
@@ -139,7 +141,7 @@ export component Finestra inherits Rectangle {
     function chiudi-conferma() { root.conferma-aperta = false; altro.focus(); }
     function apri-modifica(i: int) {
         root.menu-voce-aperto = false;
-        root.nome-modifica = root.voices[i];
+        root.nome-modifica = i < root.nomi-propri.length && root.nomi-propri[i] != "" ? root.nomi-propri[i] : root.voices[i];
         root.nome-cambiato();
         root.modifica-indice = i;
         modifica.apri();

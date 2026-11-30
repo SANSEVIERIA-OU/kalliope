@@ -54,6 +54,7 @@ export component AppWindow inherits Window {
     in property <string> notizia-titolo;
     // #30: which voices of the menu were made from a recording, and the dialog that renames or removes one
     in property <[bool]> voci-proprie;
+    in property <[string]> nomi-propri;
     in-out property <int> modifica-indice: -1;
     in-out property <string> nome-modifica;
     in-out property <string> messaggio-modifica;
@@ -121,6 +122,7 @@ export component AppWindow inherits Window {
         notizia: root.notizia;
         notizia-titolo: root.notizia-titolo;
         voci-proprie: root.voci-proprie;
+        nomi-propri: root.nomi-propri;
         modifica-indice <=> root.modifica-indice;
         nome-modifica <=> root.nome-modifica;
         messaggio-modifica: root.messaggio-modifica;
