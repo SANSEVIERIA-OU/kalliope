@@ -389,6 +389,35 @@ pub fn demo(scena: &str) -> ExitCode {
         "grande" => {
             ui.global::<crate::Aspetto>().set_scala(1.5);
         }
+        // #34: the two directions for quick phrases, drawn for the owner
+        s if s.starts_with("frasi-") => {
+            ui.set_frasi_pronte(modello(vec![
+                "Un attimo, sto scrivendo".into(),
+                "Sì".into(),
+                "No".into(),
+                "Sono d'accordo".into(),
+                "Puoi ripetere?".into(),
+                "Grazie".into(),
+                "Ci sono".into(),
+            ]));
+            ui.set_prova_frasi(if s.starts_with("frasi-a") { 1 } else { 2 });
+            match s {
+                "frasi-a" | "frasi-b" => {}
+                "frasi-a-parla" | "frasi-b-parla" => {
+                    said.insert(0, "Un attimo, sto scrivendo".into());
+                    phase = Phase::Speaking;
+                    ui.set_frase_detta(0);
+                    ui.set_draft("Per me va bene la seconda proposta, ma".into());
+                }
+                "frasi-a-compatta" | "frasi-b-compatta" => {}
+                "frasi-b-compatta-menu" => ui.set_menu_frasi_forzato(true),
+                "frasi-a-modifica" => ui.set_modifica_frasi(true),
+                other => {
+                    eprintln!("scena sconosciuta: {other}");
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
         // #30: the dialog of a voice made from a recording, renaming it (with a name another voice has) and removing it
         s if s.starts_with("voci-") => {
             ui.set_voices(modello(vec![
@@ -434,7 +463,7 @@ pub fn demo(scena: &str) -> ExitCode {
             return ExitCode::FAILURE;
         }
     }
-    if scena == "compatta" || scena == "compatta-parla" {
+    if scena == "compatta" || scena == "compatta-parla" || scena.contains("-compatta") {
         ui.set_compatta(true);
     }
     // KALLIOPE_DEMO_MISURA=360x320 opens the scene at another size (the smallest window, a low screen)
@@ -448,7 +477,7 @@ pub fn demo(scena: &str) -> ExitCode {
     {
         ui.global::<crate::Aspetto>().set_scala(scala);
     }
-    if scena == "compatta" || scena == "compatta-parla" {
+    if scena == "compatta" || scena == "compatta-parla" || scena.contains("-compatta") {
         compatta_riadatta(&ui);
         if let Some((w, h)) = demo_misura() {
             ui.window().set_size(LogicalSize::new(w, h));

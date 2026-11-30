@@ -13,6 +13,7 @@ import { Scrittura } from "scrittura.slint";
 import { CreaVoce } from "voce-propria.slint";
 import { ModificaVoce } from "voci-proprie.slint";
 import { Menu } from "menu.slint";
+import { RigaFrasi, ColonnaFrasi, ModificaFrasi } from "frasi.slint";
 import { Informazioni, Conferma } from "modali.slint";
 import { Creazione } from "creazione.slint";
 
@@ -104,6 +105,16 @@ export component Finestra inherits Rectangle {
     property <bool> menu-altro-aperto: false;
     property <bool> info-aperta: false;
     property <bool> conferma-aperta: false;
+    // #34, the two directions drawn for the owner: 1 = «A» (a row over the writing), 2 = «B» (a column at the end)
+    in property <int> prova-frasi: 0;
+    in property <[string]> frasi-pronte;
+    in property <int> frase-detta: -1;
+    in-out property <bool> modifica-frasi: false;
+    in property <bool> menu-frasi-forzato: false;
+    property <length> colonna-frasi: Token.bolla-larghezza * Aspetto.scala / 2.4;
+    // the width the conversation has beside the column of phrases
+    property <length> largo: root.width - (root.con-colonna ? root.colonna-frasi + Token.spazio-medio * Aspetto.scala : 0);
+    property <bool> con-colonna: root.prova-frasi == 2 && !root.raccolta && root.width >= Token.soglia-minima * Aspetto.scala * 1.4;
     // #30: which voices of the menu were made from a recording (they can be renamed and removed), the one being edited, and
     // the one about to be removed
     in property <[bool]> voci-proprie;
@@ -299,6 +310,7 @@ export component Finestra inherits Rectangle {
 
         corpo := VerticalLayout {
             padding: (root.raccolta ? Token.spazio-controlli : Token.spazio-largo) * Aspetto.scala;
+            padding-right: (root.raccolta ? Token.spazio-controlli : Token.spazio-largo) * Aspetto.scala + (root.con-colonna ? root.colonna-frasi + Token.spazio-medio * Aspetto.scala : 0);
             padding-top: Token.spazio-controlli * Aspetto.scala;
             spacing: (root.raccolta ? Token.spazio-stretto : Token.spazio-controlli) * Aspetto.scala;
 
@@ -333,7 +345,7 @@ export component Finestra inherits Rectangle {
                     if root.history.length == 0 && root.situazione != Situazione.problema-voce: HorizontalLayout {
                         alignment: start;
                         Rectangle {
-                            width: min(root.width - 2 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala * 0.75);
+                            width: min(root.largo - 2 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala * 0.75);
                             height: vuota.preferred-height + 2 * Token.spazio-medio * Aspetto.scala;
                             Tratteggio {
                                 width: 100%; height: 100%;
@@ -358,7 +370,7 @@ export component Finestra inherits Rectangle {
                             testo: root.history[root.history.length - 1 - i];
                             da-destra: root.da-destra(self.testo);
                             abilitata: root.pronta;
-                            larghezza-massima: min(root.width - 2 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
+                            larghezza-massima: min(root.largo - 2 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
                             ripeti => { root.di(self.testo); scrittura.focus(); }
                         }
                     }
@@ -399,7 +411,7 @@ export component Finestra inherits Rectangle {
                     riga-sola: root.una-riga;
                     corpo: (root.raccolta && !root.una-riga ? Token.corpo-detta : Token.corpo-bolla) * Aspetto.scala;
                     larghezza-massima: root.una-riga ? root.width - 2 * Token.spazio-controlli * Aspetto.scala
-                        : min(root.width - 3 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
+                        : min(root.largo - 3 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
                     // fase-storia starts at 1 when Enter is pressed and falls to 0 in the time of the passage: the old bubble is whole at
                     // first and gone before the history has arrived
                     opacity: clamp((root.fase-storia - 0.55) / 0.45, 0, 1);
@@ -418,7 +430,7 @@ export component Finestra inherits Rectangle {
                     riga-sola: root.una-riga;
                     corpo: (root.raccolta && !root.una-riga ? Token.corpo-detta : Token.corpo-bolla) * Aspetto.scala;
                     larghezza-massima: root.una-riga ? root.width - 2 * Token.spazio-controlli * Aspetto.scala
-                        : min(root.width - 3 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
+                        : min(root.largo - 3 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
                     nascita: root.nascita;
                 }
             }
@@ -467,6 +479,16 @@ export component Finestra inherits Rectangle {
                 // TRANSLATORS(programma.finestra.ho-capito): A button that closes a tip shown once.
                 Pulsante { testo: @tr("programma.finestra.ho-capito" => "Ho capito"); piccolo: true; tipo: Tipo.nudo; premuto => { root.suggerimento-sopra = false; root.suggerimento-letto(); scrittura.focus(); } }
             }
+            if root.prova-frasi == 1: RigaFrasi {
+                frasi: root.frasi-pronte;
+                compatta: root.raccolta;
+                detta: root.frase-detta;
+                modifica => { root.modifica-frasi = true; }
+            }
+            if root.prova-frasi == 2 && !root.con-colonna: HorizontalLayout {
+                alignment: start;
+                Pulsante { testo: "Frasi pronte · Alt"; piccolo: true; tipo: Tipo.quieto; }
+            }
             scrittura := Scrittura {
                 changed ha-fuoco => { if (self.ha-fuoco) { root.in-fondo(); } }
                 compatta: root.raccolta;
@@ -506,6 +528,28 @@ export component Finestra inherits Rectangle {
         x: Token.spostamento-entrata * 2 * (1 - self.aperta); y: 0; width: root.width; height: root.height;
     }
 
+    if root.con-colonna: ColonnaFrasi {
+        x: root.width - root.colonna-frasi - Token.spazio-largo * Aspetto.scala;
+        y: Token.altezza-barra * Aspetto.scala + Token.spazio-controlli * Aspetto.scala;
+        width: root.colonna-frasi;
+        height: root.height - self.y - Token.spazio-largo * Aspetto.scala;
+        frasi: root.frasi-pronte;
+        detta: root.frase-detta;
+        modifica => { root.modifica-frasi = true; }
+    }
+    if root.prova-frasi == 2 && root.menu-frasi-forzato: Menu {
+        aperto: true;
+        titolo: "Frasi pronte · Alt e il numero";
+        voci: root.frasi-pronte;
+        x: Token.spazio-controlli * Aspetto.scala;
+        y: root.height - self.height - Token.altezza-comando * 2 * Aspetto.scala;
+        width: min(root.width - 2 * Token.spazio-controlli * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala / 2);
+    }
+    if root.modifica-frasi: ModificaFrasi {
+        x: 0; y: 0; width: root.width; height: root.height;
+        frasi: root.frasi-pronte;
+        esci => { root.modifica-frasi = false; }
+    }
     // A click outside an open menu closes it.
     if root.menu-voce-aperto || root.menu-altro-aperto: TouchArea {
         x: 0; y: 0; width: root.width; height: root.height;

@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1
+// Quick phrases (#34), two directions drawn for the owner: «A», a row of phrases over the writing; «B», a column of phrases at the
+// end of the window. Each phrase is a command with its shortcut (Alt and a number); the screen to change them is shared.
+import { Token } from "token.slint";
+import { Aspetto } from "aspetto.slint";
+import { Pulsante, Tipo, Tratteggio } from "forme.slint";
+
+// «A»: the phrases in a row just over the writing, each with its shortcut; the row scrolls sideways if they do not fit, and ends
+// with «Modifica».
+export component RigaFrasi inherits Rectangle {
+    in property <[string]> frasi;
+    in property <bool> compatta;
+    in property <int> detta: -1;
+    callback dici(int);
+    callback modifica();
+    height: riga.preferred-height;
+    scorre := Flickable {
+        width: 100%; height: 100%;
+        content-width: riga.preferred-width;
+        riga := HorizontalLayout {
+            spacing: Token.spazio-stretto * Aspetto.scala;
+            for f[i] in root.frasi: Pulsante {
+                testo: f;
+                tasto: root.compatta ? "" : "Alt " + (i + 1);
+                piccolo: true;
+                tipo: i == root.detta ? Tipo.pieno : Tipo.quieto;
+                premuto => { root.dici(i); }
+            }
+            Pulsante { testo: root.compatta ? "…" : "Modifica"; piccolo: true; tipo: Tipo.nudo; premuto => { root.modifica(); } }
+        }
+    }
+    // the soft edge that says the row goes on
+    if riga.preferred-width > root.width: Rectangle {
+        x: root.width - Token.spazio-largo * Aspetto.scala * 2; width: Token.spazio-largo * Aspetto.scala * 2;
+        background: @linear-gradient(90deg, Token.fondo.transparentize(100%) 0%, Token.fondo 100%);
+    }
+}
+
+// «B»: the phrases in a column at the end of the window, one under the other, big enough to hit, with a title and «Modifica».
+export component ColonnaFrasi inherits Rectangle {
+    in property <[string]> frasi;
+    in property <int> detta: -1;
+    callback dici(int);
+    callback modifica();
+    background: Token.pannello;
+    border-radius: Token.raggio-pannello * Aspetto.scala;
+    border-width: Token.filo;
+    border-color: Token.bordo;
+    VerticalLayout {
+        padding: Token.spazio-medio * Aspetto.scala;
+        spacing: Token.spazio-stretto * Aspetto.scala;
+        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            text: "Frasi pronte"; color: Token.testo-tenue; font-size: Token.corpo-nota * Aspetto.scala; }
+        Flickable {
+            vertical-stretch: 1;
+            content-height: lista.preferred-height;
+            lista := VerticalLayout {
+                spacing: Token.spazio-stretto * Aspetto.scala;
+                alignment: start;
+                for f[i] in root.frasi: Pulsante {
+                    testo: f;
+                    tasto: "Alt " + (i + 1);
+                    tipo: i == root.detta ? Tipo.pieno : Tipo.quieto;
+                    premuto => { root.dici(i); }
+                }
+            }
+        }
+        Pulsante { testo: "Modifica le frasi"; piccolo: true; tipo: Tipo.nudo; premuto => { root.modifica(); } }
+    }
+}
+
+// The screen to change the quick phrases (both directions): each phrase on a row with its shortcut, its text in the dashed field,
+// up and down to reorder, and «Togli»; then «Aggiungi una frase».
+component RigaModifica inherits Rectangle {
+    in property <string> tasto;
+    in property <string> testo;
+    in property <bool> prima;
+    in property <bool> ultima;
+    in property <bool> fuoco;
+    height: riga.preferred-height;
+    riga := HorizontalLayout {
+        spacing: Token.spazio-controlli * Aspetto.scala;
+        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            text: root.tasto; vertical-alignment: center; color: Token.testo-tenue; font-size: Token.corpo-stato * Aspetto.scala;
+            min-width: Token.altezza-comando * 1.4 * Aspetto.scala; }
+        Rectangle {
+            horizontal-stretch: 1;
+            height: Token.altezza-comando * 1.15 * Aspetto.scala;
+            border-radius: Token.raggio-pannello * Aspetto.scala;
+            background: Token.campo;
+            Tratteggio { width: 100%; height: 100%; raggio: Token.raggio-pannello * Aspetto.scala; colore: root.fuoco ? Token.tratteggio-fuoco : Token.tratteggio; }
+            Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                x: Token.spazio-medio * Aspetto.scala; width: parent.width - 2 * self.x;
+                text: root.testo; vertical-alignment: center; color: Token.testo; font-size: Token.corpo-comando * Aspetto.scala; overflow: elide; }
+        }
+        Pulsante { testo: "↑"; piccolo: true; tipo: Tipo.quieto; abilitato: !root.prima; y: (parent.height - self.height) / 2; }
+        Pulsante { testo: "↓"; piccolo: true; tipo: Tipo.quieto; abilitato: !root.ultima; y: (parent.height - self.height) / 2; }
+        Pulsante { testo: "Togli"; piccolo: true; tipo: Tipo.nudo; y: (parent.height - self.height) / 2; }
+    }
+}
+
+export component ModificaFrasi inherits Rectangle {
+    in property <[string]> frasi;
+    callback esci();
+    background: Token.fondo;
+    Flickable {
+        width: 100%; height: 100%;
+        content-height: max(self.height, colonna.preferred-height);
+        colonna := VerticalLayout {
+            padding: Token.spazio-largo * Aspetto.scala;
+            padding-top: Token.spazio-medio * Aspetto.scala;
+            spacing: Token.spazio-largo * Aspetto.scala;
+            alignment: start;
+            HorizontalLayout {
+                Pulsante { testo: "Torna a scrivere"; indietro: true; tipo: Tipo.nudo; piccolo: true; premuto => { root.esci(); } }
+                Rectangle { horizontal-stretch: 1; }
+            }
+            VerticalLayout {
+                spacing: Token.spazio-controlli * Aspetto.scala;
+                Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                    text: "Le tue frasi pronte"; font-size: Token.corpo-titolo * Aspetto.scala; font-weight: Token.peso-titolo; color: Token.testo; }
+                Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                    text: "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi. La prima interrompe la voce: è per prendere la parola."; font-size: Token.corpo-stato * Aspetto.scala; color: Token.testo-tenue; wrap: word-wrap; }
+            }
+            VerticalLayout {
+                spacing: Token.spazio-stretto * Aspetto.scala;
+                for f[i] in root.frasi: RigaModifica { tasto: "Alt " + (i + 1); testo: f; prima: i == 0; ultima: i == root.frasi.length - 1; fuoco: i == 1; }
+            }
+            HorizontalLayout {
+                Pulsante { testo: "Aggiungi una frase"; tipo: Tipo.quieto; }
+                Rectangle { horizontal-stretch: 1; }
+            }
+        }
+    }
+}

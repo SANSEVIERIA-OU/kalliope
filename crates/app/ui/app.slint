@@ -52,6 +52,12 @@ export component AppWindow inherits Window {
     in property <bool> senza-primo-piano: false;
     in property <string> notizia;
     in property <string> notizia-titolo;
+    // #34 directions drawn for the owner
+    in property <int> prova-frasi: 0;
+    in property <[string]> frasi-pronte;
+    in property <int> frase-detta: -1;
+    in-out property <bool> modifica-frasi;
+    in property <bool> menu-frasi-forzato;
     // #30: which voices of the menu were made from a recording, and the dialog that renames or removes one
     in property <[bool]> voci-proprie;
     in property <[string]> nomi-propri;
@@ -121,6 +127,11 @@ export component AppWindow inherits Window {
         senza-primo-piano: root.senza-primo-piano;
         notizia: root.notizia;
         notizia-titolo: root.notizia-titolo;
+        prova-frasi: root.prova-frasi;
+        frasi-pronte: root.frasi-pronte;
+        frase-detta: root.frase-detta;
+        modifica-frasi <=> root.modifica-frasi;
+        menu-frasi-forzato: root.menu-frasi-forzato;
         voci-proprie: root.voci-proprie;
         nomi-propri: root.nomi-propri;
         modifica-indice <=> root.modifica-indice;
