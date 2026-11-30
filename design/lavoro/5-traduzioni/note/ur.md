@@ -98,3 +98,5 @@ Review: Nel foglio a 360 px si interrompeva anche l’avviso. Ho abbreviato doma
 ## Quick phrases (#34)
 
 «تیار جملے» indica le frasi già pronte e «سنائیں» è il verbo della finestra per farle sentire. L’etichetta del pulsante usa la virgola urdu tra frase e scorciatoia.
+
+Review: «Alt اور {}» si legge da destra a sinistra come «Alt e [cifra]» anche con il numero isolato dal programma. Ho accorciato il suggerimento per il campo stretto e precisato che si interrompe l’eventuale frase già in lettura.

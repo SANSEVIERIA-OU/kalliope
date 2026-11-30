@@ -95,3 +95,5 @@ Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pa
 ## Quick phrases (#34)
 
 «Färdiga meningar» riprende la guida. «Skrivfältet» indica il campo di scrittura e «Ta bort» riprende il comando di rimozione della voce.
+
+Review: «På italienska» resta leggibile nel campo stretto. «Hålla ner Alt och trycka på motsvarande siffra» precisa come premere i due tasti.

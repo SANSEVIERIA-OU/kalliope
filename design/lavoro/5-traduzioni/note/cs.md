@@ -89,3 +89,5 @@ Review: Nella finestra minima ho accorciato l’avviso. *Bude zase mluvit Giulia
 ## Quick phrases (#34)
 
 *Připravené věty* indica le frasi già pronte da dire. Il campo usa la forma di cortesia *Napište*, i pulsanti l’infinito *Upravit* e *Odstranit*.
+
+Review: *Napište italsky* entra nel campo a 360 px e conserva la forma di cortesia. La spiegazione indica di tenere premuto Alt mentre si preme il numero e chiarisce quale frase si sentirà.

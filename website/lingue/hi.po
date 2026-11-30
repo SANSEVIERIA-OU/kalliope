@@ -3932,14 +3932,14 @@ msgstr "तैयार वाक्य संपादित करें"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.campo"
 msgid "Frase di {}"
-msgstr "{} का वाक्य"
+msgstr "{} से जुड़ा वाक्य"
 
 #. In an empty quick-phrase field: what to write. The voice says it in Italian.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.segnaposto"
 msgid "Scrivi la frase, in italiano"
-msgstr "जो सुनाना है, उसे इतालवी में लिखें"
+msgstr "इतालवी में लिखें"
 
 #. The button that moves a quick phrase one place up, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint
@@ -3981,7 +3981,7 @@ msgstr "आपके तैयार वाक्य"
 #, kalliope-slint
 msgctxt "programma.frasi.spiega"
 msgid "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi, e interrompono la voce. La voce le dice in italiano."
-msgstr "वाक्य इतालवी में लिखें। लिखते समय भी किसी वाक्य पर क्लिक करें या Alt के साथ उस वाक्य का अंक दबाएँ। आवाज़ अपनी बात बीच में रोककर तुरंत वह वाक्य इतालवी में बोलती है।"
+msgstr "वाक्य इतालवी में लिखें। लिखते समय भी किसी वाक्य पर क्लिक करें या Alt के साथ उसका नंबर दबाएँ। पहले से बोला जा रहा वाक्य वहीं रुक जाता है और चुना हुआ वाक्य तुरंत इतालवी में सुनाई देता है।"
 
 #. When every quick phrase was removed.
 #: crates/app/ui/kalliope/frasi.slint

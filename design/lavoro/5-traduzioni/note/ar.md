@@ -90,3 +90,5 @@ Review: Ho accorciato l’avviso a 360 px con «نهائيًا» per la cancella
 ## Quick phrases (#34)
 
 «جملك الجاهزة» usa il termine del glossario per «frase» e si rivolge direttamente alla persona. La virgola araba separa il testo italiano dalla scorciatoia nell’etichetta del pulsante.
+
+Review: «Alt مع {}» si legge da destra a sinistra come «Alt insieme a [cifra]» anche quando il programma isola il numero. Ho abbreviato il suggerimento per il campo stretto e chiarito nella spiegazione quali tasti premere insieme e quale lettura si interrompe.

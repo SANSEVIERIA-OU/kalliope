@@ -3895,7 +3895,7 @@ msgstr "آواز ہٹائیں"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.tasto"
 msgid "Alt {}"
-msgstr "Alt+{}"
+msgstr "Alt اور {}"
 
 #. A quick phrase's button read by screen readers: {0} the phrase, {1} its shortcut.
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -3939,7 +3939,7 @@ msgstr "{} کے لیے جملہ"
 #, kalliope-slint
 msgctxt "programma.frasi.segnaposto"
 msgid "Scrivi la frase, in italiano"
-msgstr "جو سنانا ہے اسے اطالوی میں لکھیں"
+msgstr "اطالوی میں لکھیں"
 
 #. The button that moves a quick phrase one place up, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint
@@ -3981,7 +3981,7 @@ msgstr "آپ کے تیار جملے"
 #, kalliope-slint
 msgctxt "programma.frasi.spiega"
 msgid "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi, e interrompono la voce. La voce le dice in italiano."
-msgstr "جملے اطالوی میں لکھیں۔ لکھتے ہوئے بھی کسی جملے پر کلک کریں یا Alt کے ساتھ اس جملے کا نمبر دبائیں۔ آواز اپنی بات بیچ میں روک کر فوراً وہ جملہ اطالوی میں بولتی ہے۔"
+msgstr "جملے اطالوی میں لکھیں۔ لکھتے ہوئے بھی کسی جملے پر کلک کریں یا Alt کے ساتھ اس کا نمبر دبائیں۔ اگر کوئی جملہ پڑھا جا رہا ہو تو وہ وہیں رک جائے گا اور منتخب جملہ فوراً اطالوی میں سنائی دے گا۔"
 
 #. When every quick phrase was removed.
 #: crates/app/ui/kalliope/frasi.slint

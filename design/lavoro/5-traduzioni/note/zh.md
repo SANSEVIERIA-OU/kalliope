@@ -102,3 +102,5 @@ Review: Nel messaggio finale «现已切换到 Giulia 的声音» comunica che i
 ## Quick phrases (#34)
 
 «快捷短语» indica le frasi richiamabili con un clic o da tastiera. «上移» e «下移» sono i comandi brevi per riordinarle. La virgola cinese separa la frase dalla scorciatoia nell’etichetta vocale.
+
+Review: Ho ridotto il suggerimento a «输入意大利语短语» perché nel campo a 360 px si leggano per intero sia l’azione sia la lingua della frase.

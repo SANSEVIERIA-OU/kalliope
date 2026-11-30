@@ -93,3 +93,5 @@ Review: Ho accorciato la conferma per la finestra minima. «Fjerner du den, tale
 ## Quick phrases (#34)
 
 «Faste sætninger» riprende la guida. «Flyt op» e «Flyt ned» nominano l’azione delle frecce e «Redigér» mantiene l’accento del menu della voce.
+
+Review: «Skriv på italiensk» entra nel campo stretto. «Holde Alt nede» chiarisce il gesto e «læser straks sætningen op» descrive la lettura immediata.

@@ -97,3 +97,5 @@ Review: no change. *Ukloni glas* indica la rimozione dal computer. L’avviso sp
 ## Quick phrases (#34)
 
 *Pripremljene rečenice* riprende *rečenica* per ciò che la voce dice. *Polje za pisanje* identifica il campo sotto la riga dei pulsanti.
+
+Review: *Piši talijanski* entra nel campo a 360 px. *Istodobno* esplicita la pressione simultanea dei tasti e *prekinuti čitanje* chiarisce che si interrompe la lettura in corso.

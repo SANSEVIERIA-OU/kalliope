@@ -94,3 +94,5 @@ Review: Ho snellito la conferma a 360 px. *Bo spet govorila Giulia* riprende il 
 ## Quick phrases (#34)
 
 *Pripravljene povedi* conserva *poved* per la frase pronunciata. *Uredi*, *Odstrani* e *Dodaj poved* usano l’imperativo singolare.
+
+Review: *Piši v italijanščini* entra nel campo stretto. Nella spiegazione *hkrati* indica che i due tasti si premono insieme e *prekine branje* chiarisce che si interrompe la lettura in corso.

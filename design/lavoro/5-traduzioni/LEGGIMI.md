@@ -57,3 +57,14 @@ Decisione del proprietario del 30/11/2026: descrivere la licenza per ciò che pe
   in ogni scrittura; «open source» compare solo per dire che la licenza non lo è nel senso dell'OSI.
 - **Controlli di chi coordina**: solo i due testi cambiati, nessun segno di direzione, «fair-code» presente in ogni lingua,
   `check --complete`, `extract --check`, foto del piede e della pagina «stato» (it, en, ar, ur, zh; 1280 e 390 px).
+
+## Frasi pronte (#34, 30/11/2026)
+
+Quindici testi nuovi della finestra (`programma.frasi.*`): tradotti da Codex in tre sessioni per gruppo di lingue (`frasi-brief-codex.md`,
+circa 2 minuti) e riletti con il foglio di foto di ogni lingua (otto scene `--demo frasi*`, `frasi-revisione-codex.md`). Le frasi stesse
+restano in italiano: le dice la voce. Controlli di chi coordina come per #30.
+
+## Windows e macOS sospesi (sito, 30/11/2026)
+
+Undici testi del sito (`na.*`, `st.d.dove.a`, `strada.non-esiste`) riscritti con il tono di protesta voluto dal proprietario, tradotti da
+Codex (`sospeso-brief-codex.md`); controllate le pagine costruite in sei lingue.

@@ -87,3 +87,5 @@ Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indic
 ## Quick phrases (#34)
 
 «Quick phrases» è il nome della funzione. «Move up» e «Move down» descrivono le frecce a chi usa il lettore di schermo.
+
+Review: «Type in Italian» entra nel campo stretto. «Hold Alt and press its number» chiarisce il gesto e «Remove a phrase» indica cosa togliere quando le scorciatoie sono tutte occupate.

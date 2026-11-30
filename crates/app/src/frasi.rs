@@ -166,12 +166,20 @@ pub enum Alt {
 
 pub fn alt_key(text: &str, phrases: usize) -> Alt {
     if let Some(i) = digit_of_key(text).and_then(for_digit) {
-        return if i < phrases { Alt::Say(i) } else { Alt::Swallow };
+        return if i < phrases {
+            Alt::Say(i)
+        } else {
+            Alt::Swallow
+        };
     }
     let mut chars = text.chars();
     match (chars.next(), chars.next()) {
         // a printable character, not a space and not one of Slint's special keys (U+F700 and on)
-        (Some(c), None) if !c.is_control() && !c.is_whitespace() && !('\u{F700}'..='\u{F8FF}').contains(&c) => Alt::Swallow,
+        (Some(c), None)
+            if !c.is_control() && !c.is_whitespace() && !('\u{F700}'..='\u{F8FF}').contains(&c) =>
+        {
+            Alt::Swallow
+        }
         _ => Alt::Pass,
     }
 }
@@ -262,7 +270,10 @@ mod tests {
         assert_eq!(alt_key("9", 7), Alt::Swallow);
         assert_eq!(alt_key("x", 7), Alt::Swallow);
         assert_eq!(alt_key(" ", 7), Alt::Pass);
-        assert_eq!(alt_key(&char::from(slint::platform::Key::LeftArrow).to_string(), 7), Alt::Pass);
+        assert_eq!(
+            alt_key(&char::from(slint::platform::Key::LeftArrow).to_string(), 7),
+            Alt::Pass
+        );
         assert_eq!(alt_key("", 7), Alt::Pass);
     }
 

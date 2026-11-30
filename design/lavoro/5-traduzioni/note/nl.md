@@ -85,3 +85,5 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Verwijderen» perché
 ## Quick phrases (#34)
 
 «Kant-en-klare zinnen» è la dicitura della guida. «Tekstvak» identifica dove si torna a scrivere e «Verwijderen» riprende il comando della voce.
+
+Review: «Italiaanse zin» sta nel campo stretto. «Verwijder een zin» precisa cosa rimuovere quando le dieci scorciatoie sono occupate.

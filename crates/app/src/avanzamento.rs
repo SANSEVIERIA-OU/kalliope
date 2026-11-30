@@ -250,6 +250,11 @@ impl Lighting {
         done.max(range.start) + finished
     }
 
+    /// Whether this is the phrase `text`.
+    pub fn is_phrase(&self, text: &str) -> bool {
+        self.phrase == text
+    }
+
     /// The number of words of the phrase.
     #[cfg(test)]
     pub fn count(&self) -> usize {

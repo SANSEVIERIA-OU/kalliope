@@ -104,3 +104,5 @@ Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem G
 ## Quick phrases (#34)
 
 «Sentenzi lesti» riprende la guida. «Neħħi» è il verbo della rimozione e «waħda» si riferisce a «sentenza», femminile.
+
+Review: «Ikteb bit-Taljan» entra nel campo stretto. «Anke waqt li tikteb» e «Il-vuċi tieqaf» rendono più diretta la spiegazione del gesto e dell’interruzione.

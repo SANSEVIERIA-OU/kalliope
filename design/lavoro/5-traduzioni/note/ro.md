@@ -94,3 +94,5 @@ Review: Nel foglio a 360×320 i pulsanti sporgono sotto il pannello. Ho ridotto 
 ## Quick phrases (#34)
 
 *Frazele tale pregătite* riprende *frază* del glossario. *Editează* e *Șterge* mantengono gli imperativi del menu delle voci.
+
+Review: *Scrie în italiană* entra nel campo a 360 px. *Simultan* chiarisce come premere i due tasti e *Kalliope întrerupe lectura* rende esplicito che si interrompe la lettura in corso.

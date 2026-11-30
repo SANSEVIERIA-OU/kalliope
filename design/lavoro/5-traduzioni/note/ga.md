@@ -97,3 +97,5 @@ Review: Ho accorciato l’avviso per la finestra minima. «Labhróidh Giulia ina
 ## Quick phrases (#34)
 
 «Abairtí réamhdhéanta» riprende la guida. In «Cuir na habairtí réamhdhéanta in eagar» l’oggetto segue «Cuir», come nel comando per modificare una voce.
+
+Review: «Abairt in Iodáilis» sta nel campo stretto. Nel messaggio di elenco vuoto «aon abairt» usa il singolare naturale dopo «aon».

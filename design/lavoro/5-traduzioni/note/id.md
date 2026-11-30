@@ -92,3 +92,5 @@ Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memaka
 ## Quick phrases (#34)
 
 «Kalimat siap pakai» riprende «kalimat» dal glossario. «Pindahkan ke atas» e «Pindahkan ke bawah» indicano che è la frase a cambiare posto nell’elenco.
+
+Review: Ho tolto «milikmu» per far stare il titolo su una riga a 360 px. «Bahasa Italia» entra nel campo stretto e «bersamaan» chiarisce che Alt e il tasto numerico vanno premuti insieme.

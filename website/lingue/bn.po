@@ -3939,7 +3939,7 @@ msgstr "{} শর্টকাটের বাক্য"
 #, kalliope-slint
 msgctxt "programma.frasi.segnaposto"
 msgid "Scrivi la frase, in italiano"
-msgstr "যা শোনাতে চান, তা ইতালীয় ভাষায় লিখুন"
+msgstr "ইতালীয় ভাষায় লিখুন"
 
 #. The button that moves a quick phrase one place up, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint
@@ -3981,14 +3981,14 @@ msgstr "আপনার তৈরি বাক্যগুলো"
 #, kalliope-slint
 msgctxt "programma.frasi.spiega"
 msgid "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi, e interrompono la voce. La voce le dice in italiano."
-msgstr "বাক্যগুলো ইতালীয় ভাষায় লিখুন। লেখার সময়ও কোনো বাক্যে ক্লিক করুন বা Alt চেপে ধরে সেই বাক্যের নম্বরটি চাপুন। কণ্ঠ তখন আগের কথা থামিয়ে সঙ্গে সঙ্গে বাক্যটি ইতালীয় ভাষায় বলে।"
+msgstr "বাক্যগুলো ইতালীয় ভাষায় লিখুন। লেখার সময়ও কোনো বাক্যে ক্লিক করুন বা Alt চেপে ধরে তার নম্বরটি চাপুন। Kalliope তখন আগের বাক্যটি বলা থামিয়ে সঙ্গে সঙ্গে বেছে নেওয়া বাক্যটি ইতালীয় ভাষায় পড়ে শোনায়।"
 
 #. When every quick phrase was removed.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.nessuna"
 msgid "Nessuna frase pronta: la riga sopra la scrittura resta vuota."
-msgstr "কোনো বাক্য তৈরি নেই। লেখার জায়গার উপরের সারিটি খালি থাকে।"
+msgstr "কোনো বাক্য নেই। লেখার জায়গার ওপরের সারিটি খালি থাকবে।"
 
 #. Adds an empty quick phrase at the end of the list.
 #: crates/app/ui/kalliope/frasi.slint
@@ -4002,7 +4002,7 @@ msgstr "বাক্য যোগ করুন"
 #, kalliope-slint
 msgctxt "programma.frasi.piene"
 msgid "Dieci frasi, una per tasto: per aggiungerne una, togline un'altra."
-msgstr "দশটি বাক্য আছে, প্রতিটি সংখ্যার বোতামের জন্য একটি। নতুন বাক্য যোগ করতে আগে অন্য একটি মুছুন।"
+msgstr "দশটি বাক্য আছে, প্রতি নম্বরে একটি। নতুন বাক্য যোগ করতে আগে একটি মুছুন।"
 
 #. In the voice menu, next to the voice that speaks now: this one is in use. Short, lowercase.
 #: crates/app/ui/kalliope/menu.slint

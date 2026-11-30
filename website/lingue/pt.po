@@ -3933,14 +3933,14 @@ msgstr "Editar as frases prontas"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.campo"
 msgid "Frase di {}"
-msgstr "Frase de {}"
+msgstr "Frase associada a {}"
 
 #. In an empty quick-phrase field: what to write. The voice says it in Italian.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.segnaposto"
 msgid "Scrivi la frase, in italiano"
-msgstr "Escreve em italiano o que a voz vai dizer"
+msgstr "Frase em italiano"
 
 #. The button that moves a quick phrase one place up, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint

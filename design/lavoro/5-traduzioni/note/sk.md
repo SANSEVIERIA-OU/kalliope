@@ -96,3 +96,5 @@ Review: Ho accorciato la conferma per la finestra minima. *Bude opäť hovoriť 
 ## Quick phrases (#34)
 
 *Pripravené vety* riprende *veta* del glossario. *Napíšte po taliansky* invita a scrivere in italiano con la forma di cortesia della finestra.
+
+Review: *Píšte v taliančine* conserva la forma di cortesia e si legge per intero nel campo stretto. *Podržať Alt a stlačiť jej číslo* chiarisce come premere i due tasti.

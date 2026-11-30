@@ -103,3 +103,5 @@ Review: Nella foto a 360 px i pulsanti erano fuori vista. Ho abbreviato il titol
 ## Quick phrases (#34)
 
 «Έτοιμες φράσεις» riprende «φράση» dal glossario. «Φράση για τη συντόμευση {}» nomina esplicitamente la scorciatoia quando il lettore di schermo annuncia il campo.
+
+Review: «Έτοιμες φράσεις» evita che «σου» occupi da solo la seconda riga del titolo a 360 px. Nel campo stretto «Στα ιταλικά» lascia leggibile per intero la lingua da usare.

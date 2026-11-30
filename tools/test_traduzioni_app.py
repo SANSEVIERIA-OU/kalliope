@@ -192,7 +192,7 @@ class IlProgrammaVero(unittest.TestCase):
     def test_non_resta_un_testo_italiano_fuori_dal_catalogo_nelle_finestre(self):
         """Ogni testo che la finestra mostra passa dal catalogo: nei .slint un `text:` o `testo:` con una stringa letterale è
         soltanto un nome proprio, un simbolo o un'unità."""
-        ok = {"Kalliope", "Kalliope ", "Giulia", "Marco", "0.1", ""}
+        ok = {"Kalliope", "Kalliope ", "Giulia", "Marco", "0.1", "", "↑", "↓"}  # the arrows of the quick phrases are signs (their names are in the catalogue as accessible labels)
         letterali = []
         for f in sorted((CRATES / "app" / "ui").rglob("*.slint")):
             if f.name == "catalogo.slint" or f.read_text(encoding="utf-8").startswith("// Generated"):

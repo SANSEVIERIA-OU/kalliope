@@ -85,3 +85,5 @@ Review: Ho accorciato l’avviso per lasciare spazio ai pulsanti a 360×320. «G
 ## Quick phrases (#34)
 
 «Valmiit lauseet» riprende la guida. In «Pikanäppäimen {} lause» la scorciatoia resta leggibile senza desinenze aggiunte al numero.
+
+Review: «Kirjoita italiaksi» entra nel campo stretto. «Pitää Alt-näppäintä pohjassa» chiarisce il gesto e «Puhe katkeaa» descrive l’interruzione del parlato in corso.

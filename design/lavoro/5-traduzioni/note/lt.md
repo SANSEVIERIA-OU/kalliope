@@ -98,3 +98,5 @@ Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giuli
 ## Quick phrases (#34)
 
 *Paruošti sakiniai* conserva *sakinys* per la frase pronunciata. *Parašyk* si rivolge direttamente alla persona e *Pridėti sakinį* usa l’infinito dei pulsanti.
+
+Review: *Rašyk itališkai* mantiene il tu e l’indicazione della lingua anche nel campo a 360 px. La spiegazione sopra il campo precisa che la voce pronuncia la frase scelta in italiano.

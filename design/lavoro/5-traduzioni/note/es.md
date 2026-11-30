@@ -85,3 +85,5 @@ Review: Ho accorciato la conferma per la finestra minima. «Este equipo» ripren
 ## Quick phrases (#34)
 
 «Frases preparadas» riprende la guida. «Subir» e «Bajar» indicano come cambiare l’ordine, mentre «Eliminar» riprende il menu della voce.
+
+Review: «Frase en italiano» resta leggibile nel campo stretto. Per chi usa un lettore di schermo, «Frase asignada a {}» chiarisce il legame con la scorciatoia.

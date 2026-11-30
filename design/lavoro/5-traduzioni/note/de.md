@@ -99,3 +99,5 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo
 ## Quick phrases (#34)
 
 «Fertige Sätze» riprende la guida. «Bearbeiten» e «Entfernen» sono i comandi già usati per le voci.
+
+Review: «Auf Italienisch» resta visibile per intero nel campo stretto. La spiegazione subito sopra indica già cosa digitare e cosa leggerà la voce.

@@ -97,3 +97,5 @@ Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar
 ## Quick phrases (#34)
 
 «Frases prontas» riprende la guida. I pulsanti usano l’infinito, mentre «Escreve em italiano» si rivolge direttamente alla persona.
+
+Review: «Frase em italiano» entra nel campo stretto. «Frase associada a {}» rende esplicita la scorciatoia assegnata al campo per chi usa un lettore di schermo.

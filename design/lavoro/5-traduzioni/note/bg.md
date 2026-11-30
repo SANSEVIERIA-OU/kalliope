@@ -95,3 +95,5 @@ Review: Ho accorciato le due frasi della conferma a 360 px. „Завинаги�
 ## Quick phrases (#34)
 
 «Готови фрази» indica le frasi già pronte da dire. «Фраза за {}» associa il campo alla scorciatoia e «Премести нагоре» e «Премести надолу» indicano lo spostamento nell’elenco.
+
+Review: Ho ridotto il suggerimento a «На италиански» per il campo a 360 px. «Заедно» chiarisce che i tasti vanno premuti insieme e «избраната» distingue la frase scelta da quella interrotta.

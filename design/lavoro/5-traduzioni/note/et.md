@@ -95,3 +95,5 @@ Review: Ho accorciato la conferma per far rientrare i pulsanti a 360×320. «Rä
 ## Quick phrases (#34)
 
 «Valmis laused» riprende la guida. I comandi «Muuda» ed «Eemalda» usano l’imperativo singolare del menu della voce.
+
+Review: «Itaalia keeles» lascia visibile la lingua richiesta anche nel campo stretto. La spiegazione sopra il campo dice già cosa scrivere e come far pronunciare la frase.

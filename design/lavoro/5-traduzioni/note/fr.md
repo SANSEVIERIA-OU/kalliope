@@ -94,3 +94,5 @@ Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e
 ## Quick phrases (#34)
 
 « Phrases prêtes à dire » descrive ciò che la persona può far pronunciare subito. Il campo usa il vous di « Écrivez » e il comando « Supprimer » riprende il menu della voce.
+
+Review: «Écrivez en italien» conserva il vous e sta nel campo stretto. L’esempio «Alt+1» mostra come leggere la scorciatoia riportata sul pulsante.

@@ -86,3 +86,5 @@ Review: Ho abbreviato la conferma a 360 px usando «हमेशा के ल�
 ## Quick phrases (#34)
 
 «तैयार वाक्य» usa il termine del glossario per «frase». «जो सुनाना है, उसे इतालवी में लिखें» invita a scrivere in italiano ciò che si vuole far sentire e mantiene l’imperativo cortese della finestra.
+
+Review: Ho abbreviato il suggerimento a «इतालवी में लिखें» per il campo stretto. Nell’etichetta accessibile ho esplicitato il legame con la scorciatoia e nella spiegazione ho distinto il numero da premere, il parlato interrotto e il nuovo ascolto.

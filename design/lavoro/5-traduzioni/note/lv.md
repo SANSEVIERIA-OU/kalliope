@@ -100,3 +100,5 @@ Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo sta
 ## Quick phrases (#34)
 
 *Gatavās frāzes* indica le frasi già pronte da dire. *Rediģēt* e *Dzēst* mantengono l’infinito nei pulsanti, mentre *Uzraksti* dà del tu nel campo.
+
+Review: *Raksti itāliski* mantiene il tu e l’indicazione della lingua anche nel campo a 360 px. La spiegazione sopra il campo precisa che la voce pronuncia la frase scelta in italiano.

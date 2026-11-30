@@ -97,3 +97,5 @@ Review: Ho accorciato la conferma a 360 px. Con *znów będzie mówić Giulia* i
 ## Quick phrases (#34)
 
 *Gotowe zdania* conserva *zdanie* del glossario. *Edytuj* e *Usuń* riprendono i comandi del menu delle voci.
+
+Review: *Pisz po włosku* si legge per intero nel campo stretto. L’esempio *Alt+1* riprende la scritta sul primo pulsante e accorcia la spiegazione.

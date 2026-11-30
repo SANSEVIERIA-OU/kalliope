@@ -95,3 +95,5 @@ Review: Ho accorciato la conferma a 360 px. «চিরতরে মুছে �
 ## Quick phrases (#34)
 
 «তৈরি বাক্য» indica un testo pronto da pronunciare. «উপরে সরান» e «নিচে সরান» spostano la frase nell’elenco e «মুছুন» riprende il pulsante di rimozione della finestra.
+
+Review: Ho abbreviato il suggerimento per il campo stretto e indicato Kalliope come soggetto della lettura, così è chiaro quale frase interrompe e quale legge subito. Ho reso più diretti il messaggio della riga vuota e quello delle dieci frasi.

@@ -93,3 +93,5 @@ Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pul
 ## Quick phrases (#34)
 
 *Kész mondataid* esprime il possessivo nel sostantivo. Nell’etichetta del campo la scorciatoia segue *billentyűparancshoz*, così il numero resta senza desinenze.
+
+Review: *Írj olaszul* entra nel campo stretto. Ho accorciato la spiegazione conservando *egyszerre* per la pressione simultanea e *rögtön* per la frase pronunciata subito.

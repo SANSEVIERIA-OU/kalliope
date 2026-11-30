@@ -4,7 +4,7 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
-## 0.8 — not yet released
+## 0.8 — 30 November 2026
 
 Speak up at once, while you are still typing.
 
@@ -19,6 +19,9 @@ Speak up at once, while you are still typing.
 - **On every keyboard.** Alt with the number row works on French and Belgian keyboards, Czech,
   Slovak and Lithuanian ones, with the digits of every script, and F1 … F10 do the same. Alt never
   writes a letter into your text, and AltGr still writes @ and the other signs.
+- **Every word lights up.** When a sentence was stopped and a new one started at once (Esc and then
+  Enter, or a quick phrase cutting in), the last words of the new one could stay faint although
+  the voice had said them.
 
 ## 0.7 — 30 November 2026
 

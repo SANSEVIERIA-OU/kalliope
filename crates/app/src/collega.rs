@@ -42,12 +42,26 @@ fn trace(line: &str) {
     }
 }
 
+/// Whether a Stop belongs to the phrase the bubble shows: the engine's number once one of its pieces has sounded, the words before.
+fn stop_is_ours(
+    lighting: Option<&Lighting>,
+    sounded: Option<u64>,
+    said: &crate::engine::Said,
+) -> bool {
+    lighting.is_some_and(|l| match sounded {
+        Some(id) => id == said.id,
+        None => l.is_phrase(&said.phrase),
+    })
+}
+
 #[derive(Default)]
 struct Speech {
     lighting: Option<Lighting>,
     last: Option<Sounding>,
     /// The id of the phrase whose Stop was already shown: its faint words stay until the next phrase.
     stopped: Option<u64>,
+    /// The engine's number of the phrase the bubble shows, once one of its pieces has sounded.
+    sounded: Option<u64>,
     frozen: bool,
     timer: Timer,
 }
@@ -65,6 +79,7 @@ impl Speech {
         self.timer.stop();
         self.lighting = Some(Lighting::new(phrase));
         self.last = None;
+        self.sounded = None;
         self.frozen = false;
         ui.set_dette_vere(0);
         ui.set_sfumatura_vera(0.0);
@@ -82,10 +97,14 @@ impl Speech {
                     piece.duration.as_secs_f32(),
                     piece.exact
                 ));
-                if let Some(l) = &mut self.lighting
-                    && l.sounding(piece, Instant::now())
-                    && !self.timer.running()
-                {
+                let ours = self
+                    .lighting
+                    .as_mut()
+                    .is_some_and(|l| l.sounding(piece, Instant::now()));
+                if ours {
+                    self.sounded = Some(piece.id);
+                }
+                if ours && !self.timer.running() {
                     let weak = ui.as_weak();
                     self.timer.start(
                         TimerMode::Repeated,
@@ -101,8 +120,12 @@ impl Speech {
             None => self.last = None,
             _ => {}
         }
+        // A Stop is shown only on the phrase it cut. The phrase that was speaking when a quick phrase cut in (or when Esc and Enter
+        // came close together) reports its Stop after the bubble has moved to the new phrase: freezing that one would leave its
+        // last words faint after the voice had said them (found in the end-to-end run of #34).
         if let Some(said) = &status.interrupted
             && self.stopped != Some(said.id)
+            && stop_is_ours(self.lighting.as_ref(), self.sounded, said)
         {
             self.stopped = Some(said.id);
             self.timer.stop();
@@ -867,6 +890,44 @@ fn crea_collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
 mod tests {
     use super::*;
     use std::ffi::OsStr;
+
+    #[test]
+    fn a_stop_is_shown_only_on_the_phrase_it_cut() {
+        let said = |text: &str, id| crate::engine::Said {
+            phrase: text.into(),
+            id,
+            done: 0,
+            cut: None,
+        };
+        let quick = Lighting::new("Un attimo, sto scrivendo");
+        // the long phrase reports its Stop after the bubble moved to the quick phrase
+        assert!(!stop_is_ours(
+            Some(&quick),
+            None,
+            &said("Vorrei dire una cosa lunga", 4)
+        ));
+        assert!(!stop_is_ours(
+            Some(&quick),
+            Some(5),
+            &said("Vorrei dire una cosa lunga", 4)
+        ));
+        // the quick phrase itself stopped, before or after it sounded
+        assert!(stop_is_ours(
+            Some(&quick),
+            None,
+            &said("Un attimo, sto scrivendo", 5)
+        ));
+        assert!(stop_is_ours(
+            Some(&quick),
+            Some(5),
+            &said("Un attimo, sto scrivendo", 5)
+        ));
+        assert!(!stop_is_ours(
+            None,
+            None,
+            &said("Un attimo, sto scrivendo", 5)
+        ));
+    }
 
     #[test]
     fn only_a_wayland_session_leaves_staying_on_top_to_the_person() {
