@@ -75,3 +75,7 @@ Review: Nessuna modifica. «Type to speak in video calls» riprende la finestra 
 Il menu usa *Edit*. La conferma usa *Remove voice* e l’avviso precisa che per riusare la voce occorre ricrearla dalla registrazione.
 
 Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indica chi parlerà dopo la conferma e «recreate it from the recording» spiega come riusare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«A toll stands in our way» dà voce alla protesta. «On hold» è lo stato delle versioni e «whose code is public» descrive il codice.

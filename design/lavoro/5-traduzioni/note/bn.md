@@ -83,3 +83,7 @@ Review: no change. «লিখে কথা বলুন» dice in tre parole ch
 «মুছুন» riprende il verbo della cronologia. Il titolo «কণ্ঠ মুছেছি» annuncia la rimozione in due parole, con Kalliope in prima persona.
 
 Review: Ho accorciato la conferma a 360 px. «চিরতরে মুছে যাবে» esprime in una frase la cancellazione definitiva dal computer e «রেকর্ডিং থেকে» indica come ricreare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«টোল» riprende il pedaggio stradale. «যার কোড যে কেউ দেখতে পারেন» dice che chiunque può vedere il codice. La data nel testo usa le cifre bengalesi.

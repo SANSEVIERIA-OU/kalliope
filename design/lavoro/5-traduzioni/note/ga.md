@@ -85,3 +85,7 @@ Review: Tra le parole chiave «cbm» prende il posto di «téacs-go-hurlabhra».
 Il comando *Cuir in eagar* accoglie il nome fra il verbo e *in eagar*. La domanda *An guth “{}” a bhaint?* segue la costruzione della conferma per la cronologia.
 
 Review: Ho accorciato l’avviso per la finestra minima. «Labhróidh Giulia ina áit» indica la voce che subentra e «athchruthú ón taifeadadh» evita di ripetere «arís».
+
+## Windows and macOS suspended (30/11)
+
+«Dola» è il pedaggio e «ar fionraí» indica lo stato delle versioni. «Ar fáil don phobal» spiega a chi è accessibile il codice.

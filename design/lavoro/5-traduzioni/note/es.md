@@ -73,3 +73,7 @@ Review: no change. «Escribe para que te oigan» usa il tú della finestra e dic
 Ho usato *Eliminar* in entrambi i pulsanti e *Voz eliminada* nello stato. *Vuelve a intentarlo* riprende l’errore di creazione della voce.
 
 Review: Ho accorciato la conferma per la finestra minima. «Este equipo» riprende l’avviso della cronologia e «para siempre» rende esplicita la perdita definitiva.
+
+## Windows and macOS suspended (30/11)
+
+«Peaje» ritorna dal titolo alle condizioni per riprendere il lavoro. «Por eso nos plantamos» esprime la decisione di fermarsi per protesta.

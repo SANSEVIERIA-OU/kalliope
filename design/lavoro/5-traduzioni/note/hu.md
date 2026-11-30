@@ -81,3 +81,7 @@ Review: no change. «Írj» dà del tu come la finestra e «a többiek» identif
 *Szerkeszd*, *Mentsd* e *Töröld* seguono l’imperativo già usato nei pulsanti. Nella domanda *Törlöd ezt a hangot („{}”)?* il nome può iniziare con qualsiasi suono e conserva la sua forma.
 
 Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pulsanti a 360 px. *Csak a felvételből hozhatod létre újra* conserva il tu e precisa che per ricreare la voce serve la registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Útdíj* conserva l’immagine del pedaggio. *Nyilvános a forráskódja* dice che il codice sorgente del programma è pubblico.

@@ -83,3 +83,7 @@ Review: «Skriv det du vill säga i videosamtal» diventa «Skriv så att de and
 Uso *Ta bort* per il comando e *Röst borttagen* per lo stato. Il participio mantiene il titolo su due parole.
 
 Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pannello a 360×320. «Tas bort permanent» riprende il verbo del comando.
+
+## Windows and macOS suspended (30/11)
+
+«Vägavgift» lega la protesta alla possibilità di una «avgiftsfri väg». «Vars kod är offentlig» indica che il codice del programma è pubblico.

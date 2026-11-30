@@ -82,3 +82,7 @@ Review: Nelle parole chiave «micro» diventa «microphone». Chi digita il nome
 *Supprimer* compare in entrambi i pulsanti e in *Voix supprimée*. *Enregistrer* salva il nome inserito nel campo *Nom*.
 
 Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e «Supprimer» lascia spazio ad «Annuler». Il titolo indica già la voce da eliminare.
+
+## Windows and macOS suspended (30/11)
+
+«Un péage nous barre la route» conserva l’immagine della strada sbarrata. «Micro virtuel» e «pilote» riprendono i termini della pagina.

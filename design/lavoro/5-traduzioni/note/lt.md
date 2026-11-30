@@ -86,3 +86,7 @@ Review: no change. «Rašyk» e «tavo žodžius» mantengono il tu della finest
 *Vardas* riprende il campo *Balso vardas* della creazione. Per salvare il nome ho scelto *Išsaugoti*, così *įrašyti* conserva il significato di registrare nella procedura vocale.
 
 Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giulia“* indica chi tornerà a parlare e *tik iš įrašo* chiarisce che per ricreare la voce serve la registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Kelio mokestis* è il pedaggio che ferma il progetto. *Pirminis kodas viešai prieinamas* indica che il codice sorgente è pubblico.

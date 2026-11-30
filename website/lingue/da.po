@@ -562,8 +562,8 @@ msgstr "Det du skriver, bliver på din computer. Teksten sendes ikke over nettet
 #: index.html
 #, kalliope-markup
 msgctxt "strada.non-esiste"
-msgid "<1>Non esiste ancora</1> per Windows, macOS e altre lingue. Per ora è solo per il computer, non per il telefono."
-msgstr "Kalliope <1>findes endnu ikke</1> til Windows eller macOS. Stemmerne taler kun italiensk. Programmet er kun til computere, ikke til telefoner."
+msgid "<1>Per Windows e macOS è sospeso</1>, per un pedaggio che rifiutiamo, e non esiste ancora in altre lingue. Per ora è solo per il computer, non per il telefono."
+msgstr "<1>Vi har sat arbejdet med Kalliope til Windows og macOS på pause</1> på grund af en vejafgift vi nægter at betale. Stemmerne taler stadig kun italiensk. Indtil videre er programmet kun til computere. Der findes ingen telefonversion."
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
 #: index.html
@@ -1664,8 +1664,8 @@ msgstr "Derfor findes Kalliope endnu ikke til Windows og macOS"
 #. Attribute «content» of an element of the page: plain text, no tags.
 #: non-ancora/index.html
 msgctxt "na.descrizione"
-msgid "Oggi Kalliope funziona solo su Linux. Perché non ancora su Windows e macOS, che cosa manca e come saperlo quando arriva, senza lasciare dati."
-msgstr "Kalliope virker lige nu kun på Linux. Se hvad der stadig mangler til Windows og macOS, og hvordan du kan følge med uden at give os oplysninger om dig selv."
+msgid "Oggi Kalliope funziona solo su Linux. Perché su Windows e macOS l'abbiamo sospeso, e come saperlo se cambia, senza lasciare dati."
+msgstr "Kalliope virker lige nu kun på Linux. Se hvorfor vi har sat arbejdet med versionerne til Windows og macOS på pause, og hvordan du kan følge med i om det ændrer sig, uden at give os oplysninger om dig selv."
 
 #. Three lines, one under the other: words can move from one line to another, but there must still be three lines. The answer to the question of the page comes first: not yet.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
@@ -1681,14 +1681,14 @@ msgstr "<1>Til Windows</1> <2>og macOS?</2> <3>Ikke endnu.</3>"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.apertura.presentazione"
-msgid "Kalliope, il programma che dice nella riunione la frase che scrivi, oggi funziona solo su Linux. Qui trovi perché, che cosa manca e come saperlo quando arriva."
-msgstr "Med Kalliope kan du skrive en sætning og få den sagt højt i mødet. Lige nu virker programmet kun på Linux. Her kan du se hvorfor, hvad der mangler, og hvordan du kan følge med."
+msgid "Kalliope, il programma che dice nella riunione la frase che scrivi, oggi funziona solo su Linux. Su Windows e macOS l'abbiamo sospeso, per protesta contro un pedaggio: qui trovi perché, e come saperlo se cambia."
+msgstr "Med Kalliope kan du skrive en sætning og få den sagt højt i mødet. Lige nu virker programmet kun på Linux. Vi har sat arbejdet med versionerne til Windows og macOS på pause i protest mod en vejafgift. Her kan du se hvorfor, og hvor du kan følge med i om det ændrer sig."
 
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.apertura.quando"
-msgid "Come saperlo quando arriva"
-msgstr "Sådan følger du med i nye udgivelser"
+msgid "Come saperlo se cambia"
+msgstr "Sådan ser du om det ændrer sig"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <span class="freccia" aria-hidden="true">
@@ -1726,14 +1726,14 @@ msgstr "<1>Kalliope</1><2> · findes ikke</2>"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.perche.titolo"
-msgid "Si ferma al microfono."
-msgstr "Der mangler en mikrofon."
+msgid "Ci ferma un pedaggio."
+msgstr "En vejafgift stopper os."
 
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.perche.testo"
-msgid "Su Windows e macOS Kalliope si costruisce e supera i test, ma non ha ancora il suo microfono. Senza, nessuna app di riunione può sentire la voce."
-msgstr "Kalliope kan bygges på Windows og macOS og består testene på begge systemer. Men programmet har endnu ingen mikrofon dér. Uden den kan stemmen ikke nå frem til mødeappen."
+msgid "Su Windows e macOS Kalliope si costruisce e supera i test. Manca solo il microfono «Kalliope». Su Linux un programma lo crea da sé, gratis. Windows e macOS lo vietano: pretendono un componente firmato, e la firma si paga."
+msgstr "Kalliope kan bygges på Windows og macOS og består testene på begge systemer. Det eneste der mangler, er mikrofonen »Kalliope«. På Linux kan et program selv oprette sin mikrofon, helt gratis. Det tillader Windows og macOS ikke. De kræver en signeret komponent, og signaturen koster penge."
 
 #: non-ancora/index.html
 #, kalliope-markup
@@ -1765,8 +1765,8 @@ msgstr "Programmet kan også bygges på Windows og macOS. Det består testene og
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.esito.manca.titolo"
-msgid "Manca il microfono"
-msgstr "Mikrofonen mangler"
+msgid "Il microfono ha un pedaggio"
+msgstr "En vejafgift for mikrofonen"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
@@ -1774,8 +1774,8 @@ msgstr "Mikrofonen mangler"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.esito.manca.testo"
-msgid "Su <1>Windows</1> serve un driver audio con una firma valida; su <2>macOS</2>, per firmare il componente audio, un account sviluppatore Apple. Nessuno dei due c'è ancora, e mancano anche i pacchetti da installare, con la loro firma."
-msgstr "<1>Windows</1> kræver en lyddriver med en gyldig signatur. På <2>macOS</2> skal vi have en Apple-udviklerkonto for at signere lydkomponenten. Vi mangler begge dele og har heller ikke signerede pakker klar til installation."
+msgid "Su <1>Windows</1> anche un microfono virtuale, che non tocca nessun hardware, è trattato come un driver: da aprile 2026 Windows carica solo quelli certificati da Microsoft, e certificarli richiede un certificato pagato ogni anno e i test di Microsoft. Su <2>macOS</2> serve un account sviluppatore Apple, pagato anche questo ogni anno. Così un programma gratuito, con il codice pubblico, fatto per chi non può parlare, deve pagare per esistere su questi sistemi. Le alternative gratuite obbligano chi è già in difficoltà a installare programmi di altri, con altri nomi e altre condizioni. Per noi è inaccettabile: è un ostacolo per chiunque costruisca strumenti aperti per le persone più fragili. Per questo ci fermiamo."
+msgstr "På <1>Windows</1> bliver selv en virtuel mikrofon der slet ikke bruger hardware, behandlet som en driver. Siden april 2026 har Windows kun indlæst drivere som Microsoft har certificeret. For at få en driver certificeret skal man betale for et certifikat hvert år, og driveren skal bestå Microsofts test. På <2>macOS</2> kræver det en Apple-udviklerkonto som også koster penge hvert år. Et gratis program med offentligt tilgængelig kode, lavet til mennesker der ikke kan tale, skal altså betale for overhovedet at findes på de systemer. De gratis alternativer tvinger mennesker der allerede har det svært, til at installere andres programmer med andre navne og andre vilkår. Det er uacceptabelt for os. Det står i vejen for alle der udvikler åbne værktøjer til de mest sårbare. Derfor stopper vi her."
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
@@ -1794,8 +1794,8 @@ msgstr "Vi kan ikke love en dato."
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.quando.testo"
-msgid "Quando ci sarà una versione per Windows o macOS, comparirà in cima a questo elenco. L'elenco si aggiorna da solo a ogni nuova versione di Kalliope: tieni l'indirizzo di questa pagina e ripassa quando vuoi."
-msgstr "Når der kommer en version til Windows eller macOS, står den øverst på listen her. Listen opdateres automatisk ved hver ny version af Kalliope. Gem sidens adresse og kig forbi når du har lyst."
+msgid "Windows e macOS restano sospesi finché resta questo pedaggio. Se cadrà, o se si aprirà una strada senza pedaggi e senza programmi di altri da installare, la versione comparirà in cima a questo elenco, che si aggiorna da solo: tieni l'indirizzo di questa pagina e ripassa quando vuoi."
+msgstr "Arbejdet med versionerne til Windows og macOS ligger stille så længe vejafgiften består. Hvis den forsvinder, eller hvis vi finder en vej uden afgift hvor du slipper for at installere andres programmer, kommer versionen til at stå øverst på denne liste. Listen opdateres automatisk. Gem sidens adresse og kig forbi når du har lyst."
 
 #: non-ancora/index.html
 #, kalliope-markup
@@ -1818,8 +1818,8 @@ msgstr "Windows og macOS"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.versioni.prossima.nota"
-msgid "compariranno qui, in cima · nessuna data"
-msgstr "kommer til at stå øverst her · ingen dato endnu"
+msgid "sospesi · nessuna data"
+msgstr "sat på pause · ingen dato"
 
 #. Placeholders to leave as they are: {{kalliope.version}}
 #: non-ancora/index.html
@@ -3269,8 +3269,8 @@ msgstr "Virker det på Windows, Mac eller telefonen?"
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.dove.a"
-msgid "Su Windows e macOS non ancora: <1>ecco perché</1>. Per ora Kalliope è solo per il computer, non per il telefono."
-msgstr "Endnu ikke på Windows og macOS. <1>Her kan du læse hvorfor</1>. Kalliope er kun til computere, ikke til telefoner."
+msgid "Su Windows e macOS l'abbiamo sospeso, per un pedaggio che rifiutiamo: <1>ecco perché</1>. Per ora Kalliope è solo per il computer, non per il telefono."
+msgstr "Vi har sat arbejdet med Kalliope til Windows og macOS på pause på grund af en vejafgift vi nægter at betale. <1>Her kan du læse hvorfor</1>. Indtil videre er Kalliope kun til computere. Der findes ingen telefonversion."
 
 #: stato/index.html
 #, kalliope-markup

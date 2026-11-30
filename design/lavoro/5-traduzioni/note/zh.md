@@ -90,3 +90,7 @@ Review: no change. «把你想说的话打出来，让大家听见» invita a di
 «名称» riprende l’etichetta «声音名称». «删除» indica la rimozione definitiva dal computer e «用录音重新创建» spiega come ricreare la voce dalla registrazione.
 
 Review: Nel messaggio finale «现已切换到 Giulia 的声音» comunica che il cambio di voce è già avvenuto. La frase precedente poteva suonare come un invito a parlare.
+
+## Windows and macOS suspended (30/11)
+
+«过路费» è il pedaggio chiesto per passare. «代码公开» dice che il codice è pubblico. Il testo della home specifica che la voce parla soltanto italiano.

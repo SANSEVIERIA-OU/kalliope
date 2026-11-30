@@ -83,3 +83,7 @@ Review: no change. „Пиши, за да те чуят“ usa il «tu» della f
 „Редактирай“ apre la finestra. „Премахни“ ricorre nei due pulsanti di rimozione e „Да премахна ли…?“ riprende la domanda in prima persona usata per la cronologia.
 
 Review: Ho accorciato le due frasi della conferma a 360 px. „Завинаги“ chiarisce che la cancellazione dal computer è definitiva e „от записа“ indica come ricreare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«Такса за преминаване» riprende l’immagine del pedaggio. «С публично достъпен код» indica che il codice del programma è pubblico.

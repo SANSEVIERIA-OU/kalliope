@@ -77,3 +77,7 @@ Review: no change. «Pište» mantiene la forma di cortesia e «vás ostatní us
 *Název* riprende l’etichetta *Název hlasu* della creazione. Nella domanda *Odstranit hlas „{}“?* si declina *hlas* e il nome scelto dalla persona resta intatto.
 
 Review: Nella finestra minima ho accorciato l’avviso. *Bude zase mluvit Giulia* anticipa lo stesso messaggio che si legge dopo la rimozione. *Natrvalo* e *jen z nahrávky* chiariscono che per riavere la voce occorre ricrearla.
+
+## Windows and macOS suspended (30/11)
+
+*Mýto* è il pedaggio che il progetto rifiuta di pagare. *Veřejně dostupný zdrojový kód* indica che chiunque può leggere il codice.

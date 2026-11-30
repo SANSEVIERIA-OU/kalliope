@@ -562,8 +562,8 @@ msgstr "Fanann an téacs a scríobhann tú ar do ríomhaire. Ní sheoltar thar a
 #: index.html
 #, kalliope-markup
 msgctxt "strada.non-esiste"
-msgid "<1>Non esiste ancora</1> per Windows, macOS e altre lingue. Per ora è solo per il computer, non per il telefono."
-msgstr "<1>Níl Kalliope ar fáil fós</1> do Windows ná macOS, agus ní labhraíonn sé ach Iodáilis. Is ar ríomhaire amháin a úsáidtear é faoi láthair, ní ar fhón."
+msgid "<1>Per Windows e macOS è sospeso</1>, per un pedaggio che rifiutiamo, e non esiste ancora in altre lingue. Per ora è solo per il computer, non per il telefono."
+msgstr "<1>Tá an obair ar Kalliope do Windows agus macOS curtha ar fionraí againn</1> mar go ndiúltaímid dola a íoc. Ní labhraíonn na guthanna ach Iodáilis go fóill. Is ar ríomhaire amháin a oibríonn Kalliope faoi láthair. Níl leagan ann don fhón."
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
 #: index.html
@@ -1664,8 +1664,8 @@ msgstr "Kalliope do Windows agus macOS: cén fáth nach bhfuil sé ar fáil fós
 #. Attribute «content» of an element of the page: plain text, no tags.
 #: non-ancora/index.html
 msgctxt "na.descrizione"
-msgid "Oggi Kalliope funziona solo su Linux. Perché non ancora su Windows e macOS, che cosa manca e come saperlo quando arriva, senza lasciare dati."
-msgstr "Ní oibríonn Kalliope ach ar Linux faoi láthair. Féach cad atá in easnamh ar Windows agus macOS agus conas is féidir leat a fháil amach nuair a bheidh Kalliope ar fáil dóibh, gan do chuid sonraí a thabhairt dúinn."
+msgid "Oggi Kalliope funziona solo su Linux. Perché su Windows e macOS l'abbiamo sospeso, e come saperlo se cambia, senza lasciare dati."
+msgstr "Ní oibríonn Kalliope ach ar Linux faoi láthair. Léigh cén fáth ar chuireamar na leaganacha do Windows agus macOS ar fionraí agus conas a gheobhaidh tú amach má athraíonn an scéal, gan do chuid sonraí a thabhairt dúinn."
 
 #. Three lines, one under the other: words can move from one line to another, but there must still be three lines. The answer to the question of the page comes first: not yet.
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
@@ -1681,14 +1681,14 @@ msgstr "<1>Ar Windows</1> <2>agus macOS?</2> <3>Níl sé ar fáil fós.</3>"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.apertura.presentazione"
-msgid "Kalliope, il programma che dice nella riunione la frase che scrivi, oggi funziona solo su Linux. Qui trovi perché, che cosa manca e come saperlo quando arriva."
-msgstr "Léann Kalliope an abairt a scríobhann tú os ard sa chruinniú. Ní oibríonn sé ach ar Linux faoi láthair. Seo an fáth, a bhfuil fós le déanamh agus an áit a bhfeicfidh tú leagan do Windows nó macOS nuair a thiocfaidh sé."
+msgid "Kalliope, il programma che dice nella riunione la frase che scrivi, oggi funziona solo su Linux. Su Windows e macOS l'abbiamo sospeso, per protesta contro un pedaggio: qui trovi perché, e come saperlo se cambia."
+msgstr "Léann Kalliope an abairt a scríobhann tú os ard sa chruinniú. Ní oibríonn sé ach ar Linux faoi láthair. Chuireamar na leaganacha do Windows agus macOS ar fionraí mar agóid in aghaidh dola. Anseo mínímid cén fáth agus cá bhfaighidh tú an t-eolas má athraíonn an scéal."
 
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.apertura.quando"
-msgid "Come saperlo quando arriva"
-msgstr "Cá bhfeicfidh mé an leagan nua?"
+msgid "Come saperlo se cambia"
+msgstr "Conas a gheobhaidh tú amach má athraíonn an scéal?"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <span class="freccia" aria-hidden="true">
@@ -1726,14 +1726,14 @@ msgstr "<1>Kalliope</1><2> · níl sé ar fáil</2>"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.perche.titolo"
-msgid "Si ferma al microfono."
-msgstr "Is é an micreafón atá in easnamh."
+msgid "Ci ferma un pedaggio."
+msgstr "Tá dola sa bhealach orainn."
 
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.perche.testo"
-msgid "Su Windows e macOS Kalliope si costruisce e supera i test, ma non ha ancora il suo microfono. Senza, nessuna app di riunione può sentire la voce."
-msgstr "Is féidir Kalliope a thógáil ar Windows agus macOS agus éiríonn leis sna tástálacha. Níl a mhicreafón féin aige fós, áfach. Gan é sin, ní féidir le haon aip chruinnithe an guth a chloisteáil."
+msgid "Su Windows e macOS Kalliope si costruisce e supera i test. Manca solo il microfono «Kalliope». Su Linux un programma lo crea da sé, gratis. Windows e macOS lo vietano: pretendono un componente firmato, e la firma si paga."
+msgstr "Is féidir Kalliope a thógáil ar Windows agus macOS agus éiríonn leis sna tástálacha. Níl in easnamh ach an micreafón darb ainm “Kalliope”. Ar Linux, is féidir le clár a mhicreafón féin a chruthú saor in aisce. Cuireann Windows agus macOS cosc air sin. Éilíonn siad comhpháirt shínithe agus caithfear íoc as an síniú."
 
 #: non-ancora/index.html
 #, kalliope-markup
@@ -1765,8 +1765,8 @@ msgstr "Is féidir an clár a thógáil ar Windows agus macOS freisin. Éiríonn
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.esito.manca.titolo"
-msgid "Manca il microfono"
-msgstr "Micreafón ar iarraidh"
+msgid "Il microfono ha un pedaggio"
+msgstr "Dola ar an micreafón"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
@@ -1774,8 +1774,8 @@ msgstr "Micreafón ar iarraidh"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.esito.manca.testo"
-msgid "Su <1>Windows</1> serve un driver audio con una firma valida; su <2>macOS</2>, per firmare il componente audio, un account sviluppatore Apple. Nessuno dei due c'è ancora, e mancano anche i pacchetti da installare, con la loro firma."
-msgstr "Ar <1>Windows</1>, tá tiománaí fuaime le síniú bailí ag teastáil. Ar <2>macOS</2>, teastaíonn cuntas forbróra Apple chun an chomhpháirt fuaime a shíniú. Níl ceachtar acu againn fós. Tá na pacáistí suiteála sínithe le déanamh freisin."
+msgid "Su <1>Windows</1> anche un microfono virtuale, che non tocca nessun hardware, è trattato come un driver: da aprile 2026 Windows carica solo quelli certificati da Microsoft, e certificarli richiede un certificato pagato ogni anno e i test di Microsoft. Su <2>macOS</2> serve un account sviluppatore Apple, pagato anche questo ogni anno. Così un programma gratuito, con il codice pubblico, fatto per chi non può parlare, deve pagare per esistere su questi sistemi. Le alternative gratuite obbligano chi è già in difficoltà a installare programmi di altri, con altri nomi e altre condizioni. Per noi è inaccettabile: è un ostacolo per chiunque costruisca strumenti aperti per le persone più fragili. Per questo ci fermiamo."
+msgstr "Ar <1>Windows</1>, caitear le micreafón fíorúil mar thiománaí fiú mura n-úsáideann sé aon chrua-earraí. Ó Aibreán 2026 i leith, ní lódálann Windows ach tiománaithe atá deimhnithe ag Microsoft. Chun tiománaí a dheimhniú, caithfear íoc as teastas gach bliain agus caithfidh an tiománaí pas a fháil i dtástálacha Microsoft. Ar <2>macOS</2>, teastaíonn cuntas forbróra Apple agus bíonn táille bhliantúil air sin freisin. Is clár saor in aisce é Kalliope, tá a chód ar fáil don phobal agus rinneadh é do dhaoine nach féidir leo labhairt. Mar sin féin, caithfimid íoc as áit a fháil dó ar na córais seo. Cuireann na roghanna atá saor in aisce iallach ar dhaoine a bhfuil deacrachtaí acu cheana féin cláir de chuid daoine eile a shuiteáil, le hainmneacha eile agus coinníollacha eile. Ní ghlacaimid leis sin. Cuireann sé bac ar aon duine a dhéanann uirlisí oscailte do na daoine is leochailí. Sin an fáth a bhfuilimid ag stopadh anseo."
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
@@ -1794,8 +1794,8 @@ msgstr "Ní gheallaimid dáta."
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.quando.testo"
-msgid "Quando ci sarà una versione per Windows o macOS, comparirà in cima a questo elenco. L'elenco si aggiorna da solo a ogni nuova versione di Kalliope: tieni l'indirizzo di questa pagina e ripassa quando vuoi."
-msgstr "Nuair a bheidh leagan do Windows nó macOS ar fáil, feicfidh tú é ag barr an liosta seo. Nuashonraítear an liosta go huathoibríoch le gach leagan nua de Kalliope. Coinnigh seoladh an leathanaigh seo agus fill air aon uair is mian leat."
+msgid "Windows e macOS restano sospesi finché resta questo pedaggio. Se cadrà, o se si aprirà una strada senza pedaggi e senza programmi di altri da installare, la versione comparirà in cima a questo elenco, che si aggiorna da solo: tieni l'indirizzo di questa pagina e ripassa quando vuoi."
+msgstr "Fanfaidh na leaganacha do Windows agus macOS ar fionraí fad a bheidh an dola seo ann. Má chuirtear deireadh leis an dola, nó má osclaítear bealach gan dola nach gá duit cláir de chuid daoine eile a shuiteáil lena úsáid, feicfidh tú an leagan ag barr an liosta seo. Nuashonraítear an liosta go huathoibríoch. Coinnigh seoladh an leathanaigh seo agus fill air aon uair is mian leat."
 
 #: non-ancora/index.html
 #, kalliope-markup
@@ -1818,8 +1818,8 @@ msgstr "Windows agus macOS"
 #: non-ancora/index.html
 #, kalliope-markup
 msgctxt "na.versioni.prossima.nota"
-msgid "compariranno qui, in cima · nessuna data"
-msgstr "beidh siad anseo ag barr an liosta · gan dáta fós"
+msgid "sospesi · nessuna data"
+msgstr "ar fionraí · gan dáta"
 
 #. Placeholders to leave as they are: {{kalliope.version}}
 #: non-ancora/index.html
@@ -3272,8 +3272,8 @@ msgstr "An oibríonn sé ar Windows, ar Mac nó ar fhón?"
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.dove.a"
-msgid "Su Windows e macOS non ancora: <1>ecco perché</1>. Per ora Kalliope è solo per il computer, non per il telefono."
-msgstr "Níl sé ar fáil ar Windows ná ar macOS fós. <1>Seo an fáth.</1> Is ar ríomhaire amháin a oibríonn Kalliope faoi láthair. Níl sé ar fáil d’fhóin."
+msgid "Su Windows e macOS l'abbiamo sospeso, per un pedaggio che rifiutiamo: <1>ecco perché</1>. Per ora Kalliope è solo per il computer, non per il telefono."
+msgstr "Chuireamar na leaganacha do Windows agus macOS ar fionraí mar go ndiúltaímid dola a íoc. <1>Seo an fáth</1>. Is ar ríomhaire amháin a oibríonn Kalliope faoi láthair. Níl leagan ann don fhón."
 
 #: stato/index.html
 #, kalliope-markup

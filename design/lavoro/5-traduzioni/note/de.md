@@ -87,3 +87,7 @@ Review: «Schreib, was du im Videoanruf sagen möchtest» diventa «Schreib, dam
 Nelle etichette che citano la voce, il nome precede l’infinito, come in *„{}“ bearbeiten*. *Stimme entfernt* è il titolo breve dopo la conferma.
 
 Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo stare accanto ad «Abbrechen» a 360×320. Il titolo identifica già la voce.
+
+## Windows and macOS suspended (30/11)
+
+«Maut» e «versperrt uns den Weg» rendono la protesta. «Öffentlich einsehbarer Code» descrive la possibilità di leggere il codice.

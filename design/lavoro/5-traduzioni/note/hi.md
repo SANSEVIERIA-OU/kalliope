@@ -74,3 +74,7 @@ Review: no change. «अपनी बात लिखकर सुनाएँ»
 «आवाज़ हटाएँ» conferma la rimozione. «पाई» mantiene il femminile di Kalliope nei due errori. Il ritorno a Giulia indica in quale voce si sentiranno le frasi.
 
 Review: Ho abbreviato la conferma a 360 px usando «हमेशा के लिए» per la cancellazione definitiva. Nei due messaggi finali «नाम की आवाज़» identifica il nome dato alla voce, come nell’avviso di nome già preso.
+
+## Windows and macOS suspended (30/11)
+
+«टोल» richiama il pagamento per passare. «काम रोक दिया है» rende esplicita la decisione di fermare il lavoro sulle due versioni.

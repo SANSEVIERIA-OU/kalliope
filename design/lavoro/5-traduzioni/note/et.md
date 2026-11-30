@@ -83,3 +83,7 @@ Review: Nessuna modifica. «Kirjuta ja teised kuulevad sind videokõnes» ripren
 *Muuda häält „{}“* lascia il nome nella forma scelta dalla persona. Nel dialogo *Salvesta* salva il nome, mentre nella schermata del microfono avvia la registrazione.
 
 Review: Ho accorciato la conferma per far rientrare i pulsanti a 360×320. «Räägib taas Giulia» indica chi parlerà, mentre «jäädavalt» mantiene esplicita la rimozione definitiva.
+
+## Windows and macOS suspended (30/11)
+
+«Teemaks» tiene insieme il titolo e la condizione per riprendere il lavoro. «Arendus peatatud» dice esplicitamente che lo sviluppo è sospeso.

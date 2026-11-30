@@ -82,3 +82,7 @@ Review: «Napiši, kar želiš povedati v videoklicu» invitava a scrivere ciò 
 La conferma *Odstranim glas »{}«?* riprende la prima persona di *Počistim zgodovino?*. Sul pulsante che esegue l’azione compare l’imperativo *Odstrani glas*.
 
 Review: Ho snellito la conferma a 360 px. *Bo spet govorila Giulia* riprende il lessico dello stato finale. *Znova ga lahko ustvariš le iz posnetka* spiega in una frase come riavere la voce.
+
+## Windows and macOS suspended (30/11)
+
+*Cestnina* torna nella frase sulla strada libera dal pedaggio. *Javno dostopna izvorna koda* indica che il codice sorgente è pubblico.

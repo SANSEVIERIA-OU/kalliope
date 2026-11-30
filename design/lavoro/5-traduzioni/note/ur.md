@@ -86,3 +86,7 @@ Review: no change. «لکھ کر اپنی بات سنائیں» riprende l’inv
 «ہٹائیں» è l’imperativo cortese per togliere una voce. «نام کی آواز» introduce il nome assegnato alla voce anche quando è diverso da quello di una persona. Nei due errori «سکی» mantiene il femminile di Kalliope.
 
 Review: Nel foglio a 360 px si interrompeva anche l’avviso. Ho abbreviato domanda e conferma, conservando la voce selezionata, il passaggio a Giulia, la cancellazione definitiva dal computer e la registrazione da cui ripartire.
+
+## Windows and macOS suspended (30/11)
+
+«ٹول ٹیکس» è il pedaggio, ripreso nell’immagine della strada sbarrata. «جس کا کوڈ سب دیکھ سکتے ہیں» dice che il codice è visibile a tutti.

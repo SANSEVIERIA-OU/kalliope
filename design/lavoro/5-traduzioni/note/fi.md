@@ -73,3 +73,7 @@ Review: Nessuna modifica. «Kirjoita, niin muut kuulevat sinut videopuhelussa» 
 In *Muokkaa ääntä ”{}”* si declina *ääni*, così qualsiasi nome inserito resta leggibile nella sua forma originale. *Tallenne* comprende anche una registrazione importata da un video.
 
 Review: Ho accorciato l’avviso per lasciare spazio ai pulsanti a 360×320. «Giulia puhuu taas» indica chi parlerà e «tallenteesta» mantiene il riferimento alla registrazione.
+
+## Windows and macOS suspended (30/11)
+
+«Tiemaksu» rende il pedaggio. «Kehitys keskeytetty» indica la sospensione dello sviluppo delle versioni Windows e macOS.

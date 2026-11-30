@@ -80,3 +80,7 @@ Review: Ho sostituito «kaa» con «berbicara» («parlare»), il verbo usato ne
 «Sunting» apre la finestra di modifica. «Hapus suara» conferma l’azione e «Suara dihapus» la annuncia nella riga di stato.
 
 Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memakai» e «suara ini». «Terhapus permanen» esprime la cancellazione definitiva e «buat ulang dari rekaman» indica come ricreare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«Biaya tol» conserva l’immagine del pedaggio. «Kami» identifica chi ha deciso la sospensione e «kodenya bisa dilihat siapa saja» indica che tutti possono vedere il codice.

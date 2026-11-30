@@ -82,3 +82,7 @@ Review: no change. «Scrii, iar ceilalți te aud» riprende il tu della home e c
 *Ștergi vocea „{}”?* riprende la domanda *Ștergi istoricul?*. Il pulsante *Șterge vocea* usa l’imperativo e lo stato *Voce ștearsă* conserva la struttura di *Voce nouă*.
 
 Review: Nel foglio a 360×320 i pulsanti sporgono sotto il pannello. Ho ridotto l’avviso a frasi brevi che indicano chi parlerà, la cancellazione definitiva dal computer e la registrazione necessaria per ricreare la voce.
+
+## Windows and macOS suspended (30/11)
+
+*Taxă de trecere* rende il pedaggio anche nel titolo sul microfono. *Cu codul sursă public* descrive la disponibilità del codice.

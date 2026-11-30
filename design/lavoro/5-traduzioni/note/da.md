@@ -81,3 +81,7 @@ Review: Ho tolto la parola chiave «ask». La sigla ASK è in uso, ma «ask» in
 *Redigér* segue la grafia accentata di *Kopiér*. La domanda *Vil du fjerne »{}«?* riprende la forma della conferma per la cronologia.
 
 Review: Ho accorciato la conferma per la finestra minima. «Fjerner du den, taler Giulia igen» lega il cambio di voce al comando e «permanent» chiarisce l’effetto sul computer.
+
+## Windows and macOS suspended (30/11)
+
+«Vejafgift» rende esplicita l’immagine del pedaggio. «Offentligt tilgængelig kode» precisa che il codice è accessibile al pubblico.

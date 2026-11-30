@@ -78,3 +78,7 @@ Review: no change. «اكتب ليسمعك الآخرون» si rivolge direttame
 «احذف» dà il comando di rimozione. Nello stato «حُذف الصوت» la vocale breve segnala il passivo e rende chiaro che la rimozione è avvenuta.
 
 Review: Ho accorciato l’avviso a 360 px con «نهائيًا» per la cancellazione definitiva. La frase successiva precisa che la voce si può ricreare dalla registrazione.
+
+## Windows and macOS suspended (30/11)
+
+«رسوم العبور» indica il pedaggio. «شفرته متاحة للعموم» chiarisce che chiunque può vedere il codice.

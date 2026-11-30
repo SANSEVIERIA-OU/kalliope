@@ -85,3 +85,7 @@ Review: no change. «Escreve para que te ouçam» riprende il tu del programma. 
 Ho scelto *Guardar* per salvare il nome. Nel percorso di creazione della voce, *gravar* indica la registrazione al microfono.
 
 Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar» rende esplicito il cambio e «de vez» indica che la rimozione è definitiva.
+
+## Windows and macOS suspended (30/11)
+
+«Portagem» segue l’uso portoghese europeo. «Cujo código é público» precisa che il codice del programma è consultabile.

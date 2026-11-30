@@ -88,3 +88,7 @@ Review: no change. «Raksti» riprende il tu della finestra e «tevi dzirdēs» 
 *Nosaukums* riprende *Balss nosaukums*, l’etichetta nella creazione della voce. Nello stato *Balss izdzēsta* il participio concorda con *balss*, femminile.
 
 Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo stato finale. *No jauna tikai no ieraksta* chiarisce che la voce eliminata va ricreata dalla registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Ceļa nodeva* mantiene la metafora del pedaggio. *Pirmkods ir publiski pieejams* spiega che il codice sorgente è accessibile a chiunque.
