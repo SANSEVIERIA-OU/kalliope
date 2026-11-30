@@ -138,6 +138,7 @@ impl Speech {
 /// The engine's report reaches the window: the status line, the voice in the menu, and the words of the bubble.
 pub fn stato(ui: &AppWindow, status: &Status) {
     LAST.with(|l| *l.borrow_mut() = Some(status.clone()));
+    segna_frase_detta(ui, status.phase == Phase::Speaking);
     ui.set_phase(status.phase);
     ui.set_warning(status.warning);
     ui.set_situazione(status.situation());
@@ -217,6 +218,27 @@ pub fn removed_notice(name: &str, was_speaking: bool) -> String {
     }
 }
 
+/// The place of the quick phrase the voice is saying now (the newest phrase, while the voice speaks), for its button; -1 otherwise.
+fn segna_frase_detta(ui: &AppWindow, speaking: bool) {
+    let place = speaking
+        .then(|| slint::Model::row_data(&ui.get_history(), 0))
+        .flatten()
+        .and_then(|said| {
+            let frasi = ui.get_frasi_pronte();
+            (0..slint::Model::row_count(&frasi))
+                .find(|&i| slint::Model::row_data(&frasi, i).as_ref() == Some(&said))
+        });
+    ui.set_frase_detta(place.map_or(-1, |i| i as i32));
+}
+
+fn frasi_items(session: &Session) -> Vec<SharedString> {
+    session
+        .frasi
+        .iter()
+        .map(|f| SharedString::from(f.as_str()))
+        .collect()
+}
+
 fn history_items(session: &Session) -> Vec<SharedString> {
     session.history_model()
 }
@@ -287,6 +309,78 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         if let Some(ui) = weak.upgrade() {
             vista::compatta_riadatta(&ui);
         }
+    });
+    // #34: the quick phrases
+    let frasi = Rc::new(VecModel::from(frasi_items(&session.borrow())));
+    ui.set_frasi_pronte(ModelRc::from(frasi.clone()));
+    ui.set_frasi_massimo(crate::frasi::MAX as i32);
+    let (app, model) = (session.clone(), history.clone());
+    ui.on_frase_pronta(move |index| {
+        let mut app = app.borrow_mut();
+        if index < 0 || !app.say_quick(index as usize) {
+            return false;
+        }
+        model.set_vec(history_items(&app));
+        if let Some(phrase) = app.history.first()
+            && let Some(ui) = ui_of_thread()
+        {
+            frase_detta(&ui, phrase);
+            ui.set_notizia("".into());
+            ui.set_frase_detta(index);
+        }
+        true
+    });
+    let app = session.clone();
+    ui.on_cifra(move |text| {
+        crate::frasi::digit_of_key(&text)
+            .and_then(crate::frasi::for_digit)
+            .filter(|&i| i < app.borrow().frasi.len())
+            .map_or(-1, |i| i as i32)
+    });
+    let (app, model) = (session.clone(), frasi.clone());
+    ui.on_frase_cambiata(move |index, text| {
+        app.borrow_mut().set_frase(index as usize, &text);
+        if (index as usize) < slint::Model::row_count(&*model) {
+            slint::Model::set_row_data(&*model, index as usize, text);
+        }
+    });
+    let rifai = {
+        let (app, model) = (session.clone(), frasi.clone());
+        move |focus: Option<usize>| {
+            if let Some(ui) = ui_of_thread() {
+                ui.set_frase_fuoco(focus.map_or(-1, |i| i as i32));
+            }
+            model.set_vec(frasi_items(&app.borrow()));
+        }
+    };
+    let (app, again) = (session.clone(), rifai.clone());
+    ui.on_frase_su(move |index| {
+        let to = app.borrow_mut().move_frase(index as usize, true);
+        again(to.or(Some(index as usize)));
+    });
+    let (app, again) = (session.clone(), rifai.clone());
+    ui.on_frase_giu(move |index| {
+        let to = app.borrow_mut().move_frase(index as usize, false);
+        again(to.or(Some(index as usize)));
+    });
+    let (app, again) = (session.clone(), rifai.clone());
+    ui.on_frase_togli(move |index| {
+        let left = {
+            let mut app = app.borrow_mut();
+            app.remove_frase(index as usize);
+            app.frasi.len()
+        };
+        again((left > 0).then(|| (index as usize).min(left - 1)));
+    });
+    let (app, again) = (session.clone(), rifai.clone());
+    ui.on_frase_aggiungi(move || {
+        let added = app.borrow_mut().add_frase();
+        again(added);
+    });
+    let (app, again) = (session.clone(), rifai);
+    ui.on_frasi_chiuse(move || {
+        app.borrow_mut().tidy_frasi();
+        again(None);
     });
     ui.on_suggerimento_letto(settings::save_hint_seen);
     // #30: rename or remove a voice made from a recording

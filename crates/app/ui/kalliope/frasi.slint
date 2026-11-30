@@ -1,133 +1,224 @@
 // SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1
-// Quick phrases (#34), two directions drawn for the owner: «A», a row of phrases over the writing; «B», a column of phrases at the
-// end of the window. Each phrase is a command with its shortcut (Alt and a number); the screen to change them is shared.
+// Quick phrases (#34, direction A, owner's choice of 30/11/2026): a row of phrases just over the writing, each said at once
+// with a click or with Alt and its number; and the screen where they are changed.
 import { Token } from "token.slint";
 import { Aspetto } from "aspetto.slint";
 import { Pulsante, Tipo, Tratteggio } from "forme.slint";
 
-// «A»: the phrases in a row just over the writing, each with its shortcut; the row scrolls sideways if they do not fit, and ends
-// with «Modifica».
+// The shortcut of the phrase at a place: Alt+1 … Alt+9, then Alt+0 for the tenth.
+export global Scorciatoia {
+    // TRANSLATORS(programma.frasi.tasto): The shortcut of a quick phrase, shown on its button: «Alt» is the name of the key on the keyboard of the language, {} its number (1 to 9, then 0). Very short.
+    pure public function di(i: int) -> string { return @tr("programma.frasi.tasto" => "Alt {}", mod(i + 1, 10)); }
+}
+
+// The row over the writing: the phrases in their order, each with its shortcut; the row scrolls sideways when they do not fit
+// (a soft edge says so) and ends with «Modifica». The phrase the voice is saying is full.
 export component RigaFrasi inherits Rectangle {
     in property <[string]> frasi;
     in property <bool> compatta;
+    in property <bool> pronta;
+    // the place of the phrase the voice is saying, -1 for none
     in property <int> detta: -1;
     callback dici(int);
     callback modifica();
-    height: riga.preferred-height;
+    height: max(riga.preferred-height, modifica-comando.height);
+    // «Modifica» stays at the end of the line, always in view; the phrases scroll beside it
+    property <length> fine: modifica-comando.width + Token.spazio-stretto * Aspetto.scala;
     scorre := Flickable {
-        width: 100%; height: 100%;
+        x: 0; y: 0;
+        width: root.width - root.fine; height: root.height;
         content-width: riga.preferred-width;
         riga := HorizontalLayout {
             spacing: Token.spazio-stretto * Aspetto.scala;
             for f[i] in root.frasi: Pulsante {
                 testo: f;
-                tasto: root.compatta ? "" : "Alt " + (i + 1);
+                // in the meeting window the row keeps the words and drops the shortcuts
+                tasto: root.compatta ? "" : Scorciatoia.di(i);
+                // TRANSLATORS(programma.frasi.di-frase): A quick phrase's button read by screen readers: {0} the phrase, {1} its shortcut.
+                accessible-label: @tr("programma.frasi.di-frase" => "{}, {}", f, Scorciatoia.di(i));
                 piccolo: true;
+                abilitato: root.pronta;
                 tipo: i == root.detta ? Tipo.pieno : Tipo.quieto;
                 premuto => { root.dici(i); }
             }
-            Pulsante { testo: root.compatta ? "…" : "Modifica"; piccolo: true; tipo: Tipo.nudo; premuto => { root.modifica(); } }
         }
     }
-    // the soft edge that says the row goes on
-    if riga.preferred-width > root.width: Rectangle {
-        x: root.width - Token.spazio-largo * Aspetto.scala * 2; width: Token.spazio-largo * Aspetto.scala * 2;
+    // the soft edge at the end of the phrases, while they go on beyond it
+    if riga.preferred-width + scorre.content-x > scorre.width + Token.filo: Rectangle {
+        x: scorre.width - Token.spazio-largo * Aspetto.scala * 2;
+        width: Token.spazio-largo * Aspetto.scala * 2;
         background: @linear-gradient(90deg, Token.fondo.transparentize(100%) 0%, Token.fondo 100%);
     }
-}
-
-// «B»: the phrases in a column at the end of the window, one under the other, big enough to hit, with a title and «Modifica».
-export component ColonnaFrasi inherits Rectangle {
-    in property <[string]> frasi;
-    in property <int> detta: -1;
-    callback dici(int);
-    callback modifica();
-    background: Token.pannello;
-    border-radius: Token.raggio-pannello * Aspetto.scala;
-    border-width: Token.filo;
-    border-color: Token.bordo;
-    VerticalLayout {
-        padding: Token.spazio-medio * Aspetto.scala;
-        spacing: Token.spazio-stretto * Aspetto.scala;
-        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-            text: "Frasi pronte"; color: Token.testo-tenue; font-size: Token.corpo-nota * Aspetto.scala; }
-        Flickable {
-            vertical-stretch: 1;
-            content-height: lista.preferred-height;
-            lista := VerticalLayout {
-                spacing: Token.spazio-stretto * Aspetto.scala;
-                alignment: start;
-                for f[i] in root.frasi: Pulsante {
-                    testo: f;
-                    tasto: "Alt " + (i + 1);
-                    tipo: i == root.detta ? Tipo.pieno : Tipo.quieto;
-                    premuto => { root.dici(i); }
-                }
-            }
-        }
-        Pulsante { testo: "Modifica le frasi"; piccolo: true; tipo: Tipo.nudo; premuto => { root.modifica(); } }
+    modifica-comando := Pulsante {
+        x: root.width - self.width;
+        y: (root.height - self.height) / 2;
+        width: self.min-width;
+        // TRANSLATORS(programma.frasi.modifica): At the end of the row of quick phrases: opens the screen where they are changed. Short.
+        // TRANSLATORS(programma.frasi.modifica-breve): The same command in the meeting window, where room is short: a very short form (one word or a sign).
+        testo: root.compatta ? @tr("programma.frasi.modifica-breve" => "…") : @tr("programma.frasi.modifica" => "Modifica");
+        // TRANSLATORS(programma.frasi.modifica-frasi): The same command read by screen readers: change the quick phrases.
+        accessible-label: @tr("programma.frasi.modifica-frasi" => "Modifica le frasi pronte");
+        piccolo: true;
+        tipo: Tipo.nudo;
+        premuto => { root.modifica(); }
     }
 }
 
-// The screen to change the quick phrases (both directions): each phrase on a row with its shortcut, its text in the dashed field,
-// up and down to reorder, and «Togli»; then «Aggiungi una frase».
-component RigaModifica inherits Rectangle {
+// One phrase on the screen of the quick phrases: its shortcut, its text in the dashed field of what is not said yet, up and down,
+// and «Togli».
+component RigaFrase inherits Rectangle {
     in property <string> tasto;
     in property <string> testo;
     in property <bool> prima;
     in property <bool> ultima;
+    // it takes the focus when it comes (the phrase just added, or just moved)
     in property <bool> fuoco;
+    // a narrow window: the shortcut is already on the buttons of the row, and «Togli» becomes a sign, so the field keeps its room
+    in property <bool> stretta;
+    callback cambiata(string);
+    callback su();
+    callback giu();
+    callback togli();
+    callback invio();
     height: riga.preferred-height;
+    init => { if (root.fuoco) { campo.focus(); } }
+    public function a-fuoco() { campo.focus(); }
     riga := HorizontalLayout {
         spacing: Token.spazio-controlli * Aspetto.scala;
-        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-            text: root.tasto; vertical-alignment: center; color: Token.testo-tenue; font-size: Token.corpo-stato * Aspetto.scala;
-            min-width: Token.altezza-comando * 1.4 * Aspetto.scala; }
+        if !root.stretta: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            text: root.tasto;
+            vertical-alignment: center;
+            color: Token.testo-tenue;
+            font-size: Token.corpo-stato * Aspetto.scala;
+            min-width: Token.altezza-comando * 1.4 * Aspetto.scala;
+        }
         Rectangle {
             horizontal-stretch: 1;
             height: Token.altezza-comando * 1.15 * Aspetto.scala;
             border-radius: Token.raggio-pannello * Aspetto.scala;
             background: Token.campo;
-            Tratteggio { width: 100%; height: 100%; raggio: Token.raggio-pannello * Aspetto.scala; colore: root.fuoco ? Token.tratteggio-fuoco : Token.tratteggio; }
-            Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-                x: Token.spazio-medio * Aspetto.scala; width: parent.width - 2 * self.x;
-                text: root.testo; vertical-alignment: center; color: Token.testo; font-size: Token.corpo-comando * Aspetto.scala; overflow: elide; }
+            Tratteggio { width: 100%; height: 100%; raggio: Token.raggio-pannello * Aspetto.scala; colore: campo.has-focus ? Token.tratteggio-fuoco : Token.tratteggio; }
+            campo := TextInput { transform-scale-x: Token.verso;
+                x: Token.spazio-medio * Aspetto.scala;
+                width: parent.width - 2 * self.x;
+                vertical-alignment: center;
+                horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                single-line: true;
+                text: root.testo;
+                font-size: Token.corpo-comando * Aspetto.scala;
+                color: Token.testo;
+                // TRANSLATORS(programma.frasi.campo): The field of a quick phrase read by screen readers: {} its shortcut.
+                accessible-label: @tr("programma.frasi.campo" => "Frase di {}", root.tasto);
+                edited => { root.cambiata(self.text); }
+                accepted => { root.invio(); }
+                changed has-focus => { if (self.has-focus) { self.ensure-visible(ScrollBehavior.instant); } }
+            }
+            // TRANSLATORS(programma.frasi.segnaposto): In an empty quick-phrase field: what to write. The voice says it in Italian.
+            if root.testo == "" && campo.text == "": Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                x: Token.spazio-medio * Aspetto.scala;
+                width: parent.width - 2 * self.x;
+                vertical-alignment: center;
+                text: @tr("programma.frasi.segnaposto" => "Scrivi la frase, in italiano");
+                font-size: Token.corpo-comando * Aspetto.scala;
+                color: Token.segnaposto;
+            }
         }
-        Pulsante { testo: "↑"; piccolo: true; tipo: Tipo.quieto; abilitato: !root.prima; y: (parent.height - self.height) / 2; }
-        Pulsante { testo: "↓"; piccolo: true; tipo: Tipo.quieto; abilitato: !root.ultima; y: (parent.height - self.height) / 2; }
-        Pulsante { testo: "Togli"; piccolo: true; tipo: Tipo.nudo; y: (parent.height - self.height) / 2; }
+        // TRANSLATORS(programma.frasi.su): The button that moves a quick phrase one place up, read by screen readers.
+        Pulsante { testo: "↑"; accessible-label: @tr("programma.frasi.su" => "Sposta su"); piccolo: true; tipo: Tipo.quieto; abilitato: !root.prima; y: (parent.height - self.height) / 2; premuto => { root.su(); } }
+        // TRANSLATORS(programma.frasi.giu): The button that moves a quick phrase one place down, read by screen readers.
+        Pulsante { testo: "↓"; accessible-label: @tr("programma.frasi.giu" => "Sposta giù"); piccolo: true; tipo: Tipo.quieto; abilitato: !root.ultima; y: (parent.height - self.height) / 2; premuto => { root.giu(); } }
+        // TRANSLATORS(programma.frasi.togli): The button that removes a quick phrase (no question: it is quick to write again). A verb.
+        Pulsante { testo: root.stretta ? "×" : @tr("programma.frasi.togli" => "Togli"); accessible-label: @tr("programma.frasi.togli" => "Togli"); piccolo: true; tipo: Tipo.nudo; y: (parent.height - self.height) / 2; premuto => { root.togli(); } }
     }
 }
 
+// The screen of the quick phrases, over the window like «Crea la tua voce»: each phrase on its row, its shortcut by its place.
 export component ModificaFrasi inherits Rectangle {
     in property <[string]> frasi;
+    in property <bool> attiva;
+    // the place that takes the focus when the rows come again (after adding or moving), -1 for the first
+    in property <int> fuoco: -1;
+    in property <int> massimo: 10;
     callback esci();
+    callback cambiata(int, string);
+    callback su(int);
+    callback giu(int);
+    callback togli(int);
+    callback aggiungi();
     background: Token.fondo;
-    Flickable {
+    forward-focus: primo;
+    scorre := Flickable {
         width: 100%; height: 100%;
         content-height: max(self.height, colonna.preferred-height);
         colonna := VerticalLayout {
+            width: scorre.width;
             padding: Token.spazio-largo * Aspetto.scala;
             padding-top: Token.spazio-medio * Aspetto.scala;
             spacing: Token.spazio-largo * Aspetto.scala;
             alignment: start;
             HorizontalLayout {
-                Pulsante { testo: "Torna a scrivere"; indietro: true; tipo: Tipo.nudo; piccolo: true; premuto => { root.esci(); } }
+                primo := Pulsante { testo: @tr("programma.crea.torna-a-scrivere" => "Torna a scrivere"); indietro: true; tipo: Tipo.nudo; piccolo: true; premuto => { root.esci(); } }
                 Rectangle { horizontal-stretch: 1; }
             }
             VerticalLayout {
                 spacing: Token.spazio-controlli * Aspetto.scala;
                 Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-                    text: "Le tue frasi pronte"; font-size: Token.corpo-titolo * Aspetto.scala; font-weight: Token.peso-titolo; color: Token.testo; }
+                    // TRANSLATORS(programma.frasi.titolo): The title of the screen where the quick phrases are changed.
+                    text: @tr("programma.frasi.titolo" => "Le tue frasi pronte");
+                    font-size: Token.corpo-titolo * Aspetto.scala;
+                    font-weight: Token.peso-titolo;
+                    color: Token.testo;
+                    wrap: word-wrap;
+                }
                 Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-                    text: "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi. La prima interrompe la voce: è per prendere la parola."; font-size: Token.corpo-stato * Aspetto.scala; color: Token.testo-tenue; wrap: word-wrap; }
+                    // TRANSLATORS(programma.frasi.spiega): Under the title of the quick phrases: they are said at once, with a click or with Alt and their number, even while typing; a quick phrase interrupts the voice. They are said in Italian, like every voice of Kalliope.
+                    text: @tr("programma.frasi.spiega" => "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi, e interrompono la voce. La voce le dice in italiano.");
+                    font-size: Token.corpo-stato * Aspetto.scala;
+                    color: Token.testo-tenue;
+                    wrap: word-wrap;
+                }
             }
-            VerticalLayout {
+            if root.attiva: VerticalLayout {
                 spacing: Token.spazio-stretto * Aspetto.scala;
-                for f[i] in root.frasi: RigaModifica { tasto: "Alt " + (i + 1); testo: f; prima: i == 0; ultima: i == root.frasi.length - 1; fuoco: i == 1; }
+                for f[i] in root.frasi: RigaFrase {
+                    tasto: Scorciatoia.di(i);
+                    testo: f;
+                    prima: i == 0;
+                    ultima: i == root.frasi.length - 1;
+                    fuoco: i == root.fuoco;
+                    stretta: root.width < Token.soglia-minima * Aspetto.scala;
+                    cambiata(t) => { root.cambiata(i, t); }
+                    su => { root.su(i); }
+                    giu => { root.giu(i); }
+                    togli => { root.togli(i); }
+                    invio => { root.esci(); }
+                }
+                // TRANSLATORS(programma.frasi.nessuna): When every quick phrase was removed.
+                if root.frasi.length == 0: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                    text: @tr("programma.frasi.nessuna" => "Nessuna frase pronta: la riga sopra la scrittura resta vuota.");
+                    font-size: Token.corpo-stato * Aspetto.scala;
+                    color: Token.testo-tenue;
+                    wrap: word-wrap;
+                }
             }
             HorizontalLayout {
-                Pulsante { testo: "Aggiungi una frase"; tipo: Tipo.quieto; }
+                spacing: Token.spazio-medio * Aspetto.scala;
+                Pulsante {
+                    // TRANSLATORS(programma.frasi.aggiungi): Adds an empty quick phrase at the end of the list.
+                    testo: @tr("programma.frasi.aggiungi" => "Aggiungi una frase");
+                    tipo: Tipo.quieto;
+                    abilitato: root.frasi.length < root.massimo;
+                    premuto => { root.aggiungi(); }
+                }
+                // TRANSLATORS(programma.frasi.piene): Next to «Aggiungi una frase» when there are already ten quick phrases (one for each shortcut, Alt+1 to Alt+0).
+                if root.frasi.length >= root.massimo: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+                    text: @tr("programma.frasi.piene" => "Dieci frasi, una per tasto: per aggiungerne una, togline un'altra.");
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    wrap: word-wrap;
+                    font-size: Token.corpo-nota * Aspetto.scala;
+                    color: Token.testo-tenue;
+                }
                 Rectangle { horizontal-stretch: 1; }
             }
         }

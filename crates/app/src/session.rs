@@ -216,6 +216,9 @@ pub struct Session {
     /// The voice that speaks now, as the engine last said ([`Event::Voice`]).
     current: Arc<Mutex<Option<VoiceId>>>,
     history_file: PathBuf,
+    /// The quick phrases (#34), kept in [`crate::frasi::file`].
+    pub frasi: Vec<String>,
+    frasi_file: PathBuf,
     making: Making,
 }
 
@@ -270,7 +273,10 @@ impl Session {
             ))
         };
         let history_file = history::file();
+        let frasi_file = crate::frasi::file();
         Self {
+            frasi: crate::frasi::load(&frasi_file),
+            frasi_file,
             engine,
             history: history::load(&history_file),
             settings,
@@ -331,6 +337,67 @@ impl Session {
         self.settings.monitor = on;
         settings::save_monitor(on);
         self.send(Command::Monitor(on));
+    }
+
+    /// Says the quick phrase at `index` at once (#34): whatever the voice is saying stops, and stays in the history to be said
+    /// again. Returns whether it was taken.
+    pub fn say_quick(&mut self, index: usize) -> bool {
+        let Some(text) = self.frasi.get(index).cloned() else {
+            return false;
+        };
+        self.stop();
+        self.speak(&text)
+    }
+
+    fn save_frasi(&self) {
+        crate::frasi::save(&self.frasi_file, &self.frasi);
+    }
+
+    /// Changes the text of the quick phrase at `index`. An emptied phrase is kept while it is being written, and left out
+    /// when saved ([`crate::frasi::save`]).
+    pub fn set_frase(&mut self, index: usize, text: &str) {
+        if let Some(f) = self.frasi.get_mut(index) {
+            *f = text.chars().take(crate::frasi::MAX_CHARS).collect();
+            self.save_frasi();
+        }
+    }
+
+    /// Moves the quick phrase at `index` one place up (`up`) or down; its shortcut moves with its place.
+    pub fn move_frase(&mut self, index: usize, up: bool) -> Option<usize> {
+        let to = if up { index.checked_sub(1)? } else { index + 1 };
+        if to >= self.frasi.len() || index >= self.frasi.len() {
+            return None;
+        }
+        self.frasi.swap(index, to);
+        self.save_frasi();
+        Some(to)
+    }
+
+    pub fn remove_frase(&mut self, index: usize) {
+        if index < self.frasi.len() {
+            self.frasi.remove(index);
+            self.save_frasi();
+        }
+    }
+
+    /// Adds an empty quick phrase at the end, when there is room for one more shortcut; returns its place.
+    pub fn add_frase(&mut self) -> Option<usize> {
+        if self.frasi.len() >= crate::frasi::MAX {
+            return None;
+        }
+        self.frasi.push(String::new());
+        Some(self.frasi.len() - 1)
+    }
+
+    /// Leaves out the phrases left empty (when the screen of the quick phrases is left).
+    pub fn tidy_frasi(&mut self) {
+        self.frasi = self
+            .frasi
+            .iter()
+            .map(|f| crate::frasi::tidy(f))
+            .filter(|f| !f.is_empty())
+            .collect();
+        self.save_frasi();
     }
 
     /// The history for the window's list.
@@ -660,6 +727,10 @@ mod tests {
             history_file: std::env::temp_dir()
                 .join(format!("kalliope-session-{}", std::process::id()))
                 .join("history.txt"),
+            frasi: crate::frasi::start(),
+            frasi_file: std::env::temp_dir()
+                .join(format!("kalliope-session-{}", std::process::id()))
+                .join("frasi.txt"),
             making: Making::default(),
         };
         (app, seen)

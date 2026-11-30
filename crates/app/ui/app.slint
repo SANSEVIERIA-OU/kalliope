@@ -52,12 +52,19 @@ export component AppWindow inherits Window {
     in property <bool> senza-primo-piano: false;
     in property <string> notizia;
     in property <string> notizia-titolo;
-    // #34 directions drawn for the owner
-    in property <int> prova-frasi: 0;
+    // #34: the quick phrases
     in property <[string]> frasi-pronte;
     in property <int> frase-detta: -1;
-    in-out property <bool> modifica-frasi;
-    in property <bool> menu-frasi-forzato;
+    in property <int> frase-fuoco: -1;
+    in property <int> frasi-massimo: 10;
+    callback frase-pronta(int) -> bool;
+    pure callback cifra(string) -> int;
+    callback frase-cambiata(int, string);
+    callback frase-su(int);
+    callback frase-giu(int);
+    callback frase-togli(int);
+    callback frase-aggiungi();
+    callback frasi-chiuse();
     // #30: which voices of the menu were made from a recording, and the dialog that renames or removes one
     in property <[bool]> voci-proprie;
     in property <[string]> nomi-propri;
@@ -127,11 +134,18 @@ export component AppWindow inherits Window {
         senza-primo-piano: root.senza-primo-piano;
         notizia: root.notizia;
         notizia-titolo: root.notizia-titolo;
-        prova-frasi: root.prova-frasi;
         frasi-pronte: root.frasi-pronte;
         frase-detta: root.frase-detta;
-        modifica-frasi <=> root.modifica-frasi;
-        menu-frasi-forzato: root.menu-frasi-forzato;
+        frase-fuoco: root.frase-fuoco;
+        frasi-massimo: root.frasi-massimo;
+        frase-pronta(i) => { return root.frase-pronta(i); }
+        cifra(t) => { return root.cifra(t); }
+        frase-cambiata(i, t) => { root.frase-cambiata(i, t); }
+        frase-su(i) => { root.frase-su(i); }
+        frase-giu(i) => { root.frase-giu(i); }
+        frase-togli(i) => { root.frase-togli(i); }
+        frase-aggiungi => { root.frase-aggiungi(); }
+        frasi-chiuse => { root.frasi-chiuse(); }
         voci-proprie: root.voci-proprie;
         nomi-propri: root.nomi-propri;
         modifica-indice <=> root.modifica-indice;

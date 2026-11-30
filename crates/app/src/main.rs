@@ -10,6 +10,7 @@ mod collega;
 mod crea;
 mod drive;
 mod engine;
+mod frasi;
 mod guida;
 mod history;
 mod instance;

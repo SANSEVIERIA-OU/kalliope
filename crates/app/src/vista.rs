@@ -270,6 +270,19 @@ pub fn demo(scena: &str) -> ExitCode {
     ]));
     let history = Rc::new(VecModel::<SharedString>::default());
     ui.set_history(ModelRc::from(history.clone()));
+    // the quick phrases Kalliope ships with, over the writing as in the program
+    ui.set_frasi_pronte(modello(
+        crate::frasi::start()
+            .into_iter()
+            .map(SharedString::from)
+            .collect(),
+    ));
+    ui.on_cifra(|text| {
+        crate::frasi::digit_of_key(&text)
+            .and_then(crate::frasi::for_digit)
+            .filter(|&i| i < crate::frasi::START.len())
+            .map_or(-1, |i| i as i32)
+    });
     let mut said: Vec<SharedString> = FRASI.iter().rev().map(|f| SharedString::from(*f)).collect();
     let mut phase = Phase::Ready;
     let mut status = String::new();
@@ -389,34 +402,38 @@ pub fn demo(scena: &str) -> ExitCode {
         "grande" => {
             ui.global::<crate::Aspetto>().set_scala(1.5);
         }
-        // #34: the two directions for quick phrases, drawn for the owner
-        s if s.starts_with("frasi-") => {
-            ui.set_frasi_pronte(modello(vec![
-                "Un attimo, sto scrivendo".into(),
-                "Sì".into(),
-                "No".into(),
-                "Sono d'accordo".into(),
-                "Puoi ripetere?".into(),
-                "Grazie".into(),
-                "Ci sono".into(),
-            ]));
-            ui.set_prova_frasi(if s.starts_with("frasi-a") { 1 } else { 2 });
+        // #34: the quick phrases, over the writing and on their screen
+        s if s.starts_with("frasi") => {
+            let mut frasi = crate::frasi::start();
             match s {
-                "frasi-a" | "frasi-b" => {}
-                "frasi-a-parla" | "frasi-b-parla" => {
-                    said.insert(0, "Un attimo, sto scrivendo".into());
+                "frasi" | "frasi-compatta" => {}
+                "frasi-parla" => {
+                    said.insert(0, frasi[0].clone().into());
                     phase = Phase::Speaking;
                     ui.set_frase_detta(0);
                     ui.set_draft("Per me va bene la seconda proposta, ma".into());
                 }
-                "frasi-a-compatta" | "frasi-b-compatta" => {}
-                "frasi-b-compatta-menu" => ui.set_menu_frasi_forzato(true),
-                "frasi-a-modifica" => ui.set_modifica_frasi(true),
+                "frasi-modifica" => {
+                    ui.set_schermata(Schermata::Frasi);
+                    ui.set_frase_fuoco(1);
+                }
+                "frasi-nuova" => {
+                    frasi.push(String::new());
+                    ui.set_schermata(Schermata::Frasi);
+                    ui.set_frase_fuoco(frasi.len() as i32 - 1);
+                }
+                "frasi-piene" => {
+                    frasi.extend(
+                        ["Ho una domanda", "Torno subito", "Non sento bene"].map(String::from),
+                    );
+                    ui.set_schermata(Schermata::Frasi);
+                }
                 other => {
                     eprintln!("scena sconosciuta: {other}");
                     return ExitCode::FAILURE;
                 }
             }
+            ui.set_frasi_pronte(modello(frasi.into_iter().map(SharedString::from).collect()));
         }
         // #30: the dialog of a voice made from a recording, renaming it (with a name another voice has) and removing it
         s if s.starts_with("voci-") => {
