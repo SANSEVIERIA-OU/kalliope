@@ -14,6 +14,7 @@ import { Tratto } from "creazione.slint";
 import { Avviso, Attesa, Avanzamento } from "avvisi.slint";
 import { Informazioni, Conferma } from "modali.slint";
 import { ModificaVoce } from "voci-proprie.slint";
+import { RigaFrasi, ModificaFrasi } from "frasi.slint";
 import { Menu } from "menu.slint";
 
 component Titolo inherits Text {
@@ -293,6 +294,19 @@ export component Catalogo inherits Window {
                     fonte: "#30, direzione A scelta dal proprietario il 30/11/2026: «Modifica» apre il riquadro della voce; da tastiera la freccia verso la fine della riga sulla voce evidenziata fa lo stesso. Con le voci proprie il menu cresce di un terzo.";
                     Rectangle { height: catalogo-menu-proprie.height + Token.ombra-sfocatura * 2;
                         catalogo-menu-proprie := Menu { x: Token.ombra-sfocatura; y: Token.ombra-sfocatura; width: Token.bolla-larghezza / 2 * 4 / 3; aperto: true; titolo: "Con quale voce parli"; voci: ["Giulia", "Marco", "La voce di Anna", "Anna, vocali del 2023"]; tinte: [Token.tinta-voce-1, Token.tinta-voce-2, Token.tinta-propria, Token.tinta-voce-3]; modificabili: [false, false, true, true]; in-uso: 2; evidenziata: 2; }
+                    }
+                }
+                Esempio {
+                    nome: "Frasi pronte · la riga sopra la scrittura, con la frase che la voce sta dicendo · nella finestra della riunione";
+                    fonte: "#34, direzione A scelta dal proprietario il 30/11/2026: ogni frase parte con un clic o con Alt e il suo numero (anche la riga dei numeri delle tastiere AZERTY, ceche, slovacche e lituane, le cifre di ogni scrittura, F1…F10), interrompe la voce; «Modifica» resta in vista al bordo, le frasi scorrono accanto.";
+                    RigaFrasi { frasi: ["Un attimo, sto scrivendo", "Sì", "No", "Sono d'accordo", "Puoi ripetere?", "Grazie", "Ci sono"]; pronta: true; detta: 0; }
+                    RigaFrasi { frasi: ["Un attimo, sto scrivendo", "Sì", "No", "Sono d'accordo"]; pronta: true; compatta: true; width: Token.compatta-larghezza; }
+                }
+                Esempio {
+                    nome: "Le tue frasi pronte · ogni frase nel campo tratteggiato, su e giù, togli, aggiungi";
+                    fonte: "#34: le frasi si dicono in italiano come le voci; al più dieci, una per tasto; una frase lasciata vuota sparisce uscendo.";
+                    Rectangle { height: Token.native-height * 0.8; clip: true; border-radius: Token.raggio-pannello * Aspetto.scala; background: Token.fondo;
+                        ModificaFrasi { x: 0; y: 0; width: parent.width; height: parent.height; attiva: true; frasi: ["Un attimo, sto scrivendo", "Sì", "No", "Sono d'accordo", ""]; fuoco: 4; }
                     }
                 }
                 Esempio {

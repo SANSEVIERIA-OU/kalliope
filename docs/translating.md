@@ -128,7 +128,7 @@ language that is ready is in it. `KALLIOPE_LINGUA=de ./target/debug/kalliope` op
 state without the voice engine: `vuota`, `prepara`, `scrive`, `parla`, `nessuno` (nobody hears), `microfono` (no virtual microphone),
 `problema` (the voice does not start), `compatta`, `notizia`, `info`, `conferma`, `voce-1`, `voce-mic`, `voce-2`, `voce-suggerimento`,
 `voce-3`, `voce-nome`, `voce-crea`, `voce-importa`, `voce-errore`, `voce-tratti`, and for a voice made from a recording `voci-menu`
-(«Modifica» in the voice menu), `voci-modifica`, `voci-nome-preso`, `voci-togli`, `voci-togli-altra`, `voci-tolta`; `KALLIOPE_DEMO_MISURA=360x320` and `KALLIOPE_DEMO_SCALA=1.75`
+(«Modifica» in the voice menu), `voci-modifica`, `voci-nome-preso`, `voci-togli`, `voci-togli-altra`, `voci-tolta`, and for the quick phrases `frasi`, `frasi-parla`, `frasi-compatta`, `frasi-modifica`, `frasi-nuova`, `frasi-piene`; `KALLIOPE_DEMO_MISURA=360x320` and `KALLIOPE_DEMO_SCALA=1.75`
 open it at the smallest size and with the largest text. `kalliope --catalogo` shows the components, with a switch for right to left.
 **Plural rules.** The rule of each language is read from its `Plural-Forms` header and compiled into the program; for Slint's own `@tr`
 it is written without `!` (Slint's reader of a plural rule does not know negation, which Croatian, Lithuanian and Polish use, and

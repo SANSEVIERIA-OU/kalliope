@@ -55,7 +55,8 @@ export component Finestra inherits Rectangle {
     // #30: gives the voice at an index a new name; false (and `messaggio-modifica` says why) when it cannot be given
     callback rinomina-voce(int, string) -> bool;
     callback togli-voce(int);
-    // #34: say the quick phrase at a place (false when the voice could not take it); the place for the digit of a key (-1 for none);
+    // #34: say the quick phrase at a place (false when the voice could not take it); for a key pressed with Alt, the place of its
+    // phrase, -1 to swallow it, -2 to let it go on;
     // the changes made on the screen of the phrases
     callback frase-pronta(int) -> bool;
     pure callback cifra(string) -> int;
@@ -176,10 +177,11 @@ export component Finestra inherits Rectangle {
         }
     }
     // the digit of a key pressed with Alt, from Rust (every keyboard of the 30 languages), says its phrase
+    // -1: a key of the number row with no phrase there, or a letter: nothing is said and nothing is typed; -2: the key goes on
     function dici-cifra(testo: string) -> bool {
         let i = root.cifra(testo);
-        if (i < 0) { return false; }
-        root.dici-frase-pronta(i);
+        if (i == -2) { return false; }
+        if (i >= 0) { root.dici-frase-pronta(i); }
         return true;
     }
     function apri-frasi() {

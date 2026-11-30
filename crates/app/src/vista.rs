@@ -277,12 +277,7 @@ pub fn demo(scena: &str) -> ExitCode {
             .map(SharedString::from)
             .collect(),
     ));
-    ui.on_cifra(|text| {
-        crate::frasi::digit_of_key(&text)
-            .and_then(crate::frasi::for_digit)
-            .filter(|&i| i < crate::frasi::START.len())
-            .map_or(-1, |i| i as i32)
-    });
+    ui.on_cifra(|text| crate::collega::alt_code(&text, crate::frasi::START.len()));
     let mut said: Vec<SharedString> = FRASI.iter().rev().map(|f| SharedString::from(*f)).collect();
     let mut phase = Phase::Ready;
     let mut status = String::new();

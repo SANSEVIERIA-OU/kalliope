@@ -231,6 +231,15 @@ fn segna_frase_detta(ui: &AppWindow, speaking: bool) {
     ui.set_frase_detta(place.map_or(-1, |i| i as i32));
 }
 
+/// For the window: the place of the phrase for a key pressed with Alt, -1 for a key to swallow, -2 for one to let pass.
+pub fn alt_code(text: &str, phrases: usize) -> i32 {
+    match crate::frasi::alt_key(text, phrases) {
+        crate::frasi::Alt::Say(i) => i as i32,
+        crate::frasi::Alt::Swallow => -1,
+        crate::frasi::Alt::Pass => -2,
+    }
+}
+
 fn frasi_items(session: &Session) -> Vec<SharedString> {
     session
         .frasi
@@ -331,12 +340,7 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         true
     });
     let app = session.clone();
-    ui.on_cifra(move |text| {
-        crate::frasi::digit_of_key(&text)
-            .and_then(crate::frasi::for_digit)
-            .filter(|&i| i < app.borrow().frasi.len())
-            .map_or(-1, |i| i as i32)
-    });
+    ui.on_cifra(move |text| alt_code(&text, app.borrow().frasi.len()));
     let (app, model) = (session.clone(), frasi.clone());
     ui.on_frase_cambiata(move |index, text| {
         app.borrow_mut().set_frase(index as usize, &text);
