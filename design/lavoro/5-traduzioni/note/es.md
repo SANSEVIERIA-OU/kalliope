@@ -67,3 +67,7 @@ Le tre citazioni aggiornate riprendono i messaggi spagnoli della finestra. L’e
 «caa» indica la comunicazione aumentativa e alternativa. «saac» serve a chi cerca i sistemi con cui si pratica. [ARASAAC](https://aulaabierta.arasaac.org/que_son_los_sistemas_aumentativos_y_alternativos_de_comunicacion)
 
 Review: no change. «Escribe para que te oigan» usa il tú della finestra e dice chi sente la frase. «Texto a voz» trova la funzione, «no puedo hablar» esprime il bisogno.
+
+## Personal voices (#30)
+
+Ho usato *Eliminar* in entrambi i pulsanti e *Voz eliminada* nello stato. *Vuelve a intentarlo* riprende l’errore di creazione della voce.

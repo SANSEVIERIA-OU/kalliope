@@ -69,3 +69,7 @@ Non restano dubbi di traduzione.
 «Nonspeaking» è una parola usata dalle persone che si descrivono in inglese. Il nome per esteso e la sigla AAC permettono anche una ricerca per tipo di ausilio.
 
 Review: Nessuna modifica. «Type to speak in video calls» riprende la finestra e spiega in sei parole come si partecipa alla chiamata. «AAC» e «nonspeaking» permettono di cercare sia l’ausilio sia il bisogno.
+
+## Personal voices (#30)
+
+Il menu usa *Edit*. La conferma usa *Remove voice* e l’avviso precisa che per riusare la voce occorre ricrearla dalla registrazione.

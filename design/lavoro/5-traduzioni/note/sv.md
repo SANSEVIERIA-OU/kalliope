@@ -77,3 +77,7 @@ I fogli mostrano il testo precedente alle correzioni. Le misure si riferiscono a
 «Mikrofon» e «videosamtal» collegano la ricerca alla chiamata. Chi usa la comunicazione aumentativa può cercarla per esteso o con la sigla svedese AKK. [Dart](https://www.dart-gbg.org/utredning/ebh_rapport)
 
 Review: «Skriv det du vill säga i videosamtal» diventa «Skriv så att de andra hör dig i videosamtalet». La prima versione indicava cosa scrivere. «De andra hör dig», già usato sul sito, dice anche cosa succede nella chiamata.
+
+## Personal voices (#30)
+
+Uso *Ta bort* per il comando e *Röst borttagen* per lo stato. Il participio mantiene il titolo su due parole.

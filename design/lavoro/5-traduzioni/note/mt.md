@@ -86,3 +86,7 @@ Il nome maltese della comunicazione aumentativa segue l’uso dei servizi sanita
 «Sinteżi tat-taħdit» descrive la funzione in maltese. «Text-to-speech» è il nome usato anche dall’Università di Malta per il suo motore. [Università di Malta](https://www.um.edu.mt/newspoint/news/2020/02/maltese-speech-engine)
 
 Review: Nessuna modifica. «Ikteb biex jisimgħuk» dice con il tu della finestra che chi partecipa alla chiamata sente ciò che scrivi. «Ma nistax nitkellem» esprime il bisogno in prima persona e «aac» è la sigla usata dai servizi maltesi.
+
+## Personal voices (#30)
+
+Ho scelto *Neħħi* per la rimozione e *Vuċi mneħħija* per lo stato, con il participio al femminile come *vuċi*. *Erġa’ pprova* riprende gli altri errori.

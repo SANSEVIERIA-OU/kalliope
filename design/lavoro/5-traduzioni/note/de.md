@@ -81,3 +81,7 @@ I passi per creare la voce e i crediti hanno uno scorrimento verticale. I nomi d
 Il nome «Unterstützte Kommunikation» e la sigla UK seguono l’uso della comunità tedesca. [Lebenshilfe](https://www.lebenshilfe.de/informieren/familie/unterstuetzte-kommunikation)
 
 Review: «Schreib, was du im Videoanruf sagen möchtest» diventa «Schreib, damit die anderen dich im Videoanruf hören können». Il «du» resta quello della finestra e «die anderen dich … hören» rende esplicito che chi partecipa alla chiamata sente la frase.
+
+## Personal voices (#30)
+
+Nelle etichette che citano la voce, il nome precede l’infinito, come in *„{}“ bearbeiten*. *Stimme entfernt* è il titolo breve dopo la conferma.

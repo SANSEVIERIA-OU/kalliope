@@ -67,3 +67,7 @@ Le citazioni in `in.stato.voce.detto`, `ai.testo.21` e `ai.testo.54` riprendono 
 «Ääni», «mikrofoni» e «videopuhelu» riprendono il lessico della finestra. Il nome finlandese della comunicazione aumentativa si trova anche con la sigla internazionale AAC. [Papunet](https://web.papunet.net/sites/default/files/tietoa/Oppaat/passi_yhteiseen_kieleen_s.pdf)
 
 Review: Nessuna modifica. «Kirjoita, niin muut kuulevat sinut videopuhelussa» collega la scrittura all’ascolto degli altri con il tu della finestra. «Teksti puheeksi» ed «en voi puhua» permettono di cercare la funzione o di esprimere il bisogno in prima persona.
+
+## Personal voices (#30)
+
+In *Muokkaa ääntä ”{}”* si declina *ääni*, così qualsiasi nome inserito resta leggibile nella sua forma originale. *Tallenne* comprende anche una registrazione importata da un video.

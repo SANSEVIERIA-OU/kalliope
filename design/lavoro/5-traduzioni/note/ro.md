@@ -76,3 +76,7 @@ I sei fogli documentano la versione precedente alle correzioni. Per le nuove eti
 Accanto alla locuzione romena ho incluso «caa» e «aac», entrambe usate nella stessa guida scolastica. [CJRAE Ilfov](https://www.cjrae-ilfov.ro/wp-content/uploads/2026/09/GHID_AMBASADORII-ANTIBULLYING-SI-MEDIEREA-INTRE-EGALI.pdf)
 
 Review: no change. «Scrii, iar ceilalți te aud» riprende il tu della home e colloca l’ascolto nella videochiamata. La guida citata usa entrambe le sigle, CAA e AAC.
+
+## Personal voices (#30)
+
+*Ștergi vocea „{}”?* riprende la domanda *Ștergi istoricul?*. Il pulsante *Șterge vocea* usa l’imperativo e lo stato *Voce ștearsă* conserva la struttura di *Voce nouă*.

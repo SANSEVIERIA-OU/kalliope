@@ -77,3 +77,7 @@ La verifica visiva usa i sei fogli forniti. Le misure delle nuove diciture usano
 «Mikrofon» e «videokõne» servono a chi cerca partendo dalla chiamata. Il nome estone per esteso e la sigla AAC seguono l’uso di Harno. [Harno](https://harno.ee/materjalid-metoodikad-ja-digitehnoloogia/oppekavad-ja-oppematerjalid/lihtsustatud-viiped)
 
 Review: Nessuna modifica. «Kirjuta ja teised kuulevad sind videokõnes» riprende il tu e il lessico della finestra. Le parole chiave distinguono la sintesi («kõnesüntees») dallo strumento («kõnesüntesaator») e includono «ei saa rääkida».
+
+## Personal voices (#30)
+
+*Muuda häält „{}“* lascia il nome nella forma scelta dalla persona. Nel dialogo *Salvesta* salva il nome, mentre nella schermata del microfono avvia la registrazione.

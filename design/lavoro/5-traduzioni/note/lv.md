@@ -82,3 +82,7 @@ Controllo del catalogo riuscito con `lv: 704/704 entries ready`. Nessun dubbio l
 «Nevaru runāt» è un modo diretto per cercare aiuto in prima persona. La denominazione lettone della comunicazione aumentativa accompagna la sua sigla. [Centro nazionale di riabilitazione Vaivari](https://www.nrcvaivari.lv/sites/default/files/augmentivas-un-alternativas-komunikacijas-kompetencu-centra-izveide-merki-vajadzibas-un-sniedzamie-pakalpojumi.pdf)
 
 Review: no change. «Raksti» riprende il tu della finestra e «tevi dzirdēs» dice che chi scrive sarà ascoltato. «Teksta pārvēršana runā» è la dicitura del portale terminologico lettone. [Portale nazionale di terminologia](https://termini.gov.lv/atrast/text-to-speech/en)
+
+## Personal voices (#30)
+
+*Nosaukums* riprende *Balss nosaukums*, l’etichetta nella creazione della voce. Nello stato *Balss izdzēsta* il participio concorda con *balss*, femminile.

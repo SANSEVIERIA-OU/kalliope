@@ -3864,28 +3864,28 @@ msgstr "Wissen"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.voci.togliere"
 msgid "Togliere «{}»?"
-msgstr ""
+msgstr "‘{}’ verwijderen?"
 
 #. Added before the explanation when the voice to remove is the one speaking now: Kalliope goes back to its first voice, Giulia.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.torna-a-giulia"
 msgid "Adesso parli con questa voce: Kalliope torna a Giulia."
-msgstr ""
+msgstr "Je gebruikt deze stem nu. Als je de stem verwijdert, schakelt Kalliope terug naar Giulia."
 
 #. Before removing a voice made from a recording: it goes from this computer for good; to have it again, the person creates it again from the recording.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.sparisce"
 msgid "La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione."
-msgstr ""
+msgstr "De stem wordt definitief van deze computer verwijderd. Om de stem weer te gebruiken, moet je die opnieuw maken met de opname."
 
 #. The button that confirms removing a voice made from a recording. A verb.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.togli-la-voce"
 msgid "Togli la voce"
-msgstr ""
+msgstr "Stem verwijderen"
 
 #. In the voice menu, next to the voice that speaks now: this one is in use. Short, lowercase.
 #: crates/app/ui/kalliope/menu.slint
@@ -3899,7 +3899,7 @@ msgstr "in gebruik"
 #, kalliope-slint
 msgctxt "programma.menu.modifica"
 msgid "Modifica"
-msgstr ""
+msgstr "Bewerken"
 
 #. The same command read by screen readers: {} is the name of the voice.
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -3907,7 +3907,7 @@ msgstr ""
 #, kalliope-slint, python-brace-format
 msgctxt "programma.menu.modifica-voce"
 msgid "Modifica {}"
-msgstr ""
+msgstr "‘{}’ bewerken"
 
 #: crates/app/ui/kalliope/modali.slint
 #, kalliope-slint
@@ -4431,21 +4431,21 @@ msgstr "Maak de stem"
 #, kalliope-slint
 msgctxt "programma.voci.nome"
 msgid "Nome"
-msgstr ""
+msgstr "Naam"
 
 #. In the dialog of a voice made from a recording: removes the voice from this computer (it asks first).
 #: crates/app/ui/kalliope/voci-proprie.slint
 #, kalliope-slint
 msgctxt "programma.voci.togli-questa-voce"
 msgid "Togli questa voce"
-msgstr ""
+msgstr "Deze stem verwijderen"
 
 #. In the dialog of a voice made from a recording: keeps the new name. A verb.
 #: crates/app/ui/kalliope/voci-proprie.slint
 #, kalliope-slint
 msgctxt "programma.voci.salva"
 msgid "Salva"
-msgstr ""
+msgstr "Opslaan"
 
 #. A warning: the person cannot hear their own voice from the loudspeakers (the option «Senti anche tu la voce»)
 #: crates/app/src/audio.rs
@@ -4489,7 +4489,7 @@ msgstr "Ik kan de stembestanden niet vinden. Zonder die bestanden kan ik niet sp
 #, kalliope-rust
 msgctxt "programma.stato.voce-tolta"
 msgid "Voce tolta"
-msgstr ""
+msgstr "Stem verwijderd"
 
 #. A voice made from a recording was removed while it was the one speaking: {nome} is its name; Giulia is Kalliope's first voice
 #. Placeholders to leave as they are: {nome}
@@ -4497,7 +4497,7 @@ msgstr ""
 #, kalliope-rust, python-brace-format
 msgctxt "programma.voci.tolta-ora-giulia"
 msgid "La voce «{nome}» non c'è più: adesso parla Giulia."
-msgstr ""
+msgstr "De stem ‘{nome}’ is verwijderd. Giulia spreekt nu."
 
 #. A voice made from a recording was removed: {nome} is its name
 #. Placeholders to leave as they are: {nome}
@@ -4505,7 +4505,7 @@ msgstr ""
 #, kalliope-rust, python-brace-format
 msgctxt "programma.voci.tolta"
 msgid "La voce «{nome}» non c'è più."
-msgstr ""
+msgstr "De stem ‘{nome}’ is verwijderd."
 
 #. The title of the system's window for choosing an audio or video file
 #: crates/app/src/collega.rs
@@ -4719,7 +4719,7 @@ msgstr "Er is al een stem met de naam ‘{nome}’. Wil je die vervangen door de
 #, kalliope-rust
 msgctxt "programma.voce.nome-non-cambiato"
 msgid "Non sono riuscita a cambiare il nome. Riprova."
-msgstr ""
+msgstr "Ik kon de naam niet wijzigen. Probeer het opnieuw."
 
 #. Renaming a voice: {nome} is the name of another voice the person already has
 #. Placeholders to leave as they are: {nome}
@@ -4727,13 +4727,13 @@ msgstr ""
 #, kalliope-rust, python-brace-format
 msgctxt "programma.nome.esiste-gia"
 msgid "C'è già una voce che si chiama «{nome}»: scegli un altro nome."
-msgstr ""
+msgstr "Er is al een stem met de naam ‘{nome}’. Kies een andere naam."
 
 #: crates/app/src/own_voice.rs
 #, kalliope-rust
 msgctxt "programma.voce.non-tolta"
 msgid "Non sono riuscita a togliere la voce. Riprova."
-msgstr ""
+msgstr "Ik kon de stem niet verwijderen. Probeer het opnieuw."
 
 #: crates/app/src/own_voice.rs
 #, kalliope-rust

@@ -76,3 +76,7 @@ Le osservazioni visive riguardano i sei fogli forniti, precedenti alle correzion
 «Synthèse vocale» è il nome della tecnologia. Il termine «communication alternative et améliorée» e la sigla CAA seguono l’uso francese. [Mon Parcours Handicap](https://www.monparcourshandicap.gouv.fr/actualite/journee-mondiale-de-la-voix-la-communication-alternative-et-amelioree)
 
 Review: Nelle parole chiave «micro» diventa «microphone». Chi digita il nome intero trova ora il programma, e «micro», il termine della finestra, resta ricercabile come prefisso.
+
+## Personal voices (#30)
+
+*Supprimer* compare in entrambi i pulsanti e in *Voix supprimée*. *Enregistrer* salva il nome inserito nel campo *Nom*.

@@ -74,3 +74,7 @@ Nessun dubbio linguistico aperto. Controllo del catalogo: `id: 704/704 entries r
 Il nome indonesiano della CAA si cerca anche con «kaa», dalle iniziali indonesiane, e «aac», dalle iniziali inglesi. [Corso indonesiano sulla KAA](https://www.e-learn.cae-indonesia.com/courses/komunikasi-augmentatif-dan-alternatif-kaa-bagi-individu-dengan-kesulitan-bicara-dan-berbahasa/)
 
 Review: Ho sostituito «kaa» con «berbicara» («parlare»), il verbo usato nella presentazione. KAA è anche la sigla con cui si cerca la Conferenza di Bandung (Konferensi Asia Afrika). Per la comunicazione restano il nome indonesiano esteso e «aac». [Arsip Nasional Republik Indonesia](https://anri.go.id/download/guide-tematis-arsip-presiden-sukarno-19451967-1630548715)
+
+## Personal voices (#30)
+
+«Sunting» apre la finestra di modifica. «Hapus suara» conferma l’azione e «Suara dihapus» la annuncia nella riga di stato.

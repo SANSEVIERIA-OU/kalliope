@@ -77,3 +77,7 @@ Il controllo visivo si riferisce ai sei fogli consegnati prima delle modifiche. 
 Il nome bengalese della CAA mette prima l’idea di alternativa. La sigla «aac» offre una ricerca più breve. [Portale degli insegnanti del Bangladesh](https://teachers.gov.bd/blog/details/808893)
 
 Review: no change. «লিখে কথা বলুন» dice in tre parole che si può parlare scrivendo e usa la forma di cortesia della finestra. «কথা বলতে অসুবিধা» riprende le parole della home per la difficoltà a parlare.
+
+## Personal voices (#30)
+
+«মুছুন» riprende il verbo della cronologia. Il titolo «কণ্ঠ মুছেছি» annuncia la rimozione in due parole, con Kalliope in prima persona.

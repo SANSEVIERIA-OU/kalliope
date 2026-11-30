@@ -79,3 +79,7 @@ La dicitura del primo menu audio di Zoom può variare con la localizzazione di Z
 «Não consigo falar» segue il modo in cui il sito si rivolge alla persona. Il nome della comunicazione aumentativa e la sigla «caa» permettono di cercare l’ausilio anche per ambito. [Instituto Português da Afasia](https://ipafasia.pt/wp-content/uploads/2021/02/5-Tecnologias-de-apoio-a%CC%80-comunicac%CC%A7a%CC%83o-na-afasia.pdf)
 
 Review: no change. «Escreve para que te ouçam» riprende il tu del programma. «Conversão de texto em voz» e «não consigo falar» permettono di cercare sia la funzione sia il bisogno.
+
+## Personal voices (#30)
+
+Ho scelto *Guardar* per salvare il nome. Nel percorso di creazione della voce, *gravar* indica la registrazione al microfono.

@@ -67,3 +67,7 @@ Nessun dubbio linguistico aperto. Le osservazioni visive si riferiscono ai sei f
 Il nome «ondersteunde communicatie» e la sigla OC permettono la ricerca con il lessico neerlandese degli ausili. [Regelhulp](https://www.regelhulp.nl/onderwerpen/welke-soort/communicatie/ondersteunde-communicatie)
 
 Review: «Typ wat je wilt zeggen tijdens het videobellen» diventa «Typ zodat de anderen je kunnen horen tijdens het videobellen». «Typ» e «videobellen» riprendono la finestra. Come nella guida, «de anderen je kunnen horen» chiarisce che il testo arriva agli altri come voce.
+
+## Personal voices (#30)
+
+I comandi seguono l’infinito di *Wissen* e *Annuleren*. Il nome della voce precede *bewerken* o *verwijderen*.

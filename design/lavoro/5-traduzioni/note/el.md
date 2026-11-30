@@ -85,3 +85,7 @@ La pagina di installazione riproduce per intero il messaggio sui file vocali man
 Chi conosce già la tecnologia può cercare «tts» oppure il nome greco della CAA e le sigle «εεε» e «aac». [Glossario dell’Università di Atene](https://speech.di.uoa.gr/sppages/spppdf/orologia_EEE.pdf)
 
 Review: Ho tolto «εεε» dalle parole chiave perché in greco si scrive così anche un’esitazione. Chi cerca la CAA trova ancora Kalliope con «επαυξητική και εναλλακτική επικοινωνία» o «aac».
+
+## Personal voices (#30)
+
+«Επεξεργάσου» e «Αφαίρεσε» seguono l’imperativo singolare dei pulsanti. La domanda «Να αφαιρεθεί…;» riprende la forma usata per svuotare la cronologia.

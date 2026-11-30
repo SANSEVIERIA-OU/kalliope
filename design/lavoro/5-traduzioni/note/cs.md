@@ -71,3 +71,7 @@ Ho riletto tutte le 704 voci, comprese le 175 del programma, e guardato i sei fo
 «Nemohu mluvit» riprende in prima persona le parole del sito. «aak» affianca la denominazione usata dal Museo pedagogico nazionale ceco. [Národní pedagogické muzeum a knihovna](https://npmk.gov.cz/node/605)
 
 Review: no change. «Pište» mantiene la forma di cortesia e «vás ostatní uslyší» dice che gli altri sentiranno chi scrive. «Převod textu na řeč» e «aak» coprono due ricerche pertinenti.
+
+## Personal voices (#30)
+
+*Název* riprende l’etichetta *Název hlasu* della creazione. Nella domanda *Odstranit hlas „{}“?* si declina *hlas* e il nome scelto dalla persona resta intatto.

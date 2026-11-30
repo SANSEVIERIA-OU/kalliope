@@ -72,3 +72,7 @@ Le foto precedono le modifiche. Con il carattere arabo del progetto a 28 px, il 
 «التواصل المعزز والبديل» riprende il termine usato da Mada. Chi lo conosce attraverso la sigla può cercare «aac». [Centro Mada](https://mip.mada.org.qa/solution/tawasol-aac-app/?lang=ar)
 
 Review: no change. «اكتب ليسمعك الآخرون» si rivolge direttamente a chi scrive e dice che gli altri lo sentiranno. «تحويل النص إلى كلام» è il termine per la sintesi vocale e «صعوبة في الكلام» permette di cercare con le parole di chi ha difficoltà a parlare.
+
+## Personal voices (#30)
+
+«احذف» dà il comando di rimozione. Nello stato «حُذف الصوت» la vocale breve segnala il passivo e rende chiaro che la rimozione è avvenuta.

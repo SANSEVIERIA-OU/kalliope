@@ -80,3 +80,7 @@ Il confronto visivo riguarda i sei fogli forniti, acquisiti prima delle modifich
 Il nome esteso della CAA ha più rese in urdu. Ho affiancato alla forma del glossario la sigla internazionale «aac». [Glossario scolastico in urdu](https://www.pwcs.edu/userfiles/servers/server_340140/file/special-education/parent-packets/abbreviations/abbreviations---urdu-print-only.pdf)
 
 Review: no change. «لکھ کر اپنی بات سنائیں» riprende l’invito cortese della finestra. «بولنے میں دقت» esprime la difficoltà con parole comuni e «اضافہ پذیر اور متبادل رابطہ» è la dicitura del glossario urdu citato sopra.
+
+## Personal voices (#30)
+
+«ہٹائیں» è l’imperativo cortese per togliere una voce. «نام کی آواز» introduce il nome assegnato alla voce anche quando è diverso da quello di una persona. Nei due errori «سکی» mantiene il femminile di Kalliope.

@@ -75,3 +75,7 @@ Le foto precedono le modifiche. Ho misurato le nuove diciture con Lexend del pro
 «Nem tudok beszélni» usa in prima persona il verbo del sito. Il nome locale della comunicazione aumentativa accompagna la sigla «aak».
 
 Review: no change. «Írj» dà del tu come la finestra e «a többiek» identifica chi ascolta. «Szövegfelolvasó» indica il programma cercato e «nem tudok beszélni» esprime il bisogno.
+
+## Personal voices (#30)
+
+*Szerkeszd*, *Mentsd* e *Töröld* seguono l’imperativo già usato nei pulsanti. Nella domanda *Törlöd ezt a hangot („{}”)?* il nome può iniziare con qualsiasi suono e conserva la sua forma.

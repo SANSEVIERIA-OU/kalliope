@@ -75,3 +75,7 @@ Ho misurato il titolo dell’ultimo passo con Lexend a 28 px e peso 700. «Lyt o
 «Uden talesprog» descrive il bisogno. Chi conosce già la comunicazione aumentativa trova sia il nome danese per esteso sia la sigla ASK. [Social- og Boligstyrelsen](https://www.sbst.dk/handicap/multiple-funktionsnedsaettelser/metoder/alternativ-og-supplerende-kommunikation)
 
 Review: Ho tolto la parola chiave «ask». La sigla ASK è in uso, ma «ask» in danese significa anche «frassino». Il nome per esteso «alternativ og supplerende kommunikation» conserva la ricerca specifica.
+
+## Personal voices (#30)
+
+*Redigér* segue la grafia accentata di *Kopiér*. La domanda *Vil du fjerne »{}«?* riprende la forma della conferma per la cronologia.

@@ -78,3 +78,7 @@ Le foto documentano la traduzione precedente alle correzioni. Ho confrontato la 
 «Nemôžem hovoriť» esprime il bisogno in prima persona. Il nome slovacco della comunicazione aumentativa accompagna la sigla «aak».
 
 Review: no change. «Píšte» e «vás» rispettano la forma di cortesia della finestra. «Videohovor» identifica la chiamata e «nemôžem hovoriť» esprime il bisogno in prima persona.
+
+## Personal voices (#30)
+
+*Názov* riprende *Názov hlasu*. Negli errori *Nepodarilo sa mi…* e *Skúste to znova* mantengono la prima persona di Kalliope e la forma di cortesia già usate nella creazione.

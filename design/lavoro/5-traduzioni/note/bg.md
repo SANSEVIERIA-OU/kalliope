@@ -77,3 +77,7 @@ Le schermate di creazione consentono lo scorrimento. Dai fotogrammi si può stab
 Per la CAA ho scelto «допълваща и алтернативна комуникация» e la sigla locale ДАК. [Uso nella rivista bulgara Педагогика](https://press.azbuki.bg/uncategorized/prilozhenie-na-sredstvata-za-dopalvashha-i-alternativna-komunikacziya-v-obrazovatelnite-instituczii-v-balgariya/)
 
 Review: no change. „Пиши, за да те чуят“ usa il «tu» della finestra e dice chi verrà sentito. La ricerca copre sia la sigla bulgara „дак“ sia la richiesta in prima persona „не мога да говоря“.
+
+## Personal voices (#30)
+
+„Редактирай“ apre la finestra. „Премахни“ ricorre nei due pulsanti di rimozione e „Да премахна ли…?“ riprende la domanda in prima persona usata per la cronologia.

@@ -80,3 +80,7 @@ Il percorso di Zoom è reso con *Nustatymai → Garsas → Mikrofonas*. La dicit
 «Negaliu kalbėti» esprime il bisogno con il verbo del sito. Il termine lituano per la comunicazione aumentativa accompagna la sigla «aak». [Lietuvos įtraukties švietime centras](https://lisc.lt/kvieciame-i-viesaja-konsultacija-apie-alternatyviaja-ir-augmentine-komunikacija/)
 
 Review: no change. «Rašyk» e «tavo žodžius» mantengono il tu della finestra e spiegano che in chiamata si sentono le parole scritte. Il centro lituano citato usa il nome esteso e la sigla AAK.
+
+## Personal voices (#30)
+
+*Vardas* riprende il campo *Balso vardas* della creazione. Per salvare il nome ho scelto *Išsaugoti*, così *įrašyti* conserva il significato di registrare nella procedura vocale.

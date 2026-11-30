@@ -84,3 +84,7 @@ Per il comando del desktop «Sempre in primo piano» ho usato 总在最前 sia n
 «辅助与替代沟通系统» e «aac» accolgono chi conosce la CAA attraverso il nome cinese o la sigla internazionale. [Guida alla CAA in cinese](https://atic.sfusd.edu/aac/chinese)
 
 Review: no change. «把你想说的话打出来，让大家听见» invita a digitare ciò che si vuole dire e indica chi lo sentirà. Tra le chiavi figurano sia «语音合成», cercata nel foglio, sia «无法说话», già usata nella presentazione.
+
+## Personal voices (#30)
+
+«名称» riprende l’etichetta «声音名称». «删除» indica la rimozione definitiva dal computer e «用录音重新创建» spiega come ricreare la voce dalla registrazione.

@@ -68,3 +68,7 @@ Ho confrontato le larghezze delle diciture accorciate per la barra, la prima sch
 Per la CAA ho incluso il nome esteso e la sigla sia in devanagari sia in caratteri latini. [Materiale didattico dell’IGNOU](https://egyankosh.ac.in/bitstream/123456789/119141/1/Unit-19.pdf)
 
 Review: no change. «अपनी बात लिखकर सुनाएँ» riprende l’invito cortese della finestra a farsi sentire scrivendo. «बोलने में दिक्कत» usa le parole della home e le grafie «एएसी» e «aac» consentono di cercare la sigla nelle due scritture.
+
+## Personal voices (#30)
+
+«आवाज़ हटाएँ» conferma la rimozione. «पाई» mantiene il femminile di Kalliope nei due errori. Il ritorno a Giulia indica in quale voce si sentiranno le frasi.

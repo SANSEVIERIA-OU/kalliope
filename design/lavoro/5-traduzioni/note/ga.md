@@ -79,3 +79,7 @@ I nomi dei menu audio possono variare con la lingua e la versione di Zoom. Non h
 «Ní féidir liom labhairt» esprime il bisogno in prima persona. Il nome irlandese per esteso e la sigla AAC seguono l’uso di Geabaire. [Geabaire](https://abair.ie/geabaire/faq)
 
 Review: Tra le parole chiave «cbm» prende il posto di «téacs-go-hurlabhra». La ricerca per la sintesi vocale era già coperta da «téacs-go-caint» e «tts». Ora trova Kalliope anche chi cerca le iniziali irlandesi di «cumarsáid bhreisitheach agus mhalartach», usate nel curricolo Aistear. [Aistear](https://www.curriculumonline.ie/getmedia/8d15cbf7-a67c-438c-8ca2-bceda418276c/Aistear-FW-GA.pdf)
+
+## Personal voices (#30)
+
+Il comando *Cuir in eagar* accoglie il nome fra il verbo e *in eagar*. La domanda *An guth “{}” a bhaint?* segue la costruzione della conferma per la cronologia.

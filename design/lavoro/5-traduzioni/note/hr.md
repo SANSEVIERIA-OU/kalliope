@@ -79,3 +79,7 @@ Nessun dubbio linguistico rimasto aperto.
 «Potpomognuta komunikacija» e «pk» sono il nome e la sigla croati per l’ambito della CAA. «aac» permette la ricerca anche con la sigla internazionale.
 
 Review: no change. «Piši» si rivolge alla stessa persona della finestra e «drugi čuju» rende esplicito l’ascolto. «Potpomognuta komunikacija» e la sigla PK sono attestate nell’uso croato. [Manuale CARNET](https://www.carnet.hr/wp-content/uploads/2025/09/udzbenik_obrazovanje_ucenika_s_teskocama_web-3.pdf)
+
+## Personal voices (#30)
+
+La domanda *Ukloniti glas „{}”?* usa l’infinito come *Izbrisati povijest?*. Il pulsante di conferma usa l’imperativo *Ukloni glas* e negli errori Kalliope dice *Nisam uspjela* al femminile.

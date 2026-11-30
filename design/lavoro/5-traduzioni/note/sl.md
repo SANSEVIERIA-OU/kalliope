@@ -76,3 +76,7 @@ Nella guida a Zoom ho mantenuto *Settings*, *Audio* e *Microphone* accanto a *Na
 «Ne morem govoriti» è una ricerca in prima persona. La locuzione completa e «ndk» servono a chi cerca l’ausilio attraverso la terminologia slovena.
 
 Review: «Napiši, kar želiš povedati v videoklicu» invitava a scrivere ciò che si vuole dire. «Pišeš, drugi pa te v videoklicu slišijo» esplicita che gli altri sentono chi scrive, con i verbi già usati nella home. NDK è la sigla in uso per «nadomestna in dopolnilna komunikacija». [CIRIUS Kamnik](https://cirius.splet.arnes.si/zdravstvo/medicinska-rehabilitacija/logopedija/nadomestna-komunikacija/)
+
+## Personal voices (#30)
+
+La conferma *Odstranim glas »{}«?* riprende la prima persona di *Počistim zgodovino?*. Sul pulsante che esegue l’azione compare l’imperativo *Odstrani glas*.

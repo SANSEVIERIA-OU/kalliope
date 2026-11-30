@@ -79,3 +79,7 @@ Nessun dubbio linguistico aperto. I fogli documentano la versione precedente all
 «Osoba niemówiąca» è la forma centrata sulla persona. Il nome polacco della comunicazione aumentativa affianca la sigla internazionale «aac». [Servizio pubblico polacco per le persone con disabilità](https://niepelnosprawni.gov.pl/kazdy-ma-prawo-do-komunikacji-pazdziernik-miesiacem-aac/)
 
 Review: no change. «Pisz, a inni usłyszą cię» usa il ty della finestra. «Syntezator mowy» nomina lo strumento che si cerca e «osoba niemówiąca» permette di cercarlo pensando alla persona.
+
+## Personal voices (#30)
+
+Il campo si chiama *Nazwa*, come in *Nazwa głosu*. In *Głosu „{nome}” już nie ma* il genitivo cade su *głosu* e il nome assegnato dalla persona resta intatto.
