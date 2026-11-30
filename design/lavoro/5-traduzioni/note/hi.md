@@ -82,3 +82,7 @@ Review: Ho abbreviato la conferma a 360 px usando «हमेशा के ल�
 ## Licence texts (30/11)
 
 «मुफ़्त» e «कोड सार्वजनिक है» riprendono la pagina su Windows e macOS. «बाँट सकते हैं» dice che si può condividere il programma e «बेच» indica la vendita.
+
+## Quick phrases (#34)
+
+«तैयार वाक्य» usa il termine del glossario per «frase». «जो सुनाना है, उसे इतालवी में लिखें» invita a scrivere in italiano ciò che si vuole far sentire e mantiene l’imperativo cortese della finestra.

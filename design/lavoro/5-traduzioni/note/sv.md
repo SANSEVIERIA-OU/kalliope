@@ -91,3 +91,7 @@ Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pa
 ## Licence texts (30/11)
 
 «Vars kod är offentlig» riprende la pagina Windows e macOS. «Får» esprime ciò che la licenza permette.
+
+## Quick phrases (#34)
+
+«Färdiga meningar» riprende la guida. «Skrivfältet» indica il campo di scrittura e «Ta bort» riprende il comando di rimozione della voce.

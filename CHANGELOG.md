@@ -4,6 +4,22 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
+## 0.8 — not yet released
+
+Speak up at once, while you are still typing.
+
+- **Quick phrases.** Over the writing there is now a row of short phrases: «Un attimo, sto
+  scrivendo», «Sì», «No», «Sono d'accordo», «Puoi ripetere?», «Grazie», «Ci sono». A click, or Alt
+  and its number (Alt+1 … Alt+9, Alt+0), says one at once, even while you type a longer sentence:
+  what you are writing stays where it is. A quick phrase cuts into what the voice is saying; the
+  sentence it cut stays in the history, to say again. The row is there in the meeting window too.
+- **They are yours.** «Modifica», at the end of the row, opens your quick phrases: change the
+  words, move them up and down, remove them, add new ones, up to ten, one for each number. They are
+  said in Italian, like every voice of Kalliope.
+- **On every keyboard.** Alt with the number row works on French and Belgian keyboards, Czech,
+  Slovak and Lithuanian ones, with the digits of every script, and F1 … F10 do the same. Alt never
+  writes a letter into your text, and AltGr still writes @ and the other signs.
+
 ## 0.7 — 30 November 2026
 
 Your own voices, after you made them.

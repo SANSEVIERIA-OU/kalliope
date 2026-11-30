@@ -91,3 +91,7 @@ Review: Ho accorciato la conferma a 360 px. «চিরতরে মুছে �
 ## Licence texts (30/11)
 
 «যার কোড যে কেউ দেখতে পারেন» dice che chiunque può vedere il codice. «কীভাবে কাজ করে তা খতিয়ে দেখতে» rende concreto il diritto di studiare come funziona il programma.
+
+## Quick phrases (#34)
+
+«তৈরি বাক্য» indica un testo pronto da pronunciare. «উপরে সরান» e «নিচে সরান» spostano la frase nell’elenco e «মুছুন» riprende il pulsante di rimozione della finestra.

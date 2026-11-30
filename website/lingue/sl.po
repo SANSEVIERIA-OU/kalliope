@@ -3897,7 +3897,7 @@ msgstr "Odstrani glas"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.tasto"
 msgid "Alt {}"
-msgstr ""
+msgstr "Alt+{}"
 
 #. A quick phrase's button read by screen readers: {0} the phrase, {1} its shortcut.
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -3905,28 +3905,28 @@ msgstr ""
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.di-frase"
 msgid "{}, {}"
-msgstr ""
+msgstr "{}, {}"
 
 #. The same command in the meeting window, where room is short: a very short form (one word or a sign).
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.modifica-breve"
 msgid "…"
-msgstr ""
+msgstr "…"
 
 #. At the end of the row of quick phrases: opens the screen where they are changed. Short.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.modifica"
 msgid "Modifica"
-msgstr ""
+msgstr "Uredi"
 
 #. The same command read by screen readers: change the quick phrases.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.modifica-frasi"
 msgid "Modifica le frasi pronte"
-msgstr ""
+msgstr "Uredi pripravljene povedi"
 
 #. The field of a quick phrase read by screen readers: {} its shortcut.
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -3934,35 +3934,35 @@ msgstr ""
 #, kalliope-slint, python-brace-format
 msgctxt "programma.frasi.campo"
 msgid "Frase di {}"
-msgstr ""
+msgstr "Poved za bližnjico {}"
 
 #. In an empty quick-phrase field: what to write. The voice says it in Italian.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.segnaposto"
 msgid "Scrivi la frase, in italiano"
-msgstr ""
+msgstr "V italijanščini napiši, kaj naj pove glas"
 
 #. The button that moves a quick phrase one place up, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.su"
 msgid "Sposta su"
-msgstr ""
+msgstr "Premakni navzgor"
 
 #. The button that moves a quick phrase one place down, read by screen readers.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.giu"
 msgid "Sposta giù"
-msgstr ""
+msgstr "Premakni navzdol"
 
 #. The button that removes a quick phrase (no question: it is quick to write again). A verb.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.togli"
 msgid "Togli"
-msgstr ""
+msgstr "Odstrani"
 
 #. A button at the top of the steps of creating a voice: it leaves them and goes back to the main window, where the person writes the sentences to say. It means «back to writing», not «write again».
 #: crates/app/ui/kalliope/frasi.slint crates/app/ui/kalliope/voce-propria.slint
@@ -3976,35 +3976,35 @@ msgstr "Nazaj k pisanju"
 #, kalliope-slint
 msgctxt "programma.frasi.titolo"
 msgid "Le tue frasi pronte"
-msgstr ""
+msgstr "Tvoje pripravljene povedi"
 
 #. Under the title of the quick phrases: they are said at once, with a click or with Alt and their number, even while typing; a quick phrase interrupts the voice. They are said in Italian, like every voice of Kalliope.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.spiega"
 msgid "Partono subito, con un clic o con Alt e il loro numero, anche mentre scrivi, e interrompono la voce. La voce le dice in italiano."
-msgstr ""
+msgstr "Povedi napiši v italijanščini. Tudi med pisanjem lahko klikneš poved ali pritisneš Alt in njeno številko. Glas prekine, kar govori, in takoj izgovori izbrano poved v italijanščini."
 
 #. When every quick phrase was removed.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.nessuna"
 msgid "Nessuna frase pronta: la riga sopra la scrittura resta vuota."
-msgstr ""
+msgstr "Nimaš pripravljenih povedi. Vrstica nad poljem za pisanje bo ostala prazna."
 
 #. Adds an empty quick phrase at the end of the list.
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.aggiungi"
 msgid "Aggiungi una frase"
-msgstr ""
+msgstr "Dodaj poved"
 
 #. Next to «Aggiungi una frase» when there are already ten quick phrases (one for each shortcut, Alt+1 to Alt+0).
 #: crates/app/ui/kalliope/frasi.slint
 #, kalliope-slint
 msgctxt "programma.frasi.piene"
 msgid "Dieci frasi, una per tasto: per aggiungerne una, togline un'altra."
-msgstr ""
+msgstr "Imaš deset povedi, po eno za vsako številko. Če želiš dodati novo, najprej odstrani drugo."
 
 #. In the voice menu, next to the voice that speaks now: this one is in use. Short, lowercase.
 #: crates/app/ui/kalliope/menu.slint

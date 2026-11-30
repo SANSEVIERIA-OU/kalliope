@@ -95,3 +95,7 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo
 ## Licence texts (30/11)
 
 «Mit öffentlich einsehbarem Code» riprende la pagina Windows e macOS. «Gegen Bezahlung anbieten» comprende anche i servizi a pagamento.
+
+## Quick phrases (#34)
+
+«Fertige Sätze» riprende la guida. «Bearbeiten» e «Entfernen» sono i comandi già usati per le voci.

@@ -93,3 +93,7 @@ Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar
 ## Licence texts (30/11)
 
 «Cujo código é público» riprende la pagina Windows e macOS. Nel piè di pagina «podes» mantiene il tu del sito.
+
+## Quick phrases (#34)
+
+«Frases prontas» riprende la guida. I pulsanti usano l’infinito, mentre «Escreve em italiano» si rivolge direttamente alla persona.

@@ -94,3 +94,7 @@ Review: Nel foglio a 360 px si interrompeva anche l’avviso. Ho abbreviato doma
 ## Licence texts (30/11)
 
 «جس کا کوڈ سب دیکھ سکتے ہیں» dice che tutti possono vedere il codice. «دوسروں کو دے سکتے ہیں» esplicita che si può dare il programma ad altri. Il nome fair-code resta in caratteri latini.
+
+## Quick phrases (#34)
+
+«تیار جملے» indica le frasi già pronte e «سنائیں» è il verbo della finestra per farle sentire. L’etichetta del pulsante usa la virgola urdu tra frase e scorciatoia.

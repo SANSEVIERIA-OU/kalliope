@@ -81,3 +81,7 @@ Review: Ho accorciato l’avviso per lasciare spazio ai pulsanti a 360×320. «G
 ## Licence texts (30/11)
 
 «Maksuton» indica la gratuità e «sen koodi on julkinen» riprende la pagina Windows e macOS. «Maksua vastaan» indica il pagamento del servizio.
+
+## Quick phrases (#34)
+
+«Valmiit lauseet» riprende la guida. In «Pikanäppäimen {} lause» la scorciatoia resta leggibile senza desinenze aggiunte al numero.

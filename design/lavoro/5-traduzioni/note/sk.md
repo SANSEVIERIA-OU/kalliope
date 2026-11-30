@@ -92,3 +92,7 @@ Review: Ho accorciato la conferma per la finestra minima. *Bude opäť hovoriť 
 ## Licence texts (30/11)
 
 *S verejne dostupným zdrojovým kódom* riprende la pagina Windows e macOS. *Môžete ho … zdieľať* mantiene la forma di cortesia anche quando si parla della condivisione.
+
+## Quick phrases (#34)
+
+*Pripravené vety* riprende *veta* del glossario. *Napíšte po taliansky* invita a scrivere in italiano con la forma di cortesia della finestra.

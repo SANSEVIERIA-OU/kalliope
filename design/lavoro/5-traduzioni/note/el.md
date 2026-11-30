@@ -99,3 +99,7 @@ Review: Nella foto a 360 px i pulsanti erano fuori vista. Ho abbreviato il titol
 ## Licence texts (30/11)
 
 «Δημόσια διαθέσιμο κώδικα» riprende la pagina su Windows e macOS. Nel piede «να τη μοιράζεσαι» indica la condivisione consentita e «να την πουλάς» indica la vendita.
+
+## Quick phrases (#34)
+
+«Έτοιμες φράσεις» riprende «φράση» dal glossario. «Φράση για τη συντόμευση {}» nomina esplicitamente la scorciatoia quando il lettore di schermo annuncia il campo.

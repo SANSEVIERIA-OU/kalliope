@@ -81,3 +81,7 @@ Review: Ho accorciato la conferma per la finestra minima. «Este equipo» ripren
 ## Licence texts (30/11)
 
 «Cuyo código es público» riprende la pagina Windows e macOS. «Venderlo u ofrecerlo de pago» distingue la vendita dall’offerta di un servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Frases preparadas» riprende la guida. «Subir» e «Bajar» indicano come cambiare l’ordine, mentre «Eliminar» riprende il menu della voce.

@@ -86,3 +86,7 @@ Review: Ho accorciato l’avviso a 360 px con «نهائيًا» per la cancella
 ## Licence texts (30/11)
 
 «شفرته متاحة للعموم» riprende la pagina su Windows e macOS. «بيعه أو تقديمه بمقابل» comprende la vendita e l’offerta a pagamento. Il nome fair-code resta in caratteri latini.
+
+## Quick phrases (#34)
+
+«جملك الجاهزة» usa il termine del glossario per «frase» e si rivolge direttamente alla persona. La virgola araba separa il testo italiano dalla scorciatoia nell’etichetta del pulsante.

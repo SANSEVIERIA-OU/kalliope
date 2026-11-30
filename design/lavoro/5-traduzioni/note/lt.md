@@ -94,3 +94,7 @@ Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giuli
 ## Licence texts (30/11)
 
 *Pirminis kodas viešai prieinamas* riprende la pagina Windows e macOS. In *ja dalytis* il pronome è allo strumentale, il caso richiesto dal verbo «condividere».
+
+## Quick phrases (#34)
+
+*Paruošti sakiniai* conserva *sakinys* per la frase pronunciata. *Parašyk* si rivolge direttamente alla persona e *Pridėti sakinį* usa l’infinito dei pulsanti.

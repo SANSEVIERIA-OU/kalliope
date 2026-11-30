@@ -93,3 +93,7 @@ Review: Ho accorciato la conferma a 360 px. Con *znów będzie mówić Giulia* i
 ## Licence texts (30/11)
 
 *Z publicznie dostępnym kodem źródłowym* riprende la pagina Windows e macOS. *Na wewnętrzne potrzeby firmy* precisa che la licenza consente anche l’uso interno in azienda.
+
+## Quick phrases (#34)
+
+*Gotowe zdania* conserva *zdanie* del glossario. *Edytuj* e *Usuń* riprendono i comandi del menu delle voci.

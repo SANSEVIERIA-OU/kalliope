@@ -91,3 +91,7 @@ Review: Ho accorciato le due frasi della conferma a 360 px. „Завинаги�
 ## Licence texts (30/11)
 
 «Безплатна програма с публично достъпен код» riprende la pagina su Windows e macOS. «Срещу заплащане» comprende anche l’offerta del programma come servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Готови фрази» indica le frasi già pronte da dire. «Фраза за {}» associa il campo alla scorciatoia e «Премести нагоре» e «Премести надолу» indicano lo spostamento nell’elenco.

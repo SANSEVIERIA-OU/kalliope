@@ -85,3 +85,7 @@ Review: Nella finestra minima ho accorciato l’avviso. *Bude zase mluvit Giulia
 ## Licence texts (30/11)
 
 *Bezplatný program s veřejně dostupným zdrojovým kódem* riprende la pagina Windows e macOS. *Sdílet* indica la condivisione consentita e *prodávat* la vendita che richiede il permesso scritto.
+
+## Quick phrases (#34)
+
+*Připravené věty* indica le frasi già pronte da dire. Il campo usa la forma di cortesia *Napište*, i pulsanti l’infinito *Upravit* e *Odstranit*.

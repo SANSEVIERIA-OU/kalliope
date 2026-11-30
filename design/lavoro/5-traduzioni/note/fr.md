@@ -90,3 +90,7 @@ Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e
 ## Licence texts (30/11)
 
 «Gratuit dont le code est public» riprende la pagina Windows e macOS. «Le proposer contre paiement» copre l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+« Phrases prêtes à dire » descrive ciò che la persona può far pronunciare subito. Il campo usa il vous di « Écrivez » e il comando « Supprimer » riprende il menu della voce.

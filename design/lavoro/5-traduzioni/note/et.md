@@ -91,3 +91,7 @@ Review: Ho accorciato la conferma per far rientrare i pulsanti a 360×320. «Rä
 ## Licence texts (30/11)
 
 «Tasuta programm, mille kood on avalik» riprende la pagina Windows e macOS. «Tasu eest pakkumiseks» comprende l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+«Valmis laused» riprende la guida. I comandi «Muuda» ed «Eemalda» usano l’imperativo singolare del menu della voce.

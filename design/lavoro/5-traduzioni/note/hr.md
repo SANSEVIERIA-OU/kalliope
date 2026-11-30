@@ -93,3 +93,7 @@ Review: no change. *Ukloni glas* indica la rimozione dal computer. L’avviso sp
 ## Licence texts (30/11)
 
 *Čiji je izvorni kod javan* riprende la pagina Windows e macOS. *Prodavati* indica la vendita del programma e *nuditi uz naknadu* l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+*Pripremljene rečenice* riprende *rečenica* per ciò che la voce dice. *Polje za pisanje* identifica il campo sotto la riga dei pulsanti.

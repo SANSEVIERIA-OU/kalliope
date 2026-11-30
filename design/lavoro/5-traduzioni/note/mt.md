@@ -100,3 +100,7 @@ Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem G
 ## Licence texts (30/11)
 
 «Programm b’xejn li l-kodiċi tiegħu huwa pubbliku» riprende la pagina Windows e macOS. «Toffrih bi ħlas» comprende l’offerta del programma a pagamento.
+
+## Quick phrases (#34)
+
+«Sentenzi lesti» riprende la guida. «Neħħi» è il verbo della rimozione e «waħda» si riferisce a «sentenza», femminile.

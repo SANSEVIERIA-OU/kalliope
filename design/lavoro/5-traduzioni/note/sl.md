@@ -90,3 +90,7 @@ Review: Ho snellito la conferma a 360 px. *Bo spet govorila Giulia* riprende il 
 ## Licence texts (30/11)
 
 *Z javno dostopno izvorno kodo* riprende la pagina Windows e macOS. *Deliš z drugimi* dà del tu a chi legge e descrive la possibilità di condividere il programma.
+
+## Quick phrases (#34)
+
+*Pripravljene povedi* conserva *poved* per la frase pronunciata. *Uredi*, *Odstrani* e *Dodaj poved* usano l’imperativo singolare.

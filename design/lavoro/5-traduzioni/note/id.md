@@ -88,3 +88,7 @@ Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memaka
 ## Licence texts (30/11)
 
 «Kodenya bisa dilihat siapa saja» riprende la pagina su Windows e macOS. «Boleh» introduce ciò che la licenza permette e «menjualnya» indica la vendita del programma.
+
+## Quick phrases (#34)
+
+«Kalimat siap pakai» riprende «kalimat» dal glossario. «Pindahkan ke atas» e «Pindahkan ke bawah» indicano che è la frase a cambiare posto nell’elenco.

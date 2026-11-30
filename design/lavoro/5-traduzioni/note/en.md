@@ -83,3 +83,7 @@ Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indic
 ## Licence texts (30/11)
 
 «A free program whose code is public» riprende la pagina Windows e macOS. «Sell it or offer it for a fee» comprende sia la vendita sia il servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Quick phrases» è il nome della funzione. «Move up» e «Move down» descrivono le frecce a chi usa il lettore di schermo.

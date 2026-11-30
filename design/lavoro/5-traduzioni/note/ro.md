@@ -90,3 +90,7 @@ Review: Nel foglio a 360×320 i pulsanti sporgono sotto il pannello. Ho ridotto 
 ## Licence texts (30/11)
 
 *Gratuit, cu codul sursă public* riprende la pagina Windows e macOS. *Să îl vinzi* indica la vendita e *să îl oferi contra cost* copre anche il servizio a pagamento.
+
+## Quick phrases (#34)
+
+*Frazele tale pregătite* riprende *frază* del glossario. *Editează* e *Șterge* mantengono gli imperativi del menu delle voci.

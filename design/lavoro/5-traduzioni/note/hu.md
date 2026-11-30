@@ -89,3 +89,7 @@ Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pul
 ## Licence texts (30/11)
 
 *Nyilvános a forráskódja* riprende la pagina Windows e macOS. In *a fair-code modellt követi* la desinenza ungherese si lega a *modell*, lasciando intatto il nome del modello.
+
+## Quick phrases (#34)
+
+*Kész mondataid* esprime il possessivo nel sostantivo. Nell’etichetta del campo la scorciatoia segue *billentyűparancshoz*, così il numero resta senza desinenze.

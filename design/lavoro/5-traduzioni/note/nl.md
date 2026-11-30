@@ -81,3 +81,7 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Verwijderen» perché
 ## Licence texts (30/11)
 
 «Waarvan de code openbaar is» riprende la pagina Windows e macOS. «Tegen betaling aanbieden» comprende l’offerta di un servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Kant-en-klare zinnen» è la dicitura della guida. «Tekstvak» identifica dove si torna a scrivere e «Verwijderen» riprende il comando della voce.

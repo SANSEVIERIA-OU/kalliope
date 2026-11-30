@@ -93,3 +93,7 @@ Review: Ho accorciato l’avviso per la finestra minima. «Labhróidh Giulia ina
 ## Licence texts (30/11)
 
 «Saor in aisce» indica la gratuità e «tá a chód ar fáil don phobal» riprende la pagina Windows e macOS. «Ar tháille» indica un servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Abairtí réamhdhéanta» riprende la guida. In «Cuir na habairtí réamhdhéanta in eagar» l’oggetto segue «Cuir», come nel comando per modificare una voce.

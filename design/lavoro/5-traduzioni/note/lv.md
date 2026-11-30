@@ -96,3 +96,7 @@ Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo sta
 ## Licence texts (30/11)
 
 *Pirmkods ir publiski pieejams* riprende la pagina Windows e macOS. *Pārdot* indica la vendita e *piedāvāt par maksu* l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+*Gatavās frāzes* indica le frasi già pronte da dire. *Rediģēt* e *Dzēst* mantengono l’infinito nei pulsanti, mentre *Uzraksti* dà del tu nel campo.

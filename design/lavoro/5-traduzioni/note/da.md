@@ -89,3 +89,7 @@ Review: Ho accorciato la conferma per la finestra minima. «Fjerner du den, tale
 ## Licence texts (30/11)
 
 «Gratis program med offentligt tilgængelig kode» riprende la pagina Windows e macOS. «Tilbyde det mod betaling» include i servizi a pagamento.
+
+## Quick phrases (#34)
+
+«Faste sætninger» riprende la guida. «Flyt op» e «Flyt ned» nominano l’azione delle frecce e «Redigér» mantiene l’accento del menu della voce.
