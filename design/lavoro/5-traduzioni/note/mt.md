@@ -90,3 +90,5 @@ Review: Nessuna modifica. «Ikteb biex jisimgħuk» dice con il tu della finestr
 ## Personal voices (#30)
 
 Ho scelto *Neħħi* per la rimozione e *Vuċi mneħħija* per lo stato, con il participio al femminile come *vuċi*. *Erġa’ pprova* riprende gli altri errori.
+
+Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem Giulia» indica chi parla dopo la rimozione e «oħloqha mill-ġdid» evita di ripetere «terġa’» nella stessa frase.

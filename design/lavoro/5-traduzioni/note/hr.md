@@ -83,3 +83,5 @@ Review: no change. «Piši» si rivolge alla stessa persona della finestra e «d
 ## Personal voices (#30)
 
 La domanda *Ukloniti glas „{}”?* usa l’infinito come *Izbrisati povijest?*. Il pulsante di conferma usa l’imperativo *Ukloni glas* e negli errori Kalliope dice *Nisam uspjela* al femminile.
+
+Review: no change. *Ukloni glas* indica la rimozione dal computer. L’avviso spiega come ricreare la voce dalla registrazione e i due pulsanti rientrano nel dialogo a 360×320.

@@ -163,17 +163,44 @@ export component Conferma inherits Modale {
     }
     public function apri() { annulla.focus(); }
     larghezza: Token.bolla-larghezza * Aspetto.scala * 0.75;
-    altezza: corpo.preferred-height;
-    corpo := VerticalLayout {
-        padding: Token.spazio-largo * Aspetto.scala;
-        spacing: Token.spazio-medio * Aspetto.scala;
-        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.titolo; color: Token.testo; font-size: Token.corpo-bolla * Aspetto.scala; font-weight: Token.peso-titolo; wrap: word-wrap; }
-        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.testo; color: Token.testo; font-size: Token.corpo-stato * Aspetto.scala; wrap: word-wrap; }
-        HorizontalLayout {
+    altezza: testi.preferred-height + piede.preferred-height;
+    // the arrows and page keys scroll the question when it does not fit
+    scorri(passo) => {
+        scorre.content-y = clamp(
+            scorre.content-y - (passo < 0 ? -1 : 1) * (abs(passo) == 2 ? scorre.height * 0.8 : Token.altezza-comando * Aspetto.scala),
+            min(0px, scorre.height - scorre.content-height), 0px);
+    }
+    // In a low window (360 × 320, a long language, a large text) the question is higher than the window: the words scroll and
+    // the two answers stay at the foot, always seen (found in the review of #30: in Romanian, Greek and Urdu the buttons fell
+    // below the edge).
+    VerticalLayout {
+        scorre := Flickable {
+            vertical-stretch: 1;
+            min-height: 0;
+            content-height: testi.preferred-height;
+            testi := VerticalLayout {
+                width: scorre.width;
+                padding: Token.spazio-largo * Aspetto.scala;
+                padding-bottom: 0;
+                spacing: Token.spazio-medio * Aspetto.scala;
+                Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.titolo; color: Token.testo; font-size: Token.corpo-bolla * Aspetto.scala; font-weight: Token.peso-titolo; wrap: word-wrap; }
+                Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.testo; color: Token.testo; font-size: Token.corpo-stato * Aspetto.scala; wrap: word-wrap; }
+            }
+        }
+        piede := HorizontalLayout {
+            padding: Token.spazio-largo * Aspetto.scala;
+            padding-top: Token.spazio-medio * Aspetto.scala;
             alignment: end;
             spacing: Token.spazio-controlli * Aspetto.scala;
             annulla := Pulsante { init => { self.focus(); } testo: @tr("programma.comune.annulla" => "Annulla"); tipo: Tipo.pieno; premuto => { root.annullato(); } }
             conferma := Pulsante { testo: root.conferma-testo; tipo: Tipo.quieto; premuto => { root.confermato(); } }
         }
+    }
+    // the soft edge that says the words go on under the answers, while they do
+    if scorre.content-height + scorre.content-y > scorre.height + Token.filo: Rectangle {
+        x: 0; width: parent.width;
+        y: scorre.height - Token.spazio-largo * Aspetto.scala;
+        height: Token.spazio-largo * Aspetto.scala;
+        background: @linear-gradient(180deg, Token.pannello.transparentize(100%) 0%, Token.pannello 100%);
     }
 }

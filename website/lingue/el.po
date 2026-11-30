@@ -3864,21 +3864,21 @@ msgstr "Σβήσε"
 #, kalliope-slint, python-brace-format
 msgctxt "programma.voci.togliere"
 msgid "Togliere «{}»?"
-msgstr "Να αφαιρεθεί η φωνή «{}»;"
+msgstr "Αφαίρεση «{}»;"
 
 #. Added before the explanation when the voice to remove is the one speaking now: Kalliope goes back to its first voice, Giulia.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.torna-a-giulia"
 msgid "Adesso parli con questa voce: Kalliope torna a Giulia."
-msgstr "Τώρα μιλάς με αυτή τη φωνή. Αν την αφαιρέσεις, η Kalliope θα επιστρέψει στη Giulia."
+msgstr "Μιλάς με αυτή τη φωνή. Μετά θα μιλάει η Giulia."
 
 #. Before removing a voice made from a recording: it goes from this computer for good; to have it again, the person creates it again from the recording.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.sparisce"
 msgid "La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione."
-msgstr "Η φωνή θα αφαιρεθεί από αυτόν τον υπολογιστή και δεν θα μπορείς να την επαναφέρεις. Για να την έχεις ξανά, φτιάξε την από την ηχογράφηση."
+msgstr "Η φωνή θα σβηστεί οριστικά από τον υπολογιστή. Τη φτιάχνεις ξανά από την ηχογράφηση."
 
 #. The button that confirms removing a voice made from a recording. A verb.
 #: crates/app/ui/kalliope/finestra.slint

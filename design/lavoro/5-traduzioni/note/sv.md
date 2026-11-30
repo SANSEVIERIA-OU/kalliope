@@ -81,3 +81,5 @@ Review: «Skriv det du vill säga i videosamtal» diventa «Skriv så att de and
 ## Personal voices (#30)
 
 Uso *Ta bort* per il comando e *Röst borttagen* per lo stato. Il participio mantiene il titolo su due parole.
+
+Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pannello a 360×320. «Tas bort permanent» riprende il verbo del comando.

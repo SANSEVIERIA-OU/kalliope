@@ -4,7 +4,7 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
-## 0.7 — not yet released
+## 0.7 — 30 November 2026
 
 Your own voices, after you made them.
 
@@ -16,7 +16,8 @@ Your own voices, after you made them.
   still to say is said by Giulia, with no word lost. A renamed voice goes on speaking under its new
   name.
 - **A click outside a window closes it at once.** Before, «Informazioni» and the question before
-  emptying the history needed a second click.
+  emptying the history needed a second click. In a small window the questions keep their two
+  answers in view, and the words above them scroll.
 
 ## 0.6 — 27 November 2026
 

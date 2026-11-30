@@ -84,3 +84,5 @@ Review: no change. «Rašyk» e «tavo žodžius» mantengono il tu della finest
 ## Personal voices (#30)
 
 *Vardas* riprende il campo *Balso vardas* della creazione. Per salvare il nome ho scelto *Išsaugoti*, così *įrašyti* conserva il significato di registrare nella procedura vocale.
+
+Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giulia“* indica chi tornerà a parlare e *tik iš įrašo* chiarisce che per ricreare la voce serve la registrazione.

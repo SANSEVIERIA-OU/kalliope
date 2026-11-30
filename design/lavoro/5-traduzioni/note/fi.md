@@ -71,3 +71,5 @@ Review: Nessuna modifica. «Kirjoita, niin muut kuulevat sinut videopuhelussa» 
 ## Personal voices (#30)
 
 In *Muokkaa ääntä ”{}”* si declina *ääni*, così qualsiasi nome inserito resta leggibile nella sua forma originale. *Tallenne* comprende anche una registrazione importata da un video.
+
+Review: Ho accorciato l’avviso per lasciare spazio ai pulsanti a 360×320. «Giulia puhuu taas» indica chi parlerà e «tallenteesta» mantiene il riferimento alla registrazione.

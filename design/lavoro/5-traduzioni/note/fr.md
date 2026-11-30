@@ -80,3 +80,5 @@ Review: Nelle parole chiave «micro» diventa «microphone». Chi digita il nome
 ## Personal voices (#30)
 
 *Supprimer* compare in entrambi i pulsanti e in *Voix supprimée*. *Enregistrer* salva il nome inserito nel campo *Nom*.
+
+Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e «Supprimer» lascia spazio ad «Annuler». Il titolo indica già la voce da eliminare.

@@ -71,3 +71,5 @@ Review: «Typ wat je wilt zeggen tijdens het videobellen» diventa «Typ zodat d
 ## Personal voices (#30)
 
 I comandi seguono l’infinito di *Wissen* e *Annuleren*. Il nome della voce precede *bewerken* o *verwijderen*.
+
+Review: Ho accorciato l’avviso e il pulsante finale in «Verwijderen» perché la coppia con «Annuleren» superava il pannello a 360×320. «Voorgoed» indica che la rimozione è definitiva.

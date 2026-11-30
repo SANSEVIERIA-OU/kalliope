@@ -3872,21 +3872,21 @@ msgstr "Supprimer « {} » ?"
 #, kalliope-slint
 msgctxt "programma.voci.torna-a-giulia"
 msgid "Adesso parli con questa voce: Kalliope torna a Giulia."
-msgstr "Vous utilisez cette voix. Si vous la supprimez, Kalliope repassera à la voix de Giulia."
+msgstr "Vous utilisez cette voix. Giulia prendra le relais."
 
 #. Before removing a voice made from a recording: it goes from this computer for good; to have it again, the person creates it again from the recording.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.sparisce"
 msgid "La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione."
-msgstr "La voix sera définitivement supprimée de cet ordinateur. Pour la réutiliser, recréez-la à partir de l’enregistrement."
+msgstr "La suppression est définitive sur cet ordinateur. Pour retrouver la voix, recréez-la à partir de l’enregistrement."
 
 #. The button that confirms removing a voice made from a recording. A verb.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.togli-la-voce"
 msgid "Togli la voce"
-msgstr "Supprimer la voix"
+msgstr "Supprimer"
 
 #. In the voice menu, next to the voice that speaks now: this one is in use. Short, lowercase.
 #: crates/app/ui/kalliope/menu.slint

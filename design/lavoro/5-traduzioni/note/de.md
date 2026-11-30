@@ -85,3 +85,5 @@ Review: «Schreib, was du im Videoanruf sagen möchtest» diventa «Schreib, dam
 ## Personal voices (#30)
 
 Nelle etichette che citano la voce, il nome precede l’infinito, come in *„{}“ bearbeiten*. *Stimme entfernt* è il titolo breve dopo la conferma.
+
+Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo stare accanto ad «Abbrechen» a 360×320. Il titolo identifica già la voce.

@@ -81,3 +81,5 @@ Review: no change. «লিখে কথা বলুন» dice in tre parole ch
 ## Personal voices (#30)
 
 «মুছুন» riprende il verbo della cronologia. Il titolo «কণ্ঠ মুছেছি» annuncia la rimozione in due parole, con Kalliope in prima persona.
+
+Review: Ho accorciato la conferma a 360 px. «চিরতরে মুছে যাবে» esprime in una frase la cancellazione definitiva dal computer e «রেকর্ডিং থেকে» indica come ricreare la voce.

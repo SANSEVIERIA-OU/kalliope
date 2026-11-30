@@ -73,3 +73,5 @@ Review: Nessuna modifica. «Type to speak in video calls» riprende la finestra 
 ## Personal voices (#30)
 
 Il menu usa *Edit*. La conferma usa *Remove voice* e l’avviso precisa che per riusare la voce occorre ricrearla dalla registrazione.
+
+Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indica chi parlerà dopo la conferma e «recreate it from the recording» spiega come riusare la voce.

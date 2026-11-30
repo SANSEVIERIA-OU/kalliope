@@ -88,3 +88,5 @@ Review: no change. «把你想说的话打出来，让大家听见» invita a di
 ## Personal voices (#30)
 
 «名称» riprende l’etichetta «声音名称». «删除» indica la rimozione definitiva dal computer e «用录音重新创建» spiega come ricreare la voce dalla registrazione.
+
+Review: Nel messaggio finale «现已切换到 Giulia 的声音» comunica che il cambio di voce è già avvenuto. La frase precedente poteva suonare come un invito a parlare.

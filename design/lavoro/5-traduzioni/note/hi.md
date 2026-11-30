@@ -72,3 +72,5 @@ Review: no change. «अपनी बात लिखकर सुनाएँ»
 ## Personal voices (#30)
 
 «आवाज़ हटाएँ» conferma la rimozione. «पाई» mantiene il femminile di Kalliope nei due errori. Il ritorno a Giulia indica in quale voce si sentiranno le frasi.
+
+Review: Ho abbreviato la conferma a 360 px usando «हमेशा के लिए» per la cancellazione definitiva. Nei due messaggi finali «नाम की आवाज़» identifica il nome dato alla voce, come nell’avviso di nome già preso.

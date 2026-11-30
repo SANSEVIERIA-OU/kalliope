@@ -34,3 +34,15 @@ descrizione, parole di ricerca) sono entrate nel catalogo unico come `programma.
 - **Controlli di chi coordina**: `menu-solo-menu.py` (Codex ha cambiato solo le tre voci), `check --complete`, `extract --check`,
   `desktop-file-validate`, e la prova di `tools/test_menu.py` che legge il file con GLib (GDesktopAppInfo, quello di GNOME) in
   ogni lingua. Le note di ogni lingua hanno in fondo la sezione `Applications menu`, con la revisione.
+
+## Rinominare e togliere una voce propria (#30, 30/11/2026)
+
+Quindici testi nuovi della finestra (`programma.menu.modifica*`, `programma.voci.*`, `programma.stato.voce-tolta`,
+`programma.nome.esiste-gia`, `programma.voce.nome-non-cambiato`, `programma.voce.non-tolta`).
+
+- **Traduzione**, tre sessioni di Codex per gruppo di lingue come per il menu, circa 3 minuti: `voci-brief-codex.md`.
+- **Revisione** da madrelingua, tre sessioni con il foglio di foto di ogni lingua allegato (otto scene `--demo voci-*`, anche a
+  360×320 e al 175%): `voci-revisione-codex.md`. La revisione ha accorciato la domanda prima di togliere la voce, che in alcune
+  lingue spingeva i pulsanti oltre il bordo della finestra minima; la causa (la domanda non scorreva) è corretta nel componente
+  `Conferma`. Le note di ogni lingua hanno in fondo la sezione `Personal voices (#30)`, con la revisione.
+- **Controlli di chi coordina**: solo i quindici testi cambiati, nessun segno di direzione, `check --complete`, `controlla.py`.

@@ -82,3 +82,5 @@ Review: no change. «Píšte» e «vás» rispettano la forma di cortesia della 
 ## Personal voices (#30)
 
 *Názov* riprende *Názov hlasu*. Negli errori *Nepodarilo sa mi…* e *Skúste to znova* mantengono la prima persona di Kalliope e la forma di cortesia già usate nella creazione.
+
+Review: Ho accorciato la conferma per la finestra minima. *Bude opäť hovoriť Giulia* indica chi parlerà dopo. *Natrvalo* e *len z nahrávky* mantengono esplicite la perdita definitiva sul computer e la necessità della registrazione.

@@ -76,3 +76,5 @@ Review: no change. «اكتب ليسمعك الآخرون» si rivolge direttame
 ## Personal voices (#30)
 
 «احذف» dà il comando di rimozione. Nello stato «حُذف الصوت» la vocale breve segnala il passivo e rende chiaro che la rimozione è avvenuta.
+
+Review: Ho accorciato l’avviso a 360 px con «نهائيًا» per la cancellazione definitiva. La frase successiva precisa che la voce si può ricreare dalla registrazione.

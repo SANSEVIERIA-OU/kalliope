@@ -83,3 +83,5 @@ Review: no change. «Pisz, a inni usłyszą cię» usa il ty della finestra. «S
 ## Personal voices (#30)
 
 Il campo si chiama *Nazwa*, come in *Nazwa głosu*. In *Głosu „{nome}” już nie ma* il genitivo cade su *głosu* e il nome assegnato dalla persona resta intatto.
+
+Review: Ho accorciato la conferma a 360 px. Con *znów będzie mówić Giulia* il nome resta al nominativo, come nello stato finale. *Na stałe* e *od nowa tylko z nagrania* spiegano la conseguenza e come riavere la voce.

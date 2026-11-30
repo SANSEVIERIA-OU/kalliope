@@ -86,3 +86,5 @@ Review: no change. «Raksti» riprende il tu della finestra e «tevi dzirdēs» 
 ## Personal voices (#30)
 
 *Nosaukums* riprende *Balss nosaukums*, l’etichetta nella creazione della voce. Nello stato *Balss izdzēsta* il participio concorda con *balss*, femminile.
+
+Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo stato finale. *No jauna tikai no ieraksta* chiarisce che la voce eliminata va ricreata dalla registrazione.

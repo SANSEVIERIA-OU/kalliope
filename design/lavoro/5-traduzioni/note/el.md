@@ -89,3 +89,5 @@ Review: Ho tolto «εεε» dalle parole chiave perché in greco si scrive così
 ## Personal voices (#30)
 
 «Επεξεργάσου» e «Αφαίρεσε» seguono l’imperativo singolare dei pulsanti. La domanda «Να αφαιρεθεί…;» riprende la forma usata per svuotare la cronologia.
+
+Review: Nella foto a 360 px i pulsanti erano fuori vista. Ho abbreviato il titolo in `Αφαίρεση «{}»;` e ridotto l’avviso, mantenendo il passaggio a Giulia, la cancellazione definitiva e la possibilità di ricreare la voce dalla registrazione.

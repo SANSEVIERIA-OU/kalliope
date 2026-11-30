@@ -3871,14 +3871,14 @@ msgstr "“{}” को हटाएँ?"
 #, kalliope-slint
 msgctxt "programma.voci.torna-a-giulia"
 msgid "Adesso parli con questa voce: Kalliope torna a Giulia."
-msgstr "अभी आपके वाक्य इसी आवाज़ में सुनाई देते हैं। इसे हटाने पर Kalliope में फिर से Giulia की आवाज़ सुनाई देगी।"
+msgstr "अभी यही आवाज़ इस्तेमाल में है। इसे हटाने पर Giulia की आवाज़ सुनाई देगी।"
 
 #. Before removing a voice made from a recording: it goes from this computer for good; to have it again, the person creates it again from the recording.
 #: crates/app/ui/kalliope/finestra.slint
 #, kalliope-slint
 msgctxt "programma.voci.sparisce"
 msgid "La voce sparisce da questo computer e non si può riavere. Per riaverla si crea di nuovo, dalla registrazione."
-msgstr "यह आवाज़ इस कंप्यूटर से हट जाएगी। इसे वापस नहीं लाया जा सकेगा। इसे फिर से इस्तेमाल करने के लिए रिकॉर्डिंग से दोबारा बनाएँ।"
+msgstr "यह आवाज़ इस कंप्यूटर से हमेशा के लिए हट जाएगी। ज़रूरत हो तो रिकॉर्डिंग से दोबारा बनाएँ।"
 
 #. The button that confirms removing a voice made from a recording. A verb.
 #: crates/app/ui/kalliope/finestra.slint
@@ -4497,7 +4497,7 @@ msgstr "आवाज़ हटाई"
 #, kalliope-rust, python-brace-format
 msgctxt "programma.voci.tolta-ora-giulia"
 msgid "La voce «{nome}» non c'è più: adesso parla Giulia."
-msgstr "“{nome}” आवाज़ हट गई है। अब आपके वाक्य Giulia की आवाज़ में सुनाई देंगे।"
+msgstr "“{nome}” नाम की आवाज़ हट गई है। अब Giulia की आवाज़ सुनाई देगी।"
 
 #. A voice made from a recording was removed: {nome} is its name
 #. Placeholders to leave as they are: {nome}
@@ -4505,7 +4505,7 @@ msgstr "“{nome}” आवाज़ हट गई है। अब आपके
 #, kalliope-rust, python-brace-format
 msgctxt "programma.voci.tolta"
 msgid "La voce «{nome}» non c'è più."
-msgstr "“{nome}” आवाज़ हट गई है।"
+msgstr "“{nome}” नाम की आवाज़ हट गई है।"
 
 #. The title of the system's window for choosing an audio or video file
 #: crates/app/src/collega.rs

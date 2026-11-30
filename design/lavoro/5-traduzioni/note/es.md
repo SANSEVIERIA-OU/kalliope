@@ -71,3 +71,5 @@ Review: no change. «Escribe para que te oigan» usa il tú della finestra e dic
 ## Personal voices (#30)
 
 Ho usato *Eliminar* in entrambi i pulsanti e *Voz eliminada* nello stato. *Vuelve a intentarlo* riprende l’errore di creazione della voce.
+
+Review: Ho accorciato la conferma per la finestra minima. «Este equipo» riprende l’avviso della cronologia e «para siempre» rende esplicita la perdita definitiva.
