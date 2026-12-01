@@ -97,9 +97,9 @@ and "publish" ticked.
 3. Builds the whole workspace with `cargo build --release --workspace --locked`, from scratch: no
    cache goes into release files. The app binary `kalliope` (crates/app) is required.
 4. Downloads what goes inside the packages from the `assets` release of this repository
-   (`tools/fetch_assets.py`, below): ONNX Runtime 1.32.0 for Linux x86_64, the Klein model and the
-   Pocket TTS model, each checked against its SHA-256 in `tools/assets.json`; and a recording (CC0)
-   for the tests.
+   (`tools/fetch_assets.py`, below): ONNX Runtime 1.32.0 for Linux x86_64, the Klein model, the
+   Pocket TTS model and the files of the proposed words, each checked against its SHA-256 in
+   `tools/assets.json`; and a recording (CC0) for the tests.
 5. Makes the packages (`packaging/linux/build-packages.sh`).
 6. Installs, runs and removes each package (`packaging/linux/test-packages.sh`). For each one it
    runs `kalliope --version` and `kalliope-cli phonemes ciao`, has `kalliope-cli say` speak a
@@ -161,6 +161,7 @@ voice was downloaded at first start; the Pocket TTS model is most of it (215 MB 
 | `lib/kalliope/` (`.deb`, `.rpm`), `lib/` (tarball) | ONNX Runtime | `onnxruntime/LICENSE`, `onnxruntime/ThirdPartyNotices.txt` (MIT; they must travel with the library) |
 | `share/kalliope/klein-tts-x1.5-pro/` | Klein-TTS-X1.5-Pro: Giulia and Marco | `klein-tts/LICENSE` (Apache-2.0), `klein-tts/NOTICE.txt` |
 | `share/kalliope/pocket-tts-italian/` | Pocket TTS by Kyutai, converted to ONNX by Kalliope: the voices prepared from a recording | `pocket-tts/LICENSE` (CC BY 4.0), `pocket-tts/NOTICE.txt` (the attribution and what Kalliope changed) |
+| `share/kalliope/predict/` | The proposed words (#35): one `.kpred` per language, counted by Kalliope from Tatoeba and Wikipedia | `predict/LICENSE` (CC BY-SA 4.0, crediting Tatoeba, CC BY 2.0 FR, and Wikipedia, CC BY-SA 4.0), `predict/SOURCES.json` (the texts and their dates) |
 
 `share/doc/kalliope/` also holds `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md` and
 `THIRD_PARTY_LICENSES.txt`.
@@ -357,6 +358,7 @@ Microsoft's or Hugging Face's servers:
 | `onnxruntime-linux-x64-X.Y.Z.tar.xz`, `onnxruntime-osx-arm64-…`, `onnxruntime-win-x64-…` | ONNX Runtime for each system, with its `LICENSE` and `ThirdPartyNotices.txt` | Microsoft's NuGet package `Microsoft.ML.OnnxRuntime`, its official channel for the C library (`github.com/microsoft/onnxruntime` answered 404 on 19 November 2026) |
 | `klein-tts-x1.5-pro-REV.tar.xz` | Klein's `onnx/` files, unchanged, with its licence | `klein-ml/Klein-TTS-X1.5-Pro` on Hugging Face, revision REV |
 | `pocket-tts-italian-REV.tar.xz` | Pocket TTS, Italian, 6 layers, exported to ONNX by `tools/pocket_export/`, with the CC BY 4.0 text and the attribution | `kyutai/pocket-tts` on Hugging Face (gated: downloading it needs the owner's key), revision REV of the weights |
+| `kalliope-predict-DATE.tar.xz` | the proposed words, one file per language, with `LICENSE` and `SOURCES.json` | Tatoeba's weekly exports and the latest Wikipedia dumps, fetched on DATE and counted by `tools/predict_data.py` |
 | `test-recording-selfie-REV.tar.xz` | a voice donated to Kyutai (CC0), only for tests | `kyutai/tts-voices` |
 
 - The release is a **prerelease, never "latest"**, and its tag does not start with `v`: the Release
@@ -396,6 +398,15 @@ The weekly check opens an issue that names the new version and the command. Then
 3. **With the owner's permission**, upload the files with the printed command
    (`gh release upload assets …`), and only then push the branch: CI downloads from the release.
 4. Merge. The next version of Kalliope ships the new files.
+
+The proposed words have no upstream version to watch: Tatoeba grows every week and Wikipedia is dumped
+twice a month, and a refresh changes the proposals only a little. To refresh them (the bench,
+`benchmarks/predizione`, says how they were chosen):
+```sh
+python3 -I tools/predict_data.py DIR                   # downloads and counts all 29, about an hour and a half
+python3 tools/release_assets.py build OUT --predict DIR
+```
+then steps 2–4 above.
 
 The first time, the release does not exist yet: the tool prints `gh release create assets … --prerelease
 --latest=false` with every file. Two consequences to weigh before running it, both because

@@ -17,6 +17,7 @@ mod instance;
 mod lingua;
 mod own_voice;
 mod paths;
+mod predizione;
 mod schermo;
 mod session;
 mod settings;

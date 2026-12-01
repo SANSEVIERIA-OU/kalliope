@@ -15,6 +15,8 @@ component VoceDelMenu inherits Rectangle {
     callback premuta();
     callback modifica();
     property <length> modifica-largo: root.modificabile ? modifica-comando.width + Token.spazio-minimo * Aspetto.scala : 0px;
+    // in a list that scrolls, the item the arrows reach comes into view
+    changed evidenziata => { if (self.evidenziata) { self.ensure-visible(ScrollBehavior.instant); } }
     accessible-role: button;
     accessible-label: root.nome;
     accessible-action-default => { root.premuta(); }
@@ -58,6 +60,8 @@ export component Menu inherits Rectangle {
     in property <[color]> tinte;
     in property <int> in-uso: -1;
     in property <[bool]> modificabili;
+    // a long list (the languages of the proposed words) scrolls inside this height
+    in property <length> altezza-massima: elenco.preferred-height;
     in-out property <int> evidenziata: 0;
     callback scelta(int);
     callback modifica(int);
@@ -75,8 +79,9 @@ export component Menu inherits Rectangle {
     }
     visible: root.fase > 0;
     opacity: root.fase;
-    height: elenco.preferred-height;
+    height: min(elenco.preferred-height, root.altezza-massima);
     background: Token.pannello;
+    clip: true;
     border-radius: Token.raggio-pannello * Aspetto.scala;
     border-width: Token.filo;
     border-color: Token.bordo;
@@ -98,7 +103,11 @@ export component Menu inherits Rectangle {
             return reject;
         }
     }
+    scorre := Flickable {
+        width: 100%; height: 100%;
+        viewport-height: elenco.preferred-height;
     elenco := VerticalLayout {
+        width: scorre.width;
         padding: Token.spazio-stretto * Aspetto.scala;
         spacing: Token.spazio-minimo * Aspetto.scala;
         if root.titolo != "": Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
@@ -117,5 +126,6 @@ export component Menu inherits Rectangle {
             modifica => { root.modifica(i); }
         }
         @children
+    }
     }
 }

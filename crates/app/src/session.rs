@@ -205,7 +205,7 @@ type Report = Arc<Mutex<Box<dyn FnMut(Event) + Send>>>;
 pub struct Session {
     engine: Option<Engine>,
     /// The phrases said, newest first, kept across restarts ([`history`]).
-    pub history: Vec<String>,
+    pub history: Vec<history::Said>,
     pub settings: Settings,
     /// The names in the voice menu, in the order of `choices`.
     pub voices: Vec<String>,
@@ -390,6 +390,19 @@ impl Session {
         Some(self.frasi.len() - 1)
     }
 
+    /// Keeps a phrase said among the quick phrases (#36), at the end: not when it is one already or there is no room.
+    pub fn keep_frase(&mut self, text: &str) -> bool {
+        let text = crate::frasi::tidy(text);
+        if text.is_empty() || self.frasi.iter().any(|f| crate::frasi::tidy(f) == text) {
+            return false;
+        }
+        let Some(index) = self.add_frase() else {
+            return false;
+        };
+        self.set_frase(index, &text);
+        true
+    }
+
     /// Leaves out the phrases left empty (when the screen of the quick phrases is left).
     pub fn tidy_frasi(&mut self) {
         self.frasi = self
@@ -403,7 +416,20 @@ impl Session {
 
     /// The history for the window's list.
     pub fn history_model(&self) -> Vec<slint::SharedString> {
-        self.history.iter().map(|h| h.as_str().into()).collect()
+        self.history
+            .iter()
+            .take(crate::HISTORY)
+            .map(|h| h.text.as_str().into())
+            .collect()
+    }
+
+    /// Takes one phrase out of the history, in the window and on the disk (#36).
+    pub fn forget(&mut self, text: &str) -> bool {
+        let gone = history::remove(&mut self.history, text);
+        if gone {
+            history::save(&self.history_file, &self.history);
+        }
+        gone
     }
 
     /// Empties the history, in the window and on the disk.
@@ -745,7 +771,7 @@ mod tests {
         })));
         let app = Session {
             engine: None,
-            history: vec!["già detta".into()],
+            history: vec![history::Said::new("già detta")],
             settings: Settings::default(),
             voices: vec![],
             choices: vec![],

@@ -105,3 +105,9 @@ Review: *Piši talijanski* entra nel campo a 360 px. *Istodobno* esplicita la pr
 «Verzija» indica la voce da ascoltare e «isječak» il punto della «snimka» dal quale è stata creata. «Poslušaj glas» riprende l’imperativo della finestra.
 
 Review: L’apertura descrive quando si sente la voce e la frase sul libro ha una pausa naturale. Ho anticipato nell’avviso che il parlato basta e accorciato l’intervallo dell’«isječak».
+
+## Proposed words and history (#35, #36)
+
+«Spremi» conserva la frase tra le «pripremljene rečenice». «Spremljena» concorda con «rečenica» e «Nijedna» sottintende «riječ».
+
+Review: «Već izgovorena rečenica» dice a chi ascolta che la frase è già stata pronunciata. Nella foto della cronologia i comandi sono nascosti. Nel catalogo si leggono «Spremi», «Ukloni» e «Ponovi».

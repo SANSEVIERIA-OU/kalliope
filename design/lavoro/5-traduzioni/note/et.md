@@ -103,3 +103,9 @@ Review: «Itaalia keeles» lascia visibile la lingua richiesta anche nel campo s
 «Versioon» indica la voce da ascoltare e «lõik» il tratto del salvestis. «{} on loomisel» lascia il nome della versione al nominativo nell’annuncio del lettore di schermo.
 
 Review: Ho accorciato l’invito accanto al timer. «Peatamiseks vajuta uuesti» indica come fermarsi e «või loe edasi» introduce la possibilità di ottenere più versioni.
+
+## Proposed words and history (#35, #36)
+
+«Salvesta» conserva la frase tra le «valmis laused». «Varem öeldud lause» annuncia al lettore di schermo che la frase è già stata detta.
+
+Review: «Väljas» indica che i suggerimenti sono spenti. L’istruzione «Vajuta klahvi Delete» dà subito il tasto a chi ascolta, poi spiega che la frase viene rimossa dalla cronologia.

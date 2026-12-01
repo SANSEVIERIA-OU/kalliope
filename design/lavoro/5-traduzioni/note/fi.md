@@ -93,3 +93,9 @@ Review: «Kirjoita italiaksi» entra nel campo stretto. «Pitää Alt-näppäint
 «Versio» indica la voce e «kohta» il tratto del tallenne. «Valmisteilla on {}» permette al lettore di schermo di pronunciare il nome della versione al nominativo.
 
 Review: Ho accorciato l’invito accanto al timer. «Lopeta painamalla uudelleen» spiega come fermarsi e la frase successiva lega le versioni aggiuntive alla scelta di leggere ancora.
+
+## Proposed words and history (#35, #36)
+
+«Tallenna» conserva la frase tra le «valmiit lauseet». «Pois» indica in una parola che i suggerimenti sono disattivati.
+
+Review: «Pois käytöstä» chiarisce anche da solo, in fondo all’elenco delle lingue, che la scelta disattiva i suggerimenti.

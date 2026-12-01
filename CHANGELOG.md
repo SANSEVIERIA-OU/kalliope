@@ -4,6 +4,27 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
+## 1.0 — 1 December 2026
+
+Write less, with fewer mistakes.
+
+- **Proposed words.** While you write, a row under the writing proposes the word you are typing,
+  even typed wrong, and the next one. Tab takes the first, Ctrl+2 and Ctrl+3 the others, or click.
+  Kalliope learns your own words from what you say. Everything stays on your computer, and the same
+  words always give the same proposals: there is no artificial intelligence model behind it, only
+  word counts from free texts (Tatoeba and Wikipedia). On the phrases we measured it saves more
+  than half of the keys, and three keys in four when you say your usual phrases.
+- **Your phrases, whole.** When what you write starts like a phrase you said before, the whole
+  phrase is proposed first: the ones you say most and most recently come first.
+- **A history you can tidy.** Over a phrase already said, «Tieni» keeps it among the quick phrases
+  and «Togli» takes it out of the history (or the Delete key). Kalliope now remembers your last
+  thousand phrases, with how often you said each; the window still shows the latest.
+- **The language of the proposals** is the window's; «Altro», «Parole proposte» changes it or
+  turns them off. Every language of Kalliope has its words, except Chinese, where your system's
+  input method already proposes: there Kalliope proposes your past phrases.
+- Closing the window while the voice speaks ends Kalliope at once. In the smallest window, creating
+  a voice opens from its top.
+
 ## 0.9 — 1 December 2026
 
 A voice of your own that sounds more like you.

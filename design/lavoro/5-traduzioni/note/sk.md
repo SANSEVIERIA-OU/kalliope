@@ -104,3 +104,9 @@ Review: *Píšte v taliančine* conserva la forma di cortesia e si legge per int
 «Verzia» indica ciascuna voce generata e «úsek» il tratto della registrazione. «Ak vládzete» lascia a chi registra la scelta di proseguire se ne ha le forze.
 
 Review: Nel brano «celý dom vonia koláčom» e la domanda su cosa si fa la domenica seguono il parlato. Ho abbreviato l’avviso sotto il timer e l’intervallo dell’«úsek», mantenendo il cortese «Ak vládzete».
+
+## Proposed words and history (#35, #36)
+
+«Uložiť» e «Odstrániť» seguono l’infinito di «Zopakovať». Nell’annuncio del tasto Delete, «odstránite» mantiene la forma di cortesia.
+
+Review: no change.

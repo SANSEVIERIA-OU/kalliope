@@ -37,6 +37,11 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0" date="2026-12-01">
+      <description>
+        <p>Proposed words while writing: the word being typed, even typed wrong, and the next one, in a row under the writing; Tab, Ctrl+2 and Ctrl+3 or a click take them. A phrase said before that starts the same way is proposed whole. Everything is counted on the computer from free texts (Tatoeba and Wikipedia) and from the person's own phrases, with no neural model, in every language of Kalliope but Chinese; the language can be changed or the proposals turned off. Over a phrase already said, «Tieni» keeps it among the quick phrases and «Togli» takes it out of the history. Closing the window while the voice speaks ends Kalliope at once.</p>
+      </description>
+    </release>
     <release version="0.9" date="2026-12-01">
       <description>
         <p>A voice made from a recording is chosen by ear: Kalliope makes up to three versions, each from a different stretch of the recording, and the person hears each one say a sentence before keeping the one that sounds most like them. The text to read is longer and scrolls by itself; twelve seconds of voice are still enough. The ring around the record button shows again in languages that write numbers with a comma, and a click anywhere on a version chooses it.</p>

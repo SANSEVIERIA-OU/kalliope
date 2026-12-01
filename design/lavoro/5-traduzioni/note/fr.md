@@ -102,3 +102,9 @@ Review: «Écrivez en italien» conserva il vous e sta nel campo stretto. L’es
 «Version» indica ciascuna voce creata e «passage» la parte dell’enregistrement usata. «Préparation…» tiene l’attesa su una parola, mentre il lettore di schermo annuncia «Je prépare» con il nome.
 
 Review: Ho alleggerito le istruzioni e l’invito dopo i dodici secondi. «Une par passage» spiega l’origine delle versioni e «{} en préparation» fa sentire per primo il nome al lettore di schermo.
+
+## Proposed words and history (#35, #36)
+
+«Garder» aggiunge la frase alle «phrases prêtes à dire». «Gardée» concorda con «phrase». L’indicazione per il lettore di schermo usa «Appuyez sur Suppr», con il vous della finestra.
+
+Review: no change. «Garder» e «Répéter» usano entrambi l’infinito. «Aucune» si legge bene anche dopo «Suggestions de mots».

@@ -93,3 +93,9 @@ Review: «Frase en italiano» resta leggibile nel campo stretto. Per chi usa un 
 «Versión» identifica la voce da ascoltare, «fragmento» la parte della registrazione. «Preparo…» mantiene la prima persona anche nel pulsante di riga.
 
 Review: Ho accorciato l’invito accanto al timer. «Una por cada fragmento» lega ciascuna versione alla registrazione e «{} en preparación» fa sentire il nome della versione prima dello stato.
+
+## Proposed words and history (#35, #36)
+
+«Guardar» aggiunge la frase alle «frases preparadas» e «Guardada» ne indica lo stato. «Pulsa Supr» riprende il tú della finestra e il nome spagnolo del tasto.
+
+Review: no change. «Guardar», «Eliminar» e «Repetir» si leggono per intero nella bolla. «Supr» è il nome del tasto richiamato nell’istruzione.

@@ -7,8 +7,9 @@
 use crate::avanzamento::Lighting;
 use crate::crea::{self, Flow, StretchView, View};
 use crate::engine::{Sounding, VoiceId};
+use crate::predizione::{self, Predizione};
 use crate::session::{Session, Status};
-use crate::{AppWindow, Creazione, Phase, Schermata, Tratto, guida, settings, vista};
+use crate::{AppWindow, Creazione, Phase, Proposta, Schermata, Tratto, guida, settings, vista};
 use kalliope_i18n::tr;
 use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel, Weak};
 use std::cell::RefCell;
@@ -322,7 +323,8 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         if let Some(phrase) = app.history.first()
             && let Some(ui) = ui_of_thread()
         {
-            frase_detta(&ui, phrase);
+            impara(&phrase.text);
+            frase_detta(&ui, &phrase.text);
             ui.set_notizia("".into());
         }
         true
@@ -356,7 +358,8 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         if let Some(phrase) = app.history.first()
             && let Some(ui) = ui_of_thread()
         {
-            frase_detta(&ui, phrase);
+            impara(&phrase.text);
+            frase_detta(&ui, &phrase.text);
             ui.set_notizia("".into());
             ui.set_frase_detta(index);
         }
@@ -404,10 +407,33 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
         let added = app.borrow_mut().add_frase();
         again(added);
     });
-    let (app, again) = (session.clone(), rifai);
+    let (app, again) = (session.clone(), rifai.clone());
     ui.on_frasi_chiuse(move || {
         app.borrow_mut().tidy_frasi();
         again(None);
+    });
+    // #36: a past phrase kept among the quick phrases, or taken out of the history (and out of the proposals)
+    let (app, again) = (session.clone(), rifai);
+    ui.on_tieni_frase(move |text| {
+        if app.borrow_mut().keep_frase(&text) {
+            again(None);
+        }
+    });
+    let app = session.clone();
+    ui.on_e_pronta(move |text| {
+        let text = crate::frasi::tidy(&text);
+        app.borrow()
+            .frasi
+            .iter()
+            .any(|f| crate::frasi::tidy(f) == text)
+    });
+    let (app, model) = (session.clone(), history.clone());
+    ui.on_dimentica_frase(move |text| {
+        let mut app = app.borrow_mut();
+        if app.forget(&text) {
+            model.set_vec(history_items(&app));
+            impara_di_nuovo(&app.history);
+        }
     });
     ui.on_suggerimento_letto(settings::save_hint_seen);
     // #30: rename or remove a voice made from a recording
@@ -453,6 +479,7 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
     ui.on_svuota_cronologia(move || {
         app.borrow_mut().clear_history();
         model.set_vec(history_items(&app.borrow()));
+        impara_di_nuovo(&app.borrow().history);
         if let Some(ui) = ui_of_thread() {
             SPEECH.with(|s| s.borrow_mut().lighting = None);
             ui.set_dette_vere(-1);
@@ -467,11 +494,160 @@ pub fn collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
             ui.set_notizia("".into());
         }
     });
+    predizione_collega(ui, &session);
     crea_collega(ui, session);
 }
 
 thread_local! {
     static WINDOW: RefCell<Option<Weak<AppWindow>>> = const { RefCell::new(None) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The words and phrases proposed while writing (#35, #36)
+
+thread_local! {
+    static PREDIZIONE: RefCell<Option<Predizione>> = const { RefCell::new(None) };
+    /// The proposals the window shows, as they are taken.
+    static PROPOSTE: RefCell<Vec<predizione::Proposta>> = const { RefCell::new(Vec::new()) };
+}
+
+/// The longest a whole phrase shows on its button: the rest is taken with it all the same.
+const FRASE_MOSTRATA: usize = 40;
+
+fn etichetta(p: &predizione::Proposta) -> SharedString {
+    match p {
+        predizione::Proposta::Parola(w) => w.as_str().into(),
+        predizione::Proposta::Frase(f) if f.chars().count() > FRASE_MOSTRATA => {
+            let corta: String = f.chars().take(FRASE_MOSTRATA - 1).collect();
+            format!("{}…", corta.trim_end()).into()
+        }
+        predizione::Proposta::Frase(f) => f.as_str().into(),
+    }
+}
+
+fn proponi(ui: &AppWindow, testo: &str) {
+    let proposte = PREDIZIONE.with(|p| {
+        p.borrow()
+            .as_ref()
+            .map(|p| p.proponi(testo))
+            .unwrap_or_default()
+    });
+    let righe: Vec<Proposta> = proposte
+        .iter()
+        .map(|p| Proposta {
+            testo: etichetta(p),
+            frase: matches!(p, predizione::Proposta::Frase(_)),
+        })
+        .collect();
+    ui.set_proposte(ModelRc::new(VecModel::from(righe)));
+    PROPOSTE.with(|p| *p.borrow_mut() = proposte);
+}
+
+/// One more phrase said: the proposals learn it.
+fn impara(frase: &str) {
+    PREDIZIONE.with(|p| {
+        if let Some(p) = p.borrow_mut().as_mut() {
+            p.impara(frase);
+        }
+    });
+}
+
+/// The history changed otherwise (a phrase taken out, all of them): the proposals learn it again.
+fn impara_di_nuovo(history: &[crate::history::Said]) {
+    PREDIZIONE.with(|p| {
+        if let Some(p) = p.borrow_mut().as_mut() {
+            p.rifai(history);
+        }
+    });
+    if let Some(ui) = ui_of_thread() {
+        proponi(&ui, &ui.get_draft());
+    }
+}
+
+/// Loads the file of `code` in the background (none: no proposals at all) and puts it in use when it is there.
+fn carica_lingua(ui: &AppWindow, code: Option<String>) {
+    let Some(code) = code else {
+        PREDIZIONE.with(|p| {
+            if let Some(p) = p.borrow_mut().as_mut() {
+                p.spegni(true);
+            }
+        });
+        proponi(ui, &ui.get_draft());
+        return;
+    };
+    let weak = ui.as_weak();
+    std::thread::spawn(move || {
+        let lingua = predizione::carica(&code);
+        let _ = slint::invoke_from_event_loop(move || {
+            PREDIZIONE.with(|p| {
+                if let Some(p) = p.borrow_mut().as_mut() {
+                    p.spegni(false);
+                    p.metti_lingua(lingua);
+                }
+            });
+            if let Some(ui) = weak.upgrade() {
+                proponi(&ui, &ui.get_draft());
+            }
+        });
+    });
+}
+
+/// The languages of the menu, with «Nessuna» last, and the place of the one in use.
+fn metti_lingue(ui: &AppWindow, lingue: &[String], in_uso: Option<&str>) {
+    let mut nomi: Vec<SharedString> = lingue.iter().map(|c| predizione::nome(c).into()).collect();
+    // TRANSLATORS(programma.finestra.nessuna): The last choice in the list of languages for the proposed words: no words proposed at all. One word.
+    nomi.push(tr!("programma.finestra.nessuna" => "Nessuna").into());
+    let posto = in_uso
+        .and_then(|c| lingue.iter().position(|l| l == c))
+        .unwrap_or(lingue.len());
+    ui.set_lingue_proposte(ModelRc::new(VecModel::from(nomi)));
+    ui.set_lingua_proposte(posto as i32);
+}
+
+fn predizione_collega(ui: &AppWindow, session: &Rc<RefCell<Session>>) {
+    PREDIZIONE.with(|p| *p.borrow_mut() = Some(Predizione::new(&session.borrow().history)));
+    // the language of the proposals is the window's unless the person chose another (or none); its file loads in the
+    // background, and the person's own words and phrases work at once
+    let finestra = kalliope_i18n::current().to_owned();
+    // the window's language is always in the list, even without a file (Chinese): there it means the person's own words
+    let lingue = Rc::new(predizione::lingue_con(&finestra));
+    let scelta = settings::Settings::load().prediction;
+    let in_uso = predizione::in_uso(scelta.as_deref(), &finestra);
+    metti_lingue(ui, &lingue, in_uso.as_deref());
+    carica_lingua(ui, in_uso);
+    ui.on_lingua_proposte_scelta(move |i| {
+        let Some(ui) = ui_of_thread() else {
+            return;
+        };
+        let code = lingue.get(i as usize).cloned();
+        // the window's language is remembered as «follow the window», so it moves with it
+        let salva = match &code {
+            None => Some(""),
+            Some(c) if *c == finestra => None,
+            Some(c) => Some(c.as_str()),
+        };
+        settings::save_prediction(salva);
+        metti_lingue(&ui, &lingue, code.as_deref());
+        carica_lingua(&ui, code);
+    });
+    ui.on_testo_cambiato(|testo| {
+        if let Some(ui) = ui_of_thread() {
+            proponi(&ui, &testo);
+        }
+    });
+    ui.on_prendi_proposta(|i| {
+        let Some(ui) = ui_of_thread() else {
+            return SharedString::new();
+        };
+        let testo = ui.get_draft();
+        PROPOSTE
+            .with(|p| {
+                p.borrow()
+                    .get(i as usize)
+                    .map(|p| predizione::applica(&testo, p))
+            })
+            .map_or(testo, SharedString::from)
+    });
 }
 
 /// The window, from inside one of its own callbacks (they run on its thread).

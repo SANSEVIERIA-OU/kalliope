@@ -9,7 +9,7 @@ import { Aspetto, Situazione } from "aspetto.slint";
 import { Pulsante, Tipo, Punto, Freccia, Interruttore, Tratteggio } from "forme.slint";
 import { RigaStato } from "stato.slint";
 import { BollaVoce, FraseDetta } from "bolla.slint";
-import { Scrittura } from "scrittura.slint";
+import { Scrittura, Proposta } from "scrittura.slint";
 import { CreaVoce } from "voce-propria.slint";
 import { ModificaVoce } from "voci-proprie.slint";
 import { Menu } from "menu.slint";
@@ -34,6 +34,22 @@ export component Finestra inherits Rectangle {
     in-out property <bool> monitor: true;
     in property <string> version;
     in-out property <string> draft;
+    // #35, #36: the words and past phrases proposed for the draft
+    in property <[Proposta]> proposte;
+    callback testo-cambiato(string);
+    callback prendi-proposta(int) -> string;
+    // #36: a past phrase kept among the quick phrases, or taken out of the history
+    callback tieni-frase(string);
+    callback dimentica-frase(string);
+    pure callback e-pronta(string) -> bool;
+    // #35: the languages that have proposed words, and «Nessuna» at the end; the one in use
+    in property <[string]> lingue-proposte;
+    in property <int> lingua-proposte: -1;
+    callback lingua-proposte-scelta(int);
+    property <bool> menu-lingue-aperto: false;
+    // TRANSLATORS(programma.finestra.parole-proposte): In the «Altro» menu: opens the list of languages for the words proposed while writing; {} is the language in use (or «Nessuna»).
+    property <string> voce-parole-proposte: @tr("programma.finestra.parole-proposte" => "Parole proposte: {}", root.lingua-proposte >= 0 && root.lingua-proposte < root.lingue-proposte.length ? root.lingue-proposte[root.lingua-proposte] : "");
+    function apri-lingue() { root.menu-lingue-aperto = true; menu-lingue.entra(); }
     in-out property <bool> compatta: false;
     in-out property <Schermata> schermata: Schermata.scrivi;
     // the hint for keeping the window above the meeting: shown once, and only where the system does not let a program do it
@@ -227,11 +243,11 @@ export component Finestra inherits Rectangle {
             if (e.modifiers.control && (e.text == "-" || e.text == "_")) { root.piu-piccolo(); return accept; }
             if (e.modifiers.control && e.text == "0") { root.testo-normale(); return accept; }
             // Alt and the number of a quick phrase says it, while typing too; F1…F10 the same. Not over a menu, a dialog or another screen.
-            if (e.modifiers.alt && !e.modifiers.control && root.schermata == Schermata.scrivi && !root.menu-voce-aperto && !root.menu-altro-aperto
+            if (e.modifiers.alt && !e.modifiers.control && root.schermata == Schermata.scrivi && !root.menu-voce-aperto && !root.menu-altro-aperto && !root.menu-lingue-aperto
                 && !root.info-aperta && !root.conferma-aperta && root.modifica-indice < 0 && root.togli-indice < 0) {
                 if (root.dici-cifra(e.text)) { return accept; }
             }
-            if (e.text == Key.Escape && !root.menu-voce-aperto && !root.menu-altro-aperto && !root.info-aperta && !root.conferma-aperta) {
+            if (e.text == Key.Escape && !root.menu-voce-aperto && !root.menu-altro-aperto && !root.menu-lingue-aperto && !root.info-aperta && !root.conferma-aperta) {
                 if (root.schermata == Schermata.crea-voce) { Creazione.esci(); return accept; }
                 if (root.schermata == Schermata.frasi) { root.chiudi-frasi(); return accept; }
                 if (root.parla) { root.ferma(); return accept; }
@@ -410,6 +426,11 @@ export component Finestra inherits Rectangle {
                             abilitata: root.pronta;
                             larghezza-massima: min(root.width - 2 * Token.spazio-largo * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala);
                             ripeti => { root.di(self.testo); scrittura.focus(); }
+                            tenibile: root.frasi-pronte.length < root.frasi-massimo;
+                            // the row of quick phrases is read, so a phrase kept now shows it at once
+                            tenuta: root.frasi-pronte.length >= 0 && root.e-pronta(self.testo);
+                            tieni => { root.tieni-frase(self.testo); }
+                            togli => { root.dimentica-frase(self.testo); scrittura.focus(); }
                         }
                     }
                 }
@@ -531,6 +552,9 @@ export component Finestra inherits Rectangle {
                 vertical-stretch: Token.quota-scrittura;
                 preferred-height: self.min-height;
                 testo <=> root.draft;
+                proposte: root.proposte;
+                cambiato(t) => { root.testo-cambiato(t); }
+                prendi(i) => { return root.prendi-proposta(i); }
                 pronta: root.pronta;
                 parla: root.parla;
                 prepara: root.situazione == Situazione.preparazione;
@@ -585,11 +609,12 @@ export component Finestra inherits Rectangle {
     }
 
     // A click outside an open menu closes it.
-    if root.menu-voce-aperto || root.menu-altro-aperto: TouchArea {
+    if root.menu-voce-aperto || root.menu-altro-aperto || root.menu-lingue-aperto: TouchArea {
         x: 0; y: 0; width: root.width; height: root.height;
         clicked => {
             if (root.menu-voce-aperto) { root.chiudi-voce(); }
             if (root.menu-altro-aperto) { root.chiudi-altro(); }
+            if (root.menu-lingue-aperto) { root.menu-lingue-aperto = false; }
         }
     }
     menu-voce := Menu {
@@ -622,8 +647,8 @@ export component Finestra inherits Rectangle {
             // TRANSLATORS(programma.finestra.crea-tua-voce): In the «Altro» menu: opens the steps to create a voice from a recording of the person who uses Kalliope, or of someone who gave permission.
             // TRANSLATORS(programma.finestra.informazioni): In the «Altro» menu: opens the window about Kalliope (version, what is inside, licence), like «About» in other programs.
             // TRANSLATORS(programma.finestra.svuota-cronologia): In the «Altro» menu: empties the list of sentences already said (it asks first).
-            ? (root.history.length > 0 ? [@tr("programma.finestra.riunione" => "Riunione"), @tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), @tr("programma.finestra.informazioni" => "Informazioni"), @tr("programma.finestra.svuota-cronologia" => "Svuota la cronologia")] : [@tr("programma.finestra.riunione" => "Riunione"), @tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), @tr("programma.finestra.informazioni" => "Informazioni")])
-            : (root.history.length > 0 ? [@tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), @tr("programma.finestra.informazioni" => "Informazioni"), @tr("programma.finestra.svuota-cronologia" => "Svuota la cronologia")] : [@tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), @tr("programma.finestra.informazioni" => "Informazioni")]);
+            ? (root.history.length > 0 ? [@tr("programma.finestra.riunione" => "Riunione"), @tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), root.voce-parole-proposte, @tr("programma.finestra.informazioni" => "Informazioni"), @tr("programma.finestra.svuota-cronologia" => "Svuota la cronologia")] : [@tr("programma.finestra.riunione" => "Riunione"), @tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), root.voce-parole-proposte, @tr("programma.finestra.informazioni" => "Informazioni")])
+            : (root.history.length > 0 ? [@tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), root.voce-parole-proposte, @tr("programma.finestra.informazioni" => "Informazioni"), @tr("programma.finestra.svuota-cronologia" => "Svuota la cronologia")] : [@tr("programma.finestra.crea-tua-voce" => "Crea la tua voce"), root.voce-parole-proposte, @tr("programma.finestra.informazioni" => "Informazioni")]);
         x: root.width - self.width - Token.spazio-medio * Aspetto.scala;
         y: Token.altezza-barra * Aspetto.scala - Token.spostamento-entrata / 2 * (1 - self.fase);
         width: min(root.width - 2 * Token.spazio-medio * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala / 2.2);
@@ -631,13 +656,29 @@ export component Finestra inherits Rectangle {
             root.menu-altro-aperto = false;
             if (root.minima && i == 0) { root.compatta = true; root.compatta-cambiata(true); scrittura.focus(); }
             else {
-                // the item's place among «Crea la tua voce», «Informazioni», «Svuota la cronologia»
+                // the item's place among «Crea la tua voce», «Parole proposte», «Informazioni», «Svuota la cronologia»
                 if (i - (root.minima ? 1 : 0) == 0) { root.apri-crea-voce(); root.schermata = Schermata.crea-voce; }
-                else if (i - (root.minima ? 1 : 0) == 1) { root.apri-informazioni(); }
+                else if (i - (root.minima ? 1 : 0) == 1) { root.apri-lingue(); }
+                else if (i - (root.minima ? 1 : 0) == 2) { root.apri-informazioni(); }
                 else { root.apri-conferma(); }
             }
         }
         chiudi => { root.chiudi-altro(); }
+    }
+
+    // #35: the language of the proposed words, or none
+    menu-lingue := Menu {
+        aperto: root.menu-lingue-aperto;
+        // TRANSLATORS(programma.finestra.parole-proposte-titolo): The title of the list of languages for the words proposed while writing.
+        titolo: @tr("programma.finestra.parole-proposte-titolo" => "Parole proposte");
+        voci: root.lingue-proposte;
+        in-uso: root.lingua-proposte;
+        x: root.width - self.width - Token.spazio-medio * Aspetto.scala;
+        y: Token.altezza-barra * Aspetto.scala - Token.spostamento-entrata / 2 * (1 - self.fase);
+        width: min(root.width - 2 * Token.spazio-medio * Aspetto.scala, Token.bolla-larghezza * Aspetto.scala / 2.2);
+        altezza-massima: root.height - Token.altezza-barra * Aspetto.scala - Token.spazio-medio * Aspetto.scala;
+        scelta(i) => { root.menu-lingue-aperto = false; root.lingua-proposte-scelta(i); scrittura.focus(); }
+        chiudi => { root.menu-lingue-aperto = false; altro.focus(); }
     }
 
     informazioni := Informazioni {

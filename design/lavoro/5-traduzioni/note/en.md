@@ -95,3 +95,9 @@ Review: «Type in Italian» entra nel campo stretto. «Hold Alt and press its nu
 «Version» indica la voce da ascoltare e «clip» la parte della registrazione da cui è stata creata. «Preparing…» è lo stato breve del pulsante.
 
 Review: Ho tolto «listen to up to» dalle istruzioni e abbreviato l’invito accanto al timer e la scelta delle versioni. «Clip {inizio}–{fine}» rende più facile leggere l’intervallo nella riga stretta.
+
+## Proposed words and history (#35, #36)
+
+«Keep» aggiunge la frase alle «quick phrases». «Kept» indica che è già tra le frasi pronte. Il lettore di schermo annuncia «Sentence you’ve said before» quando propone una frase della cronologia.
+
+Review: «Save» e «Saved» rendono riconoscibili il comando e la conferma del salvataggio tra le frasi pronte. «Remove» e «Repeat» restano distinti.

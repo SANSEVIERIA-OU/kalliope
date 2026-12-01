@@ -4,20 +4,21 @@
 #   kalliope-VERSION-linux-x86_64.tar.gz, kalliope-VERSION-amd64.deb, kalliope-VERSION-x86_64.rpm
 #   and kalliope-bin.PKGBUILD (packaging/aur/PKGBUILD with the tarball's checksum).
 #
-#   packaging/linux/build-packages.sh VERSION BIN_DIR ORT_LIB MODEL_DIR POCKET_DIR OUT_DIR
+#   packaging/linux/build-packages.sh VERSION BIN_DIR ORT_LIB MODEL_DIR POCKET_DIR PREDICT_DIR OUT_DIR
 #
 # VERSION is what people see: 0.1 (0.0-test.N for a test of the release workflow). BIN_DIR holds kalliope and
 # kalliope-cli (target/release). ORT_LIB is libonnxruntime.so.X.Y.Z, MODEL_DIR the Klein model and
-# POCKET_DIR the Pocket TTS model, as tools/fetch_assets.py unpacks them (each with its LICENSE and
-# notices). Everything goes inside the packages: once installed, Kalliope downloads nothing.
+# POCKET_DIR the Pocket TTS model, PREDICT_DIR the files of the proposed words (one per language), as
+# tools/fetch_assets.py unpacks them (each with its LICENSE and notices). Everything goes inside the
+# packages: once installed, Kalliope downloads nothing.
 # Needs dpkg-deb, dpkg-shlibdeps (dpkg-dev) and rpmbuild (rpm).
 set -euo pipefail
 
-if [ $# -ne 6 ]; then
-    sed -n '3,13p' "$0" >&2
+if [ $# -ne 7 ]; then
+    sed -n '3,14p' "$0" >&2
     exit 2
 fi
-version=$1 bin_dir=$2 ort_lib=$3 model_dir=$4 pocket_dir=$5 out=$6
+version=$1 bin_dir=$2 ort_lib=$3 model_dir=$4 pocket_dir=$5 predict_dir=$6 out=$7
 root=$(cd "$(dirname "$0")/../.." && pwd)
 id=io.github.sansevieria_ou.kalliope
 # Debian and RPM sort a tilde before everything else, so a test of the workflow, 0.0~test.N, comes before any version.
@@ -38,9 +39,10 @@ fi
 # The folders the programs look for under share/kalliope/ (crates/voice: KLEIN_FOLDER, POCKET_FOLDER).
 klein_folder=klein-tts-x1.5-pro pocket_folder=pocket-tts-italian
 for f in "$model_dir"/{encoder.onnx,decoder.onnx,model.json,LICENSE,NOTICE.txt} \
-    "$pocket_dir"/{flow_lm.onnx,mimi_decoder.onnx,mimi_encoder.onnx,tokenizer.json,pocket.json,LICENSE,NOTICE.txt}; do
+    "$pocket_dir"/{flow_lm.onnx,mimi_decoder.onnx,mimi_encoder.onnx,tokenizer.json,pocket.json,LICENSE,NOTICE.txt} \
+    "$predict_dir"/{it.kpred,en.kpred,LICENSE,SOURCES.json}; do
     if [ ! -f "$f" ]; then
-        echo "build-packages.sh: $f is missing; get the models with tools/fetch_assets.py model and pocket" >&2
+        echo "build-packages.sh: $f is missing; get the models with tools/fetch_assets.py model, pocket and predict" >&2
         exit 1
     fi
 done
@@ -67,7 +69,7 @@ model() {
     install -d "$prefix/share/kalliope/$folder" "$prefix/share/doc/kalliope/$doc"
     for f in "$from"/*; do
         case $(basename "$f") in
-        LICENSE | NOTICE.txt) install -m644 "$f" "$prefix/share/doc/kalliope/$doc/" ;;
+        LICENSE | NOTICE.txt | SOURCES.json) install -m644 "$f" "$prefix/share/doc/kalliope/$doc/" ;;
         *) install -m644 "$f" "$prefix/share/kalliope/$folder/" ;;
         esac
     done
@@ -102,6 +104,8 @@ stage() {
     # Klein (Apache-2.0) and Pocket TTS by Kyutai (CC BY 4.0, converted by Kalliope: NOTICE.txt says how).
     model "$prefix" "$model_dir" "$klein_folder" klein-tts
     model "$prefix" "$pocket_dir" "$pocket_folder" pocket-tts
+    # The proposed words (#35), counted from Tatoeba (CC BY 2.0 FR) and Wikipedia (CC BY-SA 4.0): LICENSE gives both.
+    model "$prefix" "$predict_dir" predict predict
 }
 
 # Tarball, with ./install for ~/.local.

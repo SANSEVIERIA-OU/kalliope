@@ -105,3 +105,9 @@ Review: *Pisz po włosku* si legge per intero nel campo stretto. L’esempio *Al
 «Wersja» è la voce che si ascolta e «fragment nagrania» ne indica l’origine. «Jeśli masz siłę» lascia a chi legge la scelta di continuare senza presupporne il genere.
 
 Review: Nel brano ho eliminato il secondo «obiad» e diviso la frase sul dolce infornato in pause naturali. Ho accorciato l’avviso, il plurale che introduce le versioni e l’intervallo del «fragment» nella finestra stretta.
+
+## Proposed words and history (#35, #36)
+
+«Zapisane» concorda con «zdanie», come l’etichetta letta per una frase già detta. «Brak» funziona da solo in fondo all’elenco delle lingue.
+
+Review: «Zdanie z historii» fa riconoscere all’ascolto la provenienza della frase con tre parole, riprendendo «historia» dalla finestra.

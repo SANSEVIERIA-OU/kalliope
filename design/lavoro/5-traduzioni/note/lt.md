@@ -106,3 +106,9 @@ Review: *Rašyk itališkai* mantiene il tu e l’indicazione della lingua anche 
 «Versija» è la versione del «balsas» e «ištrauka» il tratto dell’«įrašas». Il pulsante «Klausyti balso» usa l’infinito, mentre «Paklausyk» si rivolge direttamente alla persona.
 
 Review: L’invito «Perskaityk tekstą balsu» evita di chiedere velocità. Nel brano il canto della cinciallegra, lo squillo e il profumo delle mele hanno pause naturali. Ho abbreviato l’avviso e l’intervallo dell’«ištrauka».
+
+## Proposed words and history (#35, #36)
+
+«Išsaugoti» e «Pašalinti» seguono l’infinito di «Pakartoti». Lo stato «Išsaugotas» concorda con «sakinys», la frase aggiunta ai «Paruošti sakiniai».
+
+Review: «Siūlomų žodžių kalba» indica che si sceglie la lingua dei suggerimenti. Il nome della lingua e «Nėra» possono seguire direttamente i due punti.

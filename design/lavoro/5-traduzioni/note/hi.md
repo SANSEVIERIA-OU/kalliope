@@ -94,3 +94,9 @@ Review: Ho abbreviato il suggerimento a «इतालवी में लिख
 «वर्ज़न» indica la versione e «हिस्सा» il tratto della registrazione. Il pulsante breve mostra «तैयारी…». Il brano sulla preparazione del dolce di riso si può leggere senza specificare il genere di chi parla.
 
 Review: «हो सके तो आगे पढ़ें» invita a leggere ancora se se ne ha la possibilità. Il brano sulla खीर si può pronunciare senza indicare il genere di chi legge.
+
+## Proposed words and history (#35, #36)
+
+«सहेजें» e «हटाएँ» usano la forma cortese di «दोहराएँ». «सहेजा गया» concorda con «वाक्य», la frase salvata tra i «तैयार वाक्य».
+
+Review: «आपने पहले कहा था» introduce la frase già pronunciata rivolgendosi direttamente alla persona con «आप», come nel resto della finestra.

@@ -93,3 +93,9 @@ Review: «Italiaanse zin» sta nel campo stretto. «Verwijder een zin» precisa 
 «Versie» è la voce in elenco, «fragment» la parte dell’opname. Il pulsante di riga mostra «Bezig…» e il lettore di schermo annuncia quale versione si sta creando.
 
 Review: Nel brano si capisce subito da dove viene il profumo del pane, e la risposta alla sorella si legge in due frasi brevi. Ho accorciato le istruzioni e la scelta delle versioni. «Fragment» introduce direttamente i tempi nella riga stretta.
+
+## Proposed words and history (#35, #36)
+
+«Bewaar» e «Verwijder» seguono l’imperativo di «Herhaal». «Bewaard» indica che la frase è già tra le «kant-en-klare zinnen».
+
+Review: no change. «Bewaar», «Verwijder» e «Herhaal» sono tre imperativi brevi. «Geen» funziona anche dopo «Woordsuggesties».

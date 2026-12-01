@@ -103,3 +103,9 @@ Review: Ho abbreviato il suggerimento per il campo stretto e indicato Kalliope c
 «সংস্করণ» è la versione del «কণ্ঠ» e «অংশ» il tratto di registrazione. «বানাচ্ছি…» esprime con un solo verbo l’azione che nel messaggio completo si legge «কণ্ঠ তৈরি করছি…».
 
 Review: «পারলে পড়া চালিয়ে যান» invita a proseguire se si riesce. Nel plurale «একই রেকর্ডিংয়ের» chiarisce che le versioni provengono da parti diverse della stessa registrazione.
+
+## Proposed words and history (#35, #36)
+
+«রাখুন» invita a tenere il বাক্য tra i «তৈরি বাক্য». «রাখা হয়েছে» conferma che la frase è stata tenuta. L’istruzione per Delete riprende «আগের কথাগুলো», il nome delle frasi precedenti nella finestra.
+
+Review: Il menu e il titolo usano «প্রস্তাবিত শব্দ», la stessa espressione che il lettore di schermo usa per annunciare la parola suggerita.

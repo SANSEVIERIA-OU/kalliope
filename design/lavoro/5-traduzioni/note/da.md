@@ -101,3 +101,9 @@ Review: «Skriv på italiensk» entra nel campo stretto. «Holde Alt nede» chia
 «Version» è la voce che si può ascoltare, «klip» il tratto dell’optagelse. «Forbereder…» diventa «Forbereder» seguito dal nome della versione per chi usa il lettore di schermo.
 
 Review: Ho accorciato il messaggio accanto al timer. «Tryk igen for at stoppe» indica il gesto e «hvis du vil have flere versioner» lascia la scelta a chi legge.
+
+## Proposed words and history (#35, #36)
+
+«Gem» aggiunge la frase alle «faste sætninger». L’annuncio «Sætning fra historikken» distingue una frase già detta da una singola parola.
+
+Review: no change.

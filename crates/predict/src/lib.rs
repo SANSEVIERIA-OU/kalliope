@@ -15,6 +15,9 @@
 
 use std::collections::HashMap;
 
+mod file;
+pub use file::Language;
+
 /// The words of a text in lower case. An apostrophe ends its word and stays with it, as Italian
 /// elides: «dell'acqua» is «dell'» and «acqua».
 pub fn words(text: &str) -> Vec<String> {
@@ -39,32 +42,8 @@ pub fn words(text: &str) -> Vec<String> {
 /// The start of a phrase, as a context word.
 const START: u32 = 0;
 
-/// Counts of a context: how many times it was seen, its followers, and how many of them were
-/// seen once, twice and three or more times (for the discounts).
-#[derive(Default)]
-struct Context {
-    total: u64,
-    counts: [u32; 3],
-    /// The most common followers, most common first (for the next word, before any letter).
-    followers: Vec<(u32, u32)>,
-}
-
 /// Followers kept per context: the proposals before any letter come from them.
-const FOLLOWERS: usize = 64;
-
-impl Context {
-    fn add(&mut self, count: u32, follower: u32) {
-        self.total += count as u64;
-        self.counts[(count.min(3) - 1) as usize] += 1;
-        self.followers.push((count, follower));
-    }
-
-    fn trim(&mut self) {
-        self.followers
-            .sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-        self.followers.truncate(FOLLOWERS);
-    }
-}
+const FOLLOWERS: usize = 8;
 
 /// Discounts of modified Kneser-Ney for counts of 1, 2 and 3 or more, from the counts of counts.
 fn discounts(n: [u64; 4]) -> [f64; 3] {
@@ -81,19 +60,165 @@ fn discount(d: &[f64; 3], count: u32) -> f64 {
     d[(count.min(3) - 1) as usize]
 }
 
-/// The language: a word trigram with interpolated modified Kneser-Ney.
+/// A follower and its count share one number: the word in the high 22 bits (up to four million
+/// words), the count in the low 10, exact up to 767 and within 2.5 % beyond.
+const COUNT_BITS: u32 = 10;
+const COUNT_MASK: u32 = (1 << COUNT_BITS) - 1;
+/// The most words a model holds.
+const MAX_WORDS: usize = 1 << (32 - COUNT_BITS);
+const EXACT: u32 = 768;
+const STEP: f64 = 1.05;
+
+fn pack(word: u32, count: u32) -> u32 {
+    let q = if count < EXACT {
+        count
+    } else {
+        let steps = ((count as f64 / EXACT as f64).ln() / STEP.ln()).round() as u32;
+        (EXACT + steps).min(COUNT_MASK)
+    };
+    word << COUNT_BITS | q
+}
+
+fn unpack_count(entry: u32) -> u32 {
+    let q = entry & COUNT_MASK;
+    if q < EXACT {
+        q
+    } else {
+        (EXACT as f64 * STEP.powi((q - EXACT) as i32)).round() as u32
+    }
+}
+
+/// One order of the model in flat arrays: the contexts in order, and for each its followers
+/// sorted by word, its total, how many followers were seen once, twice and three
+/// or more times, and its most common followers.
+#[derive(Default)]
+struct Level {
+    /// The contexts, sorted (a word, or two words as `u << 32 | v`).
+    keys: Vec<u64>,
+    /// Where each context's followers start in `entry`; one more at the end.
+    start: Vec<u32>,
+    total: Vec<u32>,
+    /// The share each context leaves to the shorter one (Kneser-Ney's gamma): the discounts times
+    /// how many followers were seen once, twice and three or more times, over the total.
+    gamma: Vec<f32>,
+    /// Each follower and its count in one number ([`pack`]), sorted by word.
+    entry: Vec<u32>,
+    /// The contexts with more than [`FOLLOWERS`] followers, and their most common ones, that many
+    /// for each (the others' are all their followers).
+    top_of: Vec<u32>,
+    top: Vec<u32>,
+}
+
+impl Level {
+    /// From (context, follower, count) sorted by context then follower, keeping the followers seen
+    /// at least `least` times. A context is counted from what it keeps, so it stays a distribution
+    /// and what it drops goes to the shorter context.
+    fn build(entries: impl Iterator<Item = (u64, u32, u32)>, least: u32, d: &[f64; 3]) -> Level {
+        let mut l = Level::default();
+        let mut counts: Vec<[u32; 3]> = Vec::new();
+        let mut last = None;
+        for (key, w, c) in entries {
+            if c < least {
+                continue;
+            }
+            if last != Some(key) {
+                l.close();
+                l.keys.push(key);
+                l.start.push(l.entry.len() as u32);
+                l.total.push(0);
+                counts.push([0; 3]);
+                last = Some(key);
+            }
+            let k = l.keys.len() - 1;
+            l.total[k] = l.total[k].saturating_add(c);
+            counts[k][(c.min(3) - 1) as usize] += 1;
+            l.entry.push(pack(w, c));
+        }
+        l.close();
+        l.gamma = counts
+            .iter()
+            .zip(&l.total)
+            .map(|(n, &t)| {
+                ((0..3).map(|i| d[i] * n[i] as f64).sum::<f64>() / t as f64).min(1.0) as f32
+            })
+            .collect();
+        l.start.push(l.entry.len() as u32);
+        l
+    }
+
+    /// Records the most common followers of the context just finished.
+    fn close(&mut self) {
+        let Some(&from) = self.start.last() else {
+            return;
+        };
+        let from = from as usize;
+        if self.entry.len() - from <= FOLLOWERS {
+            return;
+        }
+        let mut order: Vec<usize> = (from..self.entry.len()).collect();
+        let count = |i: usize| self.entry[i] & COUNT_MASK;
+        order.sort_by(|&a, &b| count(b).cmp(&count(a)).then(a.cmp(&b)));
+        self.top_of.push((self.keys.len() - 1) as u32);
+        self.top.extend(
+            order
+                .iter()
+                .take(FOLLOWERS)
+                .map(|&i| self.entry[i] >> COUNT_BITS),
+        );
+    }
+
+    fn find(&self, key: u64) -> Option<usize> {
+        self.keys.binary_search(&key).ok()
+    }
+
+    fn followers(&self, k: usize) -> std::ops::Range<usize> {
+        self.start[k] as usize..self.start[k + 1] as usize
+    }
+
+    fn count_of(&self, k: usize, w: u32) -> u32 {
+        let r = self.followers(k);
+        match self.entry[r.clone()].binary_search_by_key(&w, |e| e >> COUNT_BITS) {
+            Ok(i) => unpack_count(self.entry[r.start + i]),
+            Err(_) => 0,
+        }
+    }
+
+    fn top(&self, k: usize) -> Vec<u32> {
+        match self.top_of.binary_search(&(k as u32)) {
+            Ok(i) => self.top[i * FOLLOWERS..(i + 1) * FOLLOWERS].to_vec(),
+            Err(_) => self.entry[self.followers(k)]
+                .iter()
+                .map(|e| e >> COUNT_BITS)
+                .collect(),
+        }
+    }
+
+    /// P(w | context k), with the shorter context's `lower` for what it lacks.
+    fn p(&self, k: usize, w: u32, d: &[f64; 3], lower: f64) -> f64 {
+        let c = self.count_of(k, w);
+        let total = self.total[k] as f64;
+        let kept = if c > 0 {
+            (c as f64 - discount(d, c)).max(0.0) / total
+        } else {
+            0.0
+        };
+        kept + self.gamma[k] as f64 * lower
+    }
+}
+
+/// The language: a word trigram with interpolated modified Kneser-Ney, in flat arrays that
+/// load as they are saved.
 pub struct Model {
-    /// Sorted, so the words that start the same sit together; index 0 is the phrase start.
+    /// Sorted, so the words that start the same sit together; index 0 is the phrase start (the
+    /// empty word, first in the order).
     vocab: Vec<String>,
-    index: HashMap<String, u32>,
-    /// How many distinct words come before each word, and in all.
+    /// How many distinct words come before each word.
     before: Vec<u32>,
     pairs_seen: u64,
-    /// Bigrams: their count as a continuation (distinct words before them) and their contexts.
-    pair_before: HashMap<(u32, u32), u32>,
-    context1: HashMap<u32, Context>,
-    triples: HashMap<(u32, u32, u32), u32>,
-    context2: HashMap<(u32, u32), Context>,
+    /// Bigrams, as continuations (how many distinct words come before them).
+    pairs: Level,
+    /// Trigrams, as counted.
+    triples: Level,
     d1: [f64; 3],
     d2: [f64; 3],
     d3: [f64; 3],
@@ -101,9 +226,41 @@ pub struct Model {
     common: Vec<u32>,
 }
 
+/// How a model is cut down when it is counted.
+#[derive(Clone, Copy, Debug)]
+pub struct Pruning {
+    /// The words seen fewer times than this are left out.
+    pub words: u32,
+    /// The bigrams with fewer distinct words before them than this are left out.
+    pub pairs: u32,
+    /// The trigrams seen fewer times than this are left out; `u32::MAX` keeps none.
+    pub triples: u32,
+}
+
+impl Default for Pruning {
+    fn default() -> Self {
+        Pruning {
+            words: 2,
+            pairs: 1,
+            triples: 1,
+        }
+    }
+}
+
 impl Model {
     /// Counts `phrases`, keeping the words seen at least `min_count` times.
     pub fn train<'a>(phrases: impl Iterator<Item = &'a str> + Clone, min_count: u32) -> Model {
+        Model::count(
+            phrases,
+            Pruning {
+                words: min_count,
+                ..Pruning::default()
+            },
+        )
+    }
+
+    /// Counts `phrases`, cut down as `prune` says.
+    pub fn count<'a>(phrases: impl Iterator<Item = &'a str> + Clone, prune: Pruning) -> Model {
         let mut freq: HashMap<String, u32> = HashMap::new();
         for p in phrases.clone() {
             for w in words(p) {
@@ -112,48 +269,49 @@ impl Model {
         }
         let mut vocab: Vec<String> = freq
             .into_iter()
-            .filter(|(_, c)| *c >= min_count)
+            .filter(|(_, c)| *c >= prune.words)
             .map(|(w, _)| w)
             .collect();
+        vocab.push(String::new());
         vocab.sort();
-        vocab.insert(0, String::new());
-        let index: HashMap<String, u32> = vocab
+        // the rarest words go first when there are more than a model can hold
+        assert!(
+            vocab.len() <= MAX_WORDS,
+            "more than {MAX_WORDS} words: raise the least count"
+        );
+        let index: HashMap<&str, u32> = vocab
             .iter()
             .enumerate()
-            .map(|(i, w)| (w.clone(), i as u32))
+            .map(|(i, w)| (w.as_str(), i as u32))
             .collect();
         let mut triples: HashMap<(u32, u32, u32), u32> = HashMap::new();
         for p in phrases {
-            let ids: Vec<u32> = words(p)
-                .iter()
-                .map_while(|w| index.get(w).copied())
-                .collect();
             // a phrase is cut at its first unknown word: what follows has no known context
             let mut u = START;
             let mut v = START;
-            for &w in &ids {
+            for w in words(p)
+                .iter()
+                .map_while(|w| index.get(w.as_str()).copied())
+            {
                 *triples.entry((u, v, w)).or_default() += 1;
                 u = v;
                 v = w;
             }
         }
+        drop(index);
         // Kneser-Ney: the lower orders count distinct contexts, not occurrences.
         let mut pair_before: HashMap<(u32, u32), u32> = HashMap::new();
-        let mut context2: HashMap<(u32, u32), Context> = HashMap::new();
         let mut n3 = [0u64; 4];
-        for (&(u, v, w), &c) in &triples {
+        for (&(_, v, w), &c) in &triples {
             *pair_before.entry((v, w)).or_default() += 1;
-            context2.entry((u, v)).or_default().add(c, w);
             if c <= 4 {
                 n3[c as usize - 1] += 1;
             }
         }
         let mut before = vec![0u32; vocab.len()];
-        let mut context1: HashMap<u32, Context> = HashMap::new();
         let mut n2 = [0u64; 4];
-        for (&(v, w), &c) in &pair_before {
+        for (&(_, w), &c) in &pair_before {
             before[w as usize] += 1;
-            context1.entry(v).or_default().add(c, w);
             if c <= 4 {
                 n2[c as usize - 1] += 1;
             }
@@ -164,24 +322,32 @@ impl Model {
                 n1[c as usize - 1] += 1;
             }
         }
-        context1.values_mut().for_each(Context::trim);
-        context2.values_mut().for_each(Context::trim);
         let pairs_seen = pair_before.len() as u64;
+        let mut t: Vec<(u64, u32, u32)> = triples
+            .into_iter()
+            .map(|((u, v, w), c)| ((u as u64) << 32 | v as u64, w, c))
+            .collect();
+        t.sort_unstable();
+        let (d1, d2, d3) = (discounts(n1), discounts(n2), discounts(n3));
+        let triples = Level::build(t.into_iter(), prune.triples, &d3);
+        let mut p: Vec<(u64, u32, u32)> = pair_before
+            .into_iter()
+            .map(|((v, w), c)| (v as u64, w, c))
+            .collect();
+        p.sort_unstable();
+        let pairs = Level::build(p.into_iter(), prune.pairs, &d2);
         let mut common: Vec<u32> = (1..vocab.len() as u32).collect();
         common.sort_by_key(|&w| std::cmp::Reverse(before[w as usize]));
         common.truncate(200);
         Model {
             vocab,
-            index,
             before,
             pairs_seen,
-            pair_before,
-            context1,
+            pairs,
             triples,
-            context2,
-            d1: discounts(n1),
-            d2: discounts(n2),
-            d3: discounts(n3),
+            d1,
+            d2,
+            d3,
             common,
         }
     }
@@ -194,8 +360,38 @@ impl Model {
         self.len() == 0
     }
 
+    /// Where the bytes go: the words, then for bigrams and trigrams their contexts, followers and
+    /// most common followers.
+    pub fn weight_report(&self) -> String {
+        let level = |l: &Level| {
+            format!(
+                "{} contexts {:.1} MB, {} followers {:.1} MB, tops {:.1} MB",
+                l.keys.len(),
+                (l.keys.len() * 24) as f64 / 1e6,
+                l.entry.len(),
+                (l.entry.len() * 4) as f64 / 1e6,
+                (l.top.len() * 4) as f64 / 1e6
+            )
+        };
+        let words: usize = self.vocab.iter().map(|w| w.len() + 1 + 4).sum();
+        format!(
+            "words {:.1} MB; pairs: {}; triples: {}",
+            words as f64 / 1e6,
+            level(&self.pairs),
+            level(&self.triples)
+        )
+    }
+
+    /// Bigrams and trigrams kept.
+    pub fn sizes(&self) -> (usize, usize) {
+        (self.pairs.entry.len(), self.triples.entry.len())
+    }
+
     fn id(&self, word: &str) -> Option<u32> {
-        self.index.get(word).copied()
+        self.vocab
+            .binary_search_by(|w| w.as_str().cmp(word))
+            .ok()
+            .map(|i| i as u32)
     }
 
     fn p1(&self, w: u32) -> f64 {
@@ -216,40 +412,31 @@ impl Model {
     }
 
     fn p2(&self, v: u32, w: u32) -> f64 {
-        let Some(ctx) = self.context1.get(&v) else {
-            return self.p1(w);
-        };
-        let c = self.pair_before.get(&(v, w)).copied().unwrap_or(0);
-        let total = ctx.total as f64;
-        let kept = if c > 0 {
-            (c as f64 - discount(&self.d2, c)).max(0.0) / total
-        } else {
-            0.0
-        };
-        let gamma = (0..3)
-            .map(|i| self.d2[i] * ctx.counts[i] as f64)
-            .sum::<f64>()
-            / total;
-        kept + gamma * self.p1(w)
+        match self.pairs.find(v as u64) {
+            Some(k) => self.pairs.p(k, w, &self.d2, self.p1(w)),
+            None => self.p1(w),
+        }
     }
 
     /// P(w | u v).
     fn p3(&self, u: u32, v: u32, w: u32) -> f64 {
-        let Some(ctx) = self.context2.get(&(u, v)) else {
-            return self.p2(v, w);
-        };
-        let c = self.triples.get(&(u, v, w)).copied().unwrap_or(0);
-        let total = ctx.total as f64;
-        let kept = if c > 0 {
-            (c as f64 - discount(&self.d3, c)).max(0.0) / total
-        } else {
-            0.0
-        };
-        let gamma = (0..3)
-            .map(|i| self.d3[i] * ctx.counts[i] as f64)
-            .sum::<f64>()
-            / total;
-        kept + gamma * self.p2(v, w)
+        match self.triples.find((u as u64) << 32 | v as u64) {
+            Some(k) => self.triples.p(k, w, &self.d3, self.p2(v, w)),
+            None => self.p2(v, w),
+        }
+    }
+
+    /// The words most likely next after `u v`, before any letter: the common ones, then the
+    /// usual followers of both contexts.
+    fn next_words(&self, u: u32, v: u32) -> Vec<u32> {
+        let mut ids = self.common.clone();
+        if let Some(k) = self.triples.find((u as u64) << 32 | v as u64) {
+            ids.extend(self.triples.top(k));
+        }
+        if let Some(k) = self.pairs.find(v as u64) {
+            ids.extend(self.pairs.top(k));
+        }
+        ids
     }
 
     /// The last two words of the context as ids; an unknown word leaves no context.
@@ -309,22 +496,29 @@ impl Default for Person {
 impl Person {
     /// One more phrase said.
     pub fn said(&mut self, phrase: &str) {
+        self.said_times(phrase, 1);
+    }
+
+    /// A phrase said `times` times, the last of them now (the history read at start).
+    pub fn said_times(&mut self, phrase: &str, times: u32) {
         let ws = words(phrase);
         let mut prev = String::new();
         for w in &ws {
-            *self.words.entry(w.clone()).or_default() += 1;
-            *self.pairs.entry((prev.clone(), w.clone())).or_default() += 1;
-            *self.after.entry(prev).or_default() += 1;
-            self.total += 1;
+            *self.words.entry(w.clone()).or_default() += times;
+            *self.pairs.entry((prev.clone(), w.clone())).or_default() += times;
+            *self.after.entry(prev).or_default() += times;
+            self.total += times;
             prev = w.clone();
         }
         self.clock += 1;
-        let key = ws.join(" ");
-        if let Some(p) = self.phrases.iter_mut().find(|p| p.0 == key) {
-            p.2 += 1;
+        let text = phrase.trim().to_owned();
+        if let Some(p) = self.phrases.iter_mut().find(|p| p.1 == ws) {
+            // the same words: the newest way of writing them is the one offered
+            p.0 = text;
+            p.2 += times;
             p.3 = self.clock;
         } else if !ws.is_empty() {
-            self.phrases.push((key, ws, 1, self.clock));
+            self.phrases.push((text, ws, times, self.clock));
         }
     }
 
@@ -526,6 +720,18 @@ pub fn propose(
     propose_mixed(&[(model, 1.0)], person, context, typing, o)
 }
 
+/// As [`propose`], from the models of a language file.
+pub fn propose_in(
+    language: &Language,
+    person: &Person,
+    context: &[String],
+    typing: &str,
+    o: &Options,
+) -> Vec<String> {
+    let models: Vec<(&Model, f64)> = language.models.iter().map(|(w, m)| (m, *w)).collect();
+    propose_mixed(&models, person, context, typing, o)
+}
+
 /// As [`propose`], from several languages models mixed with their weights (which sum to one):
 /// the conversation of Tatoeba with the written language of Wikipedia, say.
 pub fn propose_mixed(
@@ -564,14 +770,7 @@ pub fn propose_mixed(
     let mut candidates: Vec<(&str, f64)> = Vec::new();
     for ((model, _), &(u, v)) in models.iter().zip(&contexts) {
         if typing.is_empty() {
-            let mut ids: Vec<u32> = model.common.clone();
-            if let Some(c) = model.context2.get(&(u, v)) {
-                ids.extend(c.followers.iter().map(|f| f.1));
-            }
-            if let Some(c) = model.context1.get(&v) {
-                ids.extend(c.followers.iter().map(|f| f.1));
-            }
-            for id in ids {
+            for id in model.next_words(u, v) {
                 candidates.push((&model.vocab[id as usize], 0.0));
             }
         } else if o.errors {
@@ -749,13 +948,7 @@ pub fn propose_letters(
     let mut candidates: Vec<(&str, f64)> = Vec::new();
     if typing.is_empty() {
         let (u, v) = model.context(context);
-        let mut ids: Vec<u32> = model.common.clone();
-        if let Some(c) = model.context2.get(&(u, v)) {
-            ids.extend(c.followers.iter().map(|f| f.1));
-        }
-        if let Some(c) = model.context1.get(&v) {
-            ids.extend(c.followers.iter().map(|f| f.1));
-        }
+        let ids = model.next_words(u, v);
         candidates.extend(
             ids.into_iter()
                 .map(|id| (model.vocab[id as usize].as_str(), 0.0)),
@@ -854,6 +1047,55 @@ mod tests {
             walked.sort_by(|a, b| a.0.cmp(b.0));
             scanned.sort_by(|a, b| a.0.cmp(b.0));
             assert_eq!(walked, scanned, "{typed}");
+        }
+    }
+
+    #[test]
+    fn a_language_reads_back_as_it_was_saved() {
+        let phrases = [
+            "vorrei un caffè per favore",
+            "vorrei un tè per favore",
+            "vorrei un caffè e un cornetto",
+            "grazie mille a tutti",
+            "grazie a tutti per la pazienza",
+        ];
+        let model = Model::train(phrases.iter().copied(), 1);
+        let saved = Language {
+            code: "it".into(),
+            models: vec![(1.0, model)],
+        };
+        let bytes = saved.to_bytes();
+        let back = Language::from_bytes(&bytes).expect("it reads back");
+        assert_eq!(back.code, "it");
+        assert_eq!(back.to_bytes(), bytes);
+        let o = Options::default();
+        let person = Person::default();
+        let said = words("vorrei un");
+        assert_eq!(propose_in(&back, &person, &said, "ca", &o)[0], "caffè");
+        assert_eq!(
+            propose_in(&saved, &person, &said, "", &o),
+            propose_in(&back, &person, &said, "", &o)
+        );
+        // a cut file, or one with its tables spoiled, is refused, never read wrong
+        assert!(Language::from_bytes(&bytes[..bytes.len() - 3]).is_err());
+        let mut spoiled = bytes.clone();
+        let at = spoiled.len() - 6;
+        spoiled[at] ^= 0xff;
+        assert!(Language::from_bytes(&spoiled).is_err());
+    }
+
+    #[test]
+    fn counts_pack_exactly_when_small_and_closely_when_large() {
+        for c in [1, 2, 3, 100, 767] {
+            assert_eq!(unpack_count(pack(12345, c)), c);
+            assert_eq!(pack(12345, c) >> COUNT_BITS, 12345);
+        }
+        for c in [768u32, 1000, 50_000, 3_000_000] {
+            let back = unpack_count(pack(MAX_WORDS as u32 - 1, c)) as f64;
+            assert!(
+                (back - c as f64).abs() / (c as f64) < 0.025,
+                "{c} came back as {back}"
+            );
         }
     }
 }

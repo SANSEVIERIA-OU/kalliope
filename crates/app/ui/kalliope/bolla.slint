@@ -81,21 +81,50 @@ export component BollaVoce inherits Rectangle {
 }
 
 // A phrase already said: one click, Enter or Space says it again.
+// A small word over a phrase said, that does what it says (#36): quiet until the pointer is on it.
+component Azione inherits Rectangle {
+    in property <string> testo;
+    callback premuto();
+    accessible-role: button;
+    accessible-label: root.testo;
+    accessible-action-default => { root.premuto(); }
+    min-width: parola.preferred-width;
+    min-height: parola.preferred-height;
+    parola := Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+        width: 100%; height: 100%;
+        text: root.testo;
+        font-size: Token.corpo-stato * Aspetto.scala;
+        font-weight: Token.peso-forte;
+        vertical-alignment: center;
+        color: tocco.has-hover ? Token.azione : Token.testo-tenue;
+    }
+    tocco := TouchArea { mouse-cursor: pointer; clicked => { root.premuto(); } }
+}
+
 export component FraseDetta inherits Rectangle {
     in property <string> testo;
     // see BollaVoce
     in property <bool> da-destra: false;
     in property <bool> abilitata: true;
+    // the phrase can still become a quick phrase (there is room), or it is one already
+    in property <bool> tenibile: true;
+    in property <bool> tenuta: false;
     in property <length> larghezza-massima: Token.bolla-larghezza * Aspetto.scala;
     callback ripeti();
-    property <bool> sopra: tocco.has-hover || chiave.has-focus;
+    // #36: keep it among the quick phrases; take it out of the history
+    callback tieni();
+    callback togli();
+    property <bool> sopra: tocco.has-hover || chiave.has-focus || azioni-tocco.has-hover;
+    property <length> spazio: Token.spazio-medio * Aspetto.scala;
     accessible-role: button;
     // TRANSLATORS: Read aloud by a screen reader for a phrase already said: {} is the phrase
     accessible-label: @tr("programma.bolla.ripeti-frase" => "Ripeti: {}", root.testo);
+    // TRANSLATORS(programma.bolla.tasti-frase): Read by screen readers on a phrase already said: Delete takes it out of the history. «Canc» is the name of the Delete key on the keyboard of the language.
+    accessible-description: @tr("programma.bolla.tasti-frase" => "Canc la toglie dalla cronologia");
     accessible-action-default => { root.ripeti(); }
     forward-focus: chiave;
-    width: min(root.larghezza-massima, frase.preferred-width + ripeti.preferred-width + 3 * Token.spazio-medio * Aspetto.scala);
-    height: max(frase.preferred-height, ripeti.preferred-height) + 2 * Token.spazio-controlli * Aspetto.scala;
+    width: min(root.larghezza-massima, frase.preferred-width + azioni.preferred-width + 3 * root.spazio);
+    height: max(frase.preferred-height, azioni.preferred-height) + 2 * Token.spazio-controlli * Aspetto.scala;
     background: root.sopra ? Token.velo-scelto : Token.detta;
     border-radius: Token.raggio-pannello * Aspetto.scala;
     border-bottom-left-radius: Token.raggio-coda * Aspetto.scala;
@@ -103,34 +132,64 @@ export component FraseDetta inherits Rectangle {
     border-color: Token.voce;
     animate background { duration: Token.durata-scurisce; easing: Token.curva-dolce; }
     frase := Text { transform-scale-x: Token.verso; horizontal-alignment: root.da-destra ? TextHorizontalAlignment.right : TextHorizontalAlignment.left; line-height-factor: Aspetto.interlinea;
-        x: Token.spazio-medio * Aspetto.scala;
-        width: root.width - self.x - ripeti.width - 2 * Token.spazio-medio * Aspetto.scala;
+        x: root.spazio;
+        width: root.width - self.x - azioni.width - 2 * root.spazio;
         y: (root.height - self.height) / 2;
         text: root.testo;
         wrap: word-wrap;
         font-size: Token.corpo-detta * Aspetto.scala;
         color: Token.testo-tenue;
     }
-    ripeti := Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-        x: root.width - self.width - Token.spazio-medio * Aspetto.scala;
-        y: (root.height - self.height) / 2;
-        // TRANSLATORS(programma.bolla.ripeti): Shown over a sentence already said, under the pointer: a click makes the voice say it again. A verb, one word if the language allows.
-        text: @tr("programma.bolla.ripeti" => "Ripeti");
-        font-size: Token.corpo-stato * Aspetto.scala;
-        font-weight: Token.peso-forte;
-        color: Token.azione;
-        opacity: root.sopra ? 1 : 0;
-        animate opacity { duration: Token.durata-dissolvenza; easing: Token.curva-lineare; }
-    }
     chiave := FocusScope {
         key-pressed(e) => {
             if (e.text == " " || e.text == Key.Return) { if (root.abilitata) { root.ripeti(); } return accept; }
+            if (e.text == Key.Delete) { root.togli(); return accept; }
             return reject;
         }
         changed has-focus => { if (self.has-focus) { root.ensure-visible(ScrollBehavior.instant); } }
     }
+    // the whole phrase says it again; the two small words beside «Ripeti» do what they say
     tocco := TouchArea {
         mouse-cursor: root.abilitata ? pointer : default;
         clicked => { if (root.abilitata) { root.ripeti(); } }
+    }
+    // over the small words the pointer stays «over» the phrase, and a click between them still says it again
+    azioni-tocco := TouchArea {
+        x: azioni.x; y: 0; width: azioni.width; height: root.height;
+        mouse-cursor: root.abilitata ? pointer : default;
+        clicked => { if (root.abilitata) { root.ripeti(); } }
+    }
+    azioni := HorizontalLayout {
+        x: root.width - self.width - root.spazio;
+        y: (root.height - self.height) / 2;
+        width: self.preferred-width;
+        spacing: root.spazio;
+        opacity: root.sopra ? 1 : 0;
+        animate opacity { duration: Token.durata-dissolvenza; easing: Token.curva-lineare; }
+        if root.tenuta: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            // TRANSLATORS(programma.bolla.tenuta): Shown over a sentence already said that is one of the quick phrases now (it was kept). A past participle or a short state, one word.
+            text: @tr("programma.bolla.tenuta" => "Tenuta");
+            font-size: Token.corpo-stato * Aspetto.scala;
+            color: Token.testo-tenue;
+            vertical-alignment: center;
+        }
+        if root.tenibile && !root.tenuta: Azione {
+            // TRANSLATORS(programma.bolla.tieni): Shown over a sentence already said, under the pointer: a click keeps it among the quick phrases (the row over the writing box). A verb, one short word.
+            testo: @tr("programma.bolla.tieni" => "Tieni");
+            premuto => { root.tieni(); }
+        }
+        Azione {
+            // TRANSLATORS(programma.bolla.togli): Shown over a sentence already said, under the pointer: a click takes it out of the history. A verb, one short word.
+            testo: @tr("programma.bolla.togli" => "Togli");
+            premuto => { root.togli(); }
+        }
+        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            // TRANSLATORS(programma.bolla.ripeti): Shown over a sentence already said, under the pointer: a click makes the voice say it again. A verb, one word if the language allows.
+            text: @tr("programma.bolla.ripeti" => "Ripeti");
+            font-size: Token.corpo-stato * Aspetto.scala;
+            font-weight: Token.peso-forte;
+            color: Token.azione;
+            vertical-alignment: center;
+        }
     }
 }

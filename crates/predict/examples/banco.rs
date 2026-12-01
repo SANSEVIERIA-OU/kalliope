@@ -9,7 +9,7 @@
 //! files add text to count, one phrase per line.
 
 use kalliope_predict::{
-    Letters, Model, Options, Person, propose, propose_letters, propose_mixed, words,
+    Letters, Model, Options, Person, Pruning, propose, propose_letters, propose_mixed, words,
 };
 use std::collections::HashSet;
 use std::time::{Duration, Instant};
@@ -142,7 +142,8 @@ fn type_phrase(
             let start: String = letters[..i].iter().collect();
             if phrases {
                 let found = person.phrases(&said, &start, o.errors, 2);
-                if found.contains(&whole) {
+                // a past phrase comes back as it was written: the same words are the same phrase
+                if found.iter().any(|f| words(f).join(" ") == whole) {
                     t.keys += i + 1;
                     t.right += ws.len() - n;
                     return;
@@ -288,11 +289,25 @@ fn main() {
         sample.push(tests.swap_remove(dice.below(tests.len())));
     }
     let began = Instant::now();
-    let model = Model::train(train.iter().map(String::as_str), 2);
+    // KALLIOPE_POTATURA=words,pairs,triples: the least counts kept (see Pruning)
+    let prune = std::env::var("KALLIOPE_POTATURA")
+        .ok()
+        .map(|v| {
+            let n: Vec<u32> = v.split(',').map(|x| x.parse().expect("a count")).collect();
+            Pruning {
+                words: n[0],
+                pairs: n[1],
+                triples: n[2],
+            }
+        })
+        .unwrap_or_default();
+    let model = Model::count(train.iter().map(String::as_str), prune);
     println!(
-        "{} phrases counted, {} words kept, in {:.1} s; {} phrases to type\n",
+        "{} phrases counted, {} words, {} bigrams and {} trigrams kept, in {:.1} s; {} phrases to type\n",
         train.len(),
         model.len(),
+        model.sizes().0,
+        model.sizes().1,
         began.elapsed().as_secs_f64(),
         sample.len()
     );
@@ -341,7 +356,22 @@ fn main() {
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(2);
-        let second = Model::train(text.lines(), least);
+        // KALLIOPE_MISCELA_POTATURA=pairs,triples: the least counts kept for the second model (0 for triples: none)
+        let (pairs, triples) = std::env::var("KALLIOPE_MISCELA_POTATURA")
+            .ok()
+            .map(|v| {
+                let n: Vec<u32> = v.split(',').map(|x| x.parse().expect("a count")).collect();
+                (n[0], if n[1] == 0 { u32::MAX } else { n[1] })
+            })
+            .unwrap_or((1, 1));
+        let second = Model::count(
+            text.lines(),
+            Pruning {
+                words: least,
+                pairs,
+                triples,
+            },
+        );
         println!(
             "Second model: {} words (each seen {least} times or more), in {:.1} s\n",
             second.len(),

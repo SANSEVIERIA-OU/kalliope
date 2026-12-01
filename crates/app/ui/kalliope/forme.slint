@@ -68,6 +68,8 @@ export component Pulsante inherits Rectangle {
     in property <Tipo> tipo: Tipo.quieto;
     in property <bool> abilitato: true;
     in property <bool> piccolo: false;
+    // where room is short the words end in «…» instead of pushing what comes after out of the line (a proposed phrase said before)
+    in property <bool> accorciabile: false;
     // a small sign of a window opening out before the word («Intera»: it says what the command does)
     in property <bool> espandi: false;
     // an arrow that points back, drawn (not written) so that the mirrored window turns it round: toward the start of the line
@@ -88,8 +90,9 @@ export component Pulsante inherits Rectangle {
     accessible-action-default => { if (root.abilitato) { root.premuto(); } }
     forward-focus: chiave;
     height: (root.piccolo ? Token.altezza-comando-piccolo : Token.altezza-comando) * Aspetto.scala;
-    min-width: riga.preferred-width + 2 * root.aria;
-    horizontal-stretch: 0;
+    min-width: root.accorciabile ? 2 * root.aria + 5 * Token.corpo-stato * Aspetto.scala : riga.preferred-width + 2 * root.aria;
+    preferred-width: riga.preferred-width + 2 * root.aria;
+    horizontal-stretch: root.accorciabile ? 1 : 0;
     border-radius: self.height / 2;
     opacity: root.abilitato || root.tipo == Tipo.pieno ? 1 : Token.opacita-spento;
     // a full command that cannot be used now stays readable: no pale mint with white letters
@@ -105,6 +108,9 @@ export component Pulsante inherits Rectangle {
         border-color: (chiave.has-focus || root.mostra-fuoco) ? Token.voce : transparent;
     }
     riga := HorizontalLayout {
+        // a command that shortens keeps its margins: the words end in «…» inside them
+        x: root.accorciabile ? root.aria : 0;
+        width: root.accorciabile ? root.width - 2 * root.aria : root.width;
         alignment: center;
         spacing: Token.spazio-stretto * Aspetto.scala;
         // as wide as the «←» of the typeface at the size of the word, with a stroke as fine as its letters
@@ -134,6 +140,8 @@ export component Pulsante inherits Rectangle {
         Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
             text: root.testo;
             vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: root.accorciabile ? 1 : 0;
             font-size: (root.piccolo ? Token.corpo-stato : Token.corpo-comando) * Aspetto.scala;
             font-weight: root.tipo == Tipo.pieno ? Token.peso-forte : Token.peso-medio;
             color: root.tipo == Tipo.pieno ? (root.abilitato ? Token.azione-testo : Token.testo-spento) : Token.testo;

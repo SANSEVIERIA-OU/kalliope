@@ -8,6 +8,8 @@ build Kalliope. Standard library only. Everything comes from one release of this
   fetch_assets.py model DIR         Klein, the voices Giulia and Marco; prints KALLIOPE_MODEL_DIR=…
   fetch_assets.py pocket DIR        Pocket TTS, which speaks with a voice prepared from a recording;
                                     prints KALLIOPE_POCKET_DIR=…
+  fetch_assets.py predict DIR       the proposed words, one file per language (Tatoeba and Wikipedia);
+                                    prints KALLIOPE_PREDICT_DIR=…
   fetch_assets.py recording DIR     a recording (CC0) to prepare a voice from in tests;
                                     prints KALLIOPE_TEST_RECORDING=…
 
@@ -113,7 +115,7 @@ def part(dest, entry, base):
 
 
 def main(args):
-    commands = {"onnxruntime": None, "model": "klein", "pocket": "pocket", "recording": "recording"}
+    commands = {"onnxruntime": None, "model": "klein", "pocket": "pocket", "predict": "predict", "recording": "recording"}
     if len(args) != 2 or args[0] not in commands:
         sys.exit(__doc__)
     pins = json.loads(PINS.read_text())
@@ -138,7 +140,7 @@ def main(args):
         (wav,) = [name for name in entry["contents"] if name.endswith(".wav")]
         print(f"KALLIOPE_TEST_RECORDING={(folder / wav).resolve()}")
     else:
-        variable = "KALLIOPE_MODEL_DIR" if args[0] == "model" else "KALLIOPE_POCKET_DIR"
+        variable = {"model": "KALLIOPE_MODEL_DIR", "pocket": "KALLIOPE_POCKET_DIR", "predict": "KALLIOPE_PREDICT_DIR"}[args[0]]
         print(f"{variable}={folder.resolve()}")
 
 

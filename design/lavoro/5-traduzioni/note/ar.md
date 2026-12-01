@@ -98,3 +98,9 @@ Review: «Alt مع {}» si legge da destra a sinistra come «Alt insieme a [cifr
 «نسخة» indica una versione della voce e «مقطع» il tratto della registrazione. Nella forma duale «استمع إليهما» invita ad ascoltare entrambe le versioni.
 
 Review: «ما سجلته» chiarisce che basta quanto è già registrato. «من … إلى …» separa bene i due tempi nella riga da destra a sinistra. Nel brano «وصلتني رائحة الخبز» rende più naturale la frase sul profumo del pane.
+
+## Proposed words and history (#35, #36)
+
+«احفظ» aggiunge la frase a «جملك الجاهزة». Lo stato «محفوظة» concorda con «جملة». La scorciatoia «Ctrl مع {}» riprende «Alt مع {}».
+
+Review: Nessuna modifica. «احفظ» e «احذف» sono brevi come «كرّر». «محفوظة» concorda con «جملة» e «بلا اقتراحات» si legge anche come scelta autonoma.

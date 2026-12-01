@@ -107,3 +107,9 @@ Review: «Auf Italienisch» resta visibile per intero nel campo stretto. La spie
 «Version» è la voce che si ascolta, «Ausschnitt» il tratto di partenza. «Stimme anhören» riprende il verbo del pulsante «Anhören».
 
 Review: Ho reso più colloquiali l’apertura e la domanda finale del brano. Ho snellito le istruzioni, la scelta fra le versioni e la riga dei tempi, mantenendo «Ausschnitt» per la parte della registrazione.
+
+## Proposed words and history (#35, #36)
+
+«Merken» aggiunge la frase a «Deine fertigen Sätze» e diventa «Gemerkt». Le scorciatoie usano «Strg» per le proposte e «Entf» per togliere la frase dal «Verlauf».
+
+Review: «Satz aus dem Verlauf» annuncia da dove viene la frase e riprende «Verlauf» dal menu della finestra.

@@ -103,3 +103,9 @@ Review: Ho ridotto il suggerimento a «На италиански» per il campo 
 «Версия» indica la voce da ascoltare e «откъс» il punto del materiale registrato da cui proviene. «Чуй гласа» riprende il pulsante «Чуй».
 
 Review: Ho tolto il doppio «ми» dalla frase sulla telefonata e ho messo in frasi brevi il profumo del tiglio. Ho accorciato le istruzioni, la scelta fra versioni e l’intervallo dell’«откъс» per la finestra stretta.
+
+## Proposed words and history (#35, #36)
+
+«Запази» conserva la frase tra le «готови фрази». Lo stato «Запазена» concorda con il femminile «фраза».
+
+Review: no change.

@@ -111,3 +111,9 @@ Review: «Έτοιμες φράσεις» evita che «σου» occupi da solo la
 «Εκδοχή» indica la versione della voce e «απόσπασμα» il tratto della registrazione. «Ετοιμάζω…» mantiene la prima persona di Kalliope sul pulsante breve.
 
 Review: no change. Il brano si legge con pause naturali, «εκδοχή» distingue la versione dall’«απόσπασμα» di origine e «Ετοιμάζω…» sta nel pulsante.
+
+## Proposed words and history (#35, #36)
+
+«Κράτησε» conserva la frase tra le «έτοιμες φράσεις» e «Κρατήθηκε» conferma l’azione. «Καμία» concorda sia con «λέξη» sia con «γλώσσα».
+
+Review: «Κράτα» è l’imperativo breve e colloquiale per conservare la frase, accanto ad «Αφαίρεσε» ed «Επανάλαβε».

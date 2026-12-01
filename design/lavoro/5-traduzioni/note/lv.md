@@ -108,3 +108,9 @@ Review: *Raksti itāliski* mantiene il tu e l’indicazione della lingua anche n
 «Versija» indica la voce nell’elenco e «fragments» la parte dell’«ieraksts» da cui proviene. Il numero della versione conserva il punto dell’ordinale lettone.
 
 Review: «Nolasi tekstu skaļi» invita direttamente alla lettura. Nel brano lo squillo introduce in due frasi la telefonata della sorella. L’avviso usa «beigt ierakstīšanu» come il comando e l’intervallo del «fragments» occupa meno spazio.
+
+## Proposed words and history (#35, #36)
+
+«Saglabāt» e «Dzēst» seguono l’infinito di «Atkārtot». Lo stato «Saglabāta» concorda con «frāze», mentre l’istruzione «nospied Delete» dà del tu.
+
+Review: no change.

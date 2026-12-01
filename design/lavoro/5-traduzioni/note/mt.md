@@ -112,3 +112,9 @@ Review: «Ikteb bit-Taljan» entra nel campo stretto. «Anke waqt li tikteb» e 
 «Verżjoni» identifica la voce da ascoltare e «parti» il tratto della registrazione. «Inħejji…» abbrevia lo stato «Qed inħejji l-vuċi…» accanto a «Isma’».
 
 Review: Il saluto identifica chi parla e la seconda frase dice in quali occasioni usa la voce. Entrambe si possono leggere senza indicare il genere di chi registra.
+
+## Proposed words and history (#35, #36)
+
+«Żomm» conserva la frase tra le «Sentenzi lesti». Il participio «Miżmuma» concorda con «sentenza». «Neħħi» riprende il comando di rimozione già presente nella finestra.
+
+Review: Nessuna modifica. «Żomm» e «Neħħi» si leggono per intero accanto a «Irrepeti». «Miżmuma» concorda con «sentenza».

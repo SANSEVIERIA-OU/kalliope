@@ -18,6 +18,8 @@ pub struct Settings {
     /// Where the window was when Kalliope last ended: its top left corner, frame included, in physical pixels of the
     /// desktop. It comes back only on a monitor still connected (schermo.rs); under Wayland there is none.
     pub position: Option<(i32, i32)>,
+    /// The language of the proposed words (#35): `None` follows the window's, `Some("")` proposes none, otherwise its code.
+    pub prediction: Option<String>,
 }
 
 /// The text can be made this much smaller or larger.
@@ -32,6 +34,7 @@ impl Default for Settings {
             compact: false,
             hint_seen: false,
             position: None,
+            prediction: None,
         }
     }
 }
@@ -75,6 +78,7 @@ impl Settings {
                     Some(("compact", v)) => s.compact = v.trim() == "true",
                     Some(("hint_seen", v)) => s.hint_seen = v.trim() == "true",
                     Some(("position", v)) => s.position = position(v),
+                    Some(("prediction", v)) => s.prediction = Some(v.trim().to_owned()),
                     _ => {}
                 }
             }
@@ -93,6 +97,9 @@ impl Settings {
         );
         if let Some((x, y)) = self.position {
             text.push_str(&format!("position={x},{y}\n"));
+        }
+        if let Some(code) = &self.prediction {
+            text.push_str(&format!("prediction={code}\n"));
         }
         if let Err(e) = crate::paths::write_atomic(path, text.as_bytes()) {
             eprintln!(
@@ -130,6 +137,11 @@ pub fn save_compact(on: bool) {
 /// The hint about keeping the meeting window above the others was read: it is not shown again.
 pub fn save_hint_seen() {
     update_at(&file(), |s| s.hint_seen = true);
+}
+
+/// Remembers the language of the proposed words: `None` follows the window, `Some("")` proposes none.
+pub fn save_prediction(code: Option<&str>) {
+    update_at(&file(), |s| s.prediction = code.map(str::to_owned));
 }
 
 /// Remembers where the window was, when Kalliope ends.
@@ -172,6 +184,21 @@ mod tests {
         assert_eq!(Settings::read(&path).text_scale, 1.0);
         std::fs::write(&path, "voice=Anna\nmonitor=true\n").unwrap();
         assert_eq!(Settings::read(&path).voice, VoiceId::Own("Anna".into()));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_language_of_the_proposals_follows_the_window_until_chosen() {
+        let dir = std::env::temp_dir().join(format!("kalliope-prediction-{}", std::process::id()));
+        let path = dir.join("settings.conf");
+        assert_eq!(Settings::read(&path).prediction, None);
+        update_at(&path, |s| s.prediction = Some("de".into()));
+        update_at(&path, |s| s.monitor = false);
+        assert_eq!(Settings::read(&path).prediction.as_deref(), Some("de"));
+        update_at(&path, |s| s.prediction = Some(String::new()));
+        assert_eq!(Settings::read(&path).prediction.as_deref(), Some(""));
+        update_at(&path, |s| s.prediction = None);
+        assert_eq!(Settings::read(&path).prediction, None);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

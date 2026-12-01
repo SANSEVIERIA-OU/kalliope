@@ -106,3 +106,9 @@ Review: «Alt اور {}» si legge da destra a sinistra come «Alt e [cifra]» a
 «ورژن» identifica la versione della voce e «حصہ» il tratto di registrazione. «تیاری…» sta sul pulsante breve. Il brano mantiene la prima persona senza richiedere a chi legge di scegliere un genere.
 
 Review: «چاہیں تو پڑھتے رہیں» lascia libera la scelta di continuare. Ho accorciato la spiegazione dei diversi tratti e reso più naturale il ricordo della nonna nel brano.
+
+## Proposed words and history (#35, #36)
+
+«رکھیں» invita a tenere il جملہ tra i «تیار جملے». «محفوظ» segnala che è già conservato. «Ctrl اور {}» segue la forma di «Alt اور {}» per la lettura da destra a sinistra.
+
+Review: «آپ نے پہلے کہا تھا» introduce la frase già detta con la forma di cortesia della finestra. Nel suggerimento per Delete, «اسے» si riferisce alla frase selezionata ed evita di ripetere «جملے».

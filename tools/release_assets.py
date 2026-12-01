@@ -4,8 +4,8 @@
 the Pocket TTS export runs tools/pocket_export/export.py in its own Python environment.
 
   release_assets.py build OUT [--onnxruntime X.Y.Z] [--klein REV] [--pocket-weights REV]
-                              [--pocket-tokenizer REV] [--pocket-code COMMIT] [--rebuild NAME,...|all]
-                              [--cache DIR] [--venv DIR]
+                              [--pocket-tokenizer REV] [--pocket-code COMMIT] [--predict DIR]
+                              [--rebuild NAME,...|all] [--cache DIR] [--venv DIR]
   release_assets.py check [--open-issues] [--pins FILE] [--toolchain FILE]
 
 The files live in one release of this repository, tagged `assets` (a prerelease, never "latest", so it is
@@ -28,7 +28,9 @@ a branch, it is resolved to its commit):
   4. writes the pins into tools/assets.json, the new files into OUT (with pocket-export-report.json, the
      numbers of the export's checks), and prints the command that uploads them. It uploads nothing:
      that needs the owner's permission (docs/releasing.md).
-Only the parts whose sources change are built; --rebuild builds others too (all: everything).
+Only the parts whose sources change are built; --rebuild builds others too (all: everything). The proposed
+words (#35) are made beforehand by tools/predict_data.py, which downloads Tatoeba and Wikipedia and counts
+them; --predict DIR packs that folder.
 
 check compares the pins with the newest versions: ONNX Runtime on NuGet; the Klein files, Pocket TTS's
 weights and tokenizer on Hugging Face (the git ids of the files, which even the gated repository shows
@@ -458,6 +460,30 @@ licence above.
 
 
 # ----------------------------------------------------------------------------------------------- build
+def build_predict(folder_in, work):
+    """The proposed words: the folder tools/predict_data.py made (one .kpred per language, SOURCES.json and the
+    LICENSE that gives Tatoeba and Wikipedia their due), named by the day its texts were fetched."""
+    src = Path(folder_in)
+    sources = json.loads((src / "SOURCES.json").read_text())
+    files = sorted(src.glob("*.kpred"))
+    if not files or not (src / "LICENSE").is_file():
+        fail(f"--predict {src}: no .kpred files or no LICENSE (make them with tools/predict_data.py)")
+    missing = {f.stem for f in files} ^ set(sources)
+    if missing:
+        fail(f"--predict {src}: SOURCES.json and the files disagree on {', '.join(sorted(missing))}")
+    folder = work / "predict"
+    folder.mkdir()
+    for f in [*files, src / "LICENSE", src / "SOURCES.json"]:
+        shutil.copyfile(f, folder / f.name)
+    day = max(v["tatoeba"]["fetched"] for v in sources.values()).replace("-", "")
+    return [("predict", f"kalliope-predict-{day}", folder, {})], {
+        "made_by": "tools/predict_data.py",
+        "languages": sorted(sources),
+        "tatoeba_fetched": max(v["tatoeba"]["fetched"] for v in sources.values()),
+        "wikipedia_dumps": sorted(v["wikipedia"]["dump"] for v in sources.values()),
+    }
+
+
 def resolve(pins, a):
     """Moves the sources to the versions given as options (resolved to commits), and drops the hashes
     pinned for the old ones."""
@@ -494,10 +520,13 @@ def build(a):
     cache = Path(a.cache).resolve()
     changed = resolve(pins, a)
     files = pins.setdefault("files", {})
-    wanted = {"onnxruntime": list(ORT_SYSTEMS), "klein": ["klein"], "pocket": ["pocket"], "recording": ["recording"]}
+    wanted = {"onnxruntime": list(ORT_SYSTEMS), "klein": ["klein"], "pocket": ["pocket"], "predict": ["predict"],
+              "recording": ["recording"]}
+    if a.predict:
+        changed.add("predict")
     rebuild = set(wanted) if a.rebuild == "all" else set(filter(None, (a.rebuild or "").split(",")))
     if rebuild - set(wanted):
-        fail(f"--rebuild: unknown part {', '.join(sorted(rebuild - set(wanted)))} (onnxruntime, klein, pocket, recording, all)")
+        fail(f"--rebuild: unknown part {', '.join(sorted(rebuild - set(wanted)))} (onnxruntime, klein, pocket, predict, recording, all)")
     todo = [part for part, keys in wanted.items()
             if part in changed or part in rebuild or any(k not in files for k in keys)]
     in_release = release_files(pins)
@@ -524,6 +553,11 @@ def build_parts(pins, todo, in_release, out, cache, a):
                                   Path(a.venv).resolve(), out)
         if "recording" in todo:
             parts += build_recording(pins["sources"]["recording"], cache, work)
+        if "predict" in todo:
+            if not a.predict:
+                fail("the proposed words are not pinned yet, or --rebuild asks for them: give --predict DIR")
+            built, pins["sources"]["predict"] = build_predict(a.predict, work)
+            parts += built
         for key, base, folder, extra in parts:
             old = files.get(key)
             top = old["folder"] if old and old["folder"].startswith(base) else base
@@ -588,6 +622,8 @@ depends on anyone else's servers. Kalliope's packages already contain them; nobo
 - `klein-tts-x1.5-pro-*.tar.xz`: Klein-TTS-X1.5-Pro by Klein ML (Apache-2.0), the voices Giulia and Marco, unchanged, with its licence.
 - `pocket-tts-italian-*.tar.xz`: Pocket TTS by Kyutai (https://kyutai.org), Italian model, CC BY 4.0; converted to ONNX and \
 quantized by Kalliope (what was changed is in its `NOTICE.txt`, the licence in its `LICENSE`).
+- `kalliope-predict-*.tar.xz`: the proposed words, one file per language, counted by Kalliope (`tools/predict_data.py`) from \
+Tatoeba (CC BY 2.0 FR) and Wikipedia (CC BY-SA 4.0); shared under CC BY-SA 4.0, with the attribution in its `LICENSE`.
 - `test-recording-*.tar.xz`: a voice given to Kyutai's Unmute Voice Donation Project (CC0), used only by Kalliope's tests.
 
 Each name carries its version; a file stays here as long as a version of Kalliope uses it. `tools/assets.json` in the \
@@ -772,6 +808,7 @@ def main(argv):
     b.add_argument("--pocket-weights")
     b.add_argument("--pocket-tokenizer")
     b.add_argument("--pocket-code")
+    b.add_argument("--predict", help="the folder tools/predict_data.py made")
     b.add_argument("--rebuild")
     b.add_argument("--cache", default=str(CACHE))
     b.add_argument("--venv", default=str(CACHE / "venv"))

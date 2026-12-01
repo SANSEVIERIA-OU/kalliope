@@ -97,3 +97,9 @@ Review: *Napište italsky* entra nel campo a 360 px e conserva la forma di corte
 «Verze» è il nome della voce in elenco, «úsek» quello del segmento di origine. «Přehrát hlas» mantiene l’infinito dei pulsanti e le istruzioni conservano il *vykání*.
 
 Review: Nel brano «Takhle zní můj hlas» introduce una voce che parla e la frase sui passeri è più facile da pronunciare. Ho reso diretto l’invito a leggere e usato «podobá» per la somiglianza. «Na jeden hlas už to stačí» si legge subito sotto il timer.
+
+## Proposed words and history (#35, #36)
+
+«Uložit» aggiunge la frase alle «připravené věty». «Uložena» si riferisce a «věta» e «Žádná» concorda con «slova», neutro plurale.
+
+Review: «Klávesou Delete odstraníte tuto větu z historie» nomina subito il tasto e precisa quale frase viene rimossa. Nel foglio i tre comandi della cronologia non sono visibili.

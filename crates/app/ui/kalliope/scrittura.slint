@@ -5,8 +5,17 @@ import { Token } from "token.slint";
 import { Aspetto } from "aspetto.slint";
 import { Tratteggio, Pulsante, Tipo } from "forme.slint";
 
+// A proposal while writing (#35, #36): a word, or a whole phrase said before (`frase`). `testo` is what the button shows.
+export struct Proposta {
+    testo: string,
+    frase: bool,
+}
+
 export component Scrittura inherits Rectangle {
     in-out property <string> testo;
+    // the words and past phrases proposed for what is written: they take the place of the hint, Tab takes the first,
+    // Ctrl and the number the others
+    in property <[Proposta]> proposte;
     // the voice can take a phrase now
     in property <bool> pronta: true;
     // the voice is speaking: «Ferma» shows
@@ -23,6 +32,10 @@ export component Scrittura inherits Rectangle {
     in property <bool> mostra-fuoco: false;
     callback dici(string) -> bool;
     callback ferma();
+    // the text changed: the proposals are made again
+    callback cambiato(string);
+    // the text with the proposal at that place taken
+    callback prendi(int) -> string;
     out property <bool> ha-fuoco: campo.has-focus;
     property <length> corpo: (root.compatta ? Token.corpo-scrittura-raccolta : Token.corpo-scrittura) * Aspetto.scala;
     property <length> aria: (root.compatta ? Token.spazio-controlli : Token.spazio-largo) * Aspetto.scala;
@@ -33,6 +46,16 @@ export component Scrittura inherits Rectangle {
     min-height: root.aria * 1.5 + root.righe * root.corpo * Token.interlinea + comandi.height;
     background: Token.campo;
     border-radius: Token.raggio-scrittura * Aspetto.scala;
+
+    changed testo => { root.cambiato(root.testo); }
+
+    function prendi-proposta(i: int) {
+        if (i >= 0 && i < root.proposte.length) {
+            root.testo = root.prendi(i);
+            campo.set-selection-offsets(100000, 100000);
+        }
+        campo.focus();
+    }
 
     function invia() {
         if (root.pronta && root.ha-testo && root.dici(root.testo)) {
@@ -78,6 +101,12 @@ export component Scrittura inherits Rectangle {
                 capture-key-pressed(e) => {
                     if (e.text == Key.Return) { root.invia(); return accept; }
                     if (e.text == Key.Escape) { root.ferma(); return accept; }
+                    // Tab takes the first proposal while there is one; otherwise it moves on as everywhere (Shift+Tab always does)
+                    if (e.text == Key.Tab && !e.modifiers.shift && root.proposte.length > 0) { root.prendi-proposta(0); return accept; }
+                    if (e.modifiers.control && !e.modifiers.alt && (e.text == "1" || e.text == "2" || e.text == "3")) {
+                        root.prendi-proposta(e.text.to-float() - 1);
+                        return accept;
+                    }
                     // the last phrase comes back with the cursor at its end, to add a word (correction M-4)
                     if (e.text == Key.UpArrow && !root.ha-testo && root.ultima != "") { root.testo = root.ultima; campo.set-selection-offsets(100000, 100000); return accept; }
                     return reject;
@@ -128,8 +157,8 @@ export component Scrittura inherits Rectangle {
         width: root.width - 2 * root.aria;
         height: (root.compatta ? Token.altezza-comando-piccolo : Token.altezza-comando) * Aspetto.scala;
         spacing: Token.spazio-controlli * Aspetto.scala;
-        Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-            // the keys are promised only when the voice can take the phrase
+        if root.proposte.length == 0: Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            // the keys are promised only when the voice can take the phrase; the proposals take their place
             visible: root.pronta && !root.compatta && root.width > Token.soglia-minima * Aspetto.scala * 0.85;
             // TRANSLATORS(programma.scrittura.invio-dice-esc-ferma): The hint under the writing box: Enter says the sentence, Esc stops the voice, ↑ brings back the last sentence. Keys named as on the keyboard of the language.
             // TRANSLATORS(programma.scrittura.invio-dice-esc-ferma-2): The hint under the writing box in a smaller window: Enter says the sentence, Esc stops the voice.
@@ -139,6 +168,45 @@ export component Scrittura inherits Rectangle {
             overflow: elide;
             font-size: Token.corpo-nota * Aspetto.scala;
             color: Token.testo-tenue;
+        }
+        // the proposals, where the hint was: as many as fit, the first with its key
+        if root.proposte.length > 0: proposte-spazio := Rectangle {
+            horizontal-stretch: 1;
+            min-width: 0;
+            clip: true;
+            proposte-riga := HorizontalLayout {
+                // from the start of the line, as the hint was; a phrase said before ends in «…» where room is short, and a word
+                // that still does not fit whole is not shown, never cut
+                x: 0;
+                width: max(parent.width, self.min-width);
+                height: parent.height;
+                alignment: start;
+                spacing: Token.spazio-stretto * Aspetto.scala;
+                // a phrase said before may end in «…» where room is short, never wider than its words; a word keeps its width
+                for p[i] in root.proposte: Rectangle {
+                    visible: self.x + self.width <= proposte-spazio.width;
+                    min-width: proposta.min-width;
+                    preferred-width: proposta.preferred-width;
+                    max-width: proposta.preferred-width;
+                    horizontal-stretch: p.frase ? 1 : 0;
+                    proposta := Pulsante {
+                        width: parent.width;
+                        height: parent.height;
+                        testo: p.testo;
+                        // TRANSLATORS(programma.scrittura.tab): The name of the Tab key, shown on the first proposed word: Tab takes it.
+                        // TRANSLATORS(programma.scrittura.ctrl): The shortcut of a proposed word, shown on its button: «Ctrl» is the name of the key on the keyboard of the language, {} its number (2 or 3). Very short.
+                        tasto: root.compatta || root.width < Token.soglia-minima * Aspetto.scala * 1.2 ? "" : i == 0 ? @tr("programma.scrittura.tab" => "Tab") : @tr("programma.scrittura.ctrl" => "Ctrl {}", i + 1);
+                        // TRANSLATORS(programma.scrittura.proposta-frase): A proposed whole phrase said before, read by screen readers: {} the phrase.
+                        // TRANSLATORS(programma.scrittura.proposta-parola): A proposed word, read by screen readers: {} the word.
+                        accessible-label: p.frase ? @tr("programma.scrittura.proposta-frase" => "Frase già detta: {}", p.testo) : @tr("programma.scrittura.proposta-parola" => "Parola proposta: {}", p.testo);
+                        piccolo: true;
+                        accorciabile: p.frase;
+                        // a whole phrase has its hairline; a word is plain text that lights up under the pointer
+                        tipo: p.frase ? Tipo.quieto : Tipo.nudo;
+                        premuto => { root.prendi-proposta(i); }
+                    }
+                }
+            }
         }
         if root.parla: Pulsante {
             // TRANSLATORS(programma.comune.ferma): A button that stops what is playing or speaking. A verb, one word.

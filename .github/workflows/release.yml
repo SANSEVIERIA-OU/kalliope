@@ -130,15 +130,15 @@ jobs:
         run: cargo build --release --workspace --locked
       # What goes inside the packages, from the assets release of this repository, pinned in
       # tools/assets.json; and a recording (CC0) for the tests.
-      - name: ONNX Runtime, Klein and Pocket TTS
+      - name: ONNX Runtime, Klein, Pocket TTS and the proposed words
         run: |
-          for part in onnxruntime model pocket recording; do
+          for part in onnxruntime model pocket predict recording; do
             python3 tools/fetch_assets.py "$part" "$RUNNER_TEMP/assets" >> "$GITHUB_ENV"
           done
       - name: Packages
         run: |
           packaging/linux/build-packages.sh "$VERSION" target/release \
-            "$KALLIOPE_ORT_LIB" "$KALLIOPE_MODEL_DIR" "$KALLIOPE_POCKET_DIR" dist
+            "$KALLIOPE_ORT_LIB" "$KALLIOPE_MODEL_DIR" "$KALLIOPE_POCKET_DIR" "$KALLIOPE_PREDICT_DIR" dist
       # Each installed package speaks without any KALLIOPE_* variable, with Giulia and with a voice
       # prepared from the recording.
       - name: Install, run and remove each package

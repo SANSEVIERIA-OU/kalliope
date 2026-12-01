@@ -117,3 +117,46 @@ Wikipedia (40 %) e una lingua con tante frasi (59 %). Le parole e le frasi della
   della Wikipedia. Leipzig: non commerciale. Web 1T: solo ricerca. Reddit: vietato senza contratto. I corpora del web (OSCAR,
   FineWeb-2, MADLAD): il testo non è di chi li distribuisce.
 - **In memoria una sola lingua**, quella delle proposte (la lingua della finestra, che si può cambiare).
+
+## Il peso dei file
+
+Le tabelle del banco stanno in memoria come tabelle hash; il programma le tiene in vettori piatti che si leggono dal file così come
+sono (`crates/predict/src/file.rs`): ogni parola successiva e il suo conteggio in un numero di 32 bit (il conteggio esatto fino a 767,
+entro il 2,5 % oltre), per ogni contesto la parte che lascia al contesto più corto già calcolata, l'elenco delle parole più frequenti
+solo per i contesti che ne hanno più di otto. Con i contesti tagliati il modello resta una distribuzione: ciò che manca va al contesto
+più corto. Lo stesso modello senza tagli dà gli stessi numeri del banco (59,2 %) in 0,7 ms invece di 1,1.
+
+Il file dell'italiano, con le scelte dei tagli (`esiti/taglio-*.md`, frasi nuove / con errori):
+
+| Tatoeba | Wikipedia (al 15 %) | Frasi nuove | Con errori | File |
+|---|---|---|---|---|
+| ogni trigramma | coppie viste due volte | 59,2 % | 58,8 % | 41 MB |
+| ogni trigramma | solo le parole | 59,1 % | 58,8 % | 23 MB |
+| **trigrammi visti due volte** | **solo le parole** | **58,1 %** | **57,6 %** | **11,7 MB** |
+| trigrammi visti due volte | coppie viste cinque volte | 58,2 % | 57,7 % | più grande |
+| trigrammi visti due volte | niente | 58,2 % | 57,8 % | circa 10,5 MB |
+
+Dove Tatoeba ha molte frasi, la Wikipedia porta solo le parole che le frasi di conversazione non hanno; il punto dei trigrammi visti una
+volta raddoppierebbe il file. Per una lingua con poche frasi (`esiti/lingua-piccola-*.md`, peso 0,4): le coppie della Wikipedia viste
+due volte danno 46,6 %, con anche i trigrammi visti cinque volte ancora 46,6 % (e 19 MB invece di 11), con ogni coppia e i trigrammi
+visti due volte 47,4 % ma 30 MB e più. Quindi:
+
+- **Tatoeba**: le parole viste due volte, ogni coppia, i trigrammi visti due volte;
+- **Wikipedia** (i primi due milioni di frasi): le parole viste almeno 20 volte e, dove pesa 0,3 o più, le coppie viste due volte;
+- **il peso della Wikipedia** va da 0,15 (300 000 frasi di Tatoeba o più) a 0,4 (30 000 o meno), in mezzo su scala logaritmica.
+
+`tools/predict_data.py` scarica i testi e conta i 29 file (`crates/predict/examples/conta.rs`): da 1,6 MB (maltese, 697 frasi di
+Tatoeba) a 19 MB (inglese), 220 MB in tutto, 67 MB nell'archivio della release `assets`. In memoria ce n'è uno, quello della lingua
+delle proposte: si carica in 3–23 ms, e una proposta prende 0,1–10 ms. Che cosa è stato usato, con le date e i pesi:
+`esiti/SOURCES.json`.
+
+Qualche esempio dai file veri (`crates/predict/examples/prova.rs`, senza le parole della persona):
+
+| Scritto | Proposte |
+|---|---|
+| vorrei un caf | caffè, cane, cavallo |
+| non riesco a sentir | sentire, sentirla, sentirti |
+| I would like a cup of ␣ | coffee, tea, hot |
+| können Sie mich hö | hören, holten, höflich |
+| merci beauc | beaucoup, beaucaire, beauce |
+| go raibh maith ␣ | agat, é, ag |

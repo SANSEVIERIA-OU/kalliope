@@ -105,3 +105,9 @@ Review: «Frase em italiano» entra nel campo stretto. «Frase associada a {}» 
 «Versão» identifica la voce creata da un «trecho» della registrazione. «Se te apetecer» lascia a chi registra la scelta di continuare dopo i primi dodici secondi.
 
 Review: Ho accorciato l’invito accanto al timer e la spiegazione «uma por cada trecho». Nell’annuncio «{} em preparação» il nome della versione si sente per primo.
+
+## Proposed words and history (#35, #36)
+
+«Guardar» aggiunge la frase alle «frases prontas». «Guardada» concorda con «frase» e «Frase que já disseste» mantiene il tu usato nella finestra.
+
+Review: no change. «Guardar» e «Guardada» distinguono il comando dallo stato. «Frase que já disseste» mantiene il tu della finestra.

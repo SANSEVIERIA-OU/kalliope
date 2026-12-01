@@ -103,3 +103,9 @@ Review: «På italienska» resta leggibile nel campo stretto. «Hålla ner Alt o
 «Version» indica la voce da provare e «avsnitt» il tratto dell’inspelning. La domanda sulla fika dà al brano il ritmo di una conversazione.
 
 Review: Ho accorciato l’invito accanto al timer. «Tryck igen för att stoppa» dice come fermarsi e «läs vidare för fler versioner» spiega perché proseguire.
+
+## Proposed words and history (#35, #36)
+
+«Spara» aggiunge la frase alle «färdiga meningar» e «Sparad» concorda con «mening». «Inga» riprende il plurale «ordförslag».
+
+Review: «Mening du har sagt förut» conserva il du della finestra e accorcia l’attesa prima che il lettore di schermo pronunci la frase.

@@ -10,7 +10,7 @@ use kalliope_voice::{KLEIN_FOLDER, POCKET_FOLDER};
 const KLEIN_FILES: [&str; 3] = ["encoder.onnx", "decoder.onnx", "model.json"];
 
 /// `share/kalliope/NAME` next to the program; just NAME if the program cannot tell where it is.
-fn next_to_program(name: &str) -> PathBuf {
+pub fn next_to_program(name: &str) -> PathBuf {
     kalliope_voice::models_next_to_program()
         .map(|dir| dir.join(name))
         .unwrap_or_else(|| PathBuf::from(name))

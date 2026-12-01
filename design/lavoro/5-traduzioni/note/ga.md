@@ -105,3 +105,9 @@ Review: «Abairt in Iodáilis» sta nel campo stretto. Nel messaggio di elenco v
 «Leagan» è la versione del «guth». «Sliocht» indica il tratto da cui nasce. Il pulsante breve usa «Ullmhúchán…», mentre il lettore di schermo annuncia il nome con «Táim ag ullmhú».
 
 Review: Ho legato la voce alle situazioni in cui la persona la usa e reso più colloquiale l’invito al tè. «Má tá tú in ann» lascia proseguire chi se la sente.
+
+## Proposed words and history (#35, #36)
+
+«Coinnigh» e «Bain» usano l’imperativo singolare di «Abair arís». «Coinnithe» segnala che l’abairt è già tra le «Abairtí réamhdhéanta».
+
+Review: Nessuna modifica. «Coinnigh», «Bain» e «Abair arís» si rivolgono alla persona con lo stesso imperativo. «Dada» funziona anche da solo nella lista.

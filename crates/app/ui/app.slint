@@ -5,9 +5,10 @@
 import { Token } from "token.slint";
 import { Aspetto, Situazione } from "kalliope/aspetto.slint";
 import { Finestra, Schermata } from "kalliope/finestra.slint";
+import { Proposta } from "kalliope/scrittura.slint";
 export { Catalogo } from "kalliope/catalogo.slint";
 import { Creazione, Tratto } from "kalliope/creazione.slint";
-export { Situazione, Schermata, Aspetto, Creazione, Tratto }
+export { Situazione, Schermata, Aspetto, Creazione, Tratto, Proposta }
 
 export enum Phase { loading, ready, speaking, error }
 
@@ -46,6 +47,18 @@ export component AppWindow inherits Window {
     // what the mirror multiplies by (1, or -1 from right to left): for Rust, which tests it
     out property <int> verso: Token.verso;
     in-out property <string> draft;
+    // #35, #36: the words and past phrases proposed while writing (predizione.rs)
+    in property <[Proposta]> proposte;
+    callback testo-cambiato(string);
+    callback prendi-proposta(int) -> string;
+    callback tieni-frase(string);
+    callback dimentica-frase(string);
+    // the phrase is one of the quick phrases
+    pure callback e-pronta(string) -> bool;
+    // #35: the languages of the proposed words («Nessuna» last) and the one in use
+    in property <[string]> lingue-proposte;
+    in property <int> lingua-proposte: -1;
+    callback lingua-proposte-scelta(int);
     in-out property <bool> compatta: false;
     in-out property <Schermata> schermata: Schermata.scrivi;
     in-out property <bool> suggerimento-sopra: true;
@@ -163,6 +176,15 @@ export component AppWindow inherits Window {
         monitor <=> root.monitor;
         version: root.version;
         draft <=> root.draft;
+        proposte: root.proposte;
+        testo-cambiato(t) => { root.testo-cambiato(t); }
+        prendi-proposta(i) => { return root.prendi-proposta(i); }
+        tieni-frase(t) => { root.tieni-frase(t); }
+        dimentica-frase(t) => { root.dimentica-frase(t); }
+        e-pronta(t) => { return root.e-pronta(t); }
+        lingue-proposte: root.lingue-proposte;
+        lingua-proposte: root.lingua-proposte;
+        lingua-proposte-scelta(i) => { root.lingua-proposte-scelta(i); }
         compatta <=> root.compatta;
         schermata <=> root.schermata;
         suggerimento-sopra <=> root.suggerimento-sopra;

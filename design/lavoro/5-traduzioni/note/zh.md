@@ -110,3 +110,9 @@ Review: Ho ridotto il suggerimento a «输入意大利语短语» perché nel ca
 «版本» identifica la versione del suono e «片段» il tratto della registrazione. «试听声音» invita ad ascoltare la voce creata. Durante la preparazione, il pulsante breve mostra «准备中…».
 
 Review: Ho accorciato il titolo del primo campione con «取自最清晰的一段». Dopo i dodici secondi l’indicazione per fermarsi ha una frase propria e l’invito a proseguire usa parole più delicate.
+
+## Proposed words and history (#35, #36)
+
+«候选词» è il termine per le parole tra cui scegliere mentre si scrive. «保存» aggiunge la frase alle «快捷短语» e «已保存» conferma che è già fra queste.
+
+Review: «候选词语言» nomina la lingua che si sceglie nella lista. Con «无» indica che nessuna lingua è selezionata per le parole, anche quando compare una frase della cronologia.

@@ -101,3 +101,9 @@ Review: *Írj olaszul* entra nel campo stretto. Ho accorciato la spiegazione con
 «Hangváltozat» designa una versione della voce. Nelle righe numerate basta «változat». «Részlet» indica sempre il tratto della registrazione.
 
 Review: «Egy percig sem tart» esprime la durata in modo colloquiale. Nel brano si prende la cannella e si sbuccia la mela, due azioni facili da raccontare. Ho accorciato l’avviso sotto il timer e la dicitura «részlet» nella riga dei tempi.
+
+## Proposed words and history (#35, #36)
+
+«Mentsd» e «Töröld» seguono l’imperativo di «Ismételd». «Mentve» indica che la frase è già tra quelle pronte. «Nincs» segnala che le proposte sono disattivate.
+
+Review: «Mondat az előzményekből» identifica la frase della cronologia con lo stesso termine del menu. Nel foglio i tre comandi della cronologia non sono visibili.

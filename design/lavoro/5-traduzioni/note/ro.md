@@ -102,3 +102,9 @@ Review: *Scrie în italiană* entra nel campo a 360 px. *Simultan* chiarisce com
 «Versiune» indica la voce che si può ascoltare, «fragment» la parte dell’«înregistrare» da cui proviene. «Pregătesc…» conserva il verbo dello stato «Pregătesc vocea».
 
 Review: «Citește textul cu voce tare» indica subito cosa fare. Nel brano ho sciolto la sequenza «ceai în ceașcă atunci când». Ho accorciato sia l’avviso sotto il timer sia l’intervallo del «fragment».
+
+## Proposed words and history (#35, #36)
+
+«Păstrează» aggiunge la frase alle «frazele pregătite» e «Păstrată» concorda con «frază». Nella scelta della lingua «Niciuna» sottintende «limbă».
+
+Review: «Fără sugestii» spiega cosa succede scegliendo la voce e si legge bene anche dopo «Cuvinte sugerate».

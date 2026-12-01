@@ -100,3 +100,9 @@ Review: Ho tolto «milikmu» per far stare il titolo su una riga a 360 px. «Bah
 «Versi» è la versione da ascoltare e «bagian» il tratto della registrazione. Il brano usa «aku» per chi parla e «kamu» nella domanda finale.
 
 Review: La lista indica da dove vengono le versioni anche quando un ascolto è ancora in preparazione. Ho alleggerito l’invito a proseguire e diviso in due la frase sul profumo delle banane per dare respiro a chi legge.
+
+## Proposed words and history (#35, #36)
+
+«Simpan» aggiunge la frase ai «Kalimat siap pakai». «Tersimpan» ne indica lo stato. L’istruzione per Delete usa «riwayat», il termine della finestra per la cronologia.
+
+Review: «Kalimat yang pernah kamu ucapkan» chiarisce a chi ascolta che la frase proposta è una di quelle che ha già detto e riprende il «kamu» della finestra.

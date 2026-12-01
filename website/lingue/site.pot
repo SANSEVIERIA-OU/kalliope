@@ -3652,11 +3652,47 @@ msgctxt "programma.bolla.ripeti-frase"
 msgid "Ripeti: {}"
 msgstr ""
 
+#. Read by screen readers on a phrase already said: Delete takes it out of the history. «Canc» is the name of the Delete key on the keyboard of the language.
+#: crates/app/ui/kalliope/bolla.slint
+#, kalliope-slint
+msgctxt "programma.bolla.tasti-frase"
+msgid "Canc la toglie dalla cronologia"
+msgstr ""
+
+#. Shown over a sentence already said that is one of the quick phrases now (it was kept). A past participle or a short state, one word.
+#: crates/app/ui/kalliope/bolla.slint
+#, kalliope-slint
+msgctxt "programma.bolla.tenuta"
+msgid "Tenuta"
+msgstr ""
+
+#. Shown over a sentence already said, under the pointer: a click keeps it among the quick phrases (the row over the writing box). A verb, one short word.
+#: crates/app/ui/kalliope/bolla.slint
+#, kalliope-slint
+msgctxt "programma.bolla.tieni"
+msgid "Tieni"
+msgstr ""
+
+#. Shown over a sentence already said, under the pointer: a click takes it out of the history. A verb, one short word.
+#: crates/app/ui/kalliope/bolla.slint
+#, kalliope-slint
+msgctxt "programma.bolla.togli"
+msgid "Togli"
+msgstr ""
+
 #. Shown over a sentence already said, under the pointer: a click makes the voice say it again. A verb, one word if the language allows.
 #: crates/app/ui/kalliope/bolla.slint
 #, kalliope-slint
 msgctxt "programma.bolla.ripeti"
 msgid "Ripeti"
+msgstr ""
+
+#. In the «Altro» menu: opens the list of languages for the words proposed while writing; {} is the language in use (or «Nessuna»).
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/finestra.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.finestra.parole-proposte"
+msgid "Parole proposte: {}"
 msgstr ""
 
 #. Read aloud by a screen reader for the voice menu: {} is the name of the voice in use
@@ -3839,6 +3875,13 @@ msgstr ""
 #, kalliope-slint
 msgctxt "programma.finestra.svuota-cronologia"
 msgid "Svuota la cronologia"
+msgstr ""
+
+#. The title of the list of languages for the words proposed while writing.
+#: crates/app/ui/kalliope/finestra.slint
+#, kalliope-slint
+msgctxt "programma.finestra.parole-proposte-titolo"
+msgid "Parole proposte"
 msgstr ""
 
 #. The title of the question asked before emptying the list of sentences already said.
@@ -4126,6 +4169,37 @@ msgstr ""
 #, kalliope-slint
 msgctxt "programma.scrittura.invio-dice-esc-ferma-2"
 msgid "Invio la dice · Esc la ferma"
+msgstr ""
+
+#. The name of the Tab key, shown on the first proposed word: Tab takes it.
+#: crates/app/ui/kalliope/scrittura.slint
+#, kalliope-slint
+msgctxt "programma.scrittura.tab"
+msgid "Tab"
+msgstr ""
+
+#. The shortcut of a proposed word, shown on its button: «Ctrl» is the name of the key on the keyboard of the language, {} its number (2 or 3). Very short.
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/scrittura.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.scrittura.ctrl"
+msgid "Ctrl {}"
+msgstr ""
+
+#. A proposed whole phrase said before, read by screen readers: {} the phrase.
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/scrittura.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.scrittura.proposta-frase"
+msgid "Frase già detta: {}"
+msgstr ""
+
+#. A proposed word, read by screen readers: {} the word.
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/scrittura.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.scrittura.proposta-parola"
+msgid "Parola proposta: {}"
 msgstr ""
 
 #. A button that stops what is playing or speaking. A verb, one word.
@@ -4649,6 +4723,13 @@ msgstr ""
 #, kalliope-rust, python-brace-format
 msgctxt "programma.voci.tolta"
 msgid "La voce «{nome}» non c'è più."
+msgstr ""
+
+#. The last choice in the list of languages for the proposed words: no words proposed at all. One word.
+#: crates/app/src/collega.rs
+#, kalliope-rust
+msgctxt "programma.finestra.nessuna"
+msgid "Nessuna"
 msgstr ""
 
 #. The title of the system's window for choosing an audio or video file
