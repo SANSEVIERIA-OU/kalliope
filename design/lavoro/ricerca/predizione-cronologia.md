@@ -160,3 +160,49 @@ resa, che si mostra al proprietario prima di costruire.
 
 Da decidere col proprietario: i dati CC BY-SA (citazione e stessa licenza per il file del lessico, come la citazione del
 modello di Kyutai).
+
+## Aggiunta del 1/12/2026: il meglio deterministico di oggi
+
+Il proprietario: «Dev'essere qualcosa in locale e deterministico, non voglio occupare ram per un modello LLM». La strada B
+cade. Una seconda ricerca (due raccolte, Haiku) cerca che cosa c'è di meglio senza reti neurali.
+
+### Modello del linguaggio
+
+- **Kneser-Ney modificato con la potatura a entropia.** Il Kneser-Ney modificato resta il riferimento per gli n-grammi.
+  La potatura a entropia di Stolcke porta un modello al 26 % della sua dimensione senza perdite
+  (<https://arxiv.org/abs/cs/0006025>). Nelle misure AAC il modello potato perde pochissimo: 59,7–60,5 % di tasti
+  risparmiati contro 30 GB non potati (<https://arxiv.org/html/2501.10582v3>).
+- **Memorizzazione compatta.** I trie con la codifica Elias-Fano occupano ~1,75–2,4 byte per n-gramma e rispondono in
+  ~0,4 µs (Pibiri e Venturini, TOIS 2019, <https://arxiv.org/abs/1806.09447>; `tongrams`, MIT, porting in Rust
+  `tongrams-rs`).
+- **Un modello per la persona, mescolato a quello fisso.** Un modello che si adatta (PPM o cache) mescolato a quello di
+  sfondo guadagna +9,9 % relativo di tasti risparmiati (<https://www.keithv.com/pub/personalization>). Le cache classiche
+  tolgono l'8–23 % di perplessità.
+- **Lettere e parole insieme.** Un modello per lettere e uno per parole, insieme, servono alla tolleranza agli errori e
+  alle lingue senza spazi o con molte forme (VelociTap: 12-gramma di lettere più 4-gramma di parole *(snippet)*).
+- **infini-gram e infini-gram mini** (2024–2025) sono deterministici ma pensati per corpora di trilioni di parole: non
+  servono qui.
+
+### Correzione degli errori
+
+- **Canale rumoroso.** Un modello degli errori (modifiche di sottostringhe, Brill e Moore 2000; pronuncia, Toutanova e
+  Moore 2002) moltiplicato per il modello del linguaggio, cercato fra le prime k proposte su un trie mentre si scrive
+  (Duan e Hsu, WWW 2011,
+  <https://www.microsoft.com/en-us/research/publication/online-spelling-correction-for-query-completion/>; Chaudhuri e
+  Kaushik, SIGMOD 2009).
+- **Candidati veloci.** SymSpell o automi di Levenshtein sopra un FST. Con candidati SymSpell e regole, Adobe sta sotto
+  1 ms con 82–85 % di correzioni giuste, contro il 30–60 % di Aspell (<https://arxiv.org/html/2305.01082v2>; lì ordina i
+  candidati una rete minuscola, qui li ordinerebbe il modello del linguaggio).
+- **Tasti vicini e regole per lingua.** I pesi dei tasti vicini (TrueKeys: 62,6 % delle parole sbagliate corrette da
+  sole *(snippet)*) e le regole proprie di ogni lingua (pinyin n/ng, h/f, n/l; doppie e h in italiano).
+
+### Che cosa cambia nella proposta
+
+La strada A diventa il «canale rumoroso» con questi pezzi:
+- un modello di sfondo Kneser-Ney, potato e memorizzato in modo compatto, per ogni lingua;
+- un modello della persona che si adatta, mescolato allo sfondo;
+- un modello degli errori: omissioni, doppie, inversioni, tasti vicini e regole della lingua.
+
+Tutto è deterministico, con pochi MB per la lingua attiva. Il banco confronta le varianti: solo parole contro parole più
+lettere, con o senza la persona, con o senza il modello degli errori. Per il cinese scrive già il metodo d'immissione del
+sistema (pinyin): lì servono solo le frasi intere ritrovate.
