@@ -94,3 +94,9 @@ Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memaka
 «Kalimat siap pakai» riprende «kalimat» dal glossario. «Pindahkan ke atas» e «Pindahkan ke bawah» indicano che è la frase a cambiare posto nell’elenco.
 
 Review: Ho tolto «milikmu» per far stare il titolo su una riga a 360 px. «Bahasa Italia» entra nel campo stretto e «bersamaan» chiarisce che Alt e il tasto numerico vanno premuti insieme.
+
+## Versions of the voice (#37)
+
+«Versi» è la versione da ascoltare e «bagian» il tratto della registrazione. Il brano usa «aku» per chi parla e «kamu» nella domanda finale.
+
+Review: La lista indica da dove vengono le versioni anche quando un ascolto è ancora in preparazione. Ho alleggerito l’invito a proseguire e diviso in due la frase sul profumo delle banane per dare respiro a chi legge.

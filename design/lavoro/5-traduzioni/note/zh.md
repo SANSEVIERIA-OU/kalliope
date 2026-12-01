@@ -104,3 +104,9 @@ Review: Nel messaggio finale «现已切换到 Giulia 的声音» comunica che i
 «快捷短语» indica le frasi richiamabili con un clic o da tastiera. «上移» e «下移» sono i comandi brevi per riordinarle. La virgola cinese separa la frase dalla scorciatoia nell’etichetta vocale.
 
 Review: Ho ridotto il suggerimento a «输入意大利语短语» perché nel campo a 360 px si leggano per intero sia l’azione sia la lingua della frase.
+
+## Versions of the voice (#37)
+
+«版本» identifica la versione del suono e «片段» il tratto della registrazione. «试听声音» invita ad ascoltare la voce creata. Durante la preparazione, il pulsante breve mostra «准备中…».
+
+Review: Ho accorciato il titolo del primo campione con «取自最清晰的一段». Dopo i dodici secondi l’indicazione per fermarsi ha una frase propria e l’invito a proseguire usa parole più delicate.

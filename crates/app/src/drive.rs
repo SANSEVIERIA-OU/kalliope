@@ -139,10 +139,11 @@ pub fn record(args: &[String]) -> ExitCode {
             }) => {
                 if s >= next_print {
                     println!(
-                        "  {s:4.1} s · livello {:5.1} dB · picco {:5.1} dB · parlato {speech_seconds:4.1} s di {:.0}",
+                        "  {s:4.1} s · livello {:5.1} dB · picco {:5.1} dB · parlato {speech_seconds:4.1} s di {:.0} (tre versioni: {:.0})",
                         20.0 * (rms + 1e-9).log10(),
                         20.0 * (peak + 1e-9).log10(),
-                        own_voice::TARGET_SPEECH_SECONDS
+                        own_voice::TARGET_SPEECH_SECONDS,
+                        own_voice::FULL_SPEECH_SECONDS
                     );
                     next_print = s + 0.5;
                 }

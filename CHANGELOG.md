@@ -4,6 +4,24 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
+## 0.9 — 1 December 2026
+
+A voice of your own that sounds more like you.
+
+- **Choose your voice by ear.** After you read the text, Kalliope makes up to three versions of
+  your voice, each from a different stretch of the recording, and you hear each one say a sentence.
+  Keep the one that sounds most like you. Measured on four readers, which stretch the voice comes
+  from changes how close it sounds far more than anything else we tried. It works the same with an
+  old recording you import.
+- **A longer text to read.** Twelve seconds of clear voice are still enough, and if you are tired
+  you can stop there. If you read the whole text (less than a minute), you get more versions to
+  choose from. The text moves on by itself while you read.
+- **The ring shows the seconds again.** Around the round button, the ring that fills with your
+  voice did not appear when the window was in Italian or another language that writes numbers with
+  a comma.
+- **Choosing with the mouse.** A click on a version, not only on its round mark, now chooses it.
+- Built with Rust 1.100.1 and the latest code of Kyutai's Pocket TTS; the voices are the same.
+
 ## 0.8 — 30 November 2026
 
 Speak up at once, while you are still typing.

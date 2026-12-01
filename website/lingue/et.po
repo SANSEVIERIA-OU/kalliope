@@ -3287,8 +3287,8 @@ msgstr "Praegu veel mitte. Valida saab Giulia ja Marco hääle vahel. Mõlemad r
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "Jah. Ava programmis menüü „Veel“ ja vali „Loo oma hääl“. Loe teksti umbes 12 sekundit mikrofoni või impordi varasem salvestis. Sobib WAV-, FLAC-, MP3-, OGG- või M4A-fail, WhatsAppi või Telegrami häälsõnum või ka video, kus häält on kuulda. Vali kõige selgem lõik, pane häälele nimi ja kinnita, et see on sinu hääl või et rääkija lubab sul seda kasutada. Hääl luuakse sinu arvutis. Leiad selle Giulia ja Marco kõrvalt. Programm räägib itaalia keelt."
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "Jah. Ava programmis menüü „Veel“ ja vali „Loo oma hääl“. Loe teksti valjusti mikrofoni. Piisab 12 sekundist kõnest. Võid ka importida varasema salvestise. Sobib WAV-, FLAC-, MP3-, OGG- või M4A-fail, WhatsAppi või Telegrami häälsõnum või ka video, kus häält on kuulda. Kalliope teeb salvestise põhjal häälest kuni kolm versiooni. Kuula neid ja jäta alles see, mis kõlab kõige rohkem sinu hääle moodi. Pane häälele nimi ja kinnita, et see on sinu hääl või et rääkija lubab sul seda kasutada. Hääl luuakse sinu arvutis. Leiad selle Giulia ja Marco kõrvalt. Programm räägib itaalia keelt."
 
 #: stato/index.html
 #, kalliope-markup
@@ -4275,20 +4275,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "Salvesta"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "Loon…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "Kuula"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "Peata esitus: {}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "{} on loomisel"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4328,8 +4343,8 @@ msgstr "Salvesta kohe"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "Loe lühike tekst ette. Piisab, kui räägid selge häälega 12 sekundit. Parim aeg salvestada on siis, kui su hääl on veel tugev."
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "Loe tekst ette. Selleks kulub alla minuti. Piisab, kui räägid selge häälega kaksteist sekundit. Kui loed lõpuni, saad kuulata kuni kolme versiooni ja valida selle, mis kõlab kõige rohkem sinu hääle moodi."
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4407,6 +4422,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "Nüüd piisab. Peatamiseks vajuta uuesti."
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "Ühe hääle jaoks piisab. Peatamiseks vajuta uuesti või loe edasi, et saada rohkem versioone."
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4419,6 +4441,20 @@ msgstr "Piisab 12 sekundist kõnest. Kui räägid, täitub ring ja helinäidik l
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "Peata"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "Kuula häält"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "Loon häält…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4434,15 +4470,15 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "Tee uuesti"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "Leidsin {n} kõnelõigu. Kuula ja vali."
-msgstr[1] "Leidsin {n} kõnelõiku. Kuula ja vali."
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "Tegin ühest salvestise lõigust {n} hääleversiooni. Kuula, kas see kõlab sinu hääle moodi."
+msgstr[1] "Tegin häälest {n} versiooni, igaühe salvestise eri lõigust. Kuula ja vali see, mis kõlab kõige rohkem sinu hääle moodi."
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4484,11 +4520,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "See on minu hääl või rääkija on lubanud mul tema häält kasutada."
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "Tere, see olen mina. See on minu hääl. Selle häälega räägin koosolekutel ja oma lähedastega. Loen seda teksti rahulikult, nii nagu ma iga päev räägin."
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "Tere, see olen mina. See on minu hääl, millega räägin koosolekutel ja oma lähedastega. Täna hommikul tegin köögiakna lahti ja kuulasin natuke aega õues linde. Küll nad laulsid ilusasti! Valasin endale parajasti kohvi, kui mu õde helistas. „Kas sa tuled pühapäeval meile lõunale?“ küsis ta. Ütlesin, et tulen hea meelega ja võtan õunakoogi kaasa. Mul on kodus juba jahu, võid ja pisut kaneeli. Õunad saan oma aiast. Mulle meeldib pärast sööki veel veidi laua ääres istuda ja kuulata, kuidas teistel läinud on. Mida sina ühisele lauale tooksid?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4656,29 +4693,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "Jätkamiseks on vaja nõusolekut. Märgi ruut."
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "Lõik {numero} · kõige selgem"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "Versioon {numero} · kõige selgemast lõigust"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "Lõik {numero}"
+msgid "Versione {numero}"
+msgstr "Versioon {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio}–{fine} · {secondi} s kõnet"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "Salvestise lõik {inizio}–{fine} · {secondi} s kõnet"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

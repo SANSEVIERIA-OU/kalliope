@@ -230,11 +230,18 @@ fn demo_tratti(ui: &AppWindow, n: usize) {
     let items: Vec<Tratto> = all
         .iter()
         .take(n)
-        .map(|(t, d, m, u)| Tratto {
+        .enumerate()
+        .map(|(i, (t, d, m, u))| Tratto {
             titolo: t.as_str().into(),
             dettaglio: d.as_str().into(),
             messaggi: m.as_str().into(),
             utilizzabile: *u,
+            // the first voice ready to hear, the second still being made (#37)
+            prova: match (*u, i) {
+                (false, _) => crate::crea::TRIAL_NONE,
+                (true, 0) => crate::crea::TRIAL_READY,
+                _ => crate::crea::TRIAL_PREPARING,
+            },
         })
         .collect();
     ui.global::<Creazione>()
@@ -348,12 +355,21 @@ pub fn demo(scena: &str) -> ExitCode {
                     creazione.set_microfoni(mic_names());
                     creazione.set_microfono(0);
                 }
-                "voce-2" | "voce-suggerimento" => {
+                "voce-2" | "voce-suggerimento" | "voce-continua" => {
+                    // «voce-continua»: past the twelve seconds, reading on for more versions (#37)
                     creazione.set_passo(1);
                     creazione.set_registra(true);
-                    creazione.set_registrato(if s == "voce-2" { 7400 } else { 5200 });
-                    creazione.set_parlato(if s == "voce-2" { 6000 } else { 0 });
-                    creazione.set_livello(if s == "voce-2" { 0.7 } else { 0.0 });
+                    creazione.set_registrato(match s {
+                        "voce-2" => 7400,
+                        "voce-continua" => 25800,
+                        _ => 5200,
+                    });
+                    creazione.set_parlato(match s {
+                        "voce-2" => 6000,
+                        "voce-continua" => 20000,
+                        _ => 0,
+                    });
+                    creazione.set_livello(if s == "voce-suggerimento" { 0.0 } else { 0.7 });
                     if s == "voce-suggerimento" {
                         creazione.set_suggerimento(crate::crea::no_voice_heard().into());
                     }
@@ -385,7 +401,8 @@ pub fn demo(scena: &str) -> ExitCode {
                     creazione.set_passo(2);
                     creazione.set_nota(crate::own_voice::long_file_note().into());
                     demo_tratti(&ui, 3);
-                    creazione.set_ascolto(1);
+                    // the first version is heard; the second is still being made (#37)
+                    creazione.set_ascolto(0);
                     creazione.set_nome("".into());
                 }
                 other => {

@@ -99,3 +99,9 @@ Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar
 «Frases prontas» riprende la guida. I pulsanti usano l’infinito, mentre «Escreve em italiano» si rivolge direttamente alla persona.
 
 Review: «Frase em italiano» entra nel campo stretto. «Frase associada a {}» rende esplicita la scorciatoia assegnata al campo per chi usa un lettore di schermo.
+
+## Versions of the voice (#37)
+
+«Versão» identifica la voce creata da un «trecho» della registrazione. «Se te apetecer» lascia a chi registra la scelta di continuare dopo i primi dodici secondi.
+
+Review: Ho accorciato l’invito accanto al timer e la spiegazione «uma por cada trecho». Nell’annuncio «{} em preparação» il nome della versione si sente per primo.

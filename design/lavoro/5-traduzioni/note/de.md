@@ -101,3 +101,9 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo
 «Fertige Sätze» riprende la guida. «Bearbeiten» e «Entfernen» sono i comandi già usati per le voci.
 
 Review: «Auf Italienisch» resta visibile per intero nel campo stretto. La spiegazione subito sopra indica già cosa digitare e cosa leggerà la voce.
+
+## Versions of the voice (#37)
+
+«Version» è la voce che si ascolta, «Ausschnitt» il tratto di partenza. «Stimme anhören» riprende il verbo del pulsante «Anhören».
+
+Review: Ho reso più colloquiali l’apertura e la domanda finale del brano. Ho snellito le istruzioni, la scelta fra le versioni e la riga dei tempi, mantenendo «Ausschnitt» per la parte della registrazione.

@@ -99,3 +99,9 @@ Review: Ho accorciato l’avviso per la finestra minima. «Labhróidh Giulia ina
 «Abairtí réamhdhéanta» riprende la guida. In «Cuir na habairtí réamhdhéanta in eagar» l’oggetto segue «Cuir», come nel comando per modificare una voce.
 
 Review: «Abairt in Iodáilis» sta nel campo stretto. Nel messaggio di elenco vuoto «aon abairt» usa il singolare naturale dopo «aon».
+
+## Versions of the voice (#37)
+
+«Leagan» è la versione del «guth». «Sliocht» indica il tratto da cui nasce. Il pulsante breve usa «Ullmhúchán…», mentre il lettore di schermo annuncia il nome con «Táim ag ullmhú».
+
+Review: Ho legato la voce alle situazioni in cui la persona la usa e reso più colloquiale l’invito al tè. «Má tá tú in ann» lascia proseguire chi se la sente.

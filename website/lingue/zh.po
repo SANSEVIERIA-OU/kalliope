@@ -3286,8 +3286,8 @@ msgstr "目前还不能，可以选择 Giulia 或 Marco 的声音。两种声音
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "可以，打开程序，在“更多”里选择“创建自己的声音”。可以对着麦克风读一段文字，录下大约 12 秒，也可以导入以前的录音（WAV、FLAC、MP3、OGG、M4A 文件，或 WhatsApp、Telegram 的语音消息，视频里的人声也可以）。选出声音最清楚的一段，给声音起个名字，再确认这是你自己的声音，或说话的人已同意你使用。声音会在这台电脑上创建，之后就能在 Giulia 和 Marco 旁边找到。程序只会说意大利语。"
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "可以，打开程序，在“更多”里选择“创建自己的声音”。可以对着麦克风朗读一段文字（录到 12 秒的人声就够了），也可以导入以前的录音（WAV、FLAC、MP3、OGG、M4A 文件，或 WhatsApp、Telegram 的语音消息，视频里的人声也可以）。Kalliope 会根据这段录音生成最多三个声音版本。逐个试听，留下最像自己声音的那个，给它起个名字，再确认这是你自己的声音，或说话的人已同意你使用。声音会在这台电脑上创建，之后就能在 Giulia 和 Marco 旁边找到。程序只会说意大利语。"
 
 #: stato/index.html
 #, kalliope-markup
@@ -4274,20 +4274,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "录音"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "准备中…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "试听"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "停止试听{}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "正在准备“{}”"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4327,8 +4342,8 @@ msgstr "现在录音"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "朗读一小段文字，录下 12 秒清晰的人声就够了。最好趁说话还有力气时录。"
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "读出这段文字，用不了一分钟。只要录到十二秒清晰的人声就够了。读完全文，就能试听声音的不同版本，选出最像自己声音的一个。"
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4405,6 +4420,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "录够了，再按一下就能停止。"
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "录下的声音已经够做一个版本了。再按一下就能停止。如果读起来还轻松，可以接着读，这样就有更多版本可选。"
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4417,6 +4439,20 @@ msgstr "录够 12 秒人声，圆环就满了。说话时，音量条会跟着�
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "停止试听"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "试听声音"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "正在准备声音…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4432,14 +4468,14 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "重来"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "有 {n} 个片段录到了人声。听一听，选一段。"
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "已做好 {n} 个声音版本，每个版本都取自不同的录音片段。试听后，选出最像自己声音的版本。"
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4481,11 +4517,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "这是我自己的声音，或者说话的人已同意让我使用这个声音。"
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "你好，是我。这是我的声音。我想用它开会，也想用它和我在乎的人说说话。我慢慢地读，就像平时说话一样。"
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "你好，是我。这是我的声音，我用它开会，也用它和我在乎的人说说话。今天早上，我推开窗户，一阵桂花香飘了进来。真好闻啊！我正想下楼走走，姐姐打来了电话。她问我：“周末来我家吃午饭吗？”我说好呀，我还想带点东西过去。我拿起笔，在纸上写下要买的几样东西：梨、红枣，还有她爱吃的花生。等吃过饭，我们可以沿着河边的小路散散步，找个有树荫的地方坐下来，慢慢聊。要是你也来了，你想带我们去哪儿走走呢？"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4653,29 +4690,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "请先勾选方框，确认是你的声音或对方已同意，再继续。"
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "片段 {numero} · 人声最清晰"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "版本 {numero} · 取自最清晰的一段"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "片段 {numero}"
+msgid "Versione {numero}"
+msgstr "版本 {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio} 至 {fine} · 人声 {secondi} 秒"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "取自 {inizio} 至 {fine} 的片段 · 人声 {secondi} 秒"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

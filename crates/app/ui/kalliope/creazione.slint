@@ -12,6 +12,9 @@ export struct Tratto {
     messaggi: string,
     // a voice can be made from it
     utilizzabile: bool,
+    // the voice made from it, to listen to (#37): 0 being prepared, 1 ready, -1 none (it cannot make a voice, or the
+    // model failed: listening plays the recording)
+    prova: int,
 }
 
 export global Creazione {

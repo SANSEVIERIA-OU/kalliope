@@ -3287,8 +3287,8 @@ msgstr "Egyelőre nem. Giulia és Marco hangja közül választhat. A program cs
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "Igen, közvetlenül a programban. Az „Egyéb” menüben válaszd a „Saját hang létrehozása” menüpontot. Olvass fel a mikrofonba egy körülbelül tizenkét másodperces szöveget, vagy importálj régebbi felvételt. Lehet WAV-, FLAC-, MP3-, OGG- vagy M4A-fájl, WhatsApp- vagy Telegram-hangüzenet, akár videóban lévő hang is. Válaszd ki a legtisztább részletet, adj nevet a hangnak, és erősítsd meg, hogy a tiéd, vagy a beszélő engedélyt adott a használatára. A hang ezen a gépen készül, és Giulia és Marco mellett találod majd. A program csak olaszul beszél."
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "Igen, közvetlenül a programban. Az „Egyéb” menüben válaszd a „Saját hang létrehozása” menüpontot. Olvass fel egy szöveget a mikrofonba. Tizenkét másodperc beszéd is elég. Régebbi felvételt is importálhatsz. Lehet WAV-, FLAC-, MP3-, OGG- vagy M4A-fájl, WhatsApp- vagy Telegram-hangüzenet, akár videóban lévő hang is. A Kalliope legfeljebb három hangváltozatot készít a felvételből. Hallgasd meg őket, és tartsd meg azt, amelyik leginkább hasonlít a hangodra. Adj nevet a hangnak, és erősítsd meg, hogy a tiéd, vagy a beszélő engedélyt adott a használatára. A hang ezen a gépen készül, és Giulia és Marco mellett találod majd. A program csak olaszul beszél."
 
 #: stato/index.html
 #, kalliope-markup
@@ -4275,20 +4275,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "Felvétel indítása"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "Előkészítem…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "Hallgasd meg"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "Lejátszás leállítása: {}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "Előkészítem: {}"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4328,8 +4343,8 @@ msgstr "Vedd fel most"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "Olvass fel egy rövid szöveget. Elég tizenkét másodperc tiszta beszéd. Érdemes addig felvenned, amíg erős a hangod."
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "A szöveg felolvasása egy percig sem tart. Tizenkét másodperc tiszta beszéd is elég. Ha végigolvasod, több hangváltozatot is meghallgathatsz, és kiválaszthatod, melyik hasonlít leginkább a hangodra."
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4407,6 +4422,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "Ennyi elég. A leállításhoz nyomd meg újra a kört."
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "Egy hanghoz már elég. Ha megállnál, nyomd meg újra a gombot. Ha több változatot szeretnél, olvass tovább."
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4419,6 +4441,20 @@ msgstr "12 másodperc beszéd elég. Közben megtelik a kör. A jelző a hanger�
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "Állj"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "Hallgasd meg a hangot"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "Előkészítem a hangot…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4434,15 +4470,15 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "Kezdd újra"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "{n} részletben hallok beszédet. Hallgasd meg, és válaszd ki, ha megfelel."
-msgstr[1] "{n} részletben hallok beszédet. Hallgasd meg őket, és válassz."
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "A felvétel egy részletéből {n} hangváltozatot készítettem. Hallgasd meg, és válaszd ki, ha hasonlít a hangodra."
+msgstr[1] "{n} hangváltozatot készítettem, mindegyiket a felvétel más-más részletéből. Hallgasd meg őket, és válaszd ki azt, amelyik a legjobban hasonlít a hangodra."
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4484,11 +4520,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Ez a saját hangom, vagy a beszélő engedélyt adott rá, hogy használjam a hangját."
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "Szia, én vagyok. Ez az én hangom. Így szólalok meg az értekezleteken, és így beszélgetek azokkal, akiket szeretek. Nyugodtan olvasok, ahogy máskor beszélek."
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "Szia, én vagyok. Ezen a hangon szólalok meg az értekezleteken, és így beszélgetek azokkal, akiket szeretek. Reggel kinyitom az ablakot, és látom, hogy kivirágzott a cseresznyefa. De jó illata van! Éppen teát főzök, amikor felhív a húgom. „Átjössz vasárnap ebédre?” Azt mondom neki, hogy megyek, és viszek valami finomat. Előveszek egy tálat, néhány almát meg a fahéjat. Meghámozom az almát, és közben dúdolok egy régi dalt. Amíg sül a sütemény, kiülök a kertbe egy könyvvel. Szeretem, amikor már a kapuban érezni a sült alma illatát. Neked mi szerez örömet vasárnap?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4656,29 +4693,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "A folytatáshoz engedély kell. Jelöld be a négyzetet."
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "{numero}. részlet · a legtisztább"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "{numero}. változat · a legtisztább részletből"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "{numero}. részlet"
+msgid "Versione {numero}"
+msgstr "{numero}. változat"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio}–{fine} · {secondi} s beszéd"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "részlet: {inizio}–{fine} · {secondi} s beszéd"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

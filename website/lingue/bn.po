@@ -3287,8 +3287,8 @@ msgstr "এখন যায় না। Giulia আর Marco-র মধ্যে
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "হ্যাঁ, প্রোগ্রামের মধ্যেই পারেন। ‘আরও’ মেনুতে ‘নিজের কণ্ঠ তৈরি করুন’ বেছে নিন। মাইক্রোফোনে প্রায় বারো সেকেন্ড লেখা পড়ে রেকর্ড করুন বা পুরোনো রেকর্ডিং ফাইল থেকে নিন। WAV, FLAC, MP3, OGG, M4A বা WhatsApp কিংবা Telegram-এর ভয়েস মেসেজ ব্যবহার করতে পারেন। ভিডিওর ভেতরে থাকা কণ্ঠও চলবে। সবচেয়ে স্পষ্ট অংশটি বেছে নিয়ে কণ্ঠের নাম দিন। নিশ্চিত করুন যে কণ্ঠটি আপনার, অথবা যাঁর কণ্ঠ তিনি অনুমতি দিয়েছেন। কণ্ঠ আপনার কম্পিউটারেই তৈরি হয়। Giulia আর Marco-র পাশে সেটি পাবেন। প্রোগ্রামটি শুধু ইতালীয় ভাষায় কথা বলে।"
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "হ্যাঁ, প্রোগ্রামের মধ্যেই পারেন। ‘আরও’ মেনুতে ‘নিজের কণ্ঠ তৈরি করুন’ বেছে নিন। মাইক্রোফোনে কোনো লেখা পড়ে শোনান আর নিজের কণ্ঠ রেকর্ড করুন। বারো সেকেন্ডের কথা হলেই চলে। চাইলে পুরোনো রেকর্ডিং ফাইল থেকে নিন। WAV, FLAC, MP3, OGG, M4A বা WhatsApp কিংবা Telegram-এর ভয়েস মেসেজ ব্যবহার করতে পারেন। ভিডিওর ভেতরে থাকা কণ্ঠও চলবে। এই রেকর্ডিং থেকে Kalliope কণ্ঠের সর্বোচ্চ তিনটি সংস্করণ তৈরি করে। সবগুলো শুনে আপনার কণ্ঠের সঙ্গে যেটা সবচেয়ে বেশি মেলে, সেটা রেখে দিন। কণ্ঠের নাম দিন। নিশ্চিত করুন যে কণ্ঠটি আপনার, অথবা যাঁর কণ্ঠ তিনি অনুমতি দিয়েছেন। কণ্ঠ আপনার কম্পিউটারেই তৈরি হয়। Giulia আর Marco-র পাশে সেটি পাবেন। প্রোগ্রামটি শুধু ইতালীয় ভাষায় কথা বলে।"
 
 #: stato/index.html
 #, kalliope-markup
@@ -4275,20 +4275,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "রেকর্ড করুন"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "বানাচ্ছি…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "শুনুন"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "{} শোনা থামান"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "{} তৈরি করছি"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4328,8 +4343,8 @@ msgstr "এখনই রেকর্ড"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "ছোট্ট একটি লেখা পড়ে শোনান। বারো সেকেন্ড স্পষ্ট কথা হলেই চলবে। গলার জোর থাকতেই রেকর্ড করলে ভালো।"
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "লেখাটা পড়ে শোনান। এক মিনিটেরও কম সময় লাগে। বারো সেকেন্ডের স্পষ্ট কণ্ঠই যথেষ্ট। পুরোটা পড়লে কণ্ঠের কয়েকটি সংস্করণ শুনে আপনার কণ্ঠের সঙ্গে যেটা সবচেয়ে বেশি মেলে, সেটা বেছে নিতে পারবেন।"
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4407,6 +4422,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "এতেই হবে। থামাতে আবার চাপুন।"
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "একটি কণ্ঠ তৈরির জন্য এতটুকুই যথেষ্ট। থামাতে আবার চাপুন। পারলে পড়া চালিয়ে যান। তাহলে আরও সংস্করণ থেকে বেছে নিতে পারবেন।"
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4419,6 +4441,20 @@ msgstr "বারো সেকেন্ড কথা বললেই বৃত�
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "থামান"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "কণ্ঠ শুনুন"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "কণ্ঠ তৈরি করছি…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4434,15 +4470,15 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "আবার করুন"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "{n}টি অংশে কণ্ঠ শুনতে পেয়েছি। শুনে বেছে নিন।"
-msgstr[1] "{n}টি অংশে কণ্ঠ শুনতে পেয়েছি। শুনে বেছে নিন।"
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "রেকর্ডিংয়ের একটি অংশ থেকে কণ্ঠের {n}টি সংস্করণ তৈরি করেছি। শুনে দেখুন। আপনার কণ্ঠের মতো লাগলে বেছে নিন।"
+msgstr[1] "একই রেকর্ডিংয়ের আলাদা আলাদা অংশ থেকে কণ্ঠের {n}টি সংস্করণ তৈরি করেছি। শুনে দেখুন আর আপনার কণ্ঠের সঙ্গে যেটা সবচেয়ে বেশি মেলে, সেটা বেছে নিন।"
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4484,11 +4520,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "এটা আমার কণ্ঠ, অথবা যাঁর কণ্ঠ তিনি আমাকে এটি ব্যবহারের অনুমতি দিয়েছেন।"
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "হ্যালো, এই যে আমি। এটাই আমার কণ্ঠ। মিটিংয়ে আর প্রিয়জনদের সঙ্গে এই কণ্ঠেই কথা বলি। রোজ যেভাবে কথা বলি, সেভাবেই ধীরেসুস্থে পড়ছি।"
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "হ্যালো, এই যে আমি। এটাই আমার কণ্ঠ, মিটিংয়ে আর প্রিয়জনদের সঙ্গে কথা বলার জন্য। আজ সকালে জানালা খুলতেই ভেজা মাটির গন্ধ পেলাম। কী মিষ্টি হাওয়া! চায়ের জল বসিয়ে সবে কাগজটা হাতে নিয়েছি, এমন সময় বোনের ফোন এল। ও জিজ্ঞেস করল, “রবিবার দুপুরে আমাদের সঙ্গে খাবে?” আমি বললাম, অবশ্যই আসব, আর সঙ্গে করে পায়েস নিয়ে যাব। চাল, দুধ আর খেজুরের গুড় দিয়ে পায়েস রান্না করতে আমার খুব ভালো লাগে। খাওয়ার পর সবাই মিলে বারান্দায় বসে গল্প করব। আপনার বাড়িতে সবাই একসঙ্গে খেতে বসলে কোন খাবারটা সবার আগে ফুরিয়ে যায়?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4656,29 +4693,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "এগোতে হলে অনুমতি থাকতে হবে। তা জানাতে ঘরটিতে টিক দিন।"
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "অংশ {numero} · সবচেয়ে স্পষ্ট"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "সংস্করণ {numero} · সবচেয়ে স্পষ্ট অংশ থেকে"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "অংশ {numero}"
+msgid "Versione {numero}"
+msgstr "সংস্করণ {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio} থেকে {fine} · {secondi} সেকেন্ড কথা"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "{inizio} থেকে {fine} পর্যন্ত অংশ থেকে · {secondi} সেকেন্ড কথা"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

@@ -99,3 +99,9 @@ Review: Ho accorciato la conferma a 360 px. Con *znów będzie mówić Giulia* i
 *Gotowe zdania* conserva *zdanie* del glossario. *Edytuj* e *Usuń* riprendono i comandi del menu delle voci.
 
 Review: *Pisz po włosku* si legge per intero nel campo stretto. L’esempio *Alt+1* riprende la scritta sul primo pulsante e accorcia la spiegazione.
+
+## Versions of the voice (#37)
+
+«Wersja» è la voce che si ascolta e «fragment nagrania» ne indica l’origine. «Jeśli masz siłę» lascia a chi legge la scelta di continuare senza presupporne il genere.
+
+Review: Nel brano ho eliminato il secondo «obiad» e diviso la frase sul dolce infornato in pause naturali. Ho accorciato l’avviso, il plurale che introduce le versioni e l’intervallo del «fragment» nella finestra stretta.

@@ -106,3 +106,9 @@ Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem G
 «Sentenzi lesti» riprende la guida. «Neħħi» è il verbo della rimozione e «waħda» si riferisce a «sentenza», femminile.
 
 Review: «Ikteb bit-Taljan» entra nel campo stretto. «Anke waqt li tikteb» e «Il-vuċi tieqaf» rendono più diretta la spiegazione del gesto e dell’interruzione.
+
+## Versions of the voice (#37)
+
+«Verżjoni» identifica la voce da ascoltare e «parti» il tratto della registrazione. «Inħejji…» abbrevia lo stato «Qed inħejji l-vuċi…» accanto a «Isma’».
+
+Review: Il saluto identifica chi parla e la seconda frase dice in quali occasioni usa la voce. Entrambe si possono leggere senza indicare il genere di chi registra.

@@ -3287,8 +3287,8 @@ msgstr "Op dit moment niet. Je kunt kiezen tussen de stem van Giulia en die van 
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "Ja. Kies in het programma onder ‘Meer’ voor ‘Maak je eigen stem’. Lees ongeveer twaalf seconden tekst voor en neem het op met je microfoon. Je kunt ook een eerdere opname importeren: WAV, FLAC, MP3, OGG, M4A, een spraakbericht van WhatsApp of Telegram, of zelfs het geluid uit een video. Kies het duidelijkste fragment, geef de stem een naam en bevestig dat het jouw stem is of dat je toestemming hebt van de spreker. Kalliope maakt de stem op deze computer. Je vindt die daarna bij Giulia en Marco. Ook je eigen stem spreekt alleen Italiaans."
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "Ja. Kies in het programma onder ‘Meer’ voor ‘Maak je eigen stem’. Lees een tekst voor en neem je stem op met je microfoon. Twaalf seconden spreken is genoeg. Je kunt ook een eerdere opname importeren: WAV, FLAC, MP3, OGG, M4A, een spraakbericht van WhatsApp of Telegram, of zelfs het geluid uit een video. Kalliope maakt van de opname maximaal drie versies van de stem. Beluister ze en houd de versie die het meest op je eigen stem lijkt. Geef de stem een naam en bevestig dat het jouw stem is of dat je toestemming hebt van de spreker. Kalliope maakt de stem op deze computer. Je vindt die daarna bij Giulia en Marco. Ook je eigen stem spreekt alleen Italiaans."
 
 #: stato/index.html
 #, kalliope-markup
@@ -4275,20 +4275,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "Opnemen"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "Bezig…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "Luisteren"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "Stop het afspelen van {}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "Ik maak {}"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4328,8 +4343,8 @@ msgstr "Neem nu op"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "Lees een korte tekst voor. Twaalf seconden heldere spraak is genoeg. Neem liefst op zolang je stem nog krachtig klinkt."
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "Lees een korte tekst voor. Dat duurt nog geen minuut. Twaalf seconden duidelijk spreken is genoeg. Lees je alles voor, dan kun je tot drie versies beluisteren en kiezen welke het meest op je stem lijkt."
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4407,6 +4422,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "Genoeg opgenomen. Druk nog eens om te stoppen."
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "Dit is genoeg voor één stem. Druk nog eens om te stoppen of lees verder voor meer versies."
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4419,6 +4441,20 @@ msgstr "Twaalf seconden spreken is genoeg. De cirkel loopt vol terwijl je praat.
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "Stoppen"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "Luister naar de stem"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "Ik maak de stem…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4434,15 +4470,15 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "Overdoen"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "Ik heb {n} fragment met spraak gevonden. Luister en kies."
-msgstr[1] "Ik heb {n} fragmenten met spraak gevonden. Luister en kies."
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "Ik heb {n} versie van de stem gemaakt uit een fragment van de opname. Luister of je je stem erin herkent."
+msgstr[1] "Ik heb {n} versies gemaakt, elk uit een ander fragment van de opname. Luister en kies de versie die het meest op je stem lijkt."
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4484,11 +4520,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Dit is mijn stem of ik heb toestemming van de spreker om deze stem te gebruiken."
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "Hoi, ik ben het. Dit is mijn stem, voor vergaderingen en voor de mensen van wie ik hou. Ik lees rustig voor, zoals ik normaal praat."
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "Hoi, ik ben het. Dit is mijn stem, voor vergaderingen en voor de mensen van wie ik hou. Vanmorgen deed ik het keukenraam open terwijl ik wachtte tot het water kookte. De bakker op de hoek had net brood gebakken. Wat rook dat lekker! Even later belde mijn zus. ‘Kom je zondag bij me lunchen?’ vroeg ze. Ik zei meteen ja. Ik zou iets lekkers meenemen. Ik dacht aan een rond brood, een stuk oude kaas en wat rijpe peren. Ik vind het fijn als we na het eten nog even blijven zitten. Waar heb jij trek in?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4656,29 +4693,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "Vink het vakje aan om toestemming te geven en verder te gaan."
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "Fragment {numero} · helderste stem"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "Versie {numero} · uit het helderste fragment"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "Fragment {numero}"
+msgid "Versione {numero}"
+msgstr "Versie {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio}–{fine} · {secondi} s spraak"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "Fragment {inizio}–{fine} · {secondi} s spraak"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

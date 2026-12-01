@@ -3289,8 +3289,8 @@ msgstr "Kol kas ne. Galima pasirinkti vieną iš dviejų balsų – „Giulia“
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "Taip. Pačioje programoje atverk „Daugiau“ ir pasirink „Sukurti savo balsą“. Gali balsu perskaityti trumpą tekstą ir įrašyti jį per mikrofoną – užtenka maždaug dvylikos sekundžių. Gali ir importuoti seną įrašą (WAV, FLAC, MP3, OGG, M4A), „WhatsApp“ ar „Telegram“ balso žinutę arba balsą iš vaizdo įrašo. Pasirink aiškiausią ištrauką, suteik balsui vardą ir patvirtink, kad balsas tavo arba kad įraše kalbantis žmogus leido jį naudoti. Balsas sukuriamas šiame kompiuteryje. Jį rasi šalia Giulia ir Marco. Programa kalba itališkai."
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "Taip. Pačioje programoje atverk „Daugiau“ ir pasirink „Sukurti savo balsą“. Skaityk tekstą balsu ir įrašyk savo balsą per mikrofoną. Užtenka dvylikos sekundžių kalbos. Gali ir importuoti seną įrašą (WAV, FLAC, MP3, OGG, M4A), „WhatsApp“ ar „Telegram“ balso žinutę arba balsą iš vaizdo įrašo. Iš įrašo „Kalliope“ sukuria iki trijų balso versijų. Paklausyk jų ir pasilik tą, kuri labiausiai primena tavo balsą. Suteik balsui vardą ir patvirtink, kad balsas tavo arba kad įraše kalbantis žmogus leido jį naudoti. Balsas sukuriamas šiame kompiuteryje. Jį rasi šalia Giulia ir Marco. Programa kalba itališkai."
 
 #: stato/index.html
 #, kalliope-markup
@@ -4277,20 +4277,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "Įrašyti"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "Ruošiu…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "Klausyti"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "Stabdyti atkūrimą: {}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "Ruošiu „{}“"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4330,8 +4345,8 @@ msgstr "Įrašyk dabar"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "Balsu perskaityk trumpą tekstą. Pakanka 12 sekundžių aiškios kalbos. Geriausia įrašyti, kol balsas dar stiprus."
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "Perskaityk tekstą balsu. Tai užtruks mažiau nei minutę. Pakanka dvylikos sekundžių aiškios kalbos. Jei perskaitysi visą tekstą, galėsi paklausyti kelių balso versijų ir pasirinkti tą, kuri labiausiai primena tavo balsą."
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4411,6 +4426,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "Jau pakanka. Dar kartą spustelėk ir įrašymas baigsis."
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "Vienam balsui įrašo jau pakanka. Jei nori baigti, dar kartą paspausk mygtuką. Jei nori daugiau versijų, skaityk toliau."
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4423,6 +4445,20 @@ msgstr "Pakanka 12 sekundžių kalbos. Kai kalbi, pildosi žiedas ir juda garso 
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "Stabdyti"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "Klausyti balso"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "Ruošiu balsą…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4438,17 +4474,17 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "Keisti įrašą"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "Radau {n} kalbos ištrauką. Paklausyk ir pasirink."
-msgstr[1] "Radau {n} kalbos ištraukas. Paklausyk ir pasirink."
-msgstr[2] "Radau {n} kalbos ištraukos. Paklausyk ir pasirink."
-msgstr[3] "Radau {n} kalbos ištraukų. Paklausyk ir pasirink."
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "Iš įrašo ištraukos paruošiau {n} balso versiją. Paklausyk jos ir pasirink, jei ji primena tavo balsą."
+msgstr[1] "Paruošiau {n} balso versijas iš skirtingų įrašo ištraukų. Paklausyk jų ir pasirink tą, kuri labiausiai primena tavo balsą."
+msgstr[2] "Paruoštų balso versijų skaičius: {n}. Kiekviena sukurta iš kitos įrašo ištraukos. Paklausyk jų ir pasirink tą, kuri labiausiai primena tavo balsą."
+msgstr[3] "Paruošiau {n} balso versijų iš skirtingų įrašo ištraukų. Paklausyk jų ir pasirink tą, kuri labiausiai primena tavo balsą."
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4490,11 +4526,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Tai mano balsas arba įraše kalbantis žmogus leido man naudoti jo balsą."
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "Labas, čia aš. Tai mano balsas. Juo kalbėsiu per susitikimus ir su man brangiais žmonėmis. Skaitau ramiai, taip, kaip kalbu kasdien."
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "Labas, čia aš. Šiuo balsu kalbėsiu per susitikimus ir su man brangiais žmonėmis. Ryte praveriu virtuvės langą ir matau, kaip ant vyšnios šakos supasi zylė. Kaip gražiai ji čiulba! Piluosi arbatą, kai suskamba telefonas. Skambina sesė. „Ar ateisi sekmadienį pietų?“ Pažadu ateiti ir atsinešti ką nors saldaus. Ant stalo jau laukia obuoliai, dubenėlis riešutų ir žiupsnelis cinamono. Kol pyragas kepa, pasiimu knygą ir einu į kiemą paskaityti. Net kieme užuodžiu kepančius obuolius. Man taip patinka tas kvapas. O ką tu mėgsti veikti sekmadieniais?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4662,29 +4699,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "Kad galėtum tęsti, pažymėk sutikimo langelį."
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "Ištrauka {numero} · aiškiausia"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "Versija {numero} · iš aiškiausios ištraukos"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "Ištrauka {numero}"
+msgid "Versione {numero}"
+msgstr "Versija {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "{inizio}–{fine} · {secondi} s kalbos"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "ištrauka {inizio}–{fine} · {secondi} s kalbos"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

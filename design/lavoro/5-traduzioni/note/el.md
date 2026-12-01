@@ -105,3 +105,9 @@ Review: Nella foto a 360 px i pulsanti erano fuori vista. Ho abbreviato il titol
 «Έτοιμες φράσεις» riprende «φράση» dal glossario. «Φράση για τη συντόμευση {}» nomina esplicitamente la scorciatoia quando il lettore di schermo annuncia il campo.
 
 Review: «Έτοιμες φράσεις» evita che «σου» occupi da solo la seconda riga del titolo a 360 px. Nel campo stretto «Στα ιταλικά» lascia leggibile per intero la lingua da usare.
+
+## Versions of the voice (#37)
+
+«Εκδοχή» indica la versione della voce e «απόσπασμα» il tratto della registrazione. «Ετοιμάζω…» mantiene la prima persona di Kalliope sul pulsante breve.
+
+Review: no change. Il brano si legge con pause naturali, «εκδοχή» distingue la versione dall’«απόσπασμα» di origine e «Ετοιμάζω…» sta nel pulsante.

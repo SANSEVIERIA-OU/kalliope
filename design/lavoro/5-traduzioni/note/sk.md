@@ -98,3 +98,9 @@ Review: Ho accorciato la conferma per la finestra minima. *Bude opäť hovoriť 
 *Pripravené vety* riprende *veta* del glossario. *Napíšte po taliansky* invita a scrivere in italiano con la forma di cortesia della finestra.
 
 Review: *Píšte v taliančine* conserva la forma di cortesia e si legge per intero nel campo stretto. *Podržať Alt a stlačiť jej číslo* chiarisce come premere i due tasti.
+
+## Versions of the voice (#37)
+
+«Verzia» indica ciascuna voce generata e «úsek» il tratto della registrazione. «Ak vládzete» lascia a chi registra la scelta di proseguire se ne ha le forze.
+
+Review: Nel brano «celý dom vonia koláčom» e la domanda su cosa si fa la domenica seguono il parlato. Ho abbreviato l’avviso sotto il timer e l’intervallo dell’«úsek», mantenendo il cortese «Ak vládzete».

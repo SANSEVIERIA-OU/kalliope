@@ -87,3 +87,9 @@ Review: Ho accorciato la conferma per la finestra minima. «Este equipo» ripren
 «Frases preparadas» riprende la guida. «Subir» e «Bajar» indicano come cambiare l’ordine, mentre «Eliminar» riprende il menu della voce.
 
 Review: «Frase en italiano» resta leggibile nel campo stretto. Per chi usa un lettore di schermo, «Frase asignada a {}» chiarisce il legame con la scorciatoia.
+
+## Versions of the voice (#37)
+
+«Versión» identifica la voce da ascoltare, «fragmento» la parte della registrazione. «Preparo…» mantiene la prima persona anche nel pulsante di riga.
+
+Review: Ho accorciato l’invito accanto al timer. «Una por cada fragmento» lega ciascuna versione alla registrazione e «{} en preparación» fa sentire il nome della versione prima dello stato.

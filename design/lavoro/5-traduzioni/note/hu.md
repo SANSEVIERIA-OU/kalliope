@@ -95,3 +95,9 @@ Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pul
 *Kész mondataid* esprime il possessivo nel sostantivo. Nell’etichetta del campo la scorciatoia segue *billentyűparancshoz*, così il numero resta senza desinenze.
 
 Review: *Írj olaszul* entra nel campo stretto. Ho accorciato la spiegazione conservando *egyszerre* per la pressione simultanea e *rögtön* per la frase pronunciata subito.
+
+## Versions of the voice (#37)
+
+«Hangváltozat» designa una versione della voce. Nelle righe numerate basta «változat». «Részlet» indica sempre il tratto della registrazione.
+
+Review: «Egy percig sem tart» esprime la durata in modo colloquiale. Nel brano si prende la cannella e si sbuccia la mela, due azioni facili da raccontare. Ho accorciato l’avviso sotto il timer e la dicitura «részlet» nella riga dei tempi.

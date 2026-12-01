@@ -96,3 +96,9 @@ Review: Nel foglio a 360×320 i pulsanti sporgono sotto il pannello. Ho ridotto 
 *Frazele tale pregătite* riprende *frază* del glossario. *Editează* e *Șterge* mantengono gli imperativi del menu delle voci.
 
 Review: *Scrie în italiană* entra nel campo a 360 px. *Simultan* chiarisce come premere i due tasti e *Kalliope întrerupe lectura* rende esplicito che si interrompe la lettura in corso.
+
+## Versions of the voice (#37)
+
+«Versiune» indica la voce che si può ascoltare, «fragment» la parte dell’«înregistrare» da cui proviene. «Pregătesc…» conserva il verbo dello stato «Pregătesc vocea».
+
+Review: «Citește textul cu voce tare» indica subito cosa fare. Nel brano ho sciolto la sequenza «ceai în ceașcă atunci când». Ho accorciato sia l’avviso sotto il timer sia l’intervallo del «fragment».

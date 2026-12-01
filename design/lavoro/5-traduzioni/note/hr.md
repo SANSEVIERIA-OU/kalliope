@@ -99,3 +99,9 @@ Review: no change. *Ukloni glas* indica la rimozione dal computer. L’avviso sp
 *Pripremljene rečenice* riprende *rečenica* per ciò che la voce dice. *Polje za pisanje* identifica il campo sotto la riga dei pulsanti.
 
 Review: *Piši talijanski* entra nel campo a 360 px. *Istodobno* esplicita la pressione simultanea dei tasti e *prekinuti čitanje* chiarisce che si interrompe la lettura in corso.
+
+## Versions of the voice (#37)
+
+«Verzija» indica la voce da ascoltare e «isječak» il punto della «snimka» dal quale è stata creata. «Poslušaj glas» riprende l’imperativo della finestra.
+
+Review: L’apertura descrive quando si sente la voce e la frase sul libro ha una pausa naturale. Ho anticipato nell’avviso che il parlato basta e accorciato l’intervallo dell’«isječak».

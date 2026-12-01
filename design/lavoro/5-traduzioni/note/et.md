@@ -97,3 +97,9 @@ Review: Ho accorciato la conferma per far rientrare i pulsanti a 360×320. «Rä
 «Valmis laused» riprende la guida. I comandi «Muuda» ed «Eemalda» usano l’imperativo singolare del menu della voce.
 
 Review: «Itaalia keeles» lascia visibile la lingua richiesta anche nel campo stretto. La spiegazione sopra il campo dice già cosa scrivere e come far pronunciare la frase.
+
+## Versions of the voice (#37)
+
+«Versioon» indica la voce da ascoltare e «lõik» il tratto del salvestis. «{} on loomisel» lascia il nome della versione al nominativo nell’annuncio del lettore di schermo.
+
+Review: Ho accorciato l’invito accanto al timer. «Peatamiseks vajuta uuesti» indica come fermarsi e «või loe edasi» introduce la possibilità di ottenere più versioni.

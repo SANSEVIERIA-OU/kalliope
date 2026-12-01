@@ -490,6 +490,10 @@ struct Ctl {
     poll: Timer,
     /// How long the stretch being heard lasts, to show how much is left.
     heard_for: f32,
+    /// The voice of each stretch, to listen to (#37), as it comes.
+    trials: Vec<Option<std::sync::Arc<Vec<f32>>>>,
+    /// Which take the trials belong to: events of a take thrown away are ignored.
+    trials_round: u64,
 }
 
 fn con<R>(f: impl FnOnce(&mut Ctl) -> R) -> Option<R> {
@@ -502,6 +506,7 @@ fn to_tratto(s: &StretchView) -> Tratto {
         dettaglio: s.detail.as_str().into(),
         messaggi: s.messages.as_str().into(),
         utilizzabile: s.usable,
+        prova: s.trial,
     }
 }
 
@@ -572,7 +577,51 @@ impl Ctl {
         s.cancel_recording();
         s.cancel_import();
         s.cancel_voice();
+        s.cancel_trials();
         s.stop_listening();
+        drop(s);
+        self.forget_trials();
+    }
+
+    fn forget_trials(&mut self) {
+        self.session.borrow_mut().cancel_trials();
+        self.trials.clear();
+        self.trials_round += 1;
+    }
+
+    /// A new take is ready: the voice of each of its stretches is made to be listened to.
+    fn start_trials(&mut self) {
+        let Some(take) = self.flow.take().cloned() else {
+            return;
+        };
+        self.forget_trials();
+        self.trials = vec![None; take.stretches.len()];
+        let round = self.trials_round;
+        let first = self.flow.view.chosen.max(0) as usize;
+        let weak = self.weak.clone();
+        self.session
+            .borrow_mut()
+            .start_trials(&take, first, move |event| {
+                let _ = weak.upgrade_in_event_loop(move |_| {
+                    con(|c| c.on_trial(round, event));
+                });
+            });
+    }
+
+    fn on_trial(&mut self, round: u64, event: crate::own_voice::TrialEvent) {
+        if round != self.trials_round {
+            return;
+        }
+        match event {
+            crate::own_voice::TrialEvent::Ready { stretch, audio } => {
+                if let Some(slot) = self.trials.get_mut(stretch) {
+                    *slot = Some(audio);
+                }
+                self.flow.trial(stretch, true);
+            }
+            crate::own_voice::TrialEvent::Failed { stretch } => self.flow.trial(stretch, false),
+        }
+        self.apply();
     }
 
     fn open(&mut self) {
@@ -619,7 +668,11 @@ impl Ctl {
                 .start_recording(microphone, move |event| {
                     let _ = weak.upgrade_in_event_loop(move |_| {
                         con(|c| {
+                            let had = c.flow.take().is_some();
                             c.flow.on_recording(event);
+                            if !had && c.flow.take().is_some() {
+                                c.start_trials();
+                            }
                             c.apply();
                         });
                     });
@@ -646,7 +699,11 @@ impl Ctl {
             .import_voice_file(path, move |event| {
                 let _ = weak.upgrade_in_event_loop(move |_| {
                     con(|c| {
+                        let had = c.flow.take().is_some();
                         c.flow.on_import(event);
+                        if !had && c.flow.take().is_some() {
+                            c.start_trials();
+                        }
                         c.apply();
                     });
                 });
@@ -664,7 +721,11 @@ impl Ctl {
         let Some(take) = self.flow.take().cloned() else {
             return;
         };
-        let result = self.session.borrow().listen(&take, stretch);
+        // the voice made from the stretch when there is one; the recording itself when no voice can come from it
+        let result = match self.trials.get(stretch).cloned().flatten() {
+            Some(voice) => self.session.borrow().listen_to(&voice),
+            None => self.session.borrow().listen(&take, stretch),
+        };
         match result {
             Ok(length) => {
                 self.heard_for = length.as_secs_f32().max(0.1);
@@ -705,6 +766,7 @@ impl Ctl {
 
     fn redo(&mut self) {
         self.stop_listening();
+        self.forget_trials();
         self.flow.redo();
         self.apply();
     }
@@ -825,6 +887,8 @@ fn crea_collega(ui: &AppWindow, session: Rc<RefCell<Session>>) {
             applied: View::default(),
             poll: Timer::default(),
             heard_for: 1.0,
+            trials: Vec::new(),
+            trials_round: 0,
         });
     });
     let g = ui.global::<Creazione>();

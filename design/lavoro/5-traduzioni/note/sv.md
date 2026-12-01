@@ -97,3 +97,9 @@ Review: Ho accorciato i due messaggi della conferma per tenere i pulsanti nel pa
 «Färdiga meningar» riprende la guida. «Skrivfältet» indica il campo di scrittura e «Ta bort» riprende il comando di rimozione della voce.
 
 Review: «På italienska» resta leggibile nel campo stretto. «Hålla ner Alt och trycka på motsvarande siffra» precisa come premere i due tasti.
+
+## Versions of the voice (#37)
+
+«Version» indica la voce da provare e «avsnitt» il tratto dell’inspelning. La domanda sulla fika dà al brano il ritmo di una conversazione.
+
+Review: Ho accorciato l’invito accanto al timer. «Tryck igen för att stoppa» dice come fermarsi e «läs vidare för fler versioner» spiega perché proseguire.

@@ -97,3 +97,9 @@ Review: Ho accorciato le due frasi della conferma a 360 px. „Завинаги�
 «Готови фрази» indica le frasi già pronte da dire. «Фраза за {}» associa il campo alla scorciatoia e «Премести нагоре» e «Премести надолу» indicano lo spostamento nell’elenco.
 
 Review: Ho ridotto il suggerimento a «На италиански» per il campo a 360 px. «Заедно» chiarisce che i tasti vanno premuti insieme e «избраната» distingue la frase scelta da quella interrotta.
+
+## Versions of the voice (#37)
+
+«Версия» indica la voce da ascoltare e «откъс» il punto del materiale registrato da cui proviene. «Чуй гласа» riprende il pulsante «Чуй».
+
+Review: Ho tolto il doppio «ми» dalla frase sulla telefonata e ho messo in frasi brevi il profumo del tiglio. Ho accorciato le istruzioni, la scelta fra versioni e l’intervallo dell’«откъс» per la finestra stretta.

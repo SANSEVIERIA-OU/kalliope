@@ -100,3 +100,9 @@ Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giuli
 *Paruošti sakiniai* conserva *sakinys* per la frase pronunciata. *Parašyk* si rivolge direttamente alla persona e *Pridėti sakinį* usa l’infinito dei pulsanti.
 
 Review: *Rašyk itališkai* mantiene il tu e l’indicazione della lingua anche nel campo a 360 px. La spiegazione sopra il campo precisa che la voce pronuncia la frase scelta in italiano.
+
+## Versions of the voice (#37)
+
+«Versija» è la versione del «balsas» e «ištrauka» il tratto dell’«įrašas». Il pulsante «Klausyti balso» usa l’infinito, mentre «Paklausyk» si rivolge direttamente alla persona.
+
+Review: L’invito «Perskaityk tekstą balsu» evita di chiedere velocità. Nel brano il canto della cinciallegra, lo squillo e il profumo delle mele hanno pause naturali. Ho abbreviato l’avviso e l’intervallo dell’«ištrauka».

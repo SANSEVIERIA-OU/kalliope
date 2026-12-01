@@ -96,3 +96,9 @@ Review: Ho snellito la conferma a 360 px. *Bo spet govorila Giulia* riprende il 
 *Pripravljene povedi* conserva *poved* per la frase pronunciata. *Uredi*, *Odstrani* e *Dodaj poved* usano l’imperativo singolare.
 
 Review: *Piši v italijanščini* entra nel campo stretto. Nella spiegazione *hkrati* indica che i due tasti si premono insieme e *prekine branje* chiarisce che si interrompe la lettura in corso.
+
+## Versions of the voice (#37)
+
+«Različica» indica la versione e «odlomek» il tratto del «posnetek». Quando le voci sono due, «poslušaj ju» invita ad ascoltarle entrambe e «bolj podobna» le confronta.
+
+Review: «Živjo, jaz sem» identifica chi parla e il gatto sull’albero dà senso all’esclamazione sull’altezza. Ho abbreviato l’avviso di fine registrazione e l’intervallo dell’«odlomek» nella riga stretta.

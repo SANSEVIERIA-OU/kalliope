@@ -95,3 +95,9 @@ Review: Ho accorciato la conferma per la finestra minima. «Fjerner du den, tale
 «Faste sætninger» riprende la guida. «Flyt op» e «Flyt ned» nominano l’azione delle frecce e «Redigér» mantiene l’accento del menu della voce.
 
 Review: «Skriv på italiensk» entra nel campo stretto. «Holde Alt nede» chiarisce il gesto e «læser straks sætningen op» descrive la lettura immediata.
+
+## Versions of the voice (#37)
+
+«Version» è la voce che si può ascoltare, «klip» il tratto dell’optagelse. «Forbereder…» diventa «Forbereder» seguito dal nome della versione per chi usa il lettore di schermo.
+
+Review: Ho accorciato il messaggio accanto al timer. «Tryk igen for at stoppe» indica il gesto e «hvis du vil have flere versioner» lascia la scelta a chi legge.

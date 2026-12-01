@@ -87,3 +87,9 @@ Review: Ho accorciato l’avviso e il pulsante finale in «Verwijderen» perché
 «Kant-en-klare zinnen» è la dicitura della guida. «Tekstvak» identifica dove si torna a scrivere e «Verwijderen» riprende il comando della voce.
 
 Review: «Italiaanse zin» sta nel campo stretto. «Verwijder een zin» precisa cosa rimuovere quando le dieci scorciatoie sono occupate.
+
+## Versions of the voice (#37)
+
+«Versie» è la voce in elenco, «fragment» la parte dell’opname. Il pulsante di riga mostra «Bezig…» e il lettore di schermo annuncia quale versione si sta creando.
+
+Review: Nel brano si capisce subito da dove viene il profumo del pane, e la risposta alla sorella si legge in due frasi brevi. Ho accorciato le istruzioni e la scelta delle versioni. «Fragment» introduce direttamente i tempi nella riga stretta.

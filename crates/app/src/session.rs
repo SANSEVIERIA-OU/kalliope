@@ -4,7 +4,7 @@ use super::{Command, Engine, Event, Phase, Settings, catalog, config, voices};
 use crate::engine::{Said, Sounding, VoiceId, has_speech};
 use crate::own_voice::{
     self, CreateEvent, Creation, Import, ImportEvent, Listening, Microphone, NameCheck, Recording,
-    RecordingEvent, TempFolder,
+    RecordingEvent, TempFolder, TrialEvent, Trials,
 };
 use crate::{history, settings};
 use kalliope_i18n::tr;
@@ -228,6 +228,7 @@ struct Making {
     recording: Option<Recording>,
     import: Option<Import>,
     creation: Option<Creation>,
+    trials: Option<Trials>,
     listening: Listening,
     temp: Option<TempFolder>,
 }
@@ -610,8 +611,41 @@ impl Session {
         self.making.listening.play(take.stretch_audio(stretch))
     }
 
+    /// Plays `samples` (the voice of a stretch, [`Session::start_trials`]) on the speakers, never into the call.
+    pub fn listen_to(&self, samples: &[f32]) -> Result<Duration, String> {
+        self.making.listening.play(samples)
+    }
+
     pub fn stop_listening(&self) {
         self.making.listening.stop();
+    }
+
+    /// Makes the voice of each usable stretch of `take`, `first` first, off the window's thread, only to be listened to
+    /// (#37); events come stretch by stretch.
+    pub fn start_trials(
+        &mut self,
+        take: &own_voice::Take,
+        first: usize,
+        on_event: impl Fn(TrialEvent) + Send + 'static,
+    ) {
+        self.cancel_trials();
+        self.making.trials = Some(Trials::start(take, first, Self::pocket_model(), on_event));
+    }
+
+    pub fn cancel_trials(&mut self) {
+        if let Some(t) = self.making.trials.take() {
+            t.cancel();
+        }
+    }
+
+    fn pocket_model() -> kalliope_sample::Model {
+        kalliope_sample::Model {
+            pocket_dir: catalog::pocket_dir(),
+            options: kalliope_voice::pocket::PocketOptions {
+                ort_lib: kalliope_voice::find_runtime(),
+                ..Default::default()
+            },
+        }
     }
 
     /// Seconds of the stretch still to play.
@@ -639,13 +673,7 @@ impl Session {
         if let Some(old) = self.making.creation.take() {
             old.cancel();
         }
-        let model = kalliope_sample::Model {
-            pocket_dir: catalog::pocket_dir(),
-            options: kalliope_voice::pocket::PocketOptions {
-                ort_lib: kalliope_voice::find_runtime(),
-                ..Default::default()
-            },
-        };
+        let model = Self::pocket_model();
         let job = Creation::start(
             take,
             stretch,

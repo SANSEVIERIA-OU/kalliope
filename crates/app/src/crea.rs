@@ -16,7 +16,14 @@ pub struct StretchView {
     pub detail: String,
     pub messages: String,
     pub usable: bool,
+    /// The voice made from it, to listen to (#37): [`TRIAL_PREPARING`], [`TRIAL_READY`] or [`TRIAL_NONE`].
+    pub trial: i32,
 }
+
+pub const TRIAL_PREPARING: i32 = 0;
+pub const TRIAL_READY: i32 = 1;
+/// No voice to listen to (the stretch cannot make one, or the model failed): listening plays the recording.
+pub const TRIAL_NONE: i32 = -1;
 
 /// Everything «Crea la tua voce» draws (the `Creazione` global of the window).
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -67,22 +74,22 @@ fn no_permission() -> String {
     tr!("programma.crea.serve-permesso" => "Per continuare serve il permesso: spunta la casella.")
 }
 
-/// The name of a stretch in the list: its number, and a word for the clearest.
+/// The name of a version of the voice in the list (#37): one per stretch of the recording, numbered, the clearest first.
 pub fn stretch_title(number: usize, clearest: bool) -> String {
     if clearest {
-        // TRANSLATORS: The first stretch of a recording, the one where the voice is clearest: {numero} is its number
-        tr!("programma.crea.tratto-chiaro" => "Tratto {numero} · il più chiaro", numero = number)
+        // TRANSLATORS: The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
+        tr!("programma.crea.tratto-chiaro" => "Versione {numero} · dal tratto più chiaro", numero = number)
     } else {
-        // TRANSLATORS(programma.crea.tratto): The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
-        tr!("programma.crea.tratto" => "Tratto {numero}", numero = number)
+        // TRANSLATORS(programma.crea.tratto): A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
+        tr!("programma.crea.tratto" => "Versione {numero}", numero = number)
     }
 }
 
 /// Where a stretch is in the recording and how much voice it has.
 pub fn stretch_detail(start: &str, end: &str, speech_seconds: f32) -> String {
-    // TRANSLATORS: A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+    // TRANSLATORS: Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
     tr!(
-        "programma.crea.tratto-dettaglio" => "da {inizio} a {fine} · {secondi} s di voce",
+        "programma.crea.tratto-dettaglio" => "dal tratto da {inizio} a {fine} · {secondi} s di voce",
         inizio = start,
         fine = end,
         secondi = format!("{speech_seconds:.0}")
@@ -289,6 +296,7 @@ impl Flow {
                     .collect::<Vec<_>>()
                     .join(" "),
                 usable: false,
+                trial: TRIAL_NONE,
             }]
         } else {
             take.stretches
@@ -308,6 +316,11 @@ impl Flow {
                         .collect::<Vec<_>>()
                         .join(" "),
                     usable: take.usable(i),
+                    trial: if take.usable(i) {
+                        TRIAL_PREPARING
+                    } else {
+                        TRIAL_NONE
+                    },
                 })
                 .collect()
         };
@@ -340,6 +353,13 @@ impl Flow {
         self.view.recorded_ms = 0;
         self.view.spoken_ms = 0;
         self.view.level = 0.0;
+    }
+
+    /// The voice of `stretch` can be listened to, or (`ready` false) none came: listening plays the recording.
+    pub fn trial(&mut self, stretch: usize, ready: bool) {
+        if let Some(s) = self.view.stretches.get_mut(stretch) {
+            s.trial = if ready { TRIAL_READY } else { TRIAL_NONE };
+        }
     }
 
     pub fn listening(&mut self, stretch: Option<usize>) {

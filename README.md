@@ -71,8 +71,12 @@ kalliope-cli say --voice ~/.local/share/kalliope/voices/Mia.safetensors -o prova
 The recording is the person speaking naturally, as clean as possible (the model also imitates noise
 and echo): from a microphone, or a WAV, FLAC, MP3, Ogg, M4A, MP4, MKV or WebM file, or a WhatsApp or
 Telegram voice message (Opus, read with the system's libopus). Kalliope measures the speech, its level,
-distortion and background noise, says in plain words what is wrong, and makes the voice from the
-clearest 12 seconds of speech (longer prompts make the model end sentences early). The voice file (4 to 7 MB) is then listed in the app next to Giulia and Marco,
+distortion and background noise, says in plain words what is wrong, and makes the voice from 12
+seconds of speech (longer prompts make the model end sentences early). Which 12 seconds matters more
+than their length, their cleanliness or the sampling temperature, and no judge that can run on the
+computer picks them well (benchmarks/voce-propria, V-5): so the app finds up to three stretches,
+makes the voice of each and lets the person hear it say a sentence, and the person keeps the one
+that sounds most like them. The voice file (4 to 7 MB) is then listed in the app next to Giulia and Marco,
 and speaks into the microphone while it is being generated: on the Ryzen 5 PRO 6650U, about 0.43
 CPU-seconds per second of speech with two threads, the first audio about 50 ms after the text is
 ready, 294 MB of memory (measures in [benchmarks/voce-propria](benchmarks/voce-propria/README.md)).

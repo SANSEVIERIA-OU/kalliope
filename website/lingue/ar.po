@@ -3291,8 +3291,8 @@ msgstr "حاليًا لا. يمكنك الاختيار بين صوت Giulia وص
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.voce.personale"
-msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono, leggendo un testo di circa dodici secondi, oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Scegli il pezzo più chiaro, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
-msgstr "نعم، من داخل البرنامج. افتح «المزيد» واختر «أنشئ صوتك». سجّل صوتك بالميكروفون وأنت تقرأ نصًا لنحو اثنتي عشرة ثانية، أو استورد تسجيلًا قديمًا (WAV أو FLAC أو MP3 أو OGG أو M4A أو رسالة صوتية من WhatsApp أو Telegram، حتى لو كان الصوت ضمن فيديو). اختر أوضح مقطع وسمِّ الصوت وأكّد أنه صوتك أو أن صاحب الصوت أذن لك باستخدامه. يُنشأ الصوت على هذا الكمبيوتر، وستجده بجانب Giulia وMarco. ينطق البرنامج بالإيطالية."
+msgid "Sì, dentro il programma: in «Altro», «Crea la tua voce». La registri dal microfono leggendo un testo ad alta voce (bastano dodici secondi), oppure importi una vecchia registrazione (WAV, FLAC, MP3, OGG, M4A, o un messaggio vocale di WhatsApp o Telegram, anche dentro un video). Kalliope ne ricava fino a tre versioni della voce: le ascolti, tieni la più somigliante, le dai un nome e confermi che è la tua voce, o che chi parla ti ha dato il permesso. La voce si crea su questo computer; la trovi accanto a Giulia e Marco. Il programma parla in italiano."
+msgstr "نعم، من داخل البرنامج. افتح «المزيد» واختر «أنشئ صوتك». سجّل صوتك بالميكروفون وأنت تقرأ نصًا بصوت مسموع. تكفي اثنتا عشرة ثانية من الكلام. ويمكنك أيضًا استيراد تسجيل قديم (WAV أو FLAC أو MP3 أو OGG أو M4A أو رسالة صوتية من WhatsApp أو Telegram، حتى لو كان الصوت ضمن فيديو). ينشئ Kalliope من التسجيل ما يصل إلى ثلاث نسخ من الصوت. استمع إليها واحتفظ بأقربها إلى صوتك، ثم سمِّ الصوت وأكّد أنه صوتك أو أن صاحب الصوت أذن لك باستخدامه. يُنشأ الصوت على هذا الكمبيوتر، وستجده بجانب Giulia وMarco. ينطق البرنامج بالإيطالية."
 
 #: stato/index.html
 #, kalliope-markup
@@ -4279,20 +4279,35 @@ msgctxt "programma.crea.registra"
 msgid "Registra"
 msgstr "سجّل"
 
-#. A button that plays a recording or a stretch of one. A verb.
+#. Shown on that button while this version of the voice is still being made. Short.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo"
+msgid "Preparo…"
+msgstr "أجهّز…"
+
+#. A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ascolta"
 msgid "Ascolta"
 msgstr "استمع"
 
-#. Read aloud by a screen reader: {} is the name of the stretch
+#. Read aloud by a screen reader: {} is the name of the version of the voice
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.ferma-ascolto-tratto"
 msgid "Ferma l'ascolto di {}"
 msgstr "أوقف تشغيل {}"
+
+#. Read aloud by a screen reader while a version of the voice is being made: {} is its name
+#. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint, python-brace-format
+msgctxt "programma.crea.preparo-versione"
+msgid "Preparo {}"
+msgstr "أجهّز «{}»"
 
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4332,8 +4347,8 @@ msgstr "سجّله الآن"
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.istruzioni-registra"
-msgid "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte."
-msgstr "اقرأ نصًا قصيرًا بصوت مسموع. تكفي 12 ثانية بصوت واضح. الأفضل أن تسجّل ما دام صوتك قويًا."
+msgid "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante."
+msgstr "اقرأ النص بصوت مسموع. تستغرق قراءته أقل من دقيقة. تكفي اثنتا عشرة ثانية من الكلام الواضح. إذا قرأته كله، يمكنك الاستماع إلى عدة نسخ من الصوت واختيار أقربها إلى صوتك."
 
 #. A small line over the second choice: this way is for a person who can no longer speak.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4415,6 +4430,13 @@ msgctxt "programma.crea.basta-cosi-premi-nuovo"
 msgid "Basta così: premi di nuovo per fermare."
 msgstr "هذا يكفي. اضغط مرة أخرى لإيقاف التسجيل."
 
+#. While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.basta-per-una-voce"
+msgid "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere."
+msgstr "يكفي ما سجلته لإنشاء صوت. اضغط مرة أخرى لإيقاف التسجيل. إن استطعت، فواصل القراءة لتختار من بين نسخ أكثر."
+
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ne-bastano-dodici-secondi"
@@ -4427,6 +4449,20 @@ msgstr "تكفي 12 ثانية من الكلام. تمتلئ الدائرة وي
 msgctxt "programma.crea.ferma-ascolto"
 msgid "Ferma l'ascolto"
 msgstr "أوقف التشغيل"
+
+#. A button that plays the new voice saying a sentence, before it is saved.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.ascolta-voce"
+msgid "Ascolta la voce"
+msgstr "استمع إلى الصوت"
+
+#. Shown on that button while the new voice is still being made.
+#: crates/app/ui/kalliope/voce-propria.slint
+#, kalliope-slint
+msgctxt "programma.crea.preparo-voce"
+msgid "Preparo la voce…"
+msgstr "أجهّز الصوت…"
 
 #. A button that plays the recording just made.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4442,19 +4478,19 @@ msgctxt "programma.crea.rifai"
 msgid "Rifai"
 msgstr "أعد المحاولة"
 
-#. After a recording is read: {n} is how many stretches with a voice were found
+#. After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint, python-brace-format
 msgctxt "programma.crea.trovati-tratti"
-msgid "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli."
-msgid_plural "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli."
-msgstr[0] "عدد المقاطع التي فيها كلام: {n}."
-msgstr[1] "وجدت مقطعًا فيه كلام. اسمعه واختره إن ناسبك."
-msgstr[2] "عدد المقاطع التي فيها كلام: {n}. اسمعهما واختر أحدهما."
-msgstr[3] "وجدت {n} مقاطع فيها كلام. اسمع واختر."
-msgstr[4] "وجدت {n} مقطعًا فيه كلام. اسمع واختر."
-msgstr[5] "عدد المقاطع التي فيها كلام: {n}. اسمع واختر."
+msgid "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgid_plural "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante."
+msgstr[0] "عدد نسخ الصوت التي أمكن إعدادها من مقاطع التسجيل: {n}."
+msgstr[1] "عدد نسخ الصوت الجاهزة: {n}. أعددت هذه النسخة من مقطع من التسجيل. استمع إليها واخترها إن كانت قريبة من صوتك."
+msgstr[2] "عدد نسخ الصوت الجاهزة: {n}. أعددت كل نسخة من مقطع مختلف من التسجيل. استمع إليهما واختر أقربهما إلى صوتك."
+msgstr[3] "أعددت {n} نسخ من الصوت، كل نسخة من مقطع مختلف من التسجيل. استمع إليها واختر أقربها إلى صوتك."
+msgstr[4] "أعددت {n} نسخة من الصوت، كل نسخة من مقطع مختلف من التسجيل. استمع إليها واختر أقربها إلى صوتك."
+msgstr[5] "عدد نسخ الصوت الجاهزة: {n}. أعددت كل نسخة من مقطع مختلف من التسجيل. استمع إليها واختر أقربها إلى صوتك."
 
 #. While a voice is made: {} is the name the person gave it
 #. Placeholders: {} or {0} {1}… are the arguments, in order; {n} is the count of a plural. Leave them as they are; a translation may reorder them.
@@ -4496,11 +4532,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "هذا صوتي، أو أن صاحب الصوت أذن لي باستخدامه."
 
+#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno."
-msgstr "مرحبًا، هذا أنا. هذا صوتي في الاجتماعات ومع من أحب. أقرأ هذه الكلمات على مهل، كما أتكلم كل يوم."
+msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
+msgstr "مرحبًا، هذا أنا. هذا صوتي في الاجتماعات ومع من أحب. فتحت النافذة هذا الصباح فوصلتني رائحة الخبز من فرن الحي. ما أطيبها! وبينما كنت أحضّر الشاي، سمعت أختي تناديني من عند الباب. سألتني: «ما رأيك أن نتناول الفطور في الحديقة؟» أعجبتني الفكرة، فوضعت في سلّة صغيرة خبزًا دافئًا وجبنًا أبيض وبعض حبات الزيتون. حملت أختي إبريق الشاي ومشينا إلى شجرة الليمون. جلسنا في ظلها نتحدث على مهل، ومن حولنا عصافير صغيرة تقفز من غصن إلى آخر. أحب أن يبدأ يومي بهذه البساطة. وأنت، أين تحب أن تتناول فطورك؟"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4668,29 +4705,29 @@ msgctxt "programma.crea.serve-permesso"
 msgid "Per continuare serve il permesso: spunta la casella."
 msgstr "للمتابعة، ضع علامة في المربع لتأكيد الإذن."
 
-#. The first stretch of a recording, the one where the voice is clearest: {numero} is its number
+#. The first version of the voice, made from the stretch of the recording where the voice is clearest: {numero} is its number
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-chiaro"
-msgid "Tratto {numero} · il più chiaro"
-msgstr "المقطع {numero} · الأوضح"
+msgid "Versione {numero} · dal tratto più chiaro"
+msgstr "النسخة {numero} · من أوضح مقطع"
 
-#. The name of a stretch of an imported recording where a voice was found, numbered: «Stretch 2». {numero} is the number.
+#. A version of the new voice, made from one stretch of the recording, numbered: «Version 2». {numero} is the number.
 #. Placeholders to leave as they are: {numero}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto"
-msgid "Tratto {numero}"
-msgstr "المقطع {numero}"
+msgid "Versione {numero}"
+msgstr "النسخة {numero}"
 
-#. A stretch of a recording: from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
+#. Where a version of the voice comes from: the stretch of the recording from {inizio} to {fine} (times like 0:12), with {secondi} seconds of voice
 #. Placeholders to leave as they are: {inizio} {fine} {secondi}
 #: crates/app/src/crea.rs
 #, kalliope-rust, python-brace-format
 msgctxt "programma.crea.tratto-dettaglio"
-msgid "da {inizio} a {fine} · {secondi} s di voce"
-msgstr "من {inizio} إلى {fine} · مدة الكلام: {secondi} ث"
+msgid "dal tratto da {inizio} a {fine} · {secondi} s di voce"
+msgstr "المقطع من {inizio} إلى {fine} · مدة الكلام {secondi} ث"
 
 #: crates/app/src/crea.rs
 #, kalliope-rust

@@ -1660,6 +1660,7 @@
   --app-intervallo-fotogramma: 16ms;   /* scelta: un fotogramma, il tempo per far ripartire un'entrata da capo */
   --app-intervallo-registrazione: 100ms;   /* scelta: il contatore dei secondi mentre si registra, a decimi */
   --app-registrazione-utile: 12s;   /* fonte: 12 secondi utili bastano a Pocket TTS (benchmarks/voce-propria/README.md, V-4) */
+  --app-registrazione-piena: 36s;   /* fonte: tre tratti da 12 s, tre versioni della voce fra cui scegliere a orecchio (V-5, #37) */
   --app-livello-barre: 28;   /* scelta: le barre del livello del microfono */
 }
 

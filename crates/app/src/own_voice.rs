@@ -20,8 +20,11 @@ pub const LEVEL_EVERY: Duration = Duration::from_millis(50);
 /// Speech the voice is made from: the guide while recording (Pocket TTS uses 12 s; beyond about
 /// 20 s it ends sentences early, so longer recordings give their best 12 s).
 pub const TARGET_SPEECH_SECONDS: f32 = kalliope_sample::VOICE_SECONDS;
-/// A recording stops by itself after this long.
-pub const MAX_RECORDING_SECONDS: f32 = 60.0;
+/// Speech that gives every version of the voice to choose from (#37): one per stretch, [`kalliope_sample::CANDIDATES`] of them.
+pub const FULL_SPEECH_SECONDS: f32 =
+    kalliope_sample::VOICE_SECONDS * kalliope_sample::CANDIDATES as f32;
+/// A recording stops by itself after this long: room for the whole text read slowly, with pauses.
+pub const MAX_RECORDING_SECONDS: f32 = 120.0;
 /// Longest voice name, in bytes of its file name (file systems allow 255).
 const MAX_NAME_BYTES: usize = 180;
 
@@ -651,6 +654,93 @@ impl Creation {
     }
 }
 
+/// What the voice of each stretch says when the person listens to it (#37): never words of the text read aloud, so that what
+/// is heard is the copy, not the recording; a greeting, a question and a calm close, the way the voice will be used. Italian,
+/// like the voices, whatever the language of the window.
+pub const TRIAL_SENTENCE: &str =
+    "Buongiorno a tutti! Mi sentite bene? Allora possiamo cominciare, quando volete.";
+
+/// What [`Trials`] reports, stretch by stretch.
+#[derive(Debug, Clone)]
+pub enum TrialEvent {
+    /// The voice of stretch `stretch` saying [`TRIAL_SENTENCE`], mono at [`kalliope_sample::RATE`].
+    Ready {
+        stretch: usize,
+        audio: Arc<Vec<f32>>,
+    },
+    /// No voice came from this stretch: the model failed (the details went to standard error).
+    Failed { stretch: usize },
+}
+
+/// The voices of a take, one per usable stretch, made only to be listened to (#37). The timbre depends on which twelve
+/// seconds the model gets far more than on their length, their cleanliness or the sampling temperature, and no judge that can
+/// run here picks the right ones (benchmarks/voce-propria, V-5): the person does, by ear, among the voices themselves.
+pub struct Trials(Job);
+
+impl Trials {
+    /// Makes the voice of each usable stretch of `take`, the chosen one (`first`) first and then in order, and has it say
+    /// [`TRIAL_SENTENCE`]. The model is loaded once; nothing is written to disk.
+    pub fn start(
+        take: &Take,
+        first: usize,
+        model: kalliope_sample::Model,
+        on_event: impl Fn(TrialEvent) + Send + 'static,
+    ) -> Trials {
+        let mut order: Vec<usize> = (0..take.stretches.len())
+            .filter(|&i| take.usable(i))
+            .collect();
+        if let Some(at) = order.iter().position(|&i| i == first) {
+            order[..=at].rotate_right(1);
+        }
+        let stretches: Vec<(usize, Vec<f32>)> = order
+            .into_iter()
+            .map(|i| (i, take.stretch_audio(i).to_vec()))
+            .collect();
+        Trials(Job::spawn("kalliope-trials", move |_, cancel| {
+            if stretches.is_empty() {
+                return;
+            }
+            let failed_all = |e: &dyn std::fmt::Display| {
+                eprintln!("kalliope: preparing the voices to listen to: {e}");
+                for (i, _) in &stretches {
+                    on_event(TrialEvent::Failed { stretch: *i });
+                }
+            };
+            let pocket =
+                match kalliope_voice::pocket::Pocket::load(&model.pocket_dir, &model.options) {
+                    Ok(p) => p,
+                    Err(e) => return failed_all(&e),
+                };
+            for (i, samples) in &stretches {
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+                let made = pocket
+                    .prepare_voice(samples, kalliope_sample::RATE)
+                    .and_then(|voice| pocket.synthesize(&voice, TRIAL_SENTENCE, 0));
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+                match made {
+                    Ok(audio) => on_event(TrialEvent::Ready {
+                        stretch: *i,
+                        audio: Arc::new(audio),
+                    }),
+                    Err(e) => {
+                        eprintln!("kalliope: the voice of stretch {}: {e}", i + 1);
+                        on_event(TrialEvent::Failed { stretch: *i });
+                    }
+                }
+            }
+        }))
+    }
+
+    /// Stops: no more events come. Never waits.
+    pub fn cancel(self) {
+        self.0.abandon();
+    }
+}
+
 /// Plays a stretch on the speakers only, never into the microphone of the call.
 #[derive(Default)]
 pub struct Listening(Mutex<Option<kalliope_mic::Player>>);
@@ -946,6 +1036,38 @@ mod tests {
         assert!(
             matches!(events.last(), Some(ImportEvent::Failed(m)) if m.contains("Non riesco ad aprire")),
             "{events:?}"
+        );
+    }
+
+    #[test]
+    fn the_window_counts_the_same_seconds_as_the_voice() {
+        let tokens = std::fs::read_to_string(
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../design-system/token.css"),
+        )
+        .unwrap();
+        let seconds = |name: &str| -> f32 {
+            let line = tokens
+                .lines()
+                .find(|l| l.trim_start().starts_with(name))
+                .unwrap_or_else(|| panic!("{name} missing"));
+            let value = line.split(':').nth(1).unwrap().split(';').next().unwrap();
+            value.trim().trim_end_matches('s').parse().unwrap()
+        };
+        assert_eq!(seconds("--app-registrazione-utile:"), TARGET_SPEECH_SECONDS);
+        assert_eq!(seconds("--app-registrazione-piena:"), FULL_SPEECH_SECONDS);
+        const { assert!(FULL_SPEECH_SECONDS < MAX_RECORDING_SECONDS / 2.0) };
+    }
+
+    #[test]
+    fn the_sentence_to_listen_to_is_not_in_the_text_to_read() {
+        let read = "Ciao, sono io. Questa è la mia voce";
+        assert!(!TRIAL_SENTENCE.contains(read));
+        assert!(
+            TRIAL_SENTENCE
+                .split(['!', '?', '.'])
+                .filter(|s| !s.trim().is_empty())
+                .count()
+                >= 3
         );
     }
 }

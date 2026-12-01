@@ -96,11 +96,20 @@ export component Registra inherits Rectangle {
         border-color: chiave.has-focus ? Token.voce : transparent;
     }
     // the ring of the twelve seconds (Apple shows «1 of 150»; here the seconds that are enough)
+    // Drawn with path elements, never a string of commands: a number turned into a string follows the language of the
+    // window («49,97» in Italian), which the SVG parser rejects, and the ring did not show.
+    property <float> arco: min(root.avanzamento, 0.9999);
     if root.avanzamento > 0: Path {
-        property <float> a: min(root.avanzamento, 0.9999);
         width: parent.width; height: parent.height;
         viewbox-width: 100; viewbox-height: 100;
-        commands: "M 50 1.5 A 48.5 48.5 0 " + (self.a > 0.5 ? "1" : "0") + " 1 " + (50 + 48.5 * sin(self.a * 1turn)) + " " + (50 - 48.5 * cos(self.a * 1turn));
+        MoveTo { x: 50; y: 1.5; }
+        ArcTo {
+            x: 50 + 48.5 * sin(root.arco * 1turn);
+            y: 50 - 48.5 * cos(root.arco * 1turn);
+            radius-x: 48.5; radius-y: 48.5;
+            large-arc: root.arco > 0.5;
+            sweep: true;
+        }
         stroke: root.avanzamento >= 1 ? Token.azione : Token.voce;
         stroke-width: Token.tratto;
         fill: transparent;
@@ -292,7 +301,6 @@ export component RigaTratto inherits Rectangle {
     border-width: chiave.has-focus ? Token.tratto : Token.filo;
     border-color: chiave.has-focus ? Token.voce : Token.bordo;
     animate background { duration: Token.durata-scurisce; easing: Token.curva-dolce; }
-    tocco := TouchArea { mouse-cursor: root.tratto.utilizzabile ? pointer : default; clicked => { if (root.tratto.utilizzabile) { root.scelta(); } } }
     // the focus and the keys sit under the controls of the row
     chiave := FocusScope {
         key-pressed(e) => {
@@ -302,6 +310,11 @@ export component RigaTratto inherits Rectangle {
             return reject;
         }
         changed has-focus => { if (self.has-focus) { root.ensure-visible(ScrollBehavior.instant); } }
+    }
+    // over the focus, which took the click before and left the choice where it was: a click chooses and focuses the row
+    tocco := TouchArea {
+        mouse-cursor: root.tratto.utilizzabile ? pointer : default;
+        clicked => { chiave.focus(); if (root.tratto.utilizzabile) { root.scelta(); } }
     }
     colonna := VerticalLayout {
         padding: Token.spazio-controlli * Aspetto.scala;
@@ -325,10 +338,15 @@ export component RigaTratto inherits Rectangle {
             }
             Pulsante {
                 y: (parent.height - self.height) / 2;
-                // TRANSLATORS(programma.crea.ascolta): A button that plays a recording or a stretch of one. A verb.
-                testo: root.ascolta ? @tr("programma.comune.ferma" => "Ferma") : @tr("programma.crea.ascolta" => "Ascolta");
-                // TRANSLATORS: Read aloud by a screen reader: {} is the name of the stretch
-                accessible-label: root.ascolta ? @tr("programma.crea.ferma-ascolto-tratto" => "Ferma l'ascolto di {}", root.tratto.titolo) : @tr("programma.crea.ascolta-tratto" => "Ascolta {}", root.tratto.titolo);
+                // TRANSLATORS(programma.crea.ascolta): A button that plays a version of the new voice, or a stretch of the recording when no voice can come from it. A verb.
+                // TRANSLATORS(programma.crea.preparo): Shown on that button while this version of the voice is still being made. Short.
+                testo: root.ascolta ? @tr("programma.comune.ferma" => "Ferma") : root.tratto.prova == 0 ? @tr("programma.crea.preparo" => "Preparo…") : @tr("programma.crea.ascolta" => "Ascolta");
+                // TRANSLATORS: Read aloud by a screen reader: {} is the name of the version of the voice
+                accessible-label: root.ascolta ? @tr("programma.crea.ferma-ascolto-tratto" => "Ferma l'ascolto di {}", root.tratto.titolo)
+                    // TRANSLATORS: Read aloud by a screen reader while a version of the voice is being made: {} is its name
+                    : root.tratto.prova == 0 ? @tr("programma.crea.preparo-versione" => "Preparo {}", root.tratto.titolo)
+                    : @tr("programma.crea.ascolta-tratto" => "Ascolta {}", root.tratto.titolo);
+                abilitato: root.tratto.prova != 0;
                 piccolo: true;
                 tipo: Tipo.quieto;
                 premuto => { root.ascolto(); }
@@ -366,7 +384,7 @@ component PassoScelta inherits VerticalLayout {
         per-chi: @tr("programma.crea.se-hai-ancora-voce" => "Se hai ancora la voce");
         // TRANSLATORS(programma.crea.registrala-adesso): The first choice for creating a voice: record it now, reading a short text aloud («la» is the voice). A title.
         titolo: @tr("programma.crea.registrala-adesso" => "Registrala adesso");
-        testo: @tr("programma.crea.istruzioni-registra" => "Leggi ad alta voce un breve testo. Bastano dodici secondi di voce chiara, meglio finché la voce è forte.");
+        testo: @tr("programma.crea.istruzioni-registra" => "Leggi ad alta voce un testo di meno di un minuto. Bastano dodici secondi di voce chiara; se leggi tutto, ascolti più versioni della voce e scegli la più somigliante.");
         scelta => { Creazione.registra-scelta(); }
     }
     if !Creazione.importa-in-corso: Strada {
@@ -400,15 +418,42 @@ component PassoRegistra inherits VerticalLayout {
     // TRANSLATORS: {0} is the time recorded so far, a number with one decimal («3,2»): the unit is seconds
     property <string> tempo: @tr("programma.crea.secondi" => "{} s", self.numero-tempo);
     property <bool> basta: Creazione.parlato >= Token.registrazione-utile;
+    // enough for every version of the voice to choose from (#37)
+    property <bool> piena: Creazione.parlato >= Token.registrazione-piena;
     spacing: Token.spazio-largo * Aspetto.scala;
-    Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-        text: root.da-leggere;
-        wrap: word-wrap;
-        font-size: Token.corpo-lettura * Aspetto.scala;
-        font-weight: Token.peso-medio;
-        color: Creazione.registra ? Token.testo : Token.testo-tenue;
-        animate color { duration: Token.durata-scurisce; easing: Token.curva-dolce; }
-        vertical-stretch: 1;
+    // The text is long enough for three versions of the voice (#37): it takes the room that is left and scrolls in it, so the
+    // round button never leaves the window. While the voice is heard it moves on with the seconds of speech, the line being
+    // read about a third from the top; a hand on it (wheel, drag) ends the following, and the text stays where it was put.
+    property <float> letto: Creazione.parlato / Token.registrazione-piena;
+    Rectangle {
+    vertical-stretch: 1;
+    min-height: 4 * Token.corpo-lettura * Aspetto.interlinea * Aspetto.scala;
+    preferred-height: self.min-height;
+    lettura := Flickable {
+        width: parent.width; height: parent.height;
+        content-width: self.width;
+        content-height: testo-lettura.preferred-height;
+        viewport-y: Creazione.registra ? -clamp(root.letto * testo-lettura.preferred-height - self.height / 3, 0, max(0, testo-lettura.preferred-height - self.height)) : 0;
+        animate viewport-y { duration: Token.durata-scurisce; easing: Token.curva-dolce; }
+        testo-lettura := Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
+            width: lettura.width;
+            text: root.da-leggere;
+            wrap: word-wrap;
+            font-size: Token.corpo-lettura * Aspetto.scala;
+            font-weight: Token.peso-medio;
+            color: Creazione.registra ? Token.testo : Token.testo-tenue;
+            animate color { duration: Token.durata-scurisce; easing: Token.curva-dolce; }
+        }
+    }
+    // soft edges where the text goes on, above and below: no line is cut sharp
+    if lettura.viewport-y < 0: Rectangle {
+        y: 0; height: Token.corpo-lettura * Aspetto.interlinea * Aspetto.scala;
+        background: @linear-gradient(0deg, Token.fondo.transparentize(100%) 0%, Token.fondo 100%);
+    }
+    if lettura.viewport-y > lettura.height - testo-lettura.preferred-height: Rectangle {
+        y: parent.height - self.height; height: Token.corpo-lettura * Aspetto.interlinea * Aspetto.scala;
+        background: @linear-gradient(180deg, Token.fondo.transparentize(100%) 0%, Token.fondo 100%);
+    }
     }
     // more than one microphone: the person chooses which hears the voice (never Kalliope's own)
     if Creazione.microfoni.length > 1 && !Creazione.registra && !Creazione.apro && !Creazione.controllo: VerticalLayout {
@@ -463,7 +508,9 @@ component PassoRegistra inherits VerticalLayout {
             }
             Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
                 text: Creazione.suggerimento != "" ? Creazione.suggerimento
-                    : root.basta ? @tr("programma.crea.basta-cosi-premi-nuovo" => "Basta così: premi di nuovo per fermare.")
+                    : root.piena ? @tr("programma.crea.basta-cosi-premi-nuovo" => "Basta così: premi di nuovo per fermare.")
+                    // TRANSLATORS: While recording, after the twelve seconds a voice needs: the person may stop, or read on to get more versions of the voice to choose from
+                    : root.basta ? @tr("programma.crea.basta-per-una-voce" => "Basta per una voce: premi di nuovo per fermare. Se te la senti continua a leggere, e avrai più versioni fra cui scegliere.")
                     : @tr("programma.crea.ne-bastano-dodici-secondi" => "Ne bastano dodici secondi di voce: il cerchio si riempie. Il livello si muove con la tua voce.");
                 wrap: word-wrap;
                 font-size: Token.corpo-stato * Aspetto.scala;
@@ -487,6 +534,8 @@ component PassoAscolta inherits VerticalLayout {
     // the parts keep together under the title, as in the approved render; the room that is left stays empty below
     alignment: start;
     property <bool> unico: Creazione.tratti.length <= 1;
+    // the voice of the only stretch: being made (0), ready (1), none (-1)
+    property <int> prova: Creazione.tratti.length > 0 ? Creazione.tratti[0].prova : -1;
     if Creazione.nota != "": Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: Creazione.nota; wrap: word-wrap; font-size: Token.corpo-stato * Aspetto.scala; color: Token.testo-tenue; }
     if root.unico: HorizontalLayout {
         spacing: Token.spazio-largo * Aspetto.scala;
@@ -494,10 +543,15 @@ component PassoAscolta inherits VerticalLayout {
             init => { self.focus(); }
             // TRANSLATORS(programma.crea.ascolta-registrazione): A button that plays the recording just made.
             // TRANSLATORS(programma.crea.ferma-ascolto): A button that stops playing the recording.
-            testo: Creazione.ascolto >= 0 ? @tr("programma.crea.ferma-ascolto" => "Ferma l'ascolto") : @tr("programma.crea.ascolta-registrazione" => "Ascolta la registrazione");
+            // TRANSLATORS(programma.crea.ascolta-voce): A button that plays the new voice saying a sentence, before it is saved.
+            // TRANSLATORS(programma.crea.preparo-voce): Shown on that button while the new voice is still being made.
+            testo: Creazione.ascolto >= 0 ? @tr("programma.crea.ferma-ascolto" => "Ferma l'ascolto")
+                : root.prova == 1 ? @tr("programma.crea.ascolta-voce" => "Ascolta la voce")
+                : root.prova == 0 ? @tr("programma.crea.preparo-voce" => "Preparo la voce…")
+                : @tr("programma.crea.ascolta-registrazione" => "Ascolta la registrazione");
             tipo: Tipo.quieto;
             // listening stays possible when no voice can be made: to hear why is the way to know what to record again
-            abilitato: Creazione.tratti.length > 0;
+            abilitato: Creazione.tratti.length > 0 && root.prova != 0;
             premuto => { if (Creazione.ascolto >= 0) { Creazione.ferma-ascolto(); } else { Creazione.ascolta(0); } }
         }
         Livello { attivo: Creazione.ascolto >= 0; forma: true; forza: 0.6; horizontal-stretch: 1; height: Token.altezza-comando * Aspetto.scala; }
@@ -524,8 +578,8 @@ component PassoAscolta inherits VerticalLayout {
             alignment: start;
             spacing: Token.spazio-medio * Aspetto.scala;
             Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
-                // TRANSLATORS: After a recording is read: {n} is how many stretches with a voice were found
-                text: @tr("programma.crea.trovati-tratti" => "Ho trovato {n} tratto in cui si sente la voce. Ascolta e scegli." | "Ho trovato {n} tratti in cui si sente la voce. Ascolta e scegli." % Creazione.tratti.length);
+                // TRANSLATORS: After a recording is read: {n} is how many versions of the new voice were made, each from another stretch of the recording; the person listens and keeps the one that sounds most like them
+                text: @tr("programma.crea.trovati-tratti" => "Ho preparato {n} versione della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante." | "Ho preparato {n} versioni della voce, ognuna da un tratto diverso della registrazione. Ascoltale e scegli la più somigliante." % Creazione.tratti.length);
                 wrap: word-wrap;
                 vertical-alignment: center;
                 font-size: Token.corpo-stato * Aspetto.scala;
@@ -616,7 +670,8 @@ component PassoAscolta inherits VerticalLayout {
 export component CreaVoce inherits Rectangle {
     // the steps exist only while the screen is on: each takes the keyboard focus when it comes, so it never falls into the void
     in property <bool> attiva: true;
-    in property <string> da-leggere: @tr("programma.crea.ciao-sono-io-questa" => "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno.");
+    // TRANSLATORS: The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
+    in property <string> da-leggere: @tr("programma.crea.ciao-sono-io-questa" => "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?");
     // the three steps with their names need about 730 px at 100%: below that, only the step one is on, with «n di 3»
     property <bool> stretta: root.width < Token.soglia-minima * 1.3 * Aspetto.scala;
     background: Token.fondo;

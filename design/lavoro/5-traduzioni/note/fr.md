@@ -96,3 +96,9 @@ Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e
 « Phrases prêtes à dire » descrive ciò che la persona può far pronunciare subito. Il campo usa il vous di « Écrivez » e il comando « Supprimer » riprende il menu della voce.
 
 Review: «Écrivez en italien» conserva il vous e sta nel campo stretto. L’esempio «Alt+1» mostra come leggere la scorciatoia riportata sul pulsante.
+
+## Versions of the voice (#37)
+
+«Version» indica ciascuna voce creata e «passage» la parte dell’enregistrement usata. «Préparation…» tiene l’attesa su una parola, mentre il lettore di schermo annuncia «Je prépare» con il nome.
+
+Review: Ho alleggerito le istruzioni e l’invito dopo i dodici secondi. «Une par passage» spiega l’origine delle versioni e «{} en préparation» fa sentire per primo il nome al lettore di schermo.

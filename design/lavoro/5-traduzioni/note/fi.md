@@ -87,3 +87,9 @@ Review: Ho accorciato l’avviso per lasciare spazio ai pulsanti a 360×320. «G
 «Valmiit lauseet» riprende la guida. In «Pikanäppäimen {} lause» la scorciatoia resta leggibile senza desinenze aggiunte al numero.
 
 Review: «Kirjoita italiaksi» entra nel campo stretto. «Pitää Alt-näppäintä pohjassa» chiarisce il gesto e «Puhe katkeaa» descrive l’interruzione del parlato in corso.
+
+## Versions of the voice (#37)
+
+«Versio» indica la voce e «kohta» il tratto del tallenne. «Valmisteilla on {}» permette al lettore di schermo di pronunciare il nome della versione al nominativo.
+
+Review: Ho accorciato l’invito accanto al timer. «Lopeta painamalla uudelleen» spiega come fermarsi e la frase successiva lega le versioni aggiuntive alla scelta di leggere ancora.
