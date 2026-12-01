@@ -61,6 +61,7 @@ cp -a %{staging}/. %{buildroot}/
 %license /usr/share/doc/kalliope/skia/
 %license /usr/share/doc/kalliope/klein-tts/
 %license /usr/share/doc/kalliope/pocket-tts/
+%license /usr/share/doc/kalliope/predict/
 %license /usr/share/doc/kalliope/THIRD_PARTY_LICENSES.txt
 %doc /usr/share/doc/kalliope/NOTICE
 %doc /usr/share/doc/kalliope/THIRD_PARTY_NOTICES.md
