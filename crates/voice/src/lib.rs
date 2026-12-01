@@ -234,6 +234,11 @@ impl Voice {
         })
     }
 
+    /// What stops this voice's synthesis from another thread, for good: see [`ort::Halt`].
+    pub fn halt(&self) -> ort::Halt {
+        self.env.halt()
+    }
+
     pub fn sample_rate(&self) -> u32 {
         self.model.sample_rate
     }

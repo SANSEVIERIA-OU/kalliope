@@ -178,7 +178,12 @@ component Strada inherits Rectangle {
             Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea; text: root.testo; font-size: Token.corpo-stato * Aspetto.scala; color: Token.testo-tenue; wrap: word-wrap; }
         }
     }
+    // Slint scrolls what takes the focus into view, all of it if it can: only the top of the way, a control high, so the
+    // focus never scrolls the step past its title and the way back. In the smallest windows the main way is taller than
+    // the window, and it takes the focus when the step comes.
     chiave := FocusScope {
+        y: 0;
+        height: min(root.height, Token.altezza-comando * Aspetto.scala);
         key-pressed(e) => {
             if (e.text == " " || e.text == Key.Return) { root.scelta(); return accept; }
             return reject;

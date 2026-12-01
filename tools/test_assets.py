@@ -126,7 +126,7 @@ class Names(unittest.TestCase):
 PINS = json.loads((pathlib.Path(__file__).resolve().parent / "assets.json").read_text())
 
 
-def upstream(pins, ort="1.32.0", rust="1.100.0", klein_oid=None, weights_oid=None, code_status="behind"):
+def upstream(pins, ort="1.32.0", rust="1.100.0", klein_oid=None, weights_oid=None, code_status="behind", crates=None, python=None):
     """Canned answers of NuGet, Hugging Face, GitHub and Rust, as they were on 2026-11-19 unless changed."""
     s = pins["sources"]
     k, w, t = s["klein"], s["pocket"]["weights"], s["pocket"]["tokenizer"]
@@ -149,6 +149,12 @@ def upstream(pins, ort="1.32.0", rust="1.100.0", klein_oid=None, weights_oid=Non
             return [{"sha": "1773f648" + "0" * 32}]
         if "/compare/" in url:
             return {"status": code_status}
+        if url.startswith("https://crates.io/api/v1/crates/"):
+            name = url.rsplit("/", 1)[1]
+            return {"crate": {"max_stable_version": (crates or {}).get(name) or release_assets.pinned_crates()[name]}}
+        if url.startswith("https://pypi.org/pypi/"):
+            name = url.split("/")[4]
+            return {"info": {"version": (python or {}).get(name) or release_assets.pinned_python()[name]}}
         raise AssertionError(url)
 
     def fetch(url, token=None, **kw):
@@ -166,11 +172,23 @@ class WeeklyCheck(unittest.TestCase):
             self.assertEqual(release_assets.newer(PINS, self.toolchain), [])
 
     def test_each_new_version_has_its_own_title(self):
-        with upstream(PINS, ort="1.33.0", rust="1.101.0", klein_oid="a" * 40, weights_oid="b" * 40, code_status="ahead"):
+        with upstream(PINS, ort="1.33.0", rust="1.101.0", klein_oid="a" * 40, weights_oid="b" * 40, code_status="ahead",
+                      crates={"slint": "1.20.0", "x11rb": "0.15.0"}, python={"numpy": "2.6.0", "torch": "2.16.0"}):
             titles = [title for title, _ in release_assets.newer(PINS, self.toolchain)]
         self.assertEqual(titles, ["ONNX Runtime 1.33.0 is out", "Klein-TTS-X1.5-Pro: new files at fffffff",
                                   "Pocket TTS Italian weights: new file at fffffff",
-                                  "Pocket TTS code: pocket_tts/ changed at 1773f64", "Rust 1.101.0 is out"])
+                                  "Pocket TTS code: pocket_tts/ changed at 1773f64", "Rust 1.101.0 is out",
+                                  "Rust crates: slint 1.20.0, x11rb 0.15.0",
+                                  "Pocket TTS export, Python: numpy 2.6.0, torch 2.16.0"])
+
+    def test_the_pins_read_from_cargo_and_requirements(self):
+        crates, python = release_assets.pinned_crates(), release_assets.pinned_python()
+        self.assertIn("slint", crates)
+        self.assertNotIn("kalliope-voice", crates)  # the workspace's own crates are paths, not versions
+        self.assertRegex(python["torch"], r"^[0-9.]+$")  # +cpu left out
+        self.assertNotIn("mpmath", python)  # held back on purpose
+        with upstream(PINS, python={"mpmath": "9.0"}):
+            self.assertEqual(release_assets.newer(PINS, self.toolchain), [])
 
     def test_an_issue_is_opened_once(self):
         args = mock.Mock(pins=str(pathlib.Path(__file__).resolve().parent / "assets.json"), toolchain=self.toolchain, open_issues=True)

@@ -268,6 +268,11 @@ fn cnames(prefix: &str, n: usize) -> Vec<CString> {
 
 impl Pocket {
     /// Loads `flow_lm.onnx`, `mimi_decoder.onnx`, `tokenizer.json` and `pocket.json` from `dir`.
+    /// What stops this model's synthesis from another thread, for good: see [`crate::ort::Halt`].
+    pub fn halt(&self) -> crate::ort::Halt {
+        self.env.halt()
+    }
+
     pub fn load(dir: &Path, options: &PocketOptions) -> Result<Pocket, Error> {
         let meta = Meta::read(&dir.join("pocket.json"))?;
         let front = FrontEnd::load(dir)?;

@@ -341,6 +341,9 @@ struct Slot {
     sounding: Option<(Sounding, Instant)>,
     /// What Stop left of the phrase it cut, until the speaking thread reports it.
     said: Option<Said>,
+    /// What stops the voice in use in the middle of a model run: closing uses it, so the
+    /// window never waits for a piece nobody will hear.
+    halt: Option<kalliope_voice::ort::Halt>,
 }
 
 /// A piece queued in the output, and when it will start sounding.
@@ -473,9 +476,28 @@ impl Line {
         slot.output.replace(output)
     }
 
+    /// The voice in use changes: closing will halt this one. A voice loaded after closing is
+    /// halted at once.
+    fn set_halt(&self, halt: Option<kalliope_voice::ort::Halt>) {
+        let mut slot = self.lock();
+        if slot.closed
+            && let Some(h) = &halt
+        {
+            h.halt();
+        }
+        slot.halt = halt;
+    }
+
+    fn is_closed(&self) -> bool {
+        self.lock().closed
+    }
+
     fn close(&self) -> Option<Box<dyn Output>> {
         let mut slot = self.lock();
         slot.closed = true;
+        if let Some(halt) = &slot.halt {
+            halt.halt();
+        }
         self.stops.fetch_add(1, Ordering::SeqCst);
         if let Some(out) = &slot.output {
             out.clear();
@@ -550,6 +572,10 @@ trait Speaker: Send {
     fn streams(&self) -> bool {
         false
     }
+    /// What stops the voice's model runs from another thread, if it has any.
+    fn halt(&self) -> Option<kalliope_voice::ort::Halt> {
+        None
+    }
 }
 
 /// What a voice hands its audio to: the samples, and where the spoken words begin in them.
@@ -561,6 +587,10 @@ struct Klein(Voice);
 impl Speaker for Klein {
     fn sample_rate(&self) -> u32 {
         self.0.sample_rate()
+    }
+
+    fn halt(&self) -> Option<kalliope_voice::ort::Halt> {
+        Some(self.0.halt())
     }
 
     /// One piece per clause; [`Thread::next_piece`] joins them as time allows.
@@ -625,6 +655,10 @@ struct Own {
 impl Speaker for Own {
     fn sample_rate(&self) -> u32 {
         self.model.sample_rate()
+    }
+
+    fn halt(&self) -> Option<kalliope_voice::ort::Halt> {
+        Some(self.model.halt())
     }
 
     fn pieces(&self, text: &str, ticket: u64) -> Vec<Piece> {
@@ -1023,6 +1057,7 @@ impl Thread {
             // Each voice has its own pace.
             self.seconds_per_unit = FIRST_GUESS_SECONDS_PER_UNIT;
         }
+        self.line.set_halt(speaker.halt());
         self.speaker = Some((id.clone(), speaker));
         self.emit(Event::Voice(id));
         if first || rate != self.rate {
@@ -1332,7 +1367,10 @@ impl Thread {
             let measured = started.elapsed().as_secs_f32() / piece.tokens as f32;
             self.seconds_per_token = 0.5 * self.seconds_per_token + 0.5 * measured;
         }
-        if let Err(e) = result {
+        // (A run halted by closing fails too: nobody is there to be told.)
+        if let Err(e) = result
+            && !self.line.is_closed()
+        {
             // TRANSLATORS: {causa} is the system's own message, in English: it stays as it is
             self.emit(Event::Warning(tr!(
                 "programma.motore.frase-non-detta" => "Non sono riuscita a dire questa frase: {causa}",

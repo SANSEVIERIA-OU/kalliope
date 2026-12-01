@@ -660,7 +660,69 @@ def newer(pins, toolchain):
         found.append((f"Rust {m.group(1)} is out",
                       f"The stable channel has Rust {m.group(1)}; `rust-toolchain.toml` pins {pinned}. Move `channel` there "
                       f"and `rust-version` in Cargo.toml together, then run the checks of CONTRIBUTING.md."))
+    found += newer_crates() + newer_python()
     return found
+
+
+def pinned_crates(root=ROOT):
+    """{crate: version} the workspace's Cargo.toml files ask for, outside the workspace itself."""
+    import tomllib
+    out = {}
+    for toml in sorted([root / "Cargo.toml", *(root / "crates").glob("*/Cargo.toml")]):
+        data = tomllib.loads(toml.read_text())
+        tables = [data.get("workspace", {}).get("dependencies", {})]
+        tables += [data.get(k, {}) for k in ("dependencies", "dev-dependencies", "build-dependencies")]
+        tables += [t.get(k, {}) for t in data.get("target", {}).values()
+                   for k in ("dependencies", "dev-dependencies", "build-dependencies")]
+        for table in tables:
+            for name, spec in table.items():
+                version = spec if isinstance(spec, str) else spec.get("version")
+                if version and not (isinstance(spec, dict) and "path" in spec):
+                    out[name] = version.lstrip("=^~ ")
+    return out
+
+
+def pinned_python(path=EXPORT / "requirements.txt"):
+    """{package: version} pinned for the Pocket TTS export (a local part such as +cpu left out), without the
+    pins marked «# held:», kept back on purpose."""
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        if "# held:" in line:
+            continue
+        m = re.match(r"([A-Za-z0-9_.-]+)==([^\s#+]+)", line.strip())
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def newer_crates(root=ROOT):
+    """The crates Kalliope depends on directly, against crates.io: one issue for all the new versions."""
+    moved = []
+    for name, pinned in pinned_crates(root).items():
+        latest = fetch_json(f"https://crates.io/api/v1/crates/{name}")["crate"]["max_stable_version"]
+        if version_key(latest) > version_key(pinned):
+            moved.append((name, pinned, latest))
+    if not moved:
+        return []
+    return [(f"Rust crates: {', '.join(f'{n} {new}' for n, _, new in moved)}",
+             "On crates.io: " + "; ".join(f"`{n}` {new} (Kalliope asks {old})" for n, old, new in moved) + ".\n\n"
+             "Move them in the Cargo.toml files together, `cargo update`, then the checks of CONTRIBUTING.md.")]
+
+
+def newer_python(path=EXPORT / "requirements.txt"):
+    """The export's Python pins, against PyPI: one issue for all the new versions."""
+    moved = []
+    for name, pinned in pinned_python(path).items():
+        latest = fetch_json(f"https://pypi.org/pypi/{name}/json")["info"]["version"]
+        if version_key(latest) > version_key(pinned):
+            moved.append((name, pinned, latest))
+    if not moved:
+        return []
+    return [(f"Pocket TTS export, Python: {', '.join(f'{n} {new}' for n, _, new in moved)}",
+             "On PyPI: " + "; ".join(f"`{n}` {new} (pinned {old})" for n, old, new in moved) + ".\n\n"
+             "Some may be held back on purpose (the header of tools/pocket_export/requirements.txt says which). "
+             "Move the pins, rebuild the export with `tools/release_assets.py build` and check that the models stay "
+             "byte-identical, as in docs/releasing.md.")]
 
 
 def existing_titles(repo, token):
@@ -678,7 +740,8 @@ def check(a):
     pins = load_pins(a.pins)
     found = newer(pins, a.toolchain)
     if not found:
-        print("Nothing new: ONNX Runtime, Klein, Pocket TTS (weights, tokenizer, code) and Rust are at the pinned versions.")
+        print("Nothing new: ONNX Runtime, Klein, Pocket TTS (weights, tokenizer, code), Rust, the crates and the export's "
+              "Python packages are at the pinned versions.")
         return
     for title, body in found:
         print(f"NEW: {title}\n     {body.splitlines()[0]}")

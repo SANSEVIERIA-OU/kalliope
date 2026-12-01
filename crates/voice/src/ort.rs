@@ -33,6 +33,8 @@ const DISABLE_CPU_MEM_ARENA: usize = 19;
 const SET_GRAPH_OPTIMIZATION_LEVEL: usize = 23;
 const SET_INTRA_OP_NUM_THREADS: usize = 24;
 const SET_INTER_OP_NUM_THREADS: usize = 25;
+const CREATE_RUN_OPTIONS: usize = 39;
+const RUN_OPTIONS_SET_TERMINATE: usize = 46;
 const CREATE_TENSOR_WITH_DATA: usize = 49;
 const GET_TENSOR_MUTABLE_DATA: usize = 51;
 const GET_TENSOR_ELEMENT_TYPE: usize = 60;
@@ -46,6 +48,7 @@ const RELEASE_STATUS: usize = 93;
 const RELEASE_MEMORY_INFO: usize = 94;
 const RELEASE_SESSION: usize = 95;
 const RELEASE_VALUE: usize = 96;
+const RELEASE_RUN_OPTIONS: usize = 97;
 const RELEASE_TENSOR_TYPE_AND_SHAPE_INFO: usize = 99;
 const RELEASE_SESSION_OPTIONS: usize = 100;
 const ADD_SESSION_CONFIG_ENTRY: usize = 130;
@@ -285,11 +288,14 @@ struct EnvInner {
     api: &'static Api,
     env: Handle,
     memory: Handle,
+    /// The options of every run of the environment's sessions: [`Halt`] sets their terminate flag.
+    run_options: Handle,
 }
 
 impl Drop for EnvInner {
     fn drop(&mut self) {
         unsafe {
+            self.api.release(RELEASE_RUN_OPTIONS, self.run_options);
             self.api.release(RELEASE_MEMORY_INFO, self.memory);
             self.api.release(RELEASE_ENV, self.env);
         }
@@ -308,6 +314,7 @@ impl Env {
     pub fn new(api: &'static Api) -> Result<Env, Error> {
         let mut env = ptr::null_mut();
         let mut memory = ptr::null_mut();
+        let mut run_options = ptr::null_mut();
         unsafe {
             let create_env: unsafe extern "system" fn(c_int, *const c_char, *mut Handle) -> Status =
                 api.f(CREATE_ENV);
@@ -326,8 +333,25 @@ impl Env {
                 api.release(RELEASE_ENV, env);
                 return Err(e);
             }
+            let create_run_options: unsafe extern "system" fn(*mut Handle) -> Status =
+                api.f(CREATE_RUN_OPTIONS);
+            if let Err(e) = api.check(create_run_options(&mut run_options)) {
+                api.release(RELEASE_MEMORY_INFO, memory);
+                api.release(RELEASE_ENV, env);
+                return Err(e);
+            }
         }
-        Ok(Env(Arc::new(EnvInner { api, env, memory })))
+        Ok(Env(Arc::new(EnvInner {
+            api,
+            env,
+            memory,
+            run_options,
+        })))
+    }
+
+    /// What stops the runs of this environment's sessions from another thread.
+    pub fn halt(&self) -> Halt {
+        Halt(self.clone())
     }
 
     pub fn api(&self) -> &'static Api {
@@ -396,6 +420,23 @@ impl Env {
             env: self.clone(),
             handle: session,
         })
+    }
+}
+
+/// Stops, from any thread, the run in progress in an environment's sessions and every later one:
+/// they fail at once with an error instead of finishing. For closing, when nothing more will be
+/// said: a model run can take seconds on a slow computer, and nobody should wait for it.
+#[derive(Clone)]
+pub struct Halt(Env);
+
+impl Halt {
+    pub fn halt(&self) {
+        let api = self.0.api();
+        unsafe {
+            let set: unsafe extern "system" fn(Handle) -> Status = api.f(RUN_OPTIONS_SET_TERMINATE);
+            // Setting a flag only fails if the handle is null, and it never is.
+            let _ = api.check(set(self.0.0.run_options));
+        }
     }
 }
 
@@ -517,7 +558,7 @@ impl Session {
             ) -> Status = api.f(RUN);
             api.check(run(
                 self.handle,
-                ptr::null(),
+                self.env.0.run_options,
                 input_names.as_ptr(),
                 input_values.as_ptr(),
                 inputs.len(),

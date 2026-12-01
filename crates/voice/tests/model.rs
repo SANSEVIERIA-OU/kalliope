@@ -154,3 +154,46 @@ fn says_where_each_word_begins() {
     assert_eq!(piece.words.len(), 2);
     assert!(piece.words[0] < piece.words[1] && piece.words[1] < piece.audio.len());
 }
+
+/// Halting from another thread ends a synthesis at once with an error, and every later one too:
+/// closing never waits for a piece nobody will hear.
+#[test]
+fn a_halt_ends_the_synthesis_at_once() {
+    let (Some(dir), Some(_)) = (
+        std::env::var_os("KALLIOPE_MODEL_DIR"),
+        std::env::var_os("KALLIOPE_ORT_LIB"),
+    ) else {
+        eprintln!("skipped: set KALLIOPE_MODEL_DIR and KALLIOPE_ORT_LIB to run");
+        return;
+    };
+    let options = VoiceOptions {
+        threads: 1,
+        ..VoiceOptions::default()
+    };
+    let voice = Voice::load(&PathBuf::from(dir), "Giulia", &options).expect("load");
+    // A long piece: about ten seconds of speech, more than a second of work on one thread.
+    let phonemes = "kwˈesta ˈɛ ˌʊna frˈaze mˈolto lˈuŋga, kon tˈante parˈɔle, ke la vˈotʃe dˈeve dˈire \
+                    pjan pjˈano, sˈɛntsa frˈetta, fˈino ˈalla fˈine dˈɛlla rˈiga.";
+    let started = std::time::Instant::now();
+    voice.synthesize_chunk(phonemes, 0).expect("synthesis");
+    let whole = started.elapsed();
+    let halt = voice.halt();
+    let started = std::time::Instant::now();
+    std::thread::scope(|s| {
+        s.spawn(|| {
+            std::thread::sleep(whole / 5);
+            halt.halt();
+        });
+        assert!(voice.synthesize_chunk(phonemes, 0).is_err());
+    });
+    let halted = started.elapsed();
+    eprintln!("a whole run {whole:?}, halted after {halted:?}");
+    assert!(
+        halted < whole * 3 / 5,
+        "halted after {halted:?}, a whole run takes {whole:?}"
+    );
+    assert!(
+        voice.synthesize_chunk("sˈiː", 0).is_err(),
+        "a halt is for good"
+    );
+}

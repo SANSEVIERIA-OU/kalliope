@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1
-# Once a week, and by hand: are ONNX Runtime, Klein, Pocket TTS (weights, tokenizer, code) and Rust still
-# at the versions Kalliope pins (tools/assets.json, rust-toolchain.toml)? For each new version it opens one
-# issue, never two with the same title. It changes nothing by itself: the update follows docs/releasing.md.
+# Once a week, and by hand: are ONNX Runtime, Klein, Pocket TTS (weights, tokenizer, code), Rust, the crates and the
+# Python packages of the Pocket TTS export still at the versions Kalliope pins (tools/assets.json,
+# rust-toolchain.toml, the Cargo.toml files, tools/pocket_export/requirements.txt)? For each new version it opens one
+# issue (one for all the crates, one for all the Python packages), never two with the same title. It changes nothing
+# by itself: the update follows docs/releasing.md.
 name: New versions
 
 on:

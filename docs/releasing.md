@@ -409,8 +409,11 @@ The first time, the release does not exist yet: the tool prints `gh release crea
 `.github/workflows/versions.yml` runs `tools/release_assets.py check --open-issues` every Monday and by
 hand. It compares the pins with ONNX Runtime on NuGet, the Klein files and the Pocket TTS weights and
 tokenizer on Hugging Face (by their git ids, which the gated repository also shows without a key), the
-commits that touch `pocket_tts/` in Kyutai's code, and the stable Rust against `rust-toolchain.toml`.
-For each new version it opens one issue, and none when an issue with that title already exists (open
+commits that touch `pocket_tts/` in Kyutai's code, the stable Rust against `rust-toolchain.toml`, the
+crates the Cargo.toml files ask for against crates.io, and the Python pins of the export
+(`tools/pocket_export/requirements.txt`) against PyPI. A pin marked `# held:` there is kept back on
+purpose (the comment says why) and left out. For each new version it opens one issue (one for all the
+crates, one for all the Python packages), and none when an issue with that title already exists (open
 or closed). It changes nothing by itself, needs no secret (the run's own token, with `issues: write`)
 and can be run here without `--open-issues` to see what is new.
 
