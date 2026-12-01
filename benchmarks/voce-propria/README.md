@@ -15,6 +15,31 @@ Le tre strade per far parlare Kalliope con la voce della persona:
 La pagina d'ascolto per il proprietario è in `/workspace/kalliope/materiali-locali/prove-voce/bench/voce-propria/ascolto/index.html`
 (statica, solo HTML e `<audio>`; si può servire da sola, per esempio `python3 -m http.server 8900` in quella cartella).
 
+## Un timbro più vicino: quale leva conta (V-5, #37, 1/12/2026)
+
+Il proprietario, dopo aver provato la 0.6: la copia del timbro non è abbastanza precisa. Il 1/12/2026 ha chiesto di costruire
+la funzione senza campioni d'ascolto per lui («evita campioni da ascoltare e fai direttamente la feature»): qui le misure che
+hanno deciso che cosa costruire. Stessi quattro lettori LibriVox di V-m (pubblico dominio, solo misura interna), voce creata e
+fatta parlare dal programma vero (`kalliope-cli voice`, `say --voice`, modello `pocket-tts-italian-3e82814-3`), cinque frasi di
+prova con due semi; giudice ECAPA contro i brani tenuti da parte (capitolo 2, un'altra sessione), WeSpeaker come secondo
+giudice, Whisper small per le parole. Una lettura lunga = 60 s del capitolo 1 dal quarto minuto, tagliata in tratti di al più
+12 s che finiscono in una pausa.
+
+| Leva | Che cosa cambia in ECAPA | Script, esiti |
+|---|---|---|
+| **Quale tratto di 12 s** | fra il migliore e il peggiore della stessa lettura 0,09–0,13; il migliore sopra la media dei tratti di 0,03–0,07. Il caso (due semi) sposta lo stesso tratto di 0,00–0,03: le differenze sono del tratto | `scripts/v5_timbro.py`, `esiti/v5/timbro2.json` |
+| Il testo breve di oggi (~9 s) contro 12 s | uguale: «corta» 0,55–0,59, la media dei tratti di 12 s 0,51–0,60 | idem |
+| Scelta automatica: quattro frasi di prova di ogni tratto contro tutta la lettura (WeSpeaker) | in media +0,006 sulla media dei tratti: F1 +0,044 (sceglie il migliore), F2 +0,032, M1 +0,008, M2 −0,059 (sceglie il peggiore) | idem |
+| Scelta automatica senza sintesi: il tratto più simile a tutta la lettura | nessuna (in due casi su quattro sotto la media) | idem |
+| Pulire la registrazione con DPDFNet (Apache-2.0, 48 kHz, `dpdfnet2`/`dpdfnet8`) | **peggiora**: −0,024 sull'audio pulito, −0,023/−0,027 su quello rovinato da una ventola (12 dB) o da una stanza (RT60 0,5 s, rumore a 25 dB); parole sbagliate un po' più spesso | `scripts/v5_pulizia.py`, `esiti/v5/pulizia.json` |
+| Rovinare la registrazione così | ECAPA non scende (+0,02/+0,04), WeSpeaker sì (−0,03/−0,05): a questi livelli il modello regge, e ECAPA non sente il rumore copiato | idem |
+| Temperatura 0,1, 0,5, 0,7 invece di 0,3 | nessuna (±0,003), parole sbagliate un po' più spesso | `scripts/v5_temperatura.py`, `esiti/v5/temperatura.json` |
+
+**Che cosa ne segue.** Il timbro dipende da quale tratto si dà al modello più che dalla sua lunghezza, dalla pulizia o dalla
+temperatura; nessun giudice automatico che possa girare nel programma sa scegliere il tratto giusto, perché «più simile alla
+lettura» non è «più simile alla persona». Lo sa chi ascolta. Quindi (#37): un testo da leggere più lungo, per avere più tratti;
+per ogni tratto la voce già pronta, da ascoltare mentre dice una frase che non era nel testo; la persona sceglie a orecchio.
+
 ## La versione ufficiale attuale, dentro il programma (V-4, 19/11/2026)
 
 Incarico `design/lavoro/incarichi/V-4-pocket-ufficiale-nel-programma.md`: il proprietario ha creato l'account Hugging Face e
