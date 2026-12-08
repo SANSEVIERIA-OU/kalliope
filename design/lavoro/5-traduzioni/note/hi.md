@@ -100,3 +100,7 @@ Review: «हो सके तो आगे पढ़ें» invita a leggere a
 «सहेजें» e «हटाएँ» usano la forma cortese di «दोहराएँ». «सहेजा गया» concorda con «वाक्य», la frase salvata tra i «तैयार वाक्य».
 
 Review: «आपने पहले कहा था» introduce la frase già pronunciata rivolgendosi direttamente alla persona con «आप», come nel resto della finestra.
+
+## Perché Kalliope (#38)
+
+Uso «आप» e gli imperativi cortesi del sito. «तैयार वाक्य» e «सुझाए गए शब्द» riprendono la finestra. Nella prima frase pronta, «मुझे लिख लेने दें» chiede un momento per finire di scrivere e si può dire senza indicare il proprio genere.

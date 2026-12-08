@@ -381,7 +381,7 @@ class NelSito(unittest.TestCase):
             else:
                 self.assertRegex(t, r'<a class="marca"[^>]*><img src="[^"]*design-system/marchio/libero\.svg" alt="" width="40" height="40">', rel)
             viste += 1
-        self.assertEqual(viste, 6)   # cinque pagine nella lingua e la 404; Ascolta è nella home, Aiuto in riunione, sistema è il catalogo condiviso
+        self.assertEqual(viste, 7)   # sei pagine nella lingua (con «Perché Kalliope», incarico 3d) e la 404; Ascolta è nella home, Aiuto in riunione, sistema è il catalogo condiviso
 
     def test_il_segno_inserito_e_quello_generato(self):
         barra = re.sub(r"<!--.*?-->\s*", "", (MARCHIO / "barra.svg").read_text(encoding="utf-8"), flags=re.S).strip()

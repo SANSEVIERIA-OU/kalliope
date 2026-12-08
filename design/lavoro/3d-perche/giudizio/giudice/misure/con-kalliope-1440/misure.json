@@ -1,0 +1,188 @@
+{
+ "video": "con-kalliope-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 295,
+ "durata": 10317,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 606,
+   "fine": 2906,
+   "durata": 2300,
+   "fotogrammi": 70,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1187,
+   "quota_finale": 0.0935,
+   "transitorio": 0.1317,
+   "come": {
+    "salta": 0.087,
+    "sfuma": 0.701,
+    "altro": 0.212
+   },
+   "meta": 966,
+   "novanta": 1798,
+   "passaggio": {
+    "mediana": 267,
+    "novanta": 367
+   },
+   "rettangolo": {
+    "x": 0.4875,
+    "y": 0.13,
+    "l": 0.44166666666666665,
+    "a": 0.6366666666666667
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 606,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1072,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1539,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1971,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2438,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2906,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/kalliope/design/lavoro/3d-perche/giudizio/giudice/misure/con-kalliope-1440/tratto-1.jpg"
+  },
+  {
+   "inizio": 3538,
+   "fine": 9705,
+   "durata": 6167,
+   "fotogrammi": 187,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0344,
+   "quota_finale": 0.0089,
+   "transitorio": 0.134,
+   "come": {
+    "salta": 0.218,
+    "sfuma": 0.752,
+    "altro": 0.03
+   },
+   "meta": 3035,
+   "novanta": 5351,
+   "passaggio": {
+    "mediana": 100,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.48541666666666666,
+    "y": 0.16666666666666666,
+    "l": 0.44375,
+    "a": 0.5333333333333333
+   },
+   "celle": [
+    {
+     "ms": 3505,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3538,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4772,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6005,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7272,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 8504,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 9705,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/kalliope/design/lavoro/3d-perche/giudizio/giudice/misure/con-kalliope-1440/tratto-2.jpg"
+  },
+  {
+   "inizio": 10238,
+   "fine": 10317,
+   "durata": 79,
+   "fotogrammi": 4,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0069,
+   "quota_finale": 0.0069,
+   "transitorio": 0.0001,
+   "come": {
+    "salta": 0.582,
+    "sfuma": 0.018,
+    "altro": 0.4
+   },
+   "meta": 0,
+   "novanta": 66,
+   "passaggio": {
+    "mediana": 33,
+    "novanta": 66
+   },
+   "rettangolo": {
+    "x": 0.49166666666666664,
+    "y": 0.31333333333333335,
+    "l": 0.21666666666666667,
+    "a": 0.18
+   },
+   "celle": [
+    {
+     "ms": 10204,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 10238,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10271,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10304,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 10317,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "/workspace/kalliope/design/lavoro/3d-perche/giudizio/giudice/misure/con-kalliope-1440/tratto-3.jpg"
+  }
+ ]
+}

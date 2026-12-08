@@ -112,3 +112,7 @@ Review: L’invito «Perskaityk tekstą balsu» evita di chiedere velocità. Nel
 «Išsaugoti» e «Pašalinti» seguono l’infinito di «Pakartoti». Lo stato «Išsaugotas» concorda con «sakinys», la frase aggiunta ai «Paruošti sakiniai».
 
 Review: «Siūlomų žodžių kalba» indica che si sceglie la lingua dei suggerimenti. Il nome della lingua e «Nėra» possono seguire direttamente i due punti.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu» nel testo e l’infinito nel pulsante di ripetizione. «Žinutėse» indica dove si legge la frase in chat, «Su „Kalliope“» dove la si sente. «Paruošti sakiniai» riprende il nome delle frasi pronte nel programma.

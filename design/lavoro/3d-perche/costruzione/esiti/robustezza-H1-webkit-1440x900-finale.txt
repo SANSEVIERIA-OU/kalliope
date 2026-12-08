@@ -1,0 +1,50 @@
+# robustezza · H1 · webkit 1440x900 · tutti · 01/12/2026 20:49 · carico: load 1.09 1.39 1.49 · memoria disponibile 7637 MB
+
+== primo · webkit 1440x900
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+ok   il testo della bolla resta la frase intera · Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo 
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+
+== scene-aperte · webkit 1440x900
+ok   «perche» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"inset(0px round 48px 48px 0px 0px)","sinistra":0,"destra":0,"alto":405}
+ok   «a-chi» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"inset(0px round 48px 48px 0px 0px)","sinistra":0,"destra":0,"alto":405}
+ok   «conta» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"inset(0px round 48px 48px 0px 0px)","sinistra":0,"destra":0,"alto":405}
+ok   «prova» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"inset(0px round 48px 48px 0px 0px)","sinistra":0,"destra":0,"alto":405}
+--   «prova» sotto la piega, con la pagina in cima · inset(0px 64px round 76.800003px 76.800003px 0px 0px)
+ok   console pulita
+
+== senza-tempi · webkit 1440x900
+ok   senza i tempi della voce la scena arriva a «con Kalliope», le parole si sono accese tutte, chi ascolta è girato, niente a metà · {"d":true,"a":0,"g":3,"pa":false,"px":0}
+ok   nessun errore della pagina (l'unica segnalazione è la richiesta bloccata)
+ok   premuti i comandi, torna a «con Kalliope» e finisce ancora · {"d":true,"a":0,"g":3}
+
+== scrittura · webkit 1440x900
+ok   mentre si scrive il cursore sta nel campo (42 letture, riga più lunga del campo: sì, direzione ltr) · []
+ok   console pulita
+
+== tocco · webkit 1440x900
+ok   tocco su «In chat»: la frase torna fuori, «In chat» premuto · {"d":false,"p":["chat"]}
+ok   tocco su «Con Kalliope»: la frase è detta (dentro), «Con Kalliope» premuto · {"d":true,"p":["voce"]}
+--   misure dei comandi da toccare · In chat 105×46 | Con Kalliope 147×46 | Rivedi la scri 172×44 | Alla pari. 111×37 | La tua voce, s 251×37 | Ciò che dici r 266×37 | Nessuna promes 315×37 | Copia l'indiri 291×44
+ok   tocco su «Rivedi la scrittura»: ricomincia (poche lettere dopo 0,7 s) · 3
+ok   tocco sul punto «promessa»: la scena cambia e un punto solo è premuto · {"stato":"promessa","premuti":1}
+ok   tocco sul punto «tuo»: la scena cambia e un punto solo è premuto · {"stato":"tuo","premuti":1}
+ok   tocco sul punto «voce»: la scena cambia e un punto solo è premuto · {"stato":"voce","premuti":1}
+ok   tocco sul punto «pari»: la scena cambia e un punto solo è premuto · {"stato":"pari","premuti":1}
+ok   console pulita
+
+== etichette · webkit 1440x900
+ok   «con Kalliope»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"Tu · in chat","corto":false}}
+ok   «in chat»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"Tu · in chat","corto":false}}
+ok   di nuovo «con Kalliope»: una riga · {"nome-dentro":{"righe":1,"testo":"Tu · microfono «Kalliope»","corto":false}}
+ok   console pulita
+
+== rapidi · webkit 1440x900
+ok   5 pressioni ogni 0 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 0 ms, l'ultima «In chat»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 90 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3

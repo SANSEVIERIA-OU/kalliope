@@ -108,3 +108,7 @@ Review: «Živjo, jaz sem» identifica chi parla e il gatto sull’albero dà se
 «Shrani» conserva la frase tra le «pripravljene povedi». «Shranjena» concorda con «poved» e «Pritisni» mantiene il tu nell’annuncio del tasto.
 
 Review: «Brez predlogov» completa «Brez» e chiarisce cosa si disattiva anche quando la voce compare da sola.
+
+## Perché Kalliope (#38)
+
+Mantengo il *tikanje*, anche nel pulsante *Znova prikaži pisanje*. *V klepetu* indica la chat scritta, *na sestanku* la riunione. Le frasi del disegno sono in sloveno e si chiamano *pripravljene povedi*, come nella finestra.

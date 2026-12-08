@@ -1,0 +1,48 @@
+# robustezza · B1 · chromium 1440x900 · a-meta,secondo-piano,rivedi,copia · 01/12/2026 18:16 · carico: load 1.52 1.24 1.80 · memoria disponibile 8943 MB
+
+== a-meta · chromium 1440x900
+ok   «In chat» a 600 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 1300 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+ok   «In chat» a 2500 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":true}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 3400 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+ok   «In chat» a 4300 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 5200 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+
+== secondo-piano · chromium 1440x900
+ok   in secondo piano prima di Invio, dopo 4 s la frase è ancora in chat (l'orologio della scena è fermo) · {"d":false}
+ok   tornata in primo piano, Invio arriva da dove era: la scena è dentro · {"d":true}
+ok   in secondo piano mentre parla: le parole accese non avanzano · attesa prima 13, dopo 13
+ok   tornata in primo piano la voce finisce: nessuna parola in attesa, tutti girati, niente a metà · {"a":0,"g":3,"px":0,"an":0,"pa":false}
+ok   nessuna animazione resta in pausa dopo il ritorno
+ok   console pulita
+
+== rivedi · chromium 1440x900
+ok   premuto più volte a metà scrittura: la frase finisce intera, una sola volta · "Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo."
+ok     in nessun momento il testo scritto è mescolato (sempre l'inizio della frase) · []
+ok     alla fine nessuna proposta resta e nessuna è «presa» · {"testo":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","presa":0,"proposte":["","",""],"sporco":[],"max":68}
+ok   premuto a frase finita: ricomincia dal vuoto e «Di'» si spegne · {"testo":"Buo","attivo":false}
+NO   il fuoco resta sul pulsante
+ok   console pulita
+
+== copia · chromium 1440x900
+ok   appunti che riescono: «Copiato…» sotto il pulsante, tutto nello schermo, e l'indirizzo copiato è quello della pagina senza ancora · {"v":{"fatto":{"top":836,"bottom":855,"visibile":true},"errore":null,"pulsante":{"top":783,"bottom":827,"visibile":true},"bottoneVisibile":true,"h":900,"annuncio":"Copiato: incollalo in un messaggio a chi può servire.Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."},"c":["http://127.0.0.1:46445/it/perche/"]}
+ok   premuto due volte di fila: resta un messaggio solo · {"fatto":{"top":836,"bottom":855,"visibile":true},"errore":null,"pulsante":{"top":783,"bottom":827,"visibile":true},"bottoneVisibile":true,"h":900,"annuncio":"Copiato: incollalo in un messaggio a chi può servire.Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."}
+ok     console pulita
+ok   appunti che non riescono: «Non riesco a copiarlo…» nello schermo sotto il pulsante, nessun «Copiato» · {"fatto":null,"errore":{"top":836,"bottom":855,"visibile":true},"pulsante":{"top":783,"bottom":827,"visibile":true},"bottoneVisibile":true,"h":900,"annuncio":"Copiato: incollalo in un messaggio a chi può servire.Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."}
+ok     console pulita (un rifiuto gestito non è un errore)
+ok   senza appunti: il pulsante resta nascosto (nessun comando che non funziona) · {"fatto":null,"errore":null,"pulsante":{"top":0,"bottom":0,"visibile":false},"bottoneVisibile":false,"h":900,"annuncio":"Copiato: incollalo in un messaggio a chi può servire.Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."}
+ok     restano «Scarica e installa» e «Stato e limiti» · ["Scarica e installa","Stato e limiti"]
+ok   un rifiuto dopo un successo: resta solo il messaggio d'errore · {"fatto":null,"errore":{"top":836,"bottom":855,"visibile":true},"pulsante":{"top":783,"bottom":827,"visibile":true},"bottoneVisibile":true,"h":900,"annuncio":"Copiato: incollalo in un messaggio a chi può servire.Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."}
+# uscita: 0

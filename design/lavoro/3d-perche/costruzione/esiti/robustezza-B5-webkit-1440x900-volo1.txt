@@ -1,0 +1,10 @@
+# robustezza · B5 · webkit 1440x900 · volo · 01/12/2026 19:02 · carico: load 2.58 2.78 2.05 · memoria disponibile 8778 MB
+
+== volo · webkit 1440x900
+ok   voce→chat, dopo 150 ms di nuovo voce: il riquadro non salta (1 px su un volo di 119) e la bolla neppure (1 px su 146) · salto riquadro 1%, salto bolla 1%, soglia 25%
+ok   chat→voce, dopo 150 ms di nuovo chat: il riquadro non salta (1 px su un volo di 119) e la bolla neppure (1 px su 146) · salto riquadro 1%, salto bolla 1%, soglia 25%
+ok   voce→chat, dopo 60 ms di nuovo voce: il riquadro non salta (1 px su un volo di 119) e la bolla neppure (1 px su 146) · salto riquadro 1%, salto bolla 1%, soglia 25%
+NO   chat→voce, dopo 300 ms di nuovo chat: il riquadro non salta (34 px su un volo di 119) e la bolla neppure (41 px su 146) · salto riquadro 28%, salto bolla 28%, soglia 25%
+ok   voce→chat, dopo 30 ms di nuovo voce: il riquadro non salta (12 px su un volo di 119) e la bolla neppure (14 px su 146) · salto riquadro 10%, salto bolla 10%, soglia 25%
+ok   chat→voce, dopo 30 ms di nuovo chat: il riquadro non salta (24 px su un volo di 119) e la bolla neppure (29 px su 146) · salto riquadro 20%, salto bolla 20%, soglia 25%
+# uscita: 0

@@ -103,3 +103,7 @@ Review: Nel brano «Takhle zní můj hlas» introduce una voce che parla e la fr
 «Uložit» aggiunge la frase alle «připravené věty». «Uložena» si riferisce a «věta» e «Žádná» concorda con «slova», neutro plurale.
 
 Review: «Klávesou Delete odstraníte tuto větu z historie» nomina subito il tasto e precisa quale frase viene rimossa. Nel foglio i tre comandi della cronologia non sono visibili.
+
+## Perché Kalliope (#38)
+
+Mantengo il *vykání* e l’infinito sui pulsanti, come in *Přehrát psaní znovu*. *V chatu* e *na schůzce* distinguono i due momenti della scena. *Připravené věty* e *navrhovaná slova* sono le diciture del programma.

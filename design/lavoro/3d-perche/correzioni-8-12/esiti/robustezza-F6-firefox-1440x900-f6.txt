@@ -1,0 +1,166 @@
+# robustezza · F6 · firefox 1440x900 · primo,scene-aperte,scrittura,tocco,rapidi,volo,onde,a-meta,ridotto,conta,conta-basso,conta-presto,conta-scorri,voce-tua,tastiera,senza-js · 08/12/2026 23:16 · carico: load 2.62 3.68 4.78 · memoria disponibile 9943 MB
+
+== primo · firefox 1440x900
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+ok   il testo della bolla resta la frase intera · Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo 
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+
+== scene-aperte · firefox 1440x900
+ok   «perche» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"none","sinistra":0,"destra":0,"alto":405}
+ok   «a-chi» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"none","sinistra":0,"destra":0,"alto":405}
+ok   «conta» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"none","sinistra":0,"destra":0,"alto":405}
+ok   «prova» entrato (cima a 405 px su 900): nessun ritaglio ai lati · {"clip":"none","sinistra":0,"destra":0,"alto":405}
+--   «prova» sotto la piega, con la pagina in cima · none
+ok   console pulita
+
+== scrittura · firefox 1440x900
+ok   mentre si scrive il cursore sta nel campo (41 letture, riga più lunga del campo: sì, direzione ltr) · []
+ok   finita la frase «Di'» si accende e il campo resta sulla fine per una pausa (848 ms; attesa 900 ms) prima di tornare all'inizio · {"tAttivo":332,"tTorna":1180,"scrollPausa":171}
+ok   a scrittura finita la frase comincia dall'inizio («B» dentro il campo) e la fine sfuma (riga più lunga del campo; maschera: sì) · {"primoVisibile":true,"primo":"B","maschera":"linear-gradient(90deg, rgb(27, 34, 35) 88%, rgba(0, 0, 0, 0))","scrivendo":false,"scroll":0,"lunga":true}
+ok   console pulita
+
+== tocco · firefox 1440x900
+ok   tocco su «In chat»: la frase torna fuori, «In chat» premuto · {"d":false,"p":["chat"]}
+ok   tocco su «Con Kalliope»: la frase è detta (dentro), «Con Kalliope» premuto · {"d":true,"p":["voce"]}
+--   misure dei comandi da toccare · In chat 105×46 | Con Kalliope 147×46 | Rivedi la scri 172×44 | Alla pari. 111×37 | La tua voce, s 251×37 | Ciò che dici r 266×37 | Nessuna promes 315×37 | Copia l'indiri 291×44
+ok   tocco su «Rivedi la scrittura»: ricomincia (poche lettere dopo 0,7 s) · 3
+ok   tocco sul punto «promessa»: la scena cambia e un punto solo è premuto · {"stato":"promessa","premuti":1}
+ok   tocco sul punto «tuo»: la scena cambia e un punto solo è premuto · {"stato":"tuo","premuti":1}
+ok   tocco sul punto «voce»: la scena cambia e un punto solo è premuto · {"stato":"voce","premuti":1}
+ok   tocco sul punto «pari»: la scena cambia e un punto solo è premuto · {"stato":"pari","premuti":1}
+ok   console pulita
+
+== rapidi · firefox 1440x900
+ok   5 pressioni ogni 0 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 0 ms, l'ultima «In chat»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 90 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 90 ms, l'ultima «In chat»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 250 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 250 ms, l'ultima «In chat»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 600 ms, l'ultima «Con Kalliope»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+ok   5 pressioni ogni 600 ms, l'ultima «In chat»: la scena è nello stato dell'ultima e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false,"an":[0,0],"v":false,"px":0,"al":"","ba":0}
+ok     console pulita
+
+== volo · firefox 1440x900
+ok   voce→chat, dopo 150 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 108 su un volo di 119) e la bolla pure (0 su 132) · riquadro 0.0 px (limite 47.3), bolla 0.0 px (limite 58.0); fotogramma a 7 ms
+ok   chat→voce, dopo 150 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 105 su un volo di 119) e la bolla pure (0 su 129) · riquadro 0.0 px (limite 46.1), bolla 0.0 px (limite 56.6); fotogramma a 15 ms
+ok   voce→chat, dopo 60 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 65 su un volo di 119) e la bolla pure (0 su 80) · riquadro 0.0 px (limite 30.1), bolla 0.0 px (limite 36.9); fotogramma a 11 ms
+ok   chat→voce, dopo 300 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 117 su un volo di 119) e la bolla pure (0 su 144) · riquadro 0.0 px (limite 50.9), bolla 0.0 px (limite 62.5); fotogramma a 5 ms
+ok   voce→chat, dopo 30 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 25 su un volo di 119) e la bolla pure (0 su 31) · riquadro 0.0 px (limite 14.0), bolla 0.0 px (limite 17.2); fotogramma a 5 ms
+ok   chat→voce, dopo 30 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 20 su un volo di 119) e la bolla pure (0 su 25) · riquadro 0.0 px (limite 12.1), bolla 0.0 px (limite 15.0); fotogramma a 7 ms
+
+== onde · firefox 1440x900
+ok   una onda parte mentre la voce dice la frase · dopo 720 ms
+ok   premuto «In chat» con un'onda in volo: la scena è «in chat», nessuno si gira, nessuna onda sulla tela · {"d":false,"g":0,"px":0,"a":0}
+
+== a-meta · firefox 1440x900
+ok   «In chat» a 600 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 1300 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+ok   «In chat» a 2500 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":true}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 3400 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+ok   «In chat» a 4300 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":false,"p":["chat"],"a":0,"g":0,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":false,"g":0}
+ok     console pulita
+ok   «Con Kalliope» a 5200 ms dall'arrivo: lo stato è quello premuto e non resta niente a metà · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false}
+ok     dopo altri 4,5 s non è cambiato da solo · {"d":true,"g":3}
+ok     console pulita
+
+== ridotto · firefox 1440x900
+ok   movimento ridotto, subito: la scena è «dentro», la frase detta, tutti girati, niente in attesa · {"d":true,"g":3,"a":0,"an":0}
+ok   «In chat» con movimento ridotto: cambia subito e senza movimento · {"m":[],"an":[0,0]}
+ok   «Con Kalliope» con movimento ridotto: cambia subito, la frase è detta, nessuna voce che si accende parola per parola · {"m":[],"a":0,"g":3}
+ok   turni: tutti i pezzi, il tasto Invio disegnati e fermi · none|1 none|1 none|1 none|1 none|1 matrix(1, 0, 0, 1, -24.1083, -11)|1 none|1
+ok   la finestra ha la frase scritta e «Di'» attivo, subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok     e comincia dall'inizio della frase (la prima lettera sta nel campo)
+ok   «Rivedi la scrittura» con movimento ridotto: la frase è scritta subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok   punto «voce» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"voce","anim":0}
+ok   punto «tuo» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"tuo","anim":0}
+ok   punto «promessa» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"promessa","anim":0}
+ok   punto «pari» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"pari","anim":0}
+ok   la chiusura è già detta e chi ascolta è girato · {"nata":true,"guarda":3}
+ok   console pulita
+
+== conta · firefox 1440x900
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":240,"bottom":508}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":333,"bottom":601}}
+ok   console pulita
+
+== conta-basso · firefox 1440x900
+ok   punto «voce» premuto in basso: la scena resta «voce», un punto solo è premuto · {"stato":"voce","premuti":["voce"],"puntoSotto":799,"puntoSopra":666,"scenaSopra":343,"barra":72}
+ok   punto «tuo» premuto in basso: la scena resta «tuo», un punto solo è premuto · {"stato":"tuo","premuti":["tuo"],"puntoSotto":799,"puntoSopra":666,"scenaSopra":240,"barra":72}
+ok   punto «promessa» premuto in basso: la scena resta «promessa», un punto solo è premuto · {"stato":"promessa","premuti":["promessa"],"puntoSotto":769,"puntoSopra":666,"scenaSopra":240,"barra":72}
+ok   console pulita
+
+== conta-presto · firefox 1440x900
+ok   «tuo» e dopo 250 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 600 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 100 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+
+== conta-scorri · firefox 1440x900
+ok   punto «promessa» premuto con «null» a metà schermo: la scena è «promessa» · a metà schermo: null, prima: pari
+ok   uno scorrimento di 8 px non la cambia (nessun punto ha attraversato il mezzo) · promessa
+ok   uno scorrimento di 400 px porta «null» a metà schermo e la scena lo segue («promessa») · a metà schermo null, scena promessa
+ok   console pulita
+
+== voce-tua · firefox 1440x900
+ok   stato «pari», 1440 px: la pillola «Giulia» sta dentro la finestra (a 442 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"Giulia","sinistra":442,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 1440 px: la pillola «La tua voce» sta dentro la finestra (a 401 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":401,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «tuo», 1440 px: la pillola «La tua voce» sta dentro la finestra (a 401 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":401,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «promessa», 1440 px: la pillola «La tua voce» sta dentro la finestra (a 401 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":401,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   console pulita
+
+== tastiera · firefox 1440x900
+--   ordine · Vai al contenuto › Kalliope, pagina iniziale › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto › Scarica e installa › A chi serve, e a chi no › In chat › Con Kalliope › Rivedi la scrittura › Alla pari. › La tua voce, se vuoi. › Ciò che dici resta tuo. › Nessuna promessa in più. › Scarica e installa › Stato e limiti › Copia l'indirizzo di questa pagina › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto
+ok   26 soste, l'ultima è nel piede · 26
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+ok   nessuna sosta è su qualcosa di velato o non ancora rivelato
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+ok     tra le soste: «Scarica e installa»
+ok     tra le soste: «In chat»
+ok     tra le soste: «Con Kalliope»
+ok     tra le soste: «Rivedi la scrittura»
+ok     tra le soste: «Alla pari.»
+ok     tra le soste: «La tua voce, se vuoi.»
+ok     tra le soste: «Ciò che dici resta tuo.»
+ok     tra le soste: «Nessuna promessa in più.»
+ok     tra le soste: «Stato e limiti»
+ok     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== senza-js · firefox 1440x900
+ok   senza JavaScript tutto il testo si vede (niente a opacità 0 o nascosto)
+ok   i comandi che servono a JavaScript non ci sono («In chat», «Con Kalliope», «Rivedi», «Copia») · {"modi":"none","copia":"none","rivedi":"none"}
+ok   la scena del primo schermo è nello stato finale: il tuo riquadro nel suo posto, la frase detta (coda visibile, fondo pieno, nome «Tu · microfono») · {"pos":"relative","coda":"1","nf":"none","nd":"block","bolla":"rgb(242, 245, 244)"}
+ok   la finestra ha la frase scritta e «Di'» attivo; il primo punto in scena; i pezzi dei turni disegnati · {"s":68,"di":"f-pulsante f-di attivo","stato":"pari","pezzi":0}
+ok   la pagina non scorre di lato · 0
+ok   il «Menu» porta al piede (un'ancora, senza script) · #piede-sezioni
+ok   senza script nessun pulsante si può premere (e nessuno resta nell'ordine del fuoco senza fare niente)
+ok   senza script il fuoco passa solo da collegamenti
+ok   console pulita
+# uscita: 0

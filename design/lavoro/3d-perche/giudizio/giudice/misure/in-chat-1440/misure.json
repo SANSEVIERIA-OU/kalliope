@@ -1,0 +1,72 @@
+{
+ "video": "in-chat-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 31,
+ "durata": 4471,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 0,
+   "fine": 829,
+   "durata": 829,
+   "fotogrammi": 25,
+   "intervallo": 33,
+   "iniziato_prima": true,
+   "non_finito": false,
+   "quota_massima": 0.0944,
+   "quota_finale": 0.0944,
+   "transitorio": 0.0086,
+   "come": {
+    "salta": 0.257,
+    "sfuma": 0.564,
+    "altro": 0.178
+   },
+   "meta": 163,
+   "novanta": 329,
+   "passaggio": {
+    "mediana": 234,
+    "novanta": 267
+   },
+   "rettangolo": {
+    "x": 0.4895833333333333,
+    "y": 0.12666666666666668,
+    "l": 0.4395833333333333,
+    "a": 0.6466666666666666
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 196,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 363,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 496,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 662,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 829,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "/workspace/kalliope/design/lavoro/3d-perche/giudizio/giudice/misure/in-chat-1440/tratto-1.jpg"
+  }
+ ]
+}

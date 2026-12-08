@@ -1,0 +1,7 @@
+# robustezza · F1x · chromium 390x844 · scrittura · 08/12/2026 21:55 · carico: load 4.46 4.75 7.27 · memoria disponibile 7535 MB
+
+== scrittura · chromium 390x844 · da destra a sinistra
+NO   mentre si scrive il cursore sta nel campo (64 letture, riga più lunga del campo: no, direzione rtl) · []
+NO   finita la frase «Di'» si accende e il campo resta sulla fine per una pausa (-1 ms; attesa 900 ms) prima di tornare all'inizio · {"tAttivo":null,"tTorna":null,"scrollPausa":null}
+NO   scrittura: errore dello script · page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+# uscita: 0

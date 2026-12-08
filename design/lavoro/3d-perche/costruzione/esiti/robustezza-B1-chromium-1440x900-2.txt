@@ -1,0 +1,78 @@
+# robustezza · B1 · chromium 1440x900 · ridotto,senza-js,senza-stili,senza-token,conta,lettori,ancore · 01/12/2026 18:19 · carico: load 6.50 2.60 2.17 · memoria disponibile 6618 MB
+
+== ridotto · chromium 1440x900
+ok   movimento ridotto, subito: la scena è «dentro», la frase detta, tutti girati, niente in attesa · {"d":true,"g":3,"a":0,"an":0}
+ok   «In chat» con movimento ridotto: cambia subito e senza movimento · {"m":[],"an":[0,0]}
+ok   «Con Kalliope» con movimento ridotto: cambia subito, la frase è detta, nessuna voce che si accende parola per parola · {"m":[],"a":0,"g":3}
+ok   turni: tutti i pezzi, il tasto Invio disegnati e fermi · none|1 none|1 none|1 none|1 none|1 matrix(1, 0, 0, 1, -24.1172, -11)|1 none|1
+ok   la finestra ha la frase scritta e «Di'» attivo, subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok   «Rivedi la scrittura» con movimento ridotto: la frase è scritta subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok   punto «voce» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"voce","anim":0}
+ok   punto «tuo» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"tuo","anim":0}
+ok   punto «promessa» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"promessa","anim":0}
+ok   punto «pari» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"pari","anim":0}
+ok   la chiusura è già detta e chi ascolta è girato · {"nata":true,"guarda":3}
+ok   console pulita
+
+== senza-js · chromium 1440x900
+ok   senza JavaScript tutto il testo si vede (niente a opacità 0 o nascosto)
+NO   senza-js: errore dello script · page.evaluate: ReferenceError: orizzontale is not defined
+
+== senza-stili · chromium 1440x900
+ok   senza stili: il testo si legge tutto
+ok     si legge «In chiamata,»
+ok     si legge «Perché esiste Kalliope»
+ok     si legge «A chi serve»
+ok     si legge «Kalliope non fa per tutti»
+ok     si legge «Che cosa conta per noi»
+ok     si legge «Nessuna promessa in più»
+ok     si legge «Provarlo costa poco»
+ok     si legge «Non è un dispositivo medico»
+ok     i collegamenti ci sono · 19
+--   errori · Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED
+
+== senza-token · chromium 1440x900
+ok   senza i token: il testo si legge tutto
+ok     si legge «In chiamata,»
+ok     si legge «Perché esiste Kalliope»
+ok     si legge «A chi serve»
+ok     si legge «Kalliope non fa per tutti»
+ok     si legge «Che cosa conta per noi»
+ok     si legge «Nessuna promessa in più»
+ok     si legge «Provarlo costa poco»
+ok     si legge «Non è un dispositivo medico»
+ok     i collegamenti ci sono · 18
+--   errori · Failed to load resource: net::ERR_FAILED
+
+== conta · chromium 1440x900
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":240,"bottom":508}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":333,"bottom":601}}
+ok   console pulita
+
+== lettori · chromium 1440x900
+ok   nessun comando sta dentro qualcosa di nascosto ai lettori
+ok   ogni comando e ogni disegno con un ruolo ha un nome
+--   titoli · H1 In chiamata, chi non parla resta fuori. › H2 Perché esiste Kalliope › H2 A chi serve › H3 Kalliope non fa per tutti. › H2 Che cosa conta per noi › H3 Alla pari. › H3 La tua voce, se vuoi. › H3 Ciò che dici resta tuo. › H3 Nessuna promessa in più. › H2 Provarlo costa poco.
+--   regioni e disegni con nome · section: In chiamata,
+          chi non parla
+          resta fuori. | section: Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riu | section: Perché esiste Kalliope | div[img]: I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intan | section: A chi serve | div[img]: Ricostruzione della finestra di Kalliope: la frase si scrive lettera p | section: Che cosa conta per noi | section: Provarlo costa poco.
+--   zone che annunciano · annuncio: «» | copia-esito: «Copiato: incollalo in un messaggio a chi»
+--   testo solo per i lettori ·  | Buongiorno a tutti! Scrivo invece di par
+--   comandi premibili · In chat=false | Con Kalliope=true | Alla pari.=true | La tua voce, se vuoi.=false | Ciò che dici resta tuo.=false | Nessuna promessa in più.=false
+ok   premendo i comandi la zona che annuncia dice dove sta la frase · «La frase è solo in chat.» → «La frase è detta nella riunione, con una voce.»
+ok   console pulita
+
+== ancore · chromium 1440x900
+ok   #a-chi: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":1330,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     e la finestra comincia a scrivere · 16 lettere dopo 2,8 s
+ok     console pulita
+ok   #conta: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":2077,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+--     stato della scena · pari
+ok     console pulita
+ok   #prova: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":3075,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     console pulita
+ok   #perche: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":704,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     console pulita
+# uscita: 0

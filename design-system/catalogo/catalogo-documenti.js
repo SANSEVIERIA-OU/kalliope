@@ -9,6 +9,11 @@
     doc.querySelectorAll('a[href]').forEach(link => {
       link.setAttribute('href', new URL(link.getAttribute('href'), base).href);
     });
+    // anche le immagini (il logo della finestra disegnata: la costruzione lo scrive come <img src="../../design-system/marchio/libero.svg">, relativo alla pagina; copiato nel
+    // catalogo, che sta a un'altra profondità, dava 404 e un'immagine rotta in ogni finestra copiata: visto nella sezione di «Perché Kalliope», c'era già in quella di «installa»)
+    doc.querySelectorAll('img[src]').forEach(img => {
+      img.setAttribute('src', new URL(img.getAttribute('src'), base).href);
+    });
     return doc;
   };
   const leggi = async indirizzo => {

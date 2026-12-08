@@ -117,3 +117,7 @@ Review: no change. Il brano si legge con pause naturali, «εκδοχή» distin
 «Κράτησε» conserva la frase tra le «έτοιμες φράσεις» e «Κρατήθηκε» conferma l’azione. «Καμία» concorda sia con «λέξη» sia con «γλώσσα».
 
 Review: «Κράτα» è l’imperativo breve e colloquiale per conservare la frase, accanto ad «Αφαίρεσε» ed «Επανάλαβε».
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu» e «συνάντηση» per la riunione. «Στο τσατ» e «Με την Kalliope» distinguono i due modi di partecipare. «Μισό λεπτό, γράφω» è la breve frase per chiedere tempo.

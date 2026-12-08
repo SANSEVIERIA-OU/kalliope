@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 */
+/* Componente · Le due righe della finestra disegnata (versione 1.0)
+   Aggiunge alla finestra di finestra.css le due righe che il programma ha dalla 0.8 e dalla 1.0, con l'aspetto della finestra vera
+   (crates/app/ui/kalliope/frasi.slint e scrittura.slint):
+   - le frasi pronte, una riga sopra la scrittura: pulsanti piccoli «quieti» (un filo intorno), ognuno con Alt e il suo numero; quella
+     appena detta è piena (il colore dell'azione), come nella finestra;
+   - le parole proposte, sotto la scrittura, dove c'era il suggerimento dei tasti: parole nude, la prima con «Tab», le altre con Ctrl e il
+     numero; una frase già detta, proposta intera, ha il filo intorno.
+   Come la finestra, è un disegno: i pezzi sono <span>, e chi la mette in pagina dice «Ricostruzione». Ogni valore viene da ../token.css:
+   colori, carattere, raggi e tempi sono i --app-* della finestra, le misure i --finestra-*. */
+
+/* le frasi pronte: la fila scorre fuori dal bordo e sfuma negli ultimi 30% (prima il 15%: la pillola «Sono d'a…» sembrava tagliata di netto) */
+.f-pronte {
+  display: flex;
+  gap: var(--app-spazio-stretto);
+  margin-bottom: var(--app-spazio-stretto);
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(calc(90deg * var(--verso)), var(--app-fondo) 70%, transparent);
+  mask-image: linear-gradient(calc(90deg * var(--verso)), var(--app-fondo) 70%, transparent);
+}
+.f-pronta, .f-proposta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-spazio-minimo);
+  height: var(--finestra-comando-altezza);
+  padding-inline: var(--app-spazio-medio);
+  border-radius: var(--app-raggio-pillola);
+  border: var(--app-filo) solid var(--app-bordo-comando);
+  font-size: var(--finestra-comando-corpo);
+  font-weight: var(--app-peso-forte);
+  line-height: 1;
+  color: var(--app-testo);
+  transition: background-color var(--app-durata-scurisce) var(--app-curva-dolce), color var(--app-durata-scurisce) var(--app-curva-dolce), border-color var(--app-durata-scurisce) var(--app-curva-dolce);
+}
+.f-pronta kbd, .f-proposta kbd { font: inherit; font-weight: var(--app-peso-testo); font-size: var(--finestra-nota-corpo); color: var(--app-testo-spento); }
+.f-pronta.detta { background: var(--app-azione); border-color: var(--app-azione); color: var(--app-azione-testo); }
+.f-pronta.detta kbd { color: var(--app-azione-testo); }
+
+/* le parole proposte, sotto la scrittura */
+.f-proposte {
+  display: flex;
+  align-items: center;
+  gap: var(--app-spazio-stretto);
+  min-height: var(--finestra-comando-altezza);
+  margin-top: var(--app-spazio-stretto);
+  padding-inline: var(--app-spazio-minimo);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.f-proposta { border-color: transparent; padding-inline: var(--app-spazio-stretto); }
+.f-proposta.frase { border-color: var(--app-bordo-comando); }
+.f-proposta:empty, .f-proposta.vuota { visibility: hidden; }
+/* la parola presa con Tab: per un attimo il fondo della voce, come un pulsante premuto */
+.f-proposta.presa { background: var(--app-velo-premuto); }
+.f-proposte.cambia .f-proposta-parola { opacity: var(--app-opacita-spento); }
+.f-proposta-parola { transition: opacity var(--app-durata-scurisce) var(--app-curva-dolce); }
+
+@media (max-width: 760px) {
+  .f-proposta kbd, .f-pronta kbd { display: none; }
+}

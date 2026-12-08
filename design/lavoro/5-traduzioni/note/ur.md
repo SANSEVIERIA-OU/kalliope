@@ -112,3 +112,7 @@ Review: «چاہیں تو پڑھتے رہیں» lascia libera la scelta di conti
 «رکھیں» invita a tenere il جملہ tra i «تیار جملے». «محفوظ» segnala che è già conservato. «Ctrl اور {}» segue la forma di «Alt اور {}» per la lettura da destra a sinistra.
 
 Review: «آپ نے پہلے کہا تھا» introduce la frase già detta con la forma di cortesia della finestra. Nel suggerimento per Delete, «اسے» si riferisce alla frase selezionata ed evita di ripetere «جملے».
+
+## Perché Kalliope (#38)
+
+Uso «آپ» e gli imperativi cortesi del sito. «تیار جملے» e «تجویز کردہ الفاظ» sono le diciture della finestra. Nella prima frase pronta, «مجھے لکھ لینے دیں» chiede il tempo di scrivere senza indicare il genere di chi parla. «Alt اور 1» segue la scorciatoia del programma.

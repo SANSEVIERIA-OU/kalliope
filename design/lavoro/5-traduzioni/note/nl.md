@@ -99,3 +99,7 @@ Review: Nel brano si capisce subito da dove viene il profumo del pane, e la risp
 «Bewaar» e «Verwijder» seguono l’imperativo di «Herhaal». «Bewaard» indica che la frase è già tra le «kant-en-klare zinnen».
 
 Review: no change. «Bewaar», «Verwijder» e «Herhaal» sono tre imperativi brevi. «Geen» funziona anche dopo «Woordsuggesties».
+
+## Perché Kalliope (#38)
+
+Uso «je» nel testo e «Jij» sulla tessera della riunione. «In de chat» e «Met Kalliope» distinguono i due modi di intervenire. Per i comandi riprendo «kant-en-klare zinnen», «woordsuggesties» e il collegamento «Wat werkt er al?» già presenti sul sito.

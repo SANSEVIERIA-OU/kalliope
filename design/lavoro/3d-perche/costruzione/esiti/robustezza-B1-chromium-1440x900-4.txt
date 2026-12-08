@@ -1,0 +1,67 @@
+# robustezza · B1 · chromium 1440x900 · tastiera,tastiera-veloce,scorrimento,ritorno,ricarica · 01/12/2026 18:20 · carico: load 3.23 2.42 2.14 · memoria disponibile 8528 MB
+
+== tastiera · chromium 1440x900
+--   ordine · Vai al contenuto › Kalliope, pagina iniziale › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto › Scarica e installa › A chi serve, e a chi no › In chat › Con Kalliope › Rivedi la scrittura › Alla pari. › La tua voce, se vuoi. › Ciò che dici resta tuo. › Nessuna promessa in più. › Scarica e installa › Stato e limiti › Copia l'indirizzo di questa pagina › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto
+ok   26 soste, l'ultima è nel piede · 26
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+NO   nessuna sosta è su qualcosa di velato o non ancora rivelato · La tua voce, se vuoi. (0.55) | Ciò che dici resta tuo. (0.55)
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+ok     tra le soste: «Scarica e installa»
+ok     tra le soste: «In chat»
+ok     tra le soste: «Con Kalliope»
+ok     tra le soste: «Rivedi la scrittura»
+ok     tra le soste: «Alla pari.»
+ok     tra le soste: «La tua voce, se vuoi.»
+ok     tra le soste: «Ciò che dici resta tuo.»
+ok     tra le soste: «Nessuna promessa in più.»
+ok     tra le soste: «Stato e limiti»
+ok     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== tastiera-veloce · chromium 1440x900
+--   ordine · Vai al contenuto › Kalliope, pagina iniziale › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto › Scarica e installa › A chi serve, e a chi no › In chat › Con Kalliope › Rivedi la scrittura › Alla pari. › La tua voce, se vuoi. › Ciò che dici resta tuo. › Nessuna promessa in più. › Scarica e installa › Stato e limiti › Copia l'indirizzo di questa pagina › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto
+ok   26 soste, l'ultima è nel piede · 26
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+NO   nessuna sosta è su qualcosa di velato o non ancora rivelato · Scarica e installa (0) | A chi serve, e a chi no (0) | In chat (0) | Con Kalliope (0) | La tua voce, se vuoi. (0.55) | Ciò che dici resta tuo. (0.55) | Nessuna promessa in più. (0.55) | Scarica e installa (0.895121) | Stato e limiti (0.748326)
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+ok     tra le soste: «Scarica e installa»
+ok     tra le soste: «In chat»
+ok     tra le soste: «Con Kalliope»
+ok     tra le soste: «Rivedi la scrittura»
+ok     tra le soste: «Alla pari.»
+ok     tra le soste: «La tua voce, se vuoi.»
+ok     tra le soste: «Ciò che dici resta tuo.»
+ok     tra le soste: «Nessuna promessa in più.»
+ok     tra le soste: «Stato e limiti»
+ok     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== scorrimento · chromium 1440x900
+ok   dopo un salto in fondo e un secondo e mezzo di sosta, quello che si vede è rivelato
+ok   tornati in cima: quello che si vede è rivelato
+ok   scorrendo piano, a ogni sosta ciò che occupa lo schermo si vede
+ok   alla fine tutti i pezzi che entrano sono rivelati · {"visti":7,"tutti":7}
+ok   console pulita
+
+== ritorno · chromium 1440x900
+ok   tornando indietro: la pagina è dove era (2077 → 2077) · {"y":2077,"stato":"pari","premuti":1,"dentro":false}
+ok     la scena di «Che cosa conta» e i punti premuti sono in pari (uno solo premuto) · {"y":2077,"stato":"pari","premuti":1,"dentro":false}
+ok     ciò che occupa lo schermo si vede
+ok     in cima la scena è «dentro», la frase detta, niente a metà · {"d":true,"a":0,"an":0}
+ok     i comandi funzionano ancora
+ok   console pulita
+
+== ricarica · chromium 1440x900
+ok   dopo la ricarica: la pagina è dove era (2077 → 2077) · {"y":2077,"stato":"pari","premuti":1,"dentro":false}
+ok     la scena di «Che cosa conta» e i punti premuti sono in pari (uno solo premuto) · {"y":2077,"stato":"pari","premuti":1,"dentro":false}
+ok     ciò che occupa lo schermo si vede
+ok     in cima la scena è «dentro», la frase detta, niente a metà · {"d":true,"a":0,"an":0}
+ok     i comandi funzionano ancora
+ok   console pulita
+# uscita: 0

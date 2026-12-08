@@ -1,0 +1,15 @@
+ok   il catalogo principale si costruisce senza errori · []
+ok   la sezione «perché» si costruisce senza errori · {"errori":[],"schermi":7}
+ok   quattro schede · 4 schede, 29 prove, 7 pagine vive: Fuori e dentro la riunione | I turni della riunione | Le frasi pronte e le parole proposte della finestra | Che cosa conta: una scena, quattro stati; la chiusura
+ok   la sezione sta nell'indice e dopo quella di «installa» · pagina-perche
+ok   ogni scheda ha le sette voci e almeno tre prove · [{"dt":"Identificatore,Regola d'uso,Non si usa,Persona e compito,Provenienza,Movimento,Verifica","prove":6},{"dt":"Identificatore,Regola d'uso,Non si usa,Persona e compito,Provenienza,Movimento,Verifica","prove":4},{"dt":"Identificatore,Regola d'uso,Non si usa,Persona e compito,Provenienza,Movimento,Verifica","prove":4},{"dt":"Identificatore,Regola d'uso,Non si usa,Persona e compito,Provenienza,Movimento,Verifica","prove":15}]
+ok   la sezione non scorre di lato · {"sezione":1280,"finestra":1440,"sporgono":0}
+ok   nessun quadro di prova è vuoto
+ok   nessun contenuto esce dal suo quadro
+ok   i riquadri vivi sono sette (primo schermo a 1440 e a 390, turni, finestra, che cosa conta a 1440 e a 390, chiusura) · 7
+ok   «In chat» del catalogo preme il comando vero nel riquadro · {"dentro":false,"premuto":"chat"}
+ok   «Con Kalliope» del catalogo preme il comando vero · {"dentro":true,"premuto":"voce"}
+ok   «Nessuna promessa» del catalogo (al telefono) preme il punto vero: la scena è «promessa» · promessa
+ok   «Rivedi la scrittura» del catalogo riparte dal vuoto (poche lettere dopo 0,8 s) · 1
+ok   nessun errore della sezione dopo i gesti · []
+ok   console pulita

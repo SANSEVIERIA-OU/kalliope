@@ -20,19 +20,19 @@ msgctxt "nf.descrizione"
 msgid "Questa pagina non c’è. Torna alla pagina iniziale di Kalliope o trova aiuto."
 msgstr "This page isn’t here. Go back to the Kalliope home page or get help."
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "salta"
 msgid "Vai al contenuto"
 msgstr "Skip to content"
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 msgctxt "barra.marchio"
 msgid "Kalliope, pagina iniziale"
 msgstr "Kalliope home"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "marchio.nome"
 msgid "Kalliope"
@@ -58,50 +58,56 @@ msgctxt "nf.home"
 msgid "Torna alla pagina iniziale"
 msgstr "Back to the home page"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "menu.aiuto"
 msgid "Aiuto"
 msgstr "Help"
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 msgctxt "piede.sezioni"
 msgid "Sezioni del sito, in fondo"
 msgstr "Footer navigation"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.perche"
+msgid "Perché Kalliope"
+msgstr "Why Kalliope?"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "menu.ascolta"
 msgid "Ascolta"
 msgstr "Listen"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "menu.stato"
 msgid "Stato e limiti"
 msgstr "Status and limits"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "menu.installa"
 msgid "Installa"
 msgstr "Install"
 
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "menu.riunione"
 msgid "In riunione"
 msgstr "In a meeting"
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 msgctxt "piede.lingue"
 msgid "Lingue"
 msgstr "Languages"
 
 #. Placeholders to leave as they are: {{kalliope.date}} {{kalliope.version}}
-#: 404.html index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "piede.testo"
 msgid "Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."
@@ -120,24 +126,24 @@ msgid "Kalliope è un programma per il computer, per chi non può parlare o fa f
 msgstr "Kalliope is a desktop program for people who can’t speak or who find speaking difficult. Type a sentence and press Enter. The people in your meeting hear it in a natural Italian voice."
 
 #. Attribute «aria-label» of an element of the page: plain text, no tags.
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 msgctxt "barra.sezioni"
 msgid "Sezioni del sito"
 msgstr "Site sections"
 
 #. Attribute «title» of an element of the page: plain text, no tags.
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 msgctxt "barra.lingua"
 msgid "Cambia lingua"
 msgstr "Change language"
 
-#: index.html
+#: index.html perche/index.html
 #, kalliope-markup
 msgctxt "cta.scarica"
 msgid "Scarica e installa"
 msgstr "Download and install"
 
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "barra.menu"
 msgid "Menu"
@@ -172,7 +178,7 @@ msgstr "I don’t use Linux. What can I do?<1/>"
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
 #. Placeholders to leave as they are: {{kalliope.version}}
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "apertura.stato"
 msgid "<1>Oggi:</1> versione di prova {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet."
@@ -182,7 +188,7 @@ msgstr "<1>Today:</1> test version {{kalliope.version}}, for Linux only (x86_64 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <strong>
 #. Placeholders to leave as they are: {{kalliope.version}}
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup, python-brace-format
 msgctxt "apertura.stato-stabile"
 msgid "<1>Oggi:</1> versione {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet."
@@ -215,25 +221,25 @@ msgstr "Il preventivo è di <1>1.250 € +</1> IVA, valido fino al <2>31 dicembr
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <span class="nome-lungo">
-#: index.html
+#: index.html perche/index.html
 #, kalliope-markup
 msgctxt "riunione.tu-lungo"
 msgid "Tu<1> · microfono «Kalliope»</1>"
 msgstr "You<1> · “Kalliope” microphone</1>"
 
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "persona.paola"
 msgid "Paola"
 msgstr "Paola"
 
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "persona.luca"
 msgid "Luca"
 msgstr "Luca"
 
-#: index.html installa/index.html non-ancora/index.html riunione/index.html stato/index.html
+#: index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
 #, kalliope-markup
 msgctxt "persona.anna"
 msgid "Anna"
@@ -246,7 +252,7 @@ msgid "Ricostruzione della finestra di Kalliope"
 msgstr "Demo of the Kalliope window"
 
 #. The voice shown in the window's bar: the name of the voice, written as in the voice buttons.
-#: index.html installa/index.html
+#: index.html installa/index.html perche/index.html
 #, kalliope-markup
 msgctxt "finestra.voce"
 msgid "Giulia"
@@ -267,7 +273,7 @@ msgid "Nella riunione scegli «Kalliope» come microfono."
 msgstr "Choose “Kalliope” as the microphone in your meeting."
 
 #. The hint in the empty writing area of the window: where to write, and what Enter does.
-#: index.html installa/index.html
+#: index.html installa/index.html perche/index.html
 #, kalliope-markup
 msgctxt "finestra.segnaposto"
 msgid "Scrivi qui. Invio la dice."
@@ -288,14 +294,14 @@ msgid "Esc"
 msgstr "Esc"
 
 #. The button that says the phrase: the imperative of «to say», short, like «Say».
-#: index.html installa/index.html
+#: index.html installa/index.html perche/index.html
 #, kalliope-markup
 msgctxt "finestra.di"
 msgid "Di'"
 msgstr "Speak"
 
 #. The name of the Enter key, as it is written on the keyboard of the language.
-#: index.html installa/index.html
+#: index.html installa/index.html perche/index.html
 #, kalliope-markup
 msgctxt "finestra.invio"
 msgid "Invio"
@@ -390,7 +396,7 @@ msgid "Voce delle frasi"
 msgstr "Voice for the samples"
 
 #. The name on the tile of the person who writes (riunione.tu); riunione.tu-microfono is what follows it once the microphone is chosen: keep the quotes around Kalliope.
-#: index.html non-ancora/index.html
+#: index.html non-ancora/index.html perche/index.html
 #, kalliope-markup
 msgctxt "riunione.tu"
 msgid "Tu"
@@ -403,7 +409,7 @@ msgctxt "riunione.tu-microfono"
 msgid "· microfono «Kalliope»"
 msgstr "· “Kalliope” microphone"
 
-#: index.html non-ancora/index.html riunione/index.html
+#: index.html non-ancora/index.html perche/index.html riunione/index.html
 #, kalliope-markup
 msgctxt "frase.1"
 msgid "Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo."
@@ -429,7 +435,7 @@ msgstr "Hear the same sentence in Marco’s voice"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <span class="unita">
-#: index.html
+#: index.html perche/index.html
 #, kalliope-markup
 msgctxt "frase.2"
 msgid "Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo sentirci venerdì <1>alle 15:30?</1>"
@@ -491,7 +497,7 @@ msgctxt "oggi.testo"
 msgid "Detto chiaro, prima di scaricare: che cosa è provato e che cosa no."
 msgstr "Before you download, here’s what we’ve tested and what we still need to try."
 
-#: index.html
+#: index.html perche/index.html
 #, kalliope-markup
 msgctxt "strada.computer"
 msgid "Sul tuo computer"
@@ -693,11 +699,20 @@ msgctxt "chiusura.fatti-stabile"
 msgid "Versione {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Nessun account, nessun prezzo: l'uso personale è libero."
 msgstr "Version {{kalliope.version}}, for Linux only (x86_64 with PipeWire). Free for personal use. No account needed."
 
+#. Link at the end of the home page to the page that says why Kalliope exists and for whom.
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="freccia" aria-hidden="true">
 #: index.html
 #, kalliope-markup
+msgctxt "chiusura.perche"
+msgid "Perché esiste Kalliope, e a chi serve<1/>"
+msgstr "Why Kalliope exists and who it’s for<1/>"
+
+#: index.html perche/index.html
+#, kalliope-markup
 msgctxt "chiusura.avvertenza"
-msgid "Kalliope non è un dispositivo medico e non sostituisce la valutazione di un logopedista."
-msgstr "Kalliope is not a medical device and cannot replace an assessment by a speech therapist."
+msgid "Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare."
+msgstr "Kalliope is a general-purpose communication program. It isn’t a medical device and isn’t intended for diagnosis, treatment or rehabilitation."
 
 #. The name of the state of the window while the voice speaks: as in the program, without dots.
 #: index.html
@@ -1840,7 +1855,7 @@ msgctxt "na.versioni.ultima.nota-stabile"
 msgid "Solo Linux"
 msgstr "Linux only"
 
-#: non-ancora/index.html
+#: non-ancora/index.html perche/index.html
 #, kalliope-markup
 msgctxt "na.copia.pulsante"
 msgid "Copia l'indirizzo di questa pagina"
@@ -1923,6 +1938,352 @@ msgstr "See <1>Status and limits</1> for what we’ve tested so far, including o
 msgctxt "na.annuncio.parte"
 msgid "Sto leggendo la frase, voce di {voce}."
 msgstr "Reading the sentence in the voice of {voce}."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.titolo"
+msgid "Perché esiste Kalliope"
+msgstr "Why Kalliope exists"
+
+#. Attribute «content» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.descrizione"
+msgid "In una videochiamata chi non parla resta fuori: scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+msgstr "On a video call, if you don’t speak, you get left out. You can type in the chat, but only the people who notice your message will read it. Kalliope says what you type so everyone on the call can hear it."
+
+#. Three lines, one under the other: words can move from one line to another, but there must still be three lines. It is the reason Kalliope exists: in a video call, whoever does not speak is left out.
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="riga">
+#.   <2> = <span class="riga">
+#.   <3> = <span class="riga">
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.titolo"
+msgid "<1>In chiamata,</1> <2>chi non parla</2> <3>resta fuori.</3>"
+msgstr "<1>On a call,</1> <2>if you don’t speak,</2> <3>you get left out.</3>"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.presentazione"
+msgid "Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+msgstr "You can type in the chat, but only the people who notice your message will read it. Kalliope says what you type so everyone on the call can hear it."
+
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="freccia" aria-hidden="true">
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.a-chi"
+msgid "A chi serve, e a chi no<1/>"
+msgstr "Who it’s for and who it won’t suit<1/>"
+
+#. The caption of the scene: the first word says what it is, the part in tag 1 says what it shows. On narrow screens the part in tag 1 goes to a second line; it is not dropped.
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="d-lunga">
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.didascalia"
+msgid "Ricostruzione<1> · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio</1>"
+msgstr "Demo<1> · the same sentence, first in the chat, then spoken with Kalliope · sample participants</1>"
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.palco.etichetta"
+msgid "Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare"
+msgstr "Demo. At first the sentence appears only in the chat, outside the conversation. Then Kalliope says it in the meeting and the others turn to listen."
+
+#. The name on the tile of the person who writes, while the sentence is only in the chat. The part in tag 1 is the long one and is dropped on narrow screens.
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="nome-lungo">
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.tu-in-chat"
+msgid "Tu<1> · in chat</1>"
+msgstr "You<1> · in the chat</1>"
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.modi.etichetta"
+msgid "La stessa frase"
+msgstr "The same sentence"
+
+#. Button: shows the sentence written only in the chat of the call, outside the meeting.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.modi.chat"
+msgid "In chat"
+msgstr "In the chat"
+
+#. Button: shows the same sentence said by Kalliope inside the meeting. Keep «Kalliope».
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.modi.voce"
+msgid "Con Kalliope"
+msgstr "With Kalliope"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.titolo"
+msgid "Perché esiste Kalliope"
+msgstr "Why Kalliope exists"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.chi"
+msgid "Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco tempo o per sempre."
+msgstr "Some people have a lot to say but find it hard or impossible to say it aloud. For some, that lasts a short time. For others, it lasts a lifetime."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.microfono"
+msgid "Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente."
+msgstr "Zoom, Teams and Meet see Kalliope as a microphone like any other. Type and press Enter, and everyone hears your sentence just when you want to say it. No one else needs to install anything."
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.corsie.etichetta"
+msgid "I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te"
+msgstr "In the meeting, Paola speaks, then Luca, then Paola again. Meanwhile, you type. When you press Enter, everyone hears your sentence. You get your turn just like the others, and Anna answers you."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.titolo"
+msgid "A chi serve"
+msgstr "Who it’s for"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.1"
+msgid "A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer."
+msgstr "Anyone who types on a computer and finds it hard or impossible to speak, for whatever reason."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.2"
+msgid "A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto."
+msgstr "Anyone who wants to speak up in a meeting without asking someone else to read their words aloud."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.3"
+msgid "Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce."
+msgstr "Family members and coworkers who want a simple way to give someone a turn to speak when they can’t use their voice."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.non.titolo"
+msgid "Kalliope non fa per tutti."
+msgstr "Kalliope isn’t for everyone."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.non.testo"
+msgid "Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire."
+msgstr "If typing is hard too, Kalliope can feel slow, even with word suggestions. Having someone beside you might help, or Kalliope might not work for you."
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.scrive.etichetta"
+msgid "Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta"
+msgstr "Demo of the Kalliope window. A person types a sentence letter by letter. Word suggestions complete some words, but the person still has to type the sentence."
+
+#. The name of the Tab key, as printed on a keyboard of the language: it takes the first proposed word.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.tab"
+msgid "Tab"
+msgstr "Tab"
+
+#. The shortcut of the second proposed word: Ctrl and 2, «Ctrl» as written on the keyboard of the language.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.ctrl2"
+msgid "Ctrl 2"
+msgstr "Ctrl+2"
+
+#. The shortcut of the third proposed word: Ctrl and 3.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.ctrl3"
+msgid "Ctrl 3"
+msgstr "Ctrl+3"
+
+#. Caption under the drawn window: it is a reconstruction, and the writing goes at the pace of a person, not sped up.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.nota"
+msgid "Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata"
+msgstr "Demo of the Kalliope window · real-time typing, at a person’s own pace"
+
+#. Button: shows again the sentence being written in the drawn window.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.rivedi"
+msgid "Rivedi la scrittura"
+msgstr "Replay typing"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.titolo"
+msgid "Che cosa conta per noi"
+msgstr "What matters to us"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.pari.titolo"
+msgid "Alla pari."
+msgstr "On equal terms."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.pari.testo"
+msgid "La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro."
+msgstr "You choose when to say your sentence, and everyone hears it in a natural voice. Quick phrases help you keep up with the conversation."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce.titolo"
+msgid "La tua voce, se vuoi."
+msgstr "Your own voice, if you like."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce.testo"
+msgid "Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa."
+msgstr "With a recording of your voice, even an old one, Kalliope can sound like you."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.tuo.titolo"
+msgid "Ciò che dici resta tuo."
+msgstr "What you say stays yours."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.tuo.testo"
+msgid "Tutto succede sul tuo computer: niente account, niente server. Le frasi dette e la voce restano lì."
+msgstr "Everything happens on your computer. No accounts, no servers. The sentences you’ve said and your voice stay there."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.promessa.titolo"
+msgid "Nessuna promessa in più."
+msgstr "We only promise what Kalliope can do."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.promessa.testo"
+msgid "Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi."
+msgstr "Kalliope doesn’t listen, transcribe or interpret. It says what you type."
+
+#. The name of the person's own voice in the drawn window's bar, in place of «Giulia»: short.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce-tua"
+msgid "La tua voce"
+msgstr "Your voice"
+
+#. A quick phrase as Kalliope ships it, in Italian like the voices: translate it so the reader understands the drawing.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.1"
+msgid "Un attimo, sto scrivendo"
+msgstr "One moment, I’m typing"
+
+#. The shortcut of quick phrase 1: Alt and the number, «Alt» as written on the keyboard of the language.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.1"
+msgid "Alt 1"
+msgstr "Alt+1"
+
+#. A quick phrase as Kalliope ships it: «Yes».
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.2"
+msgid "Sì"
+msgstr "Yes"
+
+#. The shortcut of quick phrase 2: Alt and the number, «Alt» as written on the keyboard of the language.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.2"
+msgid "Alt 2"
+msgstr "Alt+2"
+
+#. A quick phrase as Kalliope ships it: «No».
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.3"
+msgid "No"
+msgstr "No"
+
+#. The shortcut of quick phrase 3: Alt and the number, «Alt» as written on the keyboard of the language.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.3"
+msgid "Alt 3"
+msgstr "Alt+3"
+
+#. A quick phrase as Kalliope ships it: «I agree».
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.4"
+msgid "Sono d'accordo"
+msgstr "I agree"
+
+#. The shortcut of quick phrase 4: Alt and the number, «Alt» as written on the keyboard of the language.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.4"
+msgid "Alt 4"
+msgstr "Alt+4"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.titolo"
+msgid "Provarlo costa poco."
+msgstr "It’s easy to give it a try."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.testo"
+msgid "È gratuito e si toglie come si installa."
+msgstr "It’s free and as easy to remove as it is to install."
+
+#. Link to the page with the state and the limits of Kalliope today, at the end of the page.
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <span class="freccia" aria-hidden="true">
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.stato"
+msgid "Stato e limiti<1/>"
+msgstr "Status and limits<1/>"
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.copia.fatto"
+msgid "Copiato: incollalo in un messaggio a chi può servire."
+msgstr "Address copied. Paste it into a message for someone who might find it useful."
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.copia.errore"
+msgid "Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."
+msgstr "I couldn’t copy the address. Copy it from your browser’s address bar."
+
+#. Read by screen readers when the scene shows the sentence only in the chat.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.annuncio.chat"
+msgid "La frase è solo in chat."
+msgstr "The sentence is only in the chat."
+
+#. Read by screen readers when the scene shows the sentence said by Kalliope.
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.annuncio.voce"
+msgid "La frase è detta nella riunione, con una voce."
+msgstr "Everyone in the meeting can hear the sentence spoken aloud."
 
 #: riunione/index.html
 #, kalliope-markup
@@ -3229,8 +3590,8 @@ msgstr "What if writing is difficult too?"
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.scrivere.a"
-msgid "Per alcune persone con afasia anche scrivere è difficile: Kalliope può non servire, o servire con un familiare. Non lo sappiamo: va visto con un logopedista. Kalliope non è un dispositivo medico."
-msgstr "For some people with aphasia, writing is difficult too. Kalliope might help with a family member’s support, or it might not be useful. We don’t know. A speech therapist can help you work that out. Kalliope is not a medical device."
+msgid "Per alcune persone anche scrivere è difficile: allora Kalliope può non servire, o servire con qualcuno accanto. Le parole proposte mentre scrivi tolgono tasti, ma la frase va comunque scritta."
+msgstr "Some people find typing difficult too. Kalliope might help if someone is there with you, or it might not work for you. Word suggestions save keystrokes, but you still have to type the sentence."
 
 #: stato/index.html
 #, kalliope-markup
@@ -3311,8 +3672,8 @@ msgstr "Does it have preset phrases or symbols?"
 #: stato/index.html
 #, kalliope-markup
 msgctxt "st.d.frasi.a"
-msgid "No: niente frasi preimpostate, simboli o suggerimenti mentre scrivi. Le frasi già dette restano, anche dopo la chiusura, solo su questo computer, e si ripetono con un clic. Non è un sistema completo di comunicazione aumentativa."
-msgstr "No. There are no preset phrases, symbols or suggestions as you type. The sentences you’ve said stay on this computer, even after you close Kalliope. Click one to say it again. Kalliope isn’t a complete augmentative communication system."
+msgid "Frasi pronte sì: una riga sopra la scrittura, dette subito con un clic o con Alt e il numero, e le cambi tu. Mentre scrivi propone parole, anche se le scrivi sbagliate, e le frasi che hai già detto. Le frasi dette restano solo su questo computer e si ripetono con un clic. Simboli no."
+msgstr "Yes. Your quick phrases sit just above where you type. Click one or press Alt and its number to say it right away. You can change them yourself. As you type, Kalliope suggests words, even if you misspell them, and sentences you’ve said before. Those sentences stay on this computer. Click one to say it again. There are no symbols."
 
 #: stato/index.html
 #, kalliope-markup
@@ -5152,13 +5513,13 @@ msgctxt "programma.menu.descrizione"
 msgid "Scrivi e fatti sentire nelle videochiamate"
 msgstr "Type to speak in video calls"
 
-#. Words a person may type in the search of the applications menu to find Kalliope, besides its name: what they would look for in your language (the technology, the need, the meeting). Not a translation word by word: the words people of your language search with. Separate the words with «;» and end with «;», no spaces around «;», about 6 to 10 words or short phrases, lower case where the language allows it.
+#. Words a person may type in the search of the applications menu to find Kalliope, besides its name: what they would look for in your language (the technology, the need, the meeting). Not a translation word by word: the words people of your language search with. Separate the words with «;» and end with «;», no spaces around «;», about 6 to 10 words or short phrases, lower case where the language allows it. Kalliope is a communication program for everyone: no medical, therapy or AAC terms and no names of conditions (it would change what the law considers it).
 #. A line of the desktop file (the applications menu): plain text on one line, no tags, no backslash.
 #: packaging/linux/io.github.sansevieria_ou.kalliope.desktop.in
 #, kalliope-desktop
 msgctxt "programma.menu.parole"
-msgid "sintesi vocale;voce;parlare;microfono;videochiamata;muto;CAA;"
-msgstr "text to speech;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;nonspeaking;"
+msgid "sintesi vocale;voce;parlare;microfono;videochiamata;muto;riunione;"
+msgstr "text to speech;tts;voice;speak;microphone;video call;meeting;type to speak;"
 
 #. Tags in the text (move the words, keep every tag, each inside the same tag):
 #.   <1> = <span>

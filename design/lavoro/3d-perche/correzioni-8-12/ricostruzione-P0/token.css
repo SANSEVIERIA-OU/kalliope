@@ -1,0 +1,1814 @@
+/* SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 */
+/* token.css · la fonte unica dei valori del design system di Kalliope.
+   Ogni valore della home (website/index.html) è qui, con un nome per ruolo; la base (base.css) e i componenti
+   (componenti/) usano soltanto questi nomi. Ricavato dalla home senza cambiare un valore: dove due valori quasi
+   uguali hanno lo stesso ruolo restano due token (vedi «Da decidere» in SISTEMA.md). Ruoli e usi: TOKEN.md. */
+:root {
+  /* La finestra del programma (Slint). Ciò che la finestra usa sono i token --app-*: la compilazione li legge (crates/tokens), risolve
+     var() e ne fa il globale Token; la finestra non scrive nessun colore, misura o tempo suo. Un valore condiviso arriva alla finestra
+     con un ruolo --app-* che lo richiama (--app-spazio-controlli: var(--spazio-10)). Il tema chiaro, quando c'è, sta in
+     :root[data-tema="chiaro"]; questo :root è lo scuro. La convenzione è in TOKEN.md, «La finestra del programma». */
+  /* Dimensioni all'apertura e minime, in pixel logici. */
+  --app-native-width: 920px;   /* scelta (direzione della finestra, 26/11): la scrittura grande chiede spazio; la 0.2 a 560 × 460 era «minuscola» per il proprietario. 920 × 640 sta intera su un portatile 1366 × 768 */
+  --app-native-height: 640px;   /* scelta: vedi la larghezza */
+  --app-native-min-width: 360px;
+  --app-native-min-height: 320px;
+  --app-cornice-larghezza: 16px;   /* scelta (issue #23): quanto aggiungono ai lati i bordi del sistema, che la finestra conosce solo dopo essersi aperta; la finestra si apre stretta di tanto quanto basta a starci intera nell'area di lavoro dello schermo */
+  --app-cornice-altezza: 48px;   /* scelta (issue #23): la barra del titolo e i bordi del sistema (Windows 31 + 8, GNOME 37, KDE e IceWM 30, Wayland di winit 37); sopra le proporzioni di 920 × 640 restano, sotto c'è la finestra minima */
+  --app-spazio-controlli: var(--spazio-10);   /* lo spazio comune fra i controlli della finestra */
+  --app-font-testo: var(--font-testo);   /* il carattere del testo della finestra: Lexend (di una pila, la finestra prende la prima famiglia) */
+  --app-peso-testo: var(--peso-testo);   /* il peso del testo della finestra */
+  --app-peso-forte: var(--peso-forte);   /* il peso di ciò che conta nella finestra: titoli, comandi */
+  --app-carattere-testo: url("caratteri/lexend/Lexend-wght.ttf");   /* il file di Lexend, tutti i pesi, che il programma porta dentro di sé */
+  --app-carattere-el: url("caratteri/geologica/Geologica-wght.ttf");   /* il carattere di una lingua (il codice nel nome): il programma lo usa solo con quella lingua. Greco */
+  --app-carattere-bg: url("caratteri/geologica/Geologica-wght.ttf");   /* cirillico: lo stesso file */
+  --app-carattere-ar: url("caratteri/readex-pro/ReadexPro-wght.ttf");   /* arabo */
+  --app-carattere-ur: url("caratteri/noto-nastaliq-urdu/NotoNastaliqUrdu-wght.ttf");   /* urdu, in nastaliq */
+  --app-carattere-hi: url("caratteri/noto-sans-devanagari/NotoSansDevanagari-wght.ttf");   /* hindi */
+  --app-carattere-bn: url("caratteri/noto-sans-bengali/NotoSansBengali-wght.ttf");   /* bengali; il cinese usa il carattere di sistema, come sul sito */
+  --app-interlinea-ar: 1.15;   /* quanto le righe del testo si allontanano nella scrittura di una lingua (1 = come in latino): gli stessi valori di --interlinea-testo-scrittura nelle regole :lang() */
+  --app-interlinea-ur: 1.6;
+  --app-interlinea-hi: 1.12;
+  --app-interlinea-bn: 1.12;
+  --app-interlinea-zh: 1.1;
+  --app-verso: var(--verso);   /* 1, e −1 da destra a sinistra: la finestra specchia moltiplicando per Token.verso */
+
+  /* Direzione di scrittura */
+  --verso: 1;   /* 1 con la scrittura da sinistra a destra, −1 da destra a sinistra (la cambia :root:dir(rtl), più sotto). Ciò che ha un verso (uno spostamento orizzontale, l'origine di una crescita, l'asse di una barra) la moltiplica; scena.js la legge da qui */
+
+  /* Colori e materiali — proposta 26/11, non approvata.
+     scelta: stanza grafite per togliere la dominante rossa richiesta dal proprietario;
+     menta per voce e comandi, personaggi terracotta/blu/lilla per distinguerli.
+     Logo scelto, disegno, tipografia e tempi conservati. */
+  --azione: #91dfbd;   /* l'unico colore di ciò che si preme per scegliere */
+  --fondo: #1b2223;   /* la stanza: il fondo di tutta la pagina */
+  --scuro: #171d1d;   /* testo scuro sul chiaro (bolla, occhi e bocca delle figure) */
+  --bordeaux: #253331;   /* testo e segni scuri sul chiaro; capelli di Paola */
+  --magenta: #27795f;   /* la voce dentro la bolla; cuffia di Luca; maglia di Anna */
+  --rosa: #82b4a3;   /* il bordo che risponde al passaggio sulle voci; maglia di Paola */
+  --voce: #b5e8d2;   /* la voce che suona: contorni, barre di «Tu», tappe accese, maglia di Luca */
+  --testo: #f2f5f4;   /* il testo e la voce chiara: bolla, pillola chiara, fine della scena chiara */
+  --barra-piena: #151b1c;   /* la barra compatta e la fascia della riunione agganciata: piene, senza sfocatura */
+  --bordo-barra: rgba(181, 218, 206, 0.1);   /* il filo sotto la barra compatta e sotto la fascia agganciata */
+  --pannello-menu: rgba(20, 25, 26, 0.94);   /* il menu aperto */
+  --pannello-menu-fondo: rgba(20, 25, 26, 0.98);   /* il velo sul fondo del menu che scorre */
+  --pannello-trasparente: rgba(20, 25, 26, 0);   /* il pannello a zero: inizio del velo sul fondo del menu */
+  --velo-menu-premuto: rgba(242, 245, 244, 0.18);   /* una voce del menu premuta */
+  --velo-menu-sopra: rgba(242, 245, 244, 0.1);   /* una voce del menu al passaggio */
+  --velo-scelto: rgba(242, 245, 244, 0.14);   /* una frase attiva, «Menu» al passaggio */
+  --azione-sopra: #b4edcf;   /* l'azione al passaggio */
+  --azione-testo: #152c24;   /* il testo sull'azione */
+  --bianco: #fff;   /* il bianco: pillola chiara al passaggio, impulso, testo sui comandi della finestra */
+  --bordo-comando-quieto: rgba(181, 218, 206, 0.35);   /* il bordo di un comando secondario: «Chiudi», «Rivedi» */
+  --bordo-rivedi-chiaro: rgba(30, 39, 39, 0.35);   /* il bordo di «Rivedi» sulla scena chiara */
+  --ombra-azione: rgba(117, 205, 174, 0.7);   /* l'ombra dell'azione */
+  --sottolineatura: rgba(181, 218, 206, 0.55);   /* la sottolineatura dei collegamenti */
+  --bordo-evidente: rgba(181, 218, 206, 0.4);   /* il bordo che si nota: la riga dello stato, il messaggio d'errore, l'alone di una frase in voce */
+  --testo-didascalia: rgba(242, 245, 244, 0.78);   /* la didascalia e il titolo del microfono */
+  --testo-spiegazione: rgba(242, 245, 244, 0.88);   /* la spiegazione sotto un titolo: stato, testo del tratto, esiti */
+  --ombra-bolla: rgba(10, 14, 15, 0.85);   /* ombra della bolla */
+  --alone-tu: rgba(181, 218, 206, 0.8);   /* l'alone di chi parla */
+  --anna-capelli: #3b2e29;   /* Anna: capelli */
+  --anna-corpo: #b194bf;   /* anna: corpo */
+  --anna-fondo-alto: #55465c;   /* Anna: fondo del riquadro, alto */
+  --anna-fondo-basso: #332d3e;   /* Anna: fondo del riquadro, basso */
+  --anna-ombra: #a16b51;   /* Anna: collo e ombre */
+  --anna-pelle: #c99574;   /* Anna: pelle */
+  --barre-spente: #496259;   /* le barre della voce quando nessuno parla */
+  --bordo-cornice: rgba(181, 218, 206, 0.14);   /* il bordo di una cornice della riunione e il filo sopra il piede */
+  --luca-capelli: #252522;   /* Luca: capelli */
+  --luca-corpo: #a4b9d1;   /* luca: corpo */
+  --luca-cuffia: #48617e;   /* luca: cuffia */
+  --luca-fondo-alto: #3d4e62;   /* Luca: fondo del riquadro, alto */
+  --luca-fondo-basso: #27323f;   /* Luca: fondo del riquadro, basso */
+  --luca-ombra: #ca9778;   /* Luca: collo e ombre */
+  --luca-pelle: #e9be9a;   /* Luca: pelle */
+  --ombra-banda: rgba(0, 0, 0, 0.8);   /* ombra della fascia agganciata */
+  --ombra-cornice: rgba(5, 9, 10, 0.9);   /* ombra di una cornice o di un pannello */
+  --ombra-nera: rgba(0, 0, 0, 0.9);   /* ombra della riunione accanto al filo */
+  --paola-capelli: #3c2926;   /* paola: capelli */
+  --paola-corpo: #c99078;   /* paola: corpo */
+  --paola-fondo-alto: #655147;   /* Paola: fondo del riquadro, alto */
+  --paola-fondo-basso: #3e3531;   /* Paola: fondo del riquadro, basso */
+  --paola-ombra: #b77e61;   /* Paola: collo e ombre */
+  --paola-pelle: #e1ad8b;   /* Paola: pelle */
+  --tu-fondo-alto: #263b35;   /* il riquadro «Tu»: parte alta del fondo */
+  --tu-fondo-basso: #172923;   /* il riquadro «Tu»: parte bassa del fondo */
+  --vetro-cornice: rgba(14, 20, 21, 0.42);   /* la cornice della riunione */
+  --vetro-nome: rgba(10, 14, 15, 0.52);   /* l'etichetta di un riquadro */
+  --vetro-riunione-filo: rgba(14, 20, 21, 0.6);   /* la riunione accanto al filo */
+  --ombra-finestra: rgba(5, 9, 10, 0.85);   /* ombra della finestra di Kalliope */
+  --testo-nota-chiara: rgba(23, 29, 29, 0.66);   /* la nota sulla scena chiara */
+  --bordo-pannello: rgba(181, 218, 206, 0.2);   /* il bordo di un pannello: scheda, menu aperto, computer, microfono */
+  --bordo-sezione: rgba(181, 218, 206, 0.12);   /* il filo che divide: tra «Non esiste» e la strada, intorno alla riunione ricostruita */
+  --ombra-riunione-app: rgba(12, 20, 21, 0.75);   /* ombra della riunione ricostruita */
+  --riquadro-scuro: #202b2b;   /* il nodo della strada e la finestra della riunione ricostruita */
+  --velo-comando: rgba(242, 245, 244, 0.08);   /* il fondo di un comando: voce, «Menu», microfono */
+  --velo-puntata: rgba(242, 245, 244, 0.2);   /* la scelta del microfono puntata */
+  --alone-forte: rgba(181, 218, 206, 0.7);   /* un alone netto: impulso, voce scelta, tratteggio dei «forse» */
+  --bordo-frase: rgba(181, 218, 206, 0.22);   /* il bordo di una frase */
+  --bordo-voce: rgba(181, 218, 206, 0.34);   /* il bordo di una voce a riposo */
+  --frase-punto: rgba(181, 218, 206, 0.45);   /* il punto di una frase non ancora suonata */
+  --pannello-ascolto: rgba(20, 25, 26, 0.72);   /* la scheda dell'ascolto */
+  --tratteggio: rgba(181, 218, 206, 0.6);   /* il tratteggio di «non ancora» (linea e pulsazione) */
+  --velo-sopra: rgba(242, 245, 244, 0.06);   /* una voce al passaggio */
+  --voce-trasparente: rgba(181, 218, 206, 0);   /* la voce a zero: fine di un alone che si spegne */
+  --pannello-errore: rgba(20, 25, 26, 0.78);   /* il messaggio d'errore (fuori dalla scheda) */
+  --fondo-trasparente: rgba(27, 34, 35, 0);   /* il fondo a zero: fine di ogni luce che sfuma */
+  --luce-filo-bordo: rgba(65, 94, 86, 0.16);   /* la luce del filo: a metà */
+  --luce-filo-centro: rgba(117, 205, 174, 0.42);   /* la luce del filo: centro */
+  --testo-durata: rgba(242, 245, 244, 0.7);   /* la durata di una frase */
+  --testo-nota: rgba(242, 245, 244, 0.82);   /* una nota sotto una frase e il testo di «Non esiste» */
+  --tratto-lieve: rgba(181, 218, 206, 0.5);   /* sottolineatura di «altra voce» e alone della linea fatta */
+  --bordo-comando: rgba(181, 218, 206, 0.3);   /* il bordo di un comando: «Menu», nodo della strada */
+  --bordo-tappa-forse: rgba(181, 218, 206, 0.42);   /* la tappa «forse»: bordo tratteggiato, e l'alone della tappa accesa */
+  --bordo-tappa-raggiunta: rgba(181, 218, 206, 0.75);   /* la tappa «forse» quando la voce ci arriva */
+  --bordo-voce-vecchio: rgba(181, 218, 206, 0.28);   /* il bordo di una voce (primo disegno; la pagina ora usa quello sotto) */
+  --riquadro-scuro-forse: rgba(27, 35, 36, 0.6);   /* il nodo «forse» */
+  --testo-forte: rgba(242, 245, 244, 0.9);   /* la riga sulla riservatezza */
+  --testo-secondario: rgba(242, 245, 244, 0.8);   /* testo di sostegno: piede, nome del computer, tappa «forse» */
+  --testo-spento: rgba(242, 245, 244, 0.6);   /* il segno di una tappa non accesa */
+  --velo-computer: rgba(242, 245, 244, 0.035);   /* il computer della strada */
+  --bianco-trasparente: rgba(255, 255, 255, 0);   /* il bianco a zero: fine della luce della scena chiara */
+  --chiara-fondo-basso: #dfe7e3;   /* la scena chiara: parte bassa del fondo */
+  --luce-chiara-bordo: rgba(255, 255, 255, 0.3);   /* la luce della scena chiara: a metà */
+  --luce-chiara-centro: rgba(255, 255, 255, 0.85);   /* la luce della scena chiara: centro */
+  --luce-chiusa-bordo: rgba(65, 94, 86, 0.2);   /* la luce della chiusura: a metà */
+  --luce-chiusa-centro: rgba(117, 205, 174, 0.5);   /* la luce della chiusura: centro */
+  --luce-stanza-bordo: rgba(63, 82, 79, 0.3);   /* la luce della stanza: a metà */
+  --luce-stanza-centro: rgba(65, 94, 86, 0.62);   /* la luce della stanza: centro */
+  --luce-tratto-bordo: rgba(63, 82, 79, 0.15);   /* la luce di un tratto: a metà */
+  --luce-tratto-centro: rgba(65, 94, 86, 0.36);   /* la luce di un tratto: centro */
+  --luce-voce-bordo: rgba(65, 94, 86, 0.22);   /* la luce che segue la voce: a metà */
+  --luce-voce-centro: rgba(117, 205, 174, 0.55);   /* la luce che segue la voce: centro */
+  --notte: #111819;   /* la scena «notte» (il filo) e il piede */
+  --requisito-traccia: rgba(30, 39, 39, 0.16);   /* la traccia di un requisito */
+  --testo-avvertenza: rgba(242, 245, 244, 0.72);   /* l'avvertenza */
+  --testo-avvertenza-chiusura: rgba(242, 245, 244, 0.66);   /* l'avvertenza della chiusura */
+  --testo-dettaglio: rgba(242, 245, 244, 0.86);   /* il dettaglio che chiude (i fatti) */
+  --testo-requisiti-chiara: rgba(23, 29, 29, 0.86);   /* i requisiti sulla scena chiara */
+
+  /* Caratteri */
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --font-testo: "Lexend", "Lexend esteso", "Lexend riserva", system-ui, sans-serif;
+  /* · La finestra di Kalliope ricostruita */
+  --font-app: "DejaVu Sans Kalliope", "DejaVu Sans", sans-serif;
+
+  /* Pesi */
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --peso-forte: 600;
+  --peso-testo: 400;
+  /* · Barra e menu */
+  --peso-medio: 500;
+  --peso-titolo: 700;
+
+  /* Scala del testo: grandezze, interlinee, spaziature */
+  /* · Gradini di scala: corpo (il numero è il posto nella scala) */
+  --corpo-1: 10px;
+  --corpo-2: 11px;
+  --corpo-3: 12px;
+  --corpo-4: 13px;
+  --corpo-5: 14px;
+  --corpo-6: 15px;
+  --corpo-7: 16px;
+  --corpo-8: 17px;
+  --corpo-9: 18px;
+  --corpo-10: 20px;
+  --corpo-11: 22px;
+  --corpo-12: 25px;
+  /* · Gradini di scala: interlinea (il numero è il posto nella scala) */
+  --interlinea-1: calc(13px * var(--interlinea-testo-scrittura));
+  --interlinea-2: calc(16px * var(--interlinea-testo-scrittura));
+  --interlinea-3: calc(18px * var(--interlinea-testo-scrittura));
+  --interlinea-4: calc(19px * var(--interlinea-testo-scrittura));
+  --interlinea-5: calc(21px * var(--interlinea-testo-scrittura));
+  --interlinea-6: calc(22px * var(--interlinea-testo-scrittura));
+  --interlinea-7: calc(24px * var(--interlinea-testo-scrittura));
+  --interlinea-8: calc(26px * var(--interlinea-testo-scrittura));
+  --interlinea-9: calc(27px * var(--interlinea-testo-scrittura));
+  --interlinea-10: calc(28px * var(--interlinea-testo-scrittura));
+  --interlinea-11: calc(29px * var(--interlinea-testo-scrittura));
+  --interlinea-12: calc(30px * var(--interlinea-testo-scrittura));
+  --interlinea-13: calc(31px * var(--interlinea-testo-scrittura));
+  --interlinea-14: calc(37px * var(--interlinea-testo-scrittura));
+  /* · Barra e menu */
+  --spaziatura-marchio: -0.01em;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --didascalia-interlinea-telefono: calc(17px * var(--interlinea-testo-scrittura));
+  --h1-grandezza: calc(62px * var(--grandezza-titoli-scrittura));
+  --h1-grandezza-medio: calc(48px * var(--grandezza-titoli-scrittura));
+  --h1-grandezza-telefono: calc(30px * var(--grandezza-titoli-scrittura));
+  --h1-interlinea: calc(64px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --h1-interlinea-medio: calc(51px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --h1-interlinea-telefono: calc(33px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --spaziatura-h1: -0.018em;
+  --stato-grandezza-telefono: 12.5px;
+  /* · La bolla */
+  --bolla-testo-grandezza: 24px;
+  --bolla-testo-interlinea: calc(34px * var(--interlinea-testo-scrittura));
+  --spaziatura-bolla-testo: -0.005em;
+  /* · I riquadri della riunione */
+  --nome-interlinea-telefono: calc(15px * var(--interlinea-testo-scrittura));
+  /* · La finestra di Kalliope ricostruita */
+  /* · La riunione ricostruita, con il microfono */
+  --microfono-grandezza-telefono: 11.5px;
+  /* · Le frasi del filo */
+  --filo-bolla-bolla-testo-grandezza-2: 27px;
+  --filo-bolla-bolla-testo-grandezza-tavoletta-filo: 19px;
+  /* · La strada della voce */
+  --spaziatura-computer-nome: 0.01em;
+  --tappa-nome-interlinea: calc(23px * var(--interlinea-testo-scrittura));
+  /* · Tratti e scene */
+  --chiusura-grandezza: calc(64px * var(--grandezza-titoli-scrittura));
+  --chiusura-grandezza-telefono: calc(38px * var(--grandezza-titoli-scrittura));
+  --chiusura-interlinea: calc(68px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --chiusura-interlinea-telefono: calc(42px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --spaziatura-tratto: -0.018em;
+  --tratto-grandezza: calc(52px * var(--grandezza-titoli-scrittura));
+  --tratto-grandezza-telefono: calc(33px * var(--grandezza-titoli-scrittura));
+  --tratto-interlinea: calc(56px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));
+  --tratto-testo-interlinea-telefono: calc(25px * var(--interlinea-testo-scrittura));
+
+  /* Spazi (scala a gradini) */
+  /* · Gradini di scala: spazi (il numero è il posto nella scala) */
+  --spazi-1: 0 10px;
+  --spazi-2: 0 14px;
+  --spazi-3: 0 18px;
+  --spazi-4: 0 20px;
+  --spazi-5: 0 4px;
+  --spazi-6: 1px 6px;
+  --spazi-7: 2px 16px;
+  --spazi-8: 3px 9px;
+  --spazi-9: 6px 7px;
+  --spazi-10: 18px 0 0;
+  --spazi-11: 26px 0 0;
+  --spazi-12: 30px 0 0;
+
+  /* Misure di componente */
+  --margine: 80px;
+  --raggio-scena: 48px;
+  --sovrap: 40vh;
+  /* · Gradini di scala: misura (il numero è il posto nella scala) */
+  --misura-1: 1px;
+  --misura-2: 4px;
+  --misura-3: 7px;
+  --misura-4: 8px;
+  --misura-5: 10px;
+  --misura-6: 12px;
+  --misura-7: 14px;
+  --misura-8: 16px;
+  --misura-9: 18px;
+  --misura-10: 22px;
+  --misura-11: 24px;
+  --misura-12: 26px;
+  --misura-13: 28px;
+  --misura-14: 30px;
+  --misura-15: 32px;
+  --misura-16: 34px;
+  --misura-17: 36px;
+  --misura-18: 38px;
+  --misura-19: 40px;
+  --misura-20: 42px;
+  --misura-21: 44px;
+  --misura-22: 48px;
+  --misura-23: 56px;
+  --misura-24: 58px;
+  --misura-25: 76px;
+  --misura-26: 80px;
+  --misura-27: 108px;
+  --misura-28: 124px;
+  --misura-29: 470px;
+  --misura-30: 520px;
+  --misura-31: 620px;
+  --misura-32: 640px;
+  --misura-33: 760px;
+  --misura-34: 1250px;
+  --misura-35: 1440px;
+  /* · Gradini di scala: spazio (il numero è il posto nella scala) */
+  --spazio-meno-3: -4px;
+  --spazio-meno-2: -5px;
+  --spazio-meno-1: -22px;
+  --spazio-1: 2px;
+  --spazio-2: 3px;
+  --spazio-3: 4px;
+  --spazio-4: 5px;
+  --spazio-5: 6px;
+  --spazio-6: 7px;
+  --spazio-7: 8px;
+  --spazio-8: 10px;
+  --spazio-9: 11px;
+  --spazio-10: 12px;
+  --spazio-11: 13px;
+  --spazio-12: 14px;
+  --spazio-13: 15px;
+  --spazio-14: 16px;
+  --spazio-15: 18px;
+  --spazio-16: 20px;
+  --spazio-17: 22px;
+  --spazio-18: 24px;
+  --spazio-19: 26px;
+  --spazio-20: 30px;
+  --spazio-21: 34px;
+  --spazio-22: 36px;
+  --spazio-23: 38px;
+  --spazio-24: 40px;
+  --spazio-25: 44px;
+  --spazio-26: 48px;
+  --spazio-27: 54px;
+  --spazio-28: 56px;
+  --spazio-29: 60px;
+  --spazio-30: 80px;
+  --spazio-31: 88px;
+  --spazio-32: 100px;
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --fuoco-scarto: 3px;
+  --salta-sopra: -80px;
+  --salta-spazio-interno: 12px 18px;
+  --solo-lettori-margine: -1px;
+  /* · Barra e menu */
+  --barra-altezza: 72px;
+  --barra-azione-largo-menu-base: 92px;
+  --barra-azione-margine-sopra-telefono: -20px;
+  --barra-azione-sposta-x: 12px;
+  --barra-compatto-ritaglio: inset(0 -100vmax -1px);
+  --barra-intervallo: 0 24px;
+  --barra-menu-posto-azione-base: 235px;
+  --barra-ritaglio: inset(0 -100vmax -1px);
+  --marchio-larghezza-massima: 160px;
+  --menu-aperto-altezza-massima: calc(100vh - 84px);
+  --menu-aperto-altezza-massima-menu-chiuso: calc(100dvh - 84px);
+  --menu-aperto-altezza-minima: 52px;
+  --menu-aperto-dopo-intervallo: 0% calc(100% - 12px);
+  --menu-aperto-dopo-margine-sopra: -40px;
+  --menu-aperto-larghezza: min(340px, calc(100vw - 2 * var(--margine)));
+  --menu-aperto-sfocatura: blur(18px);
+  --menu-aperto-sopra-tavoletta-stretta: calc(100% + 4px);
+  --menu-spazio-interno: 0 16px;
+  /* · Pulsanti e pillole */
+  --collegamento-freccia-sopra-sposta-x: 4px;
+  --collegamento-sottolineatura-spessore: 1.5px;
+  --pillola-spazio-interno: 0 30px;
+  --pillola-spazio-interno-2-blocco: 0;
+  --pillola-spazio-interno-2-inline: 8px 24px;   /* inizio e fine */
+  --pillola-spazio-interno-telefono-blocco: 0;
+  --pillola-spazio-interno-telefono-inline: 5px 20px;   /* inizio e fine */
+  --tondo-prima-triangolo: 14px;
+  --tondo-prima-triangolo-2: 8px;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --comandi-distanza: 10px 22px;
+  --comandi-margine-sopra: 32px;
+  --didascalia-larghezza-massima: 480px;
+  --didascalia-margine-telefono: 14px 0 6px;
+  --presentazione-margine: 24px 0 0;
+  --scena-colonne: minmax(0, 560px) minmax(0, 1fr);
+  --scena-spazio-interno: 30px var(--margine) 0;
+  --scena-spazio-interno-telefono: 14px var(--margine) 0;
+  --stato-larghezza-massima: 500px;
+  --stato-margine: 28px 0 0;
+  /* · La bolla */
+  --bolla-chiusa-larghezza-massima: min(600px, 100%);
+  --bolla-coda-sopra: calc(100% - 1px);
+  --bolla-corpo-spazio-interno: 15px 22px 17px;
+  --bolla-corpo-spazio-interno-basso-699: 12px 20px 14px;
+  --bolla-corpo-spazio-interno-telefono: 10px 14px 12px;
+  --posto-bolla-altezza: 150px;
+  /* · I riquadri della riunione */
+  --anna-occhi-sposta-x: -3px;
+  --anna-occhi-sposta-y: -2.5px;
+  --anna-testa-sposta-x: -2px;
+  --anna-testa-sposta-y: -1px;
+  --annuisce-25-sposta-y: 3px;
+  --annuisce-72-sposta-y: 2px;
+  --banda-riunione-margine: 10px -20px 0;
+  --banda-riunione-spazio-interno: 8px 20px 10px;
+  --barre-altezza: 100px;
+  --barre-larghezza: 15px;
+  --barre-larghezza-telefono: 6px;
+  --chiamata-altezza: 362px;
+  --chiamata-altezza-basso-699: clamp(200px, calc(var(--altezza-schermo) - 336px), 362px);
+  --chiamata-altezza-computer: clamp(190px, calc(var(--altezza-schermo) - 441px), 362px);
+  --chiamata-altezza-telefono: 176px;
+  --chiamata-nome-spazio-interno: 4px 9px;
+  --luca-occhi-sposta-x: -1px;
+  --luca-occhi-sposta-y: -3px;
+  --luca-testa-sposta-y: -1px;
+  --nome-spazio-interno: 4px 11px;
+  --nome-spazio-interno-telefono: 2px 8px;
+  --paola-occhi-sposta-x: -3.5px;
+  --paola-testa-sposta-x: -2px;
+  --riquadro-barre-altezza: min(100px, 60%);
+  --riunione-filo-altezza: 248px;
+  --riunione-filo-altezza-tavoletta-filo: clamp(214px, 26vw, 262px);
+  --riunione-filo-barre-larghezza: 9px;
+  --riunione-filo-griglia-righe: 66px;
+  --tavolo-barre-altezza: 64px;
+  --tavolo-cornice-altezza: 172px;
+  --tavolo-cornice-altezza-telefono: 78px;
+  --tavolo-larghezza: min(820px, 100%);
+  --tavolo-margine: 0 0 52px;
+  /* · La finestra di Kalliope ricostruita */
+  --avvio-piede-larghezza: calc(100% - 520px);
+  --f-cursore-margine-inizio: 1px;
+  --finestra-larghezza-2: min(470px, 100%);
+  --nota-ricostruzione-margine-telefono: 16px 0 0;
+  --sotto-margine-sopra: -14px;
+  --sotto-margine-sopra-telefono: -16px;
+  /* · La riunione ricostruita, con il microfono */
+  --riunione-app-comandi-spazio-interno: 8px 0 4px;
+  --riunione-app-griglia-barre-larghezza-telefono: 5px;
+  --riunione-app-griglia-nome-spazio-interno-telefono: 2px 7px;
+  --riunione-app-griglia-righe: 104px 104px;
+  --riunione-app-griglia-righe-telefono: 78px 78px;
+  --microfono-spazio-interno-blocco: 4px;
+  --microfono-spazio-interno-inline: 6px 4px;   /* inizio e fine */
+  --microfono-spazio-interno-telefono-blocco: 3px;
+  --microfono-spazio-interno-telefono-inline: 4px 3px;   /* inizio e fine */
+  --microfono-titolo-spazio-interno: 2px 4px;
+  --riunione-app-larghezza: min(480px, 100%);
+  --riunione-app-larghezza-telefono: calc(100% - 28px);
+  --scelta-spazio-interno: 7px 13px;
+  --scelta-spazio-interno-telefono: 6px 9px;
+  /* · La scheda dell'ascolto */
+  --ascolto-dentro-errore-ascolto-spazio-interno: 0 6px;
+  --ascolto-dentro-spazio-interno: 8px 10px;
+  --ascolto-sfocatura: blur(18px);
+  --fila-ascolto-altezza-minima: 112px;
+  --frase-spazio-interno-telefono: 0 11px;
+  --voce-altezza-minima: 46px;
+  --voce-spazio-interno-blocco: 0;
+  --voce-spazio-interno-inline: 6px 18px;   /* inizio e fine */
+  --voce-tondo-prima-triangolo: 12px;
+  --voce-tondo-prima-triangolo-2: 7px;
+  /* · I messaggi d'errore */
+  --errore-ascolto-spazio-interno: 14px 18px 16px;
+  --errore-azioni-distanza: 6px 20px;
+  /* · Le frasi del filo */
+  --ascolto-voce-colonne: 440px minmax(0, 1fr);
+  --ascolto-voce-colonne-tavoletta-filo: clamp(280px, 36vw, 360px) minmax(0, 1fr);
+  --ascolto-voce-dopo-altezza: 110px;
+  --ascolto-voce-margine-sopra: 78px;
+  --ascolto-voce-messaggio-scorrimento-margine: 168px;
+  --ascolto-voce-spazio-sotto: calc(var(--sovrap) - 26px);
+  --ascolto-voce-voci-filo-margine-sopra: 28px;
+  --detto-riga-larghezza-massima: 560px;
+  --detto-riga-margine-blocco: 14px 0;
+  --detto-riga-margine-inline: 4px 0;   /* inizio e fine */
+  --filo-colonne: minmax(0, 1fr) 118px;
+  --messaggio-larghezza-massima: 360px;
+  --messaggio-sotto-distanza: 10px 16px;
+  --messaggio-sotto-pillola-spazio-interno-blocco: 0;
+  --messaggio-sotto-pillola-spazio-interno-inline: 5px 20px;   /* inizio e fine */
+  /* · La strada della voce */
+  --computer-altezza: 236px;
+  --computer-altezza-telefono: 352px;
+  --esito-margine: 0 0 10px;
+  --esito-spazio-interno-blocco: 0;
+  --esito-spazio-interno-inline: 22px 34px;   /* inizio e fine */
+  --impulso-margine-inizio: -9px;
+  --impulso-sopra: 93px;
+  --impulso-sopra-telefono: 79px;
+  --linea-altezza-telefono: 200px;
+  --linea-forse-sopra: 288px;
+  --nodo-altri-larghezza: 128px;
+  --non-esiste-distanza: 10px 26px;
+  --non-esiste-margine-sopra: 64px;
+  --riservato-margine-blocco: 34px 0;
+  --riservato-margine-inline: 22px 0;   /* inizio e fine */
+  --scoppio-margine-blocco: -40px 0;
+  --scoppio-margine-inline: -40px 0;   /* inizio e fine */
+  --strada-esito-sposta-y: 14px;
+  --strada-riservato-sposta-y: 14px;
+  --tappa-nome-larghezza-massima: 170px;
+  --tappe-spazio-interno: 62px 0 0;
+  --tappe-spazio-interno-telefono-blocco: 50px 0;
+  --tappe-spazio-interno-telefono-inline: 18px 0;   /* inizio e fine */
+  /* · Tratti e scene */
+  --chiusura-avvertenza-margine: 14px 0 0;
+  --chiusura-luce-tratto-altezza: 1000px;
+  --chiusura-spazio-sopra: 104px;
+  --chiusura-spazio-sopra-telefono: 72px;
+  --chiusura-spazio-sotto: 130px;
+  --chiusura-spazio-sotto-2: calc(128px + var(--raggio-scena));
+  --chiusura-spazio-sotto-telefono: 84px;
+  --chiusura-spazio-sotto-telefono-2: calc(84px + var(--raggio-scena));
+  --entra-finestra-sposta-y: 16px;
+  --entra-titolo-sposta-y: 20px;
+  --luce-altezza: 1150px;
+  --luce-inizio: calc(50% + 310px);
+  --luce-inizio-medio: calc(50% + 230px);
+  --luce-sopra: 470px;
+  --luce-sopra-tavoletta: 860px;
+  --luce-sopra-telefono: 520px;
+  --luce-tratto-altezza: 950px;
+  --luce-tratto-larghezza: 1100px;
+  --mondo-altezza-minima: 100vh;
+  --scena-entra-da-ritaglio: inset(0 min(4.5vw, 64px, calc(var(--margine) - 2px)) round calc(var(--raggio-scena) * 1.6) calc(var(--raggio-scena) * 1.6) 0 0);
+  --serve-colonne: minmax(0, 1fr) 400px;
+  --tratto-scena-notte-spazio-fine: max(var(--margine), calc(50% - 720px + var(--margine)));
+  --tratto-scena-notte-spazio-inizio: max(var(--margine), calc(50% - 720px + var(--margine)));
+  --tratto-scena-notte-spazio-sopra: 112px;
+  --tratto-scena-notte-spazio-sopra-telefono: 76px;
+  --tratto-scena-notte-spazio-sotto: calc(128px + var(--sovrap));
+  --tratto-scena-notte-spazio-sotto-telefono: calc(84px + var(--sovrap));
+  --tratto-spazio-interno: 150px var(--margine) 0;
+  --tratto-spazio-interno-telefono: 96px var(--margine) 0;
+  --tratto-testo-larghezza-massima: 460px;
+  /* · Il piede */
+  --piede-distanza: 4px 20px;
+  --piede-larghezza-massima: 820px;
+  --piede-margine: 0 0 16px;
+  --piede-spazio-interno: 40px var(--margine) 56px;
+  /* · L'arrivo: ingressi del primo schermo */
+  --entra-da-sposta-y: 18px;
+  --sale-da-sposta-y: 20px;
+  --sale12-da-sposta-y: 12px;
+
+  /* Raggi */
+  /* · Gradini di scala: raggio (il numero è il posto nella scala) */
+  --raggio-1: 2px;
+  --raggio-2: 4px;
+  --raggio-3: 5px;
+  --raggio-4: 6px;
+  --raggio-5: 11px;
+  --raggio-6: 12px;
+  --raggio-7: 16px;
+  --raggio-8: 17px;
+  --raggio-9: 18px;
+  --raggio-10: 20px;
+  --raggio-11: 22px;
+  --raggio-12: 24px;
+  --raggio-13: 26px;
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --raggio-pillola: 999px;
+  /* · Barra e menu */
+  --menu-aperto-dopo-raggio: 0 0 12px 12px;
+  /* · I riquadri della riunione */
+  --barre-raggio: 7px;
+  --barre-raggio-telefono: 3px;
+  --riunione-filo-riquadro-raggio: 15px;
+  /* · La finestra di Kalliope ricostruita */
+  /* · La riunione ricostruita, con il microfono */
+  --riunione-app-griglia-riquadro-raggio: 13px;
+  /* · La strada della voce */
+  --computer-raggio: 30px;
+  --nodo-altri-mini-raggio: 9px;
+
+  /* Filetti */
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --filetto-forte: 3px;
+  /* · Pulsanti e pillole */
+  --filetto-comando: 1.5px;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --filetto-medio: 2px;
+  /* · I riquadri della riunione */
+  --filetto-sottile: 1px;
+
+  /* Ombre */
+  /* · Barra e menu */
+  --barra-compatto-ombra: 0 0 0 100vmax var(--barra-piena), 0 1px 0 100vmax var(--bordo-barra);
+  --barra-ombra: 0 0 0 100vmax var(--barra-piena), 0 1px 0 100vmax var(--bordo-barra);
+  --barra-piena-da-ombra: 0 0 0 100vmax transparent, 0 1px 0 100vmax transparent;
+  /* · Pulsanti e pillole */
+  --pillola-ombra: 0 14px 30px -14px var(--ombra-azione);
+  /* · La bolla */
+  --bolla-corpo-ombra: 0 24px 50px -22px var(--ombra-bolla);
+  /* · I riquadri della riunione */
+  --alone-ombra: 0 0 30px 6px var(--alone-tu);
+  --banda-riunione-ombra: 0 1px 0 var(--bordo-barra), 0 16px 22px -12px var(--ombra-banda);
+  --bordo-ombra: inset 0 0 0 3px var(--voce);
+  --chiamata-ombra: 0 40px 80px -40px var(--ombra-cornice);
+  --lume-ombra: inset 0 0 0 2.5px var(--voce);
+  --riunione-filo-ombra: 0 40px 80px -40px var(--ombra-nera);
+  --tavolo-cornice-ombra: 0 40px 80px -40px var(--ombra-cornice);
+  /* · La finestra di Kalliope ricostruita */
+  /* · La riunione ricostruita, con il microfono */
+  --riunione-app-ombra: 0 34px 60px -30px var(--ombra-riunione-app);
+  /* · La scheda dell'ascolto */
+  --ascolto-ombra: 0 30px 60px -30px var(--ombra-cornice);
+  --pulsa-0-100-ombra: 0 0 0 0 var(--tratteggio);
+  --pulsa-50-ombra: 0 0 0 5px var(--voce-trasparente);
+  --voce-scelta-ombra: 0 12px 26px -14px var(--alone-forte);
+  /* · Le frasi del filo */
+  --filo-bolla-bolla-corpo-ombra: 0 0 0 3px var(--voce), 0 0 34px 4px var(--bordo-evidente), 0 24px 50px -22px var(--ombra-bolla);
+  --filo-bolla-bolla-corpo-ombra-2: 0 0 0 3px var(--voce), 0 24px 50px -22px var(--ombra-bolla);
+  /* · La strada della voce */
+  --impulso-ombra: 0 0 0 6px var(--bordo-voce-vecchio), 0 0 26px 8px var(--alone-forte);
+  --linea-fatta-ombra: 0 0 14px var(--tratto-lieve);
+  --tappa-nodo-ombra: 0 0 34px 4px var(--bordo-tappa-forse);
+
+  /* Fondi, gradienti e maschere */
+  /* · Barra e menu */
+  --menu-aperto-dopo-fondo: linear-gradient(var(--pannello-trasparente), var(--pannello-menu-fondo));
+  /* · Pulsanti e pillole */
+  --collegamento-freccia-maschera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9h11M9.5 4.5 14 9l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  /* · I riquadri della riunione */
+  --anna-fondo: linear-gradient(160deg, var(--anna-fondo-alto), var(--anna-fondo-basso));
+  --luca-fondo: linear-gradient(160deg, var(--luca-fondo-alto), var(--luca-fondo-basso));
+  --paola-fondo: linear-gradient(160deg, var(--paola-fondo-alto), var(--paola-fondo-basso));
+  --riquadro-fondo: linear-gradient(160deg, var(--tu-fondo-alto), var(--tu-fondo-basso));
+  /* · La riunione ricostruita, con il microfono */
+  --riunione-app-icona-prima-maschera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='14' y='5' width='12' height='20' rx='6'/%3E%3Cpath d='M9 19a11 11 0 0 0 22 0M20 30v6' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  /* · La scheda dell'ascolto */
+  --voce-tondo-prima-fondo: linear-gradient(90deg, var(--bordeaux) 0 4px, transparent 4px 8px, var(--bordeaux) 8px 12px);
+  /* · Le frasi del filo */
+  --ascolto-voce-luce-filo-fondo: radial-gradient(closest-side, var(--luce-filo-centro), var(--luce-filo-bordo) 50%, var(--fondo-trasparente) 80%);
+  --suona-frase-tondo-prima-fondo: linear-gradient(90deg, var(--testo) 0 4px, transparent 4px 8px, var(--testo) 8px 12px);
+  /* · La strada della voce */
+  --esito-forse-prima-fondo: repeating-linear-gradient(calc(90deg * var(--verso)), var(--alone-forte) 0 7px, transparent 7px 12px);
+  --linea-forse-fondo: repeating-linear-gradient(calc(90deg * var(--verso)), var(--tratteggio) 0 12px, transparent 12px 24px);
+  --linea-forse-fondo-telefono: repeating-linear-gradient(180deg, var(--tratteggio) 0 12px, transparent 12px 24px);
+  /* · Tratti e scene */
+  --chiusura-luce-chiusa-fondo: radial-gradient(closest-side, var(--luce-chiusa-centro), var(--luce-chiusa-bordo) 45%, var(--fondo-trasparente) 78%);
+  --chiusura-luce-tratto-fondo: radial-gradient(closest-side, var(--luce-stanza-centro), var(--luce-stanza-bordo) 52%, var(--fondo-trasparente) 100%);
+  --luce-fondo: radial-gradient(closest-side, var(--luce-stanza-centro), var(--luce-stanza-bordo) 52%, var(--fondo-trasparente) 100%);
+  --luce-tratto-fondo: radial-gradient(closest-side, var(--luce-tratto-centro), var(--luce-tratto-bordo) 55%, var(--fondo-trasparente) 100%);
+  --luce-tratto-fondo-2: radial-gradient(closest-side, var(--luce-chiara-centro), var(--luce-chiara-bordo) 55%, var(--bianco-trasparente) 100%);
+  --luce-voce-fondo: radial-gradient(closest-side, var(--luce-voce-centro), var(--luce-voce-bordo) 45%, var(--fondo-trasparente) 78%);
+  --scena-chiara-fondo: linear-gradient(180deg, var(--testo) 0%, var(--chiara-fondo-basso) 100%);
+
+  /* Livelli */
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --livello-salta: 50;
+  /* · Barra e menu */
+  --livello-barra: 30;
+  --livello-menu-aperto: 20;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --livello-scena: 2;
+  /* · La bolla */
+  --livello-posto-bolla: 7;
+  /* · I riquadri della riunione */
+  --livello-alone: -1;
+  --livello-banda-riunione: 5;
+  --livello-barre: 1;
+  --livello-bordo: 4;
+  --livello-lume: 2;
+  --livello-nome: 3;
+  --livello-onde: 3;
+  --livello-riunione-filo-onde-filo: 3;
+  /* · La finestra di Kalliope ricostruita */
+  --livello-finestra: 1;
+  --livello-sotto: 5;
+  /* · La riunione ricostruita, con il microfono */
+  --livello-riunione-app: 2;
+  /* · La scheda dell'ascolto */
+  --livello-ascolto: 6;
+  /* · La strada della voce */
+  --livello-impulso: 3;
+  --livello-linea: 1;
+  --livello-tappe: 2;
+  /* · Tratti e scene */
+  --livello-luce: 0;
+  --livello-luce-tratto: -1;
+  --livello-tratto: 1;
+  /* · Il piede */
+  --livello-piede: 1;
+
+  /* Movimento · curve */
+  --entra: cubic-bezier(0.19, 1, 0.22, 1);
+  /* · Barra e menu */
+  --curva-dolce: ease;
+  --curva-lineare: linear;
+  /* · I riquadri della riunione */
+  --curva-dolce-doppia: ease-in-out;
+  /* · La finestra di Kalliope ricostruita */
+  --curva-a-scatti: steps(1);
+  /* · La riunione ricostruita, con il microfono */
+  --curva-uscita: ease-out;
+
+  /* Movimento · durate */
+  /* · Base: caratteri, ripristino, fuoco, utilità */
+  --durata-movimento-ridotto: 1ms;
+  /* · Barra e menu */
+  --durata-barra: 320ms;
+  --durata-barra-azione-opacita: 120ms;
+  --durata-barra-azione-opacita-2: 240ms;
+  --durata-barra-azione-opacita-stretto: 220ms;
+  --durata-barra-azione-trasforma: 200ms;
+  --durata-barra-azione-trasforma-2: 320ms;
+  --durata-barra-azione-trasforma-stretto: 300ms;
+  --durata-barra-marchio: 140ms;
+  --durata-marchio: 160ms;
+  --durata-menu: 300ms;
+  --durata-menu-2: 200ms;
+  --durata-voce-bordo: 240ms;
+  --durata-voce-sfondo: 240ms;
+  --durata-voce-trasforma: 220ms;
+  /* · Pulsanti e pillole */
+  --durata-collegamento-freccia: 240ms;
+  --durata-collegamento-sottolineatura: 200ms;
+  --durata-collegamento-trasforma: 220ms;
+  --durata-pillola: 220ms;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --durata-comandi: 420ms;
+  --durata-didascalia: 500ms;
+  --durata-presentazione: 420ms;
+  --durata-riga: 380ms;
+  --durata-stato: 420ms;
+  /* · La bolla */
+  --durata-bolla: 420ms;
+  --durata-bolla-2: 160ms;
+  --durata-posto-bolla: 480ms;
+  /* · I riquadri della riunione */
+  --durata-anna-occhi: 200ms;
+  --durata-annuisce-cenno: 820ms;
+  --durata-banda-riunione: 200ms;
+  --durata-barre: 240ms;
+  --durata-bordo: 240ms;
+  --durata-chiamata: 500ms;
+  --durata-figura-occhi: 460ms;
+  --durata-figura-testa: 560ms;
+  --durata-luca-occhi: 200ms;
+  --durata-paola-occhi: 200ms;
+  --durata-riquadro: 520ms;
+  --durata-tavolo-riquadro: 520ms;
+  /* · La finestra di Kalliope ricostruita */
+  --durata-f-campo-f-cursore: 1s;
+  --durata-sotto: 360ms;
+  /* · La riunione ricostruita, con il microfono */
+  --durata-riunione-app-bordo: 900ms;
+  --durata-scelta-sfondo: 280ms;
+  --durata-scelta-testo: 280ms;
+  --durata-scelta-trasforma: 160ms;
+  /* · La scheda dell'ascolto */
+  --durata-fila-ascolto-pillola: 360ms;
+  --durata-frase-prima: 200ms;
+  --durata-frase-prima-2: 900ms;
+  --durata-frase-prima-3: 1.1s;
+  --durata-voce: 240ms;
+  --durata-voce-tondo-dopo: 1.2s;
+  --durata-voce-tondo-dopo-2: 1.1s;
+  /* · I messaggi d'errore */
+  --durata-errore-ascolto: 420ms;
+  /* · Le frasi del filo */
+  --durata-filo-bolla-bolla-corpo: 300ms;
+  --durata-messaggio-filo-bolla-opacita: 200ms;
+  --durata-messaggio-filo-bolla-trasforma: 520ms;
+  --durata-messaggio-sotto: 400ms;
+  --durata-suona-frase-tondo-dopo: 1.1s;
+  --durata-suona-frase-tondo-dopo-2: 1.2s;
+  /* · La strada della voce */
+  --durata-esito-opacita: 480ms;
+  --durata-esito-trasforma: 620ms;
+  --durata-nodo-altri-mini: 500ms;
+  --durata-nodo-bordo: 360ms;
+  --durata-nodo-ombra: 500ms;
+  --durata-nodo-sfondo: 360ms;
+  --durata-nodo-testo: 360ms;
+  --durata-nodo-trasforma: 420ms;
+  --durata-riservato-opacita: 480ms;
+  --durata-riservato-trasforma: 620ms;
+  /* · Tratti e scene */
+  --durata-entra-finestra-opacita: 300ms;
+  --durata-entra-finestra-trasforma: 460ms;
+  --durata-entra-titolo: 380ms;
+  --durata-luce: 1400ms;
+  --durata-requisiti: 360ms;
+  --durata-requisiti-dopo-base: 900ms;
+
+  /* Movimento · ritardi */
+  /* · Barra e menu */
+  --ritardo-barra-azione-opacita: 90ms;
+  --ritardo-barra-azione-opacita-stretto: 150ms;
+  --ritardo-barra-azione-trasforma: 90ms;
+  --ritardo-barra-azione-trasforma-stretto: 150ms;
+  --ritardo-barra-azione-visibilita: 200ms;
+  --ritardo-barra-marchio: 140ms;
+  --ritardo-barra-marchio-larghezza: 140ms;
+  --ritardo-marchio-opacita: 120ms;
+  --ritardo-menu: 130ms;
+  /* · Il primo schermo: titolo, comandi, palco */
+  --ritardo-comandi-1: 640ms;
+  --ritardo-comandi-2: 720ms;
+  --ritardo-didascalia: 900ms;
+  --ritardo-presentazione: 520ms;
+  --ritardo-riga-1: 100ms;
+  --ritardo-riga-2: 180ms;
+  --ritardo-riga-3: 260ms;
+  --ritardo-riga-4: 340ms;
+  --ritardo-stato: 800ms;
+  /* · La bolla */
+  --ritardo-posto-bolla: 1500ms;
+  /* · I riquadri della riunione */
+  --ritardo-anna-occhi: 3.3s;
+  --ritardo-chiamata: 700ms;
+  --ritardo-luca-occhi: 4.1s;
+  --ritardo-paola-occhi: 2.7s;
+  --ritardo-riquadro: 1280ms;
+  --ritardo-riquadro-anna: 1120ms;
+  --ritardo-riquadro-luca: 1000ms;
+  --ritardo-riquadro-paola: 880ms;
+  --ritardo-tavolo-riquadro: 400ms;
+  --ritardo-tavolo-riquadro-3: 120ms;
+  --ritardo-tavolo-riquadro-4: 240ms;
+  /* · La finestra di Kalliope ricostruita */
+  --ritardo-sotto: 1700ms;
+  /* · La riunione ricostruita, con il microfono */
+  --riunione-app-entra-finestra-ritardo: 260ms;
+  /* · La scheda dell'ascolto */
+  --ritardo-fila-ascolto-pillola: 1950ms;
+  --ritardo-sotto-aperto: 460ms;
+  --ritardo-sotto-compatto-aperto: 460ms;
+  /* · Le frasi del filo */
+  --ritardo-messaggio-sotto-in-piu: 260ms;
+
+  /* Opacità */
+  /* · Pulsanti e pillole */
+  --opacita-spento: 0.5;
+  /* · La bolla */
+  --opacita-bolla: 0.72;
+  --opacita-bolla-2: 0.38;
+  /* · I riquadri della riunione */
+  --opacita-figura-bocca: 0.8;
+  /* · La finestra di Kalliope ricostruita */
+  /* · La riunione ricostruita, con il microfono */
+  --opacita-lampo-100: 0.55;
+  /* · Le frasi del filo */
+  --opacita-suona-frase-tondo-dopo: 0.45;
+  /* · La strada della voce */
+  --nodo-altri-mini-filtro: saturate(0.6);
+  --opacita-tappa-altri-mini: 0.68;
+  --tappa-altri-mini-filtro: saturate(0.8);
+  /* · Tratti e scene */
+  --opacita-requisiti: 0.45;
+
+  /* Pose · scale */
+  /* · Barra e menu */
+  --barra-azione-scala: 0.94;
+  --collegamento-premuto-scala: 0.97;
+  --voce-premuto-scala: 0.97;
+  /* · Pulsanti e pillole */
+  --pillola-premuto-scala: 0.97;
+  /* · I riquadri della riunione */
+  --barre-1-scala-y: 0.34;
+  --barre-2-scala-y: 0.7;
+  --barre-4-scala-y: 0.63;
+  --barre-5-scala-y: 0.41;
+  --batte-50-scala-y: 0.12;
+  /* · La finestra di Kalliope ricostruita */
+  /* · La riunione ricostruita, con il microfono */
+  --scelta-scala: 0.94;
+  /* · La scheda dell'ascolto */
+  --anello-a-scala: 1.25;
+  --anello-da-scala: 0.9;
+  --pulsa-50-scala: 1.25;
+  /* · Le frasi del filo */
+  --messaggio-filo-bolla-scala: 0.6;
+  /* · La strada della voce */
+  --tappa-nodo-scala: 1.04;
+  /* · Tratti e scene */
+  --entra-finestra-scala: 0.96;
+  /* · L'arrivo: ingressi del primo schermo */
+  --entra-da-scala: 0.97;
+
+  /* Pose · angoli */
+  /* · I riquadri della riunione */
+  --anna-testa-rotazione: -7deg;
+  --luca-testa-rotazione: -4deg;
+  --paola-testa-rotazione: -8deg;
+  /* · La scheda dell'ascolto */
+  --gira-a-rotazione: 360deg;
+
+  /* Pose · origini */
+  /* · La bolla */
+  --bolla-chiusa-origine: calc(50% + (40px - 50%) * var(--verso)) 100%;   /* vicino alla coda: 40 px dall'inizio (a sinistra, o a destra da destra a sinistra) */
+  --bolla-filo-bolla-origine: calc(50% + (30px - 50%) * var(--verso)) 100%;   /* vicino alla coda, dall'inizio */
+  /* · Le frasi del filo */
+  --messaggio-filo-bolla-origine: calc(50% + (30px - 50%) * var(--verso)) 100%;   /* vicino alla coda, dall'inizio */
+}
+
+/* Caratteri · i file e il ripiego di larghezza (se Lexend non arriva, il carattere di riserva ha la sua larghezza e il titolo va a capo negli stessi punti) */
+/* Kalliope · direzione D2 «Alla pari, in riunione», dopo il giudizio.
+   Una stanza di un solo colore, una riunione di quattro riquadri uguali. Tu scrivi nella finestra di Kalliope, la frase
+   sale in una bolla, la voce accende la stanza e gli altri si girano verso di te. */
+@font-face {
+  font-family: "Lexend";
+  src: url("caratteri/lexend/Lexend-wght-latino.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* se Lexend non arriva, il carattere di riserva ha la sua larghezza (Lexend è circa il 10% più largo di Arial): le righe del
+   titolo vanno a capo negli stessi punti e nulla resta orfano. Non cambia nulla quando Lexend c'è. */
+@font-face {
+  font-family: "Lexend riserva";
+  font-weight: 100 599;
+  size-adjust: 112%;
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+}
+@font-face {
+  font-family: "Lexend riserva";
+  font-weight: 600 900;
+  size-adjust: 108%;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+}
+@font-face {
+  font-family: "DejaVu Sans Kalliope";
+  src: url("caratteri/dejavu/DejaVuSans-latino.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* La direzione di scrittura è quella dell'attributo dir dell'html (<html dir="rtl">), non una proprietà di questo foglio: :dir() la guarda. */
+:root:dir(rtl) { --verso: -1; }
+
+/* I token che cambiano con la larghezza, come nel foglio consegnato */
+@media (min-width: 1000px) and (max-width: 1180px) {
+  :root { --margine: 48px; }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  :root { --margine: 48px; }
+}
+@media (max-width: 760px) {
+  :root { --margine: 20px; }
+}
+@media (max-width: 760px) {
+  :root { --raggio-scena: 28px; }
+}
+
+/* ---------- Pagine interne: la cornice e «non ancora» (incarico 3a, 16/11/2026) ----------
+   Valori nuovi, ognuno con il suo ruolo; dove il ruolo è lo stesso di un valore della home, il token lo richiama.
+   Componenti: componenti/pagina.css, riunione-ferma.css, strada-ferma.css, versioni.css. */
+:root {
+  /* · La cornice delle pagine interne */
+  --pagina-scena-spazio-sotto: 96px;   /* aria sotto il primo schermo di una pagina interna, prima che la prima scena vi salga sopra */
+  --pagina-primo-tratto-margine: 0px;   /* la prima scena comincia subito sotto il primo schermo */
+  --coppia-colonne: minmax(0, 1fr) minmax(0, 480px);   /* un tratto con il testo e un oggetto della scena affiancati */
+  --didascalia-margine-pagina-telefono: 8px 0 0;   /* al telefono la didascalia sta subito sotto la scena che descrive */
+  --testo-spiegazione-chiara: var(--testo-requisiti-chiara);   /* la spiegazione sotto un titolo, sulla scena chiara (come i requisiti della home) */
+  /* · La riunione in cui la tua voce non arriva */
+  --chiamata-ferma-altezza: clamp(200px, calc(var(--altezza-schermo) - 380px), 362px);   /* i riquadri, sopra la barra del microfono: interi anche a 1366×640 */
+  --chiamata-ferma-altezza-telefono: 152px;   /* i riquadri al telefono: un poco più bassi della riunione della home, perché sotto stiano i comandi e lo stato intero (375×812) */
+  --chiamata-ferma-barra-spazio-interno: 6px 0 4px;   /* la barra del microfono dentro la cornice */
+  --barre-ferme-scala-y: 0.14;   /* la voce piatta nel tuo posto vuoto: le barre diventano punti */
+  --bolla-nasce-scala: var(--messaggio-filo-bolla-scala);   /* la bolla nasce dalla coda, come le frasi del filo */
+  --durata-bolla-nasce: var(--durata-messaggio-filo-bolla-trasforma);
+  --ritardo-bolla-ferma: 1900ms;   /* la bolla nasce dopo che il tuo riquadro è entrato (ultimo, a 1280 ms + 520) */
+  --ritardo-segno: 2400ms;   /* il segno della scelta parte verso «Kalliope» quando la bolla è nata (dall'arrivo sulla pagina) */
+  --durata-segno-va: 420ms;   /* il segno va sul posto di «Kalliope» */
+  --attesa-segno: 900ms;   /* il segno resta sul posto vuoto, svuotato, mentre l'onda tratteggiata si spegne */
+  --durata-segno-torna: 520ms;   /* il segno torna su «Microfono del computer» */
+  --opacita-segno-vuoto: 0.16;   /* il segno sul posto vuoto: non c'è niente da scegliere */
+  --durata-urto: 900ms;   /* l'onda tratteggiata di un posto vuoto: la durata delle onde della home */
+  --urto-scala: 1.18;   /* fin dove si allarga l'onda della tappa vuota della strada: poco, non arriva a nessuno */
+  --urto-scelta-scala: 1.32;   /* fin dove si allarga l'onda del posto vuoto di «Kalliope» nella barra (più piccolo della tappa: va di più) */
+  --durata-mancante-nota: var(--durata-scelta-testo);   /* «non c'è» compare accanto a «Kalliope» */
+  /* · La strada che si ferma */
+  --opacita-tappa-spenta: 0.42;   /* le tappe che la voce non raggiunge */
+  /* · L'elenco delle versioni */
+  --versioni-titolo-margine: 2px 4px 10px;
+  --versione-spazio-interno: 12px 16px 13px;
+  --versioni-piede-spazio-interno: 12px 2px 2px;   /* sotto l'elenco: il comando per tenerne l'indirizzo */
+  --versione-nuova-ombra: 0 0 0 2px var(--voce), 0 0 26px 4px var(--bordo-evidente);   /* l'ultima versione appena arrivata in cima */
+  --durata-arriva-in-cima: 1900ms;   /* l'ultima versione compare in cima, resta, scende; poi si apre il posto tratteggiato */
+  --ritardo-arriva-in-cima: 250ms;
+  --durata-posto-testo: 360ms;   /* «Windows e macOS · compariranno qui» si scrive nel posto aperto */
+  --ritardo-posto-testo: 2050ms;
+  /* · La chiusura sugli schermi bassi (rifinitura 3a-r, N1; regola della cornice, PIANO.md): quando l'altezza manca la riunione si fa più bassa,
+       perché la bolla dove le parole si accendono, la riunione e il comando «Pausa» (o il messaggio d'errore) stiano insieme nello schermo */
+  --tavolo-pagina-altezza-minima: 60px;   /* la riunione più bassa che regge i nomi e le barre di «Tu»: la stessa della fila della scelta della lingua sugli schermi bassi */
+  --tavolo-pagina-altezza: clamp(var(--tavolo-pagina-altezza-minima), calc(var(--altezza-schermo) - 222px - 2 * var(--interlinea-13)), var(--tavolo-cornice-altezza));   /* al computer: la barra (72) con 8 px sotto, la bolla (26 + due righe, 88 in italiano) con la coda (18), la riunione, il comando (34 + 56) e 8 px in fondo stanno nello schermo; da 456 px di altezza in su (in italiano) è quella di sempre. Le righe della bolla sono quelle della scrittura: in arabo, con le righe più alte, la riunione è più bassa di quel tanto */
+  --tavolo-pagina-altezza-telefono: clamp(var(--tavolo-pagina-altezza-minima), calc(var(--altezza-schermo) - 192px - 3 * var(--interlinea-6)), var(--tavolo-cornice-altezza-telefono));   /* al telefono, con la barra da 56 e la bolla di tre righe (la più alta, a 326 px di larghezza): da 336 px di altezza in su (in italiano) è quella di sempre */
+  --tavolo-pagina-altezza-errore: clamp(var(--tavolo-pagina-altezza-minima), calc(var(--altezza-schermo) - 324px - 2 * var(--interlinea-13) - 2 * var(--interlinea-6)), var(--tavolo-cornice-altezza));   /* al computer, con il messaggio d'errore sotto il comando (132 px in italiano: due righe e i comandi): la bolla e il messaggio stanno insieme da 500 px di altezza; da 602 in su (in italiano) è quella di sempre */
+  --tavolo-barre-quota: 42%;   /* le barre di «Tu» in una riunione bassa: non più alte di questa parte del riquadro (a 156 px di riquadro sono i 64 px di sempre) */
+  --scorrimento-spazio-sotto: var(--spazio-29);   /* lo spazio che resta sotto una voce del piede portata in vista dal fuoco (scroll-margin-bottom): Firefox scorre solo se il comando non si vede affatto, e uno mezzo fuori restava tale */
+}
+
+/* ---------- Le scritture: un carattere, le interlinee e la spaziatura per ogni scrittura (incarico 2, 17/11/2026) ----------
+   Lexend disegna soltanto il latino. Ogni altra scrittura ha il suo carattere, che segue Lexend nella pila: le lettere latine, le
+   cifre latine e la punteggiatura comune («Linux», «Zoom», «0.1») restano di Lexend in ogni lingua. Ogni file ha un unicode-range:
+   il browser lo scarica soltanto se la pagina ha lettere di quella scrittura, e una pagina italiana non scarica un byte in più.
+   La scrittura si lega alla lingua con :lang(), che guarda il lang della pagina (<html lang>) o di un elemento.
+   Fonti, licenze e pesi in byte: caratteri/LEGGIMI.md. Perché questi caratteri: design/lavoro/2-lingue-aspetto/progresso.md. */
+/* il latino esteso (č š ž ł ő ų ș ț ħ…: ceco, slovacco, polacco, ungherese, lituano, lettone, rumeno, croato, sloveno, maltese,
+   estone): il file «latino» di Lexend non lo ha. Una pagina italiana non lo scarica: non ha lettere di questo intervallo */
+@font-face {
+  font-family: "Lexend esteso";   /* una famiglia a parte, dopo Lexend nelle pile: come seconda faccia di «Lexend» la pagina italiana cambiava di 42 pixel (scarto 3 su 255) a 390×844 senza scaricare il file (provato) */
+  src: url("caratteri/lexend/Lexend-wght-latino-esteso.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+02BB-02BC, U+02C7-02C8, U+02CC, U+02D8-02DD, U+1E00-1EFF;   /* senza i segni combinanti (U+0300-036F): le lettere precomposte bastano a tutte le lingue, e con quell'intervallo la pagina italiana cambiava (provato) */
+}
+@font-face {
+  font-family: "Geologica Kalliope";
+  src: url("caratteri/geologica/Geologica-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+1F00-1FFF, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Readex Pro Kalliope";
+  src: url("caratteri/readex-pro/ReadexPro-wght.woff2") format("woff2");
+  font-weight: 160 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu Kalliope";
+  src: url("caratteri/noto-nastaliq-urdu/NotoNastaliqUrdu-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Noto Sans Devanagari Kalliope";
+  src: url("caratteri/noto-sans-devanagari/NotoSansDevanagari-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+20B9;
+}
+@font-face {
+  font-family: "Noto Sans Bengali Kalliope";
+  src: url("caratteri/noto-sans-bengali/NotoSansBengali-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0980-09FF, U+0964-0965;
+}
+/* I nomi delle lingue: per ogni scrittura un file con le sole lettere del nome della lingua («العربية», «हिन्दी», «Čeština»…), per
+   l'elenco delle lingue che sta in ogni pagina e per la pagina della scelta. Il latino di base lo disegna Lexend, prima nella pila
+   (correzione dopo il giudizio: come faccia di questa famiglia lo stesso file si scaricava due volte); il cinese («中文») è disegnato
+   dal carattere di sistema. Tutte le facce hanno lo stesso intervallo di pesi: con
+   intervalli diversi il browser ne sceglie un gruppo solo e le altre scritture cadono sul carattere di sistema (provato). */
+@font-face {
+  font-family: "Kalliope nomi delle lingue";
+  src: url("caratteri/lexend/Lexend-wght-nomi.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Kalliope nomi delle lingue";
+  src: url("caratteri/geologica/Geologica-wght-nomi.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-045F;
+}
+@font-face {
+  font-family: "Kalliope nomi delle lingue";
+  src: url("caratteri/readex-pro/ReadexPro-wght-nomi.woff2") format("woff2");
+  font-weight: 100 900;   /* lo stesso intervallo delle altre facce della famiglia: con intervalli diversi il browser ne sceglie un gruppo solo e le altre scritture cadono sul carattere di sistema (provato) */
+  font-display: swap;
+  unicode-range: U+0621-064A;
+}
+@font-face {
+  font-family: "Kalliope nomi delle lingue";
+  src: url("caratteri/noto-sans-devanagari/NotoSansDevanagari-wght-nomi.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0900-097F;
+}
+@font-face {
+  font-family: "Kalliope nomi delle lingue";
+  src: url("caratteri/noto-sans-bengali/NotoSansBengali-wght-nomi.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
+/* l'urdu ha un suo volto: le stesse lettere arabe, in nastaliq; si usa con :lang(ur) */
+@font-face {
+  font-family: "Kalliope nomi delle lingue urdu";
+  src: url("caratteri/noto-nastaliq-urdu/NotoNastaliqUrdu-wght-nomi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF;
+}
+:root {
+  /* · Le scritture: il carattere di ognuna dopo Lexend, e quanto le sue righe si allontanano (1 = come in latino) */
+  --font-cinese: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei";   /* il carattere di sistema, scelto: nessun file da scaricare (motivo in caratteri/LEGGIMI.md) */
+  --font-nomi-lingue: "Lexend", "Kalliope nomi delle lingue", var(--font-cinese), system-ui, sans-serif;   /* ogni nome di lingua nella sua scrittura, con file piccolissimi */
+  --grandezza-titoli-scrittura: 1;   /* moltiplica la grandezza dei titoli (h1, tratti, chiusura) e con lei la loro interlinea */
+  --interlinea-titoli-scrittura: 1;   /* moltiplica le interlinee dei titoli (h1, tratti, chiusura) */
+  /* · Il verso: i punti di partenza che cambiano lato con la scrittura (con --verso, in cima) */
+  --origine-inizio-x: calc(50% - 50% * var(--verso));   /* il bordo d'inizio della riga: 0% (sinistra) da sinistra a destra, 100% da destra a sinistra */
+  --origine-fine-x: calc(50% + 50% * var(--verso));   /* il bordo di fine della riga */
+  --interlinea-testo-scrittura: 1;   /* moltiplica tutte le altre interlinee */
+  --sottolineatura-posizione: auto;   /* dove sta la linea dei collegamenti: «auto» come prima; in arabo e urdu dalla misura del carattere */
+  --titolo-caratteristiche: normal;   /* le caratteristiche OpenType dei titoli: nessuna; in cinese «halt» */
+  --tratto-interlinea-telefono: calc(37px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));   /* il titolo di un tratto al telefono (prima era --interlinea-14, lo stesso valore) */
+  --h1-grandezza-stretto: calc(25px * var(--grandezza-titoli-scrittura));   /* il titolo sotto i 375 px (prima era --corpo-12, lo stesso valore) */
+  --h1-interlinea-stretto: calc(29px * var(--grandezza-titoli-scrittura) * var(--interlinea-titoli-scrittura));   /* il titolo sotto i 375 px (prima era --interlinea-11, lo stesso valore) */
+}
+/* greco e bulgaro: Geologica, larga e geometrica come Lexend; in bulgaro con le forme bulgare delle lettere (locl BGR) */
+:lang(el), :lang(bg) {
+  --font-testo: "Lexend", "Lexend esteso", "Geologica Kalliope", "Lexend riserva", system-ui, sans-serif;
+  --font-app: "DejaVu Sans Kalliope", "DejaVu Sans", "Geologica Kalliope", sans-serif;
+}
+/* arabo: Readex Pro, l'arabo di Lexend (gli stessi autori, lo stesso metodo); le lettere legate non si allargano */
+:lang(ar) {
+  --font-testo: "Lexend", "Lexend esteso", "Readex Pro Kalliope", "Lexend riserva", system-ui, sans-serif;
+  --font-app: "DejaVu Sans Kalliope", "Readex Pro Kalliope", sans-serif;
+  --interlinea-titoli-scrittura: 1.3;
+  --interlinea-testo-scrittura: 1.15;
+}
+/* urdu: nastaliq, la scrittura in cui si legge l'urdu; le righe si allontanano molto (le lettere scendono in diagonale) */
+:lang(ur) {
+  --font-testo: "Lexend", "Lexend esteso", "Noto Nastaliq Urdu Kalliope", "Noto Nastaliq Urdu", "Urdu Typesetting", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;   /* correzione dopo il giudizio (M7): se il file non arriva, un urdu del sistema (Android, macOS e Linux con Noto; Windows: Urdu Typesetting, Segoe UI) prima del ripiego generico */
+  --font-app: "DejaVu Sans Kalliope", "Noto Nastaliq Urdu Kalliope", sans-serif;
+  --font-nomi-lingue: "Lexend", "Kalliope nomi delle lingue urdu", "Kalliope nomi delle lingue", var(--font-cinese), system-ui, sans-serif;
+  --grandezza-titoli-scrittura: 0.72;
+  --interlinea-titoli-scrittura: 1.75;
+  --interlinea-testo-scrittura: 1.6;
+}
+/* hindi e bengali: Noto Sans Devanagari e Noto Sans Bengali; i segni sopra e sotto la riga chiedono righe più distanti */
+:lang(hi) {
+  --font-testo: "Lexend", "Lexend esteso", "Noto Sans Devanagari Kalliope", system-ui, sans-serif;
+  --font-app: "DejaVu Sans Kalliope", "Noto Sans Devanagari Kalliope", sans-serif;
+  --interlinea-titoli-scrittura: 1.25;
+  --interlinea-testo-scrittura: 1.12;
+}
+:lang(bn) {
+  --font-testo: "Lexend", "Lexend esteso", "Noto Sans Bengali Kalliope", system-ui, sans-serif;
+  --font-app: "DejaVu Sans Kalliope", "Noto Sans Bengali Kalliope", sans-serif;
+  --interlinea-titoli-scrittura: 1.25;
+  --interlinea-testo-scrittura: 1.12;
+}
+/* cinese: il carattere di sistema, dopo Lexend */
+:lang(zh) {
+  --font-testo: "Lexend", "Lexend esteso", var(--font-cinese), system-ui, sans-serif;
+  --font-app: "DejaVu Sans Kalliope", var(--font-cinese), sans-serif;
+  --interlinea-titoli-scrittura: 1.1;
+  --interlinea-testo-scrittura: 1.1;
+}
+/* correzione dopo il giudizio (M3): il nome di una lingua nel disegno della sua scrittura anche dentro la pagina urdu (che per i suoi
+   nomi prende il nastaliq): fuori dall'urdu i nomi tornano ai file dei nomi */
+[lang]:not(:lang(ur)) { --font-nomi-lingue: "Lexend", "Kalliope nomi delle lingue", var(--font-cinese), system-ui, sans-serif; }
+/* correzione dopo il giudizio (M5): in arabo e in urdu la sottolineatura dalla misura del carattere (con «auto» faceva uno scalino fra la
+   parte araba e quella latina) */
+:lang(ar), :lang(ur) { --sottolineatura-posizione: from-font; }
+/* correzione dopo il giudizio (M6): nei titoli cinesi la virgola e il punto pieni a metà larghezza, senza il buco */
+:lang(zh) { --titolo-caratteristiche: "halt"; }
+/* le scritture legate (arabo, urdu, devanagari, bengali) e il cinese non si spaziano: le lettere si staccherebbero (CSS Text 4 §8.2.1) */
+:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh) {
+  --spaziatura-h1: 0em;
+  --spaziatura-tratto: 0em;
+  --spaziatura-bolla-testo: 0em;
+  --spaziatura-computer-nome: 0em;
+}
+/* ---------- Le lingue: l'elenco, la scelta nella barra, la pagina della scelta (incarico 2, 17/11/2026) · componenti/lingue.css ---------- */
+:root {
+  /* · L'elenco: un pulsante-voce per lingua */
+  --lingue-distanza: var(--spazio-7);   /* fra un nome e l'altro */
+  --lingua-spazio-interno-inline: var(--spazio-14);   /* un nome senza il tondo della voce: lo stesso spazio ai due lati */
+  --lingua-spazio-interno-inline-telefono: var(--spazio-10);
+  /* · La scelta nella barra: il pannello di vetro scuro, come il menu aperto */
+  --lingua-segno-rotazione: 90deg;   /* la freccia dei collegamenti, girata in giù (aperta: in su) */
+  --durata-lingue-pannello: var(--durata-menu);   /* il pannello si apre col tempo del menu che scivola */
+  --lingue-pannello-sopra: calc(100% + 8px);   /* sotto il nome della lingua, staccato quanto i pannelli della barra */
+  --lingue-pannello-larghezza: min(460px, calc(100vw - 2 * var(--margine)));   /* tre colonne di nomi */
+  --lingue-pannello-colonne: repeat(3, minmax(0, 1fr));
+  --lingue-pannello-colonne-telefono: repeat(2, minmax(0, 1fr));
+  --lingue-pannello-altezza-massima: calc(100vh - 96px);   /* sugli schermi bassi il pannello scorre dentro di sé */
+  --lingue-pannello-sposta-y: -6px;   /* aprendosi scende di poco dal nome */
+  --lingue-piede-altezza-stimata: 96px;   /* l'elenco nel piede prima di impaginarlo (content-visibility): due righe di nomi */
+  /* · La pagina della scelta: il nome del prodotto e la riunione, con la bolla delle lingue (correzione dopo il giudizio, I3) */
+  --scelta-lingua-spazio-interno: 32px var(--margine) 72px;
+  --scelta-lingua-spazio-interno-telefono: 20px var(--margine) 48px;
+  --scelta-lingua-spazio-interno-basso: 12px var(--margine) 24px;   /* un telefono girato: poco spazio sopra e sotto */
+  --scelta-larghezza: min(980px, 100%);   /* la bolla e la fila della riunione, larghe uguali: trenta nomi in cinque righe al computer */
+  --scelta-distanza: var(--spazio-21);   /* fra il nome del prodotto e la riunione */
+  --scelta-coda-spazio: var(--misura-11);   /* sotto la bolla, la coda: poi la fila */
+  --scelta-tavolo-altezza: clamp(96px, calc(var(--altezza-schermo) - 540px), 172px);   /* la fila della chiusura; sugli schermi bassi si accorcia, i nomi restano interi */
+  --scelta-tavolo-altezza-basso: 60px;   /* la fila in un telefono girato: sta nello schermo con il nome e la bolla */
+  --scelta-altezza-minima: calc(var(--altezza-schermo) - var(--barra-altezza));   /* il nome e la riunione stanno a metà dello schermo, sotto la barra */
+  --scelta-luce-inizio: 50%;   /* la luce della stanza dietro la riunione, al centro */
+  --scelta-luce-sopra: 52%;
+  --scelta-bolla-spazio-interno: var(--bolla-corpo-spazio-interno);
+  --bordo-lingua-in-bolla: var(--bordo-rivedi-chiaro);   /* il bordo di un comando sul chiaro (come «Rivedi» sulla scena chiara) */
+  --velo-lingua-in-bolla: rgba(30, 39, 39, 0.07);   /* un nome al passaggio, sul chiaro della bolla */
+  --lingua-preferita-ombra: 0 10px 22px -12px rgba(30, 39, 39, 0.6);   /* la lingua del browser, accesa: l'ombra della voce scelta, in scuro sul chiaro */
+  --scelta-barre-scala-y: var(--barre-1-scala-y);   /* le barre di «Tu» fra un nome e l'altro */
+  /* · L'arrivo della pagina della scelta */
+  --ritardo-scelta-bolla: 760ms;   /* la bolla nasce dalla coda quando «Tu», l'ultimo a entrare (400 ms + 520), è quasi fermo */
+  --ritardo-scelta-nomi: 1200ms;   /* i nomi cominciano ad accendersi quando la bolla è nata; Paola, Luca e Anna si girano (lingua.js) */
+  --passo-scelta-nomi: 34ms;   /* un nome dopo l'altro, al passo della scrittura del primo schermo (33 ms a lettera) */
+  --durata-scelta-nome: 300ms;
+  --durata-scelta-barre: 260ms;
+  --ripetizioni-scelta-barre: 4;   /* le barre si muovono finché l'ultimo nome è acceso (30 × 34 ms) */
+}
+
+/* ---------- La pagina «stato» (incarico 3b, 17/11/2026) ----------
+   Valori nuovi della pagina «stato», ognuno con il suo ruolo; dove il ruolo è lo stesso di un valore della home o di «non ancora», il
+   token lo richiama. Componenti: componenti/riunione-provata.css, catena.css, domande.css, varco.css, inoltra.css. */
+:root {
+  /* · La riunione con il confine del provato (primo schermo) */
+  --opacita-provato-bordo: 0.55;   /* il bordo di chi parla, dopo l'arrivo: resta acceso a metà (la voce è arrivata al microfono) */
+  --velo-oltre: rgba(17, 24, 25, 0.32);   /* il velo sugli altri, oltre il confine del provato: un poco più spenti, non nascosti */
+  --durata-provato-bordo: var(--durata-bordo);   /* il bordo di «Tu» si accende come quello di chi parla nella home */
+  --durata-provato-barre: 260ms;   /* le barre di «Tu» mentre parla: su e giù (come le barre della pagina della scelta) */
+  --ripetizioni-provato-barre: 6;   /* poco più di un secondo e mezzo: la frase detta, poi si ferma */
+  --ritardo-provato-barre: 130ms;   /* le barre pari partono a metà: non salgono tutte insieme */
+  --provato-barre-da: 0.35;   /* quanto si abbassano le barre di «Tu» fra una sillaba e l'altra */
+  --durata-oltre: 360ms;   /* il tratteggio di un riquadro compare quando l'onda lo tocca */
+  --onda-oltre-da: 0.02;   /* l'onda tratteggiata parte dal centro di «Tu» */
+  --opacita-onda-oltre: 0.75;
+  --ritardo-oltre-luca: 220ms;   /* l'onda (900 ms lineari, larga quanto la riunione) tocca Luca, poi Paola, poi Anna: il tratteggio compare lì */
+  --ritardo-oltre-paola: 440ms;
+  --ritardo-oltre-anna: 500ms;
+  --provato-acceso-ombra: 0 0 0 3px var(--voce), 0 0 26px 6px var(--alone-forte);   /* il microfono «Kalliope» quando la voce ci arriva: l'anello della voce */
+  --durata-provato-frase: 800ms;   /* la frase della bolla si accende quando «Tu» parla */
+  --ritardo-voce-provata: 2500ms;   /* «Tu» comincia a parlare: la bolla è nata (1900 ms + 520) */
+  --ritardo-microfono-provato: 600ms;   /* dopo, il microfono «Kalliope» si accende: la voce ci è arrivata */
+  --ritardo-oltre-segnato: 700ms;   /* dopo ancora, l'onda tratteggiata verso gli altri: oltre il microfono non è provato */
+  /* · La catena: la strada della voce vista da vicino */
+  --catena-misura-larghezza: 200px;   /* la parentesi sul lato: «dal tasto Invio al suono nella riunione: non misurato» */
+  --catena-misura-margine: 78px 0 18px;   /* la parentesi comincia con la prima tappa e finisce con l'ultima */
+  --catena-computer-spazio-interno: 20px 26px 4px;   /* il nome del computer, in cima alla cornice */
+  --catena-computer-spazio-interno-telefono: 14px 16px 2px;
+  --catena-computer-spazio-inline: 26px;   /* dentro la cornice, dal bordo al nodo */
+  --catena-computer-spazio-inline-telefono: 16px;
+  --anello-nodo: 64px;   /* il nodo di una tappa (la strada della home: 80; qui le tappe sono sei e hanno i fatti accanto) */
+  --anello-nodo-telefono: 48px;
+  --anello-spazio-blocco: 26px;   /* sopra e sotto una tappa */
+  --anello-spazio-blocco-sopra: 26px;   /* dal filo di sopra al nodo: la linea arriva al centro del nodo */
+  --anello-ultimo-spazio-sotto: 30px;   /* l'ultima tappa provata chiude la cornice del computer */
+  --anello-nome-margine: 16px 0 0;   /* il nome della tappa, all'altezza del nodo */
+  --anello-nome-margine-telefono: 11px 0 0;
+  --anello-fatti-colonne: minmax(0, 300px) minmax(0, 1fr);   /* la cifra (o il segno) a sinistra, il fatto con la sua fonte a destra */
+  --anello-nodo-da: 0.9;   /* il nodo si accende crescendo un poco, come le tappe della home */
+  --opacita-anello-spento: 0.4;   /* una tappa non ancora raggiunta dalla linea */
+  --durata-anello-linea: 260ms;   /* la linea arriva al nodo (e poi ne riparte) */
+  --ritardo-anello-dopo: 320ms;   /* la linea riparte quando il nodo si è acceso */
+  --durata-anello-nodo: var(--durata-nodo-trasforma);
+  --fonte-spazio-interno: 0 8px 1px;   /* l'etichetta del file da cui viene un fatto */
+  --cifra-grandezza: 54px;   /* una cifra misurata: la cosa più grande della tappa, in voce (le percentuali di R04, Waymo Safety Hub, sono il centro del blocco) */
+  --cifra-interlinea: 58px;
+  --cifra-grandezza-telefono: 38px;
+  --cifra-interlinea-telefono: 42px;
+  --quota-larghezza: 260px;   /* la barra della quota: un secondo di voce */
+  --quota-altezza: 8px;
+  --quota-voce-processore: 0.07;   /* la parte accesa: 0,07 s di processore per ogni secondo di voce (README) */
+  --durata-quota: 900ms;   /* la quota si riempie (il tempo delle onde della home) */
+  --ritardo-quota: 520ms;   /* quando il nodo è acceso */
+  --parole-quante: 43;   /* una parola su 43 è il 2,3% (README: 2,3% di parole sbagliate) */
+  --parole-sbagliata: 29;   /* quale parola della riga è quella sbagliata: una qualsiasi, non l'ultima */
+  --parole-passo: 6px;   /* un segno ogni 6 px */
+  --parole-segno: 3px;
+  --parole-passo-telefono: 5px;
+  --parole-segno-telefono: 2px;
+  --parole-altezza: 16px;
+  --parole-segni-fondo: repeating-linear-gradient(90deg, var(--voce) 0 var(--parole-segno), transparent var(--parole-segno) var(--parole-passo));
+  --durata-parole: 900ms;   /* la riga delle parole si scrive da un capo all'altro */
+  --parola-sbagliata-ombra: 0 0 0 3px var(--ombra-azione);   /* la parola sbagliata lampeggia due volte */
+  --pacchetto-spazio-interno: 3px 10px 4px;   /* un pacchetto provato, un'app, un file: etichette piccole a pillola */
+  --passo-pacchetti: 120ms;   /* i quattro pacchetti si accendono uno dopo l'altro */
+  --riscrive-campo-spazio-interno: 6px 10px 7px;   /* il campo della finestra, piccolo */
+  --riscrive-bolla-spazio-interno: 7px 13px 8px;   /* la bolla di ciò che la voce dice, piccola */
+  --ritardo-riscrive: 820ms;   /* la bolla nasce dopo il campo: prima si scrive, poi si dice */
+  /* · Le domande, e la risposta nella bolla */
+  --domande-colonne: minmax(0, 480px) minmax(0, 1fr);
+  --domanda-spazio-interno-blocco: 11px 12px;
+  --domanda-spazio-interno-inline: 16px 22px;   /* inizio e fine: il tondo all'inizio, aria dopo la domanda */
+  --domanda-spazio-interno-telefono-blocco: 10px 11px;
+  --domanda-spazio-interno-telefono-inline: 14px 18px;   /* inizio e fine */
+  --domande-indirizzo-centro: 50vh;   /* un indirizzo diretto mette la domanda a metà schermo e lascia sopra posto alla risposta appiccicosa */
+  --domande-bolla-sopra: calc(var(--barra-altezza) + 32px);   /* la bolla resta in vista sotto la barra mentre si scorrono le domande */
+  --domande-bolla-larghezza: 640px;
+  --domande-bolla-grandezza: var(--bolla-testo-grandezza);   /* la risposta grande come la frase della riunione */
+  --domande-bolla-interlinea: var(--bolla-testo-interlinea);
+  --ritardo-domande-bolla: 360ms;   /* la prima risposta nasce quando il titolo è salito e le domande ci sono */
+  --durata-domanda-via: 140ms;   /* le parole della risposta di prima si spengono */
+  --durata-domanda-arriva: var(--durata-scelta-sfondo);   /* le parole nuove compaiono (la dissolvenza della frase delle cifre) */
+  --durata-domanda-misura: 420ms;   /* la bolla prende la misura nuova (FLIP, come la bolla delle cifre della home) */
+  /* · Il varco: che cosa entra nel computer, che cosa resta */
+  --varco-larghezza: 600px;
+  --varco-larghezza-medio: 400px;
+  --varco-sopra: calc(var(--barra-altezza) + 40px);   /* il computer resta in vista mentre scorrono i passi */
+  --varco-sopra-telefono: 56px;   /* al telefono, agganciato sotto la barra */
+  --varco-spazio-sopra: 40px;   /* sopra il computer: da dove viene la voce */
+  --varco-spazio-sopra-telefono: 30px;
+  --varco-spazio-interno: 48px 22px 22px;
+  --varco-spazio-interno-telefono: 30px 12px 12px;
+  --varco-altezza-minima: 340px;   /* il computer ha presenza accanto ai passi (al telefono no: sta agganciato e piccolo) */
+  --varco-colonne: minmax(0, 1.2fr) minmax(0, 1fr);
+  --varco-finestra-spazio-interno: 14px 16px 18px;
+  --varco-disco-spazio-interno: 14px var(--varco-disco-aria-lato) 16px;   /* (il lato è nel token qui sopra: stesso valore di prima, 16px) */
+  --varco-filo-fine: 148px;   /* il filo da cui entra la voce scende sopra il centro del disco (dalla fine del computer: margine e metà della colonna) */
+  --varco-filo-sopra: 26px;   /* parte sotto «huggingface.co» */
+  --varco-filo-altezza: 64px;   /* e arriva al disco, attraverso il bordo del computer */
+  --varco-pacco-spazio-interno: 3px 7px;
+  --varco-passi-distanza: 26vh;   /* fra un passo e l'altro: uno alla volta a metà schermo */
+  --varco-passi-distanza-telefono: 38vh;
+  --varco-fondo-telefono: linear-gradient(180deg, var(--testo) 70%, var(--bianco-trasparente) 100%);   /* al telefono il computer agganciato ha sotto il chiaro della scena, che sfuma */
+  --opacita-varco-quieto: 0.38;   /* le parti del computer che non riguardano il passo */
+  --varco-acceso-ombra: 0 0 0 3px var(--voce), 0 0 22px 4px var(--bordo-evidente);   /* il campo della frase, acceso: resta qui */
+  --varco-chiude-scala: 0.94;   /* la finestra si chiude rimpicciolendo */
+  --durata-varco: 420ms;
+  --durata-pacco: 620ms;   /* un file della voce scende dal varco al disco */
+  --passo-pacchi: 220ms;
+  --curva-pacco: cubic-bezier(0.45, 0, 0.2, 1);   /* un file scende accelerando e arriva morbido: la curva della linea della strada della home (scena.js) */
+  --ritardo-varco-voce: 900ms;   /* «la voce · 53 MB» si accende quando il primo file è arrivato (filo 620 ms, poi la discesa) */
+  --finestra-chiara-ombra-varco: 0 14px 30px -18px var(--ombra-finestra);
+  /* · Il messaggio da inoltrare */
+  --inoltra-larghezza: 720px;
+  --inoltra-spazio-interno: 20px 26px 22px;
+  --ritardo-inoltra-bolla: 360ms;   /* la bolla nasce quando il titolo è salito */
+  --durata-inoltra-copiata: 900ms;
+  --inoltra-copiata-ombra: 0 0 0 3px var(--voce), 0 0 30px 6px var(--alone-forte);   /* copiato: l'anello della voce, come una frase appena detta */
+  /* · Correzione dopo il giudizio (incarico 3b-c, 17/11/2026): valori nuovi; dove sostituiscono un valore di sopra, quello resta e non si usa più */
+  --passo-cascata-anelli: 140ms;   /* le tappe che arrivano insieme sullo schermo si accendono a cascata breve (I1: prima una coda dalla prima tappa) */
+  --ritardo-fatto-anello: 300ms;   /* il fatto della tappa accade appena il nodo è acceso (sostituisce --ritardo-quota: 520 ms) */
+  --catena-misura-testo-sopra: calc(var(--barra-altezza) + 24px);   /* la scritta «non misurato» resta in vista sotto la barra finché c'è la parentesi (M3) */
+  --dettagli-segno-rotazione: 90deg;   /* la freccia dei collegamenti girata in giù accanto a «I dettagli e le fonti» (aperti: in su) */
+  --anello-spazio-blocco-telefono: 18px;   /* al telefono meno aria fra una tappa e l'altra (I4) */
+  --domande-bolla-coda-spazio: var(--misura-11);   /* al telefono la coda della bolla sta sopra, verso la domanda (M2) */
+  --varco-spazio-sopra-2: 112px;   /* sopra il computer: «huggingface.co» e un filo lungo, perché la discesa delle impronte si veda (M8; sostituisce 40px) */
+  --varco-spazio-sopra-telefono-2: 30px;
+  --varco-filo-altezza-2: 134px;   /* da «huggingface.co» al bordo alto del disco (sostituisce 64px) */
+  --varco-filo-altezza-telefono: 44px;
+  --varco-pacco-spazio-interno-2: 4px 9px 5px;   /* un'impronta che scende: leggibile (M8; sostituisce 3px 7px) */
+  --varco-pacco-ombra: 0 6px 14px -6px var(--ombra-cornice);
+  --varco-passi-distanza-2: 14vh;   /* fra un passo e l'altro, al computer: meno rosa pieno (M9; sostituisce 26vh) */
+  --varco-passi-distanza-telefono-2: 10vh;   /* al telefono i passi senza lo scorrimento vuoto fra l'uno e l'altro (I4; sostituisce 38vh) */
+  --varco-passo-larghezza-massima: 520px;   /* la colonna dei passi un poco più larga (M9) */
+}
+/* al telefono la riga delle parole è più fitta (il segno e il passo si leggono nel token del fondo, qui sopra: si cambiano qui) */
+@media (max-width: 760px) {
+  :root { --parole-passo: var(--parole-passo-telefono); --parole-segno: var(--parole-segno-telefono); }
+}
+
+/* ---------- Correzioni dopo il secondo sguardo (incarico 2-f, 17/11/2026) ---------- */
+/* L'altezza dello schermo che si vede davvero. Su un telefono `vh` è l'altezza con la barra del browser nascosta: quando la barra c'è, lo schermo è più basso
+   di 50-100 px e ogni misura calcolata su `vh` (la riunione, perché bolla e «Pausa» stiano insieme nello schermo) viene più alta di quanto serve. `svh` è
+   l'altezza con la barra visibile (la più piccola): sul computer, dove la barra non cambia, è uguale a `vh`. Dove il browser non conosce `svh` resta `vh`
+   (un'unità sconosciuta dentro un token non ripiega da sola: per questo il cambio sta in un @supports, non in una seconda dichiarazione). Le misure della
+   riunione calcolate sull'altezza (`--chiamata-*`, `--chiamata-ferma-altezza`, `--tavolo-pagina-altezza*`, `--scelta-*`) usano questo token. Non cambia `--mondo-altezza-minima`
+   (il mondo deve riempire anche lo schermo con la barra nascosta). */
+:root { --altezza-schermo: 100vh; }
+@supports (height: 100svh) {
+  :root { --altezza-schermo: 100svh; }
+}
+/* Il menu aperto è un pannello scuro al 94% con la pagina sfocata dietro (`backdrop-filter`). Firefox, quando disegna senza la scheda grafica (provato qui: Firefox
+   150 senza finestra), dice di conoscere `backdrop-filter` ma non sfoca: il 6% che passa lascia leggere il titolo e il testo sotto le voci. Un pannello non può
+   dipendere da una sfocatura che può non arrivare: in Firefox il menu aperto è quasi pieno (il 99,5%: con il 98,5% si leggeva ancora, appena, il titolo dietro; la
+   regola sta in barra.css, dentro `@supports (-moz-appearance: none)`, che solo Firefox conosce). Se un Firefox con la scheda grafica sfoca, perde il vetro (la sfocatura
+   del 94% si vede poco): da guardare su una macchina vera; per tornare indietro basta togliere quella regola. Chromium e WebKit non cambiano. */
+:root { --pannello-menu-pieno: rgba(20, 25, 26, 0.995); }
+/* L2 · le barre della voce di «Tu» e la sua etichetta (componenti.js misura, riunione.css applica) */
+:root {
+  --barre-etichetta-distanza: 3px;   /* quanto resta fra l'etichetta di «Tu» e la barra più vicina, anche alla massima altezza della voce */
+  --barre-scala-minima: 0.4;   /* quanto possono rimpicciolirsi le barre perché l'etichetta non le tocchi */
+  --barre-voce-scala-massima: 1.1;   /* la massima altezza che la voce dà a una barra rispetto alla sua altezza di riposo (non-ancora.js: 0,3 + 0,8 di inviluppo) */
+}
+
+/* ---------- Costruzione di «stato» (incarico 3b-b, 17/11/2026) ---------- */
+/* I moltiplicatori e le fasce che stato.js teneva scritti nel codice: nessun valore resta fuori da questo file. Numeri senza unità (si leggono con parseFloat). */
+:root {
+  /* · La discesa delle impronte nel varco (stato.js, scendono(): ogni file scende dal varco al bordo del disco) */
+  --pacco-corsa-durata: 1.8;   /* la corsa dura 1,8 volte --durata-pacco (il tratto del filo e quello fino al disco, in una sola animazione) */
+  --pacco-corsa-ritardo: 0.6;   /* parte dopo 0,6 volte --durata-pacco: il filo ha già portato il file al varco */
+  --pacco-corsa-pieno-da: 0.2;   /* il file è pieno da un quinto della corsa */
+  --pacco-corsa-pieno-a: 0.8;   /* fino ai quattro quinti, poi si spegne */
+  --pacco-corsa-strada: 0.85;   /* a quel punto ha fatto l'85% della strada dal filo al bordo del disco */
+  --pacco-corsa-scala-fine: 0.7;   /* si spegne entrando nel disco, rimpicciolendo */
+  /* · Le dissolvenze della risposta nella bolla delle domande: lineari, come la dissolvenza della frase delle cifre della home */
+  --curva-domanda: linear;
+  /* · Il passo del varco che conta: la fascia dello schermo, in frazione dell'altezza (stato.js, fascia()): quanto resta fuori sopra e sotto */
+  --varco-fascia-sopra: 0.42;   /* al computer il passo a metà schermo */
+  --varco-fascia-sotto: 0.42;
+  --varco-fascia-sopra-telefono: 0.56;   /* al telefono sotto il computer agganciato */
+  --varco-fascia-sotto-telefono: 0.24;
+  /* · Ciò che un gesto apre resta in vista (regola della cornice, pagina.css): la bolla della risposta, i dettagli aperti, la conferma della copia. L'aria che resta sotto la barra e sotto il bordo */
+  --gesto-aria: 12px;
+  --domande-bolla-sopra-basso: calc(var(--barra-altezza) + var(--gesto-aria));   /* sugli schermi bassi la bolla appiccicosa sta più su: ci stanno risposte più alte (844×390: fino a 306 px, non 274) */
+}
+
+/* ---------- Rifinitura di «stato» (incarico 3b-r, 17/11/2026) ---------- */
+:root {
+  --varco-disco-aria-lato: 16px;   /* l'aria ai lati del riquadro «Sul disco»: è la stessa di --varco-disco-spazio-interno (che ora la nomina); le etichette dei file possono occuparla (a 390 px e a 326 l'italiano la occupa quasi tutta: il riquadro intero è il loro limite) */
+}
+
+/* ---------- Il marchio · «La frase che si accende» (incarico L-3, 19/11/2026) ---------- */
+/* Il segno nella barra, l'icona della scheda e l'icona del programma: la bolla della frase detta a metà, piena dove è detta e solo contorno
+   tratteggiato dove non lo è ancora. Qui stanno i colori e i tempi; la geometria è in marchio/disegno.json. tools/marchio.py scrive da qui e da lì
+   tutti i file di marchio/ e le icone del programma (packaging/linux/), e fallisce se non tornano. Ruoli e prove: TOKEN.md, «Il marchio». */
+:root {
+  --segno-colore: #e6396e;   /* la parte detta (piena) e il contorno, pieno o tratteggiato: oklch(62% 0.21 8), 3,9:1 sul chiaro e sullo scuro (la regola di Windows per le icone) */
+  --segno-parola: #ffedef;   /* le parole dette, chiare sul pieno: il chiaro della bolla della home */
+  --segno-piastra: #fab7c2;   /* la forma piena per macOS: il rosa chiaro che fa risaltare il tratteggio sullo scuro */
+  --segno-simbolo: #2e3436;   /* la versione simbolica di GNOME: il grigio dei simboli di Adwaita (GTK la ricolora comunque) */
+  --segno-fronte-pieno: 62;   /* di quanto il fronte della voce (in unità della tela, 128) si sposta dal riposo, dov'è disegnato (detto a metà: la forma dei menu e della scheda), quando la frase è tutta detta: la bolla è tutta piena */
+  --segno-inseguimento: 220ms;   /* il fronte insegue le parole della bolla vera con questa costante di tempo: la dissolvenza della bolla della home */
+  --segno-sosta: 600ms;   /* finita la frase (o fatto il gesto) la bolla resta tutta piena un momento… */
+  --segno-ritorno: 800ms;   /* …e torna a riposo in questo tempo, con curva dolce: a riposo ci arriva davvero, non a poco a poco */
+  --segno-prova-chiaro: #fafafb;   /* il fondo chiaro su cui si prova il segno (il catalogo): la finestra chiara di GNOME, libadwaita 1.10.0, _colors.scss */
+  --segno-prova-scuro: #222226;   /* il fondo scuro: la finestra scura di GNOME e la sua griglia delle applicazioni (libadwaita 1.10.0, GNOME Shell 51.1) */
+}
+
+/* ---------- La pagina «installa» (incarico 3c, 20/11/2026) ----------
+   Componenti nuovi: scelta-sistema.css (la distribuzione), comando.css (il comando da copiare), terminale.css (il terminale ricostruito),
+   installazione.css (la pagina: il primo schermo con il terminale al posto della bolla, il file, l'installazione, la finestra, il microfono).
+   Ruoli e scelte: TOKEN.md, «La pagina «installa»»; il piano: design/lavoro/3c-installa/PIANO.md. */
+:root {
+  /* · il carattere del terminale: quello a spaziatura fissa del computer di chi legge (nessun file da scaricare: un comando si legge nel suo carattere) */
+  --font-terminale: "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono", ui-monospace, monospace;
+  /* · la scelta della distribuzione (i pulsanti-voce della home) */
+  --sistemi-margine: 26px 0 0;   /* sotto la presentazione */
+  --sistemi-margine-telefono: 18px 0 0;
+  --sistemi-distanza: 8px;   /* fra un sistema e l'altro */
+  --sistemi-voce-altezza: 40px;   /* un sistema: alto come un pulsante-voce */
+  --sistemi-voce-spazio-inline: 15px;
+  --sistemi-dice-margine: 12px 0 0;   /* la riga che dice che cosa vuol dire la scelta */
+  --ritardo-sistemi: 580ms;   /* entra fra la presentazione (520 ms) e i comandi (640 ms) */
+  /* · il comando da copiare */
+  --comando-fondo: rgba(10, 15, 16, 0.5);   /* il fondo del comando: più scuro della scena su cui sta, come il terminale */
+  --comando-bordo: rgba(181, 218, 206, 0.2);   /* il suo bordo: quello dei pannelli */
+  --comando-fondo-in-riga: rgba(242, 245, 244, 0.1);   /* un comando dentro una frase */
+  --comando-raggio: 12px;
+  --comando-margine: 10px 0 0;
+  --comando-spazio-inizio: 16px;
+  --comando-spazio-blocco: 6px;
+  --comando-grandezza: 15px;   /* il carattere del terminale, un passo sotto il testo */
+  --comando-interlinea: 22px;
+  --comando-grandezza-telefono: 13px;
+  --comando-interlinea-telefono: 19px;
+  --comando-grandezza-in-riga: 0.9em;   /* dentro una frase: un poco più piccolo del testo, perché il carattere a spaziatura fissa è più largo */
+  --comando-larghezza-massima: 600px;
+  --comando-numero-spaziatura: 0.04em;   /* un'impronta: le cifre un poco più distanti, si confrontano a occhio */
+  --comando-copia-altezza: 32px;
+  --comando-copia-larghezza: 86px;   /* «Copia» e «Copiato» nella stessa cella: larga quanto la più lunga anche se il testo cambia */
+  --comando-copiato-ombra: 0 0 0 1px var(--voce), 0 0 22px 2px var(--luce-filo-centro);   /* copiato: la luce della voce intorno al comando, un momento */
+  --durata-comando-copiato: 1600ms;   /* quanto resta «Copiato» */
+  /* · il terminale ricostruito */
+  --terminale-fondo: #141b1c;   /* il fondo: la notte più scura, come il menu aperto */
+  --terminale-barra: rgba(242, 245, 244, 0.04);   /* la barra del titolo */
+  --terminale-barra-altezza: 30px;
+  --terminale-raggio: 16px;
+  --terminale-ombra: 0 24px 50px -22px var(--ombra-cornice);
+  --terminale-spazio-interno: 14px 20px 16px;
+  --terminale-spazio-interno-telefono: 10px 12px 12px;
+  --terminale-grandezza: 14px;
+  --terminale-interlinea: 22px;
+  --terminale-grandezza-telefono: 12px;
+  --terminale-interlinea-telefono: 19px;
+  --terminale-riga-tua: rgba(242, 245, 244, 0.16);   /* una riga del tuo computer: c'è, ma che cosa dice dipende da lui */
+  --terminale-riga-tua-altezza: 7px;
+  --terminale-riga-tua-lunga: 72%;
+  --terminale-riga-tua-corta: 44%;
+  --terminale-numero-larghezza: 3.4em;   /* un pezzo che dipende dal computer di chi installa e la pagina non conosce: la sua cartella di casa */
+  --terminale-trovato-prima: 2.4em;   /* la riga con «kalliope»: il numero della sorgente prima del nome… */
+  --terminale-trovato-dopo: 11em;   /* …e il resto della riga dopo */
+  --terminale-cursore-larghezza: 0.6em;
+  --terminale-cursore-altezza: 1.15em;
+  --terminale-uguale: rgba(117, 205, 174, 0.36);   /* un gruppo di cifre confrontato, e la parola trovata: l'azione, velata */
+  --terminale-confronto-spazio-interno: 12px 20px 16px;
+  --durata-t-riga: 200ms;   /* una risposta che compare */
+  --durata-t-gruppo: 180ms;   /* un gruppo di cifre che si accende */
+  /* · i tempi del terminale (installa.js) */
+  --passo-lettera: 33ms;   /* il comando si scrive come la frase della home: 33 ms a carattere (scrittura accelerata, detto nella didascalia) */
+  --passo-lettera-rapido: 14ms;   /* quando si cambia distribuzione: il comando nuovo si riscrive in fretta */
+  --passo-riga-terminale: 300ms;   /* fra una risposta e la successiva */
+  --pausa-invio: 260ms;   /* dopo l'ultima lettera, prima di Invio */
+  --passo-gruppo-impronta: 130ms;   /* fra un gruppo di otto cifre e il successivo */
+  --ritardo-terminale-scrive: 2000ms;   /* nel primo schermo: il terminale è entrato (1500 ms + 360), comincia a scrivere */
+  --ritardo-installata: 380ms;   /* dopo l'ultima risposta, «Kalliope» compare fra i microfoni */
+  --durata-installata: 420ms;   /* il posto tratteggiato che si riempie, il tuo riquadro che si accende */
+  --ritardo-installata-tu: 260ms;   /* il tuo riquadro segue il microfono */
+  --passo-pacchi: 150ms;   /* i file che arrivano nella cartella, uno dopo l'altro */
+  --ritardo-cartella-file: 160ms;   /* il file arriva nella cartella dei download */
+  --cartella-file-da: -14px;   /* e scende da sopra */
+  --pacco-da: -18px;
+  /* · il primo avvio nella finestra (i tempi della home, scena.js) */
+  --avvio-prepara: 3400ms;   /* «Preparo la voce…» */
+  --avvio-pronta: 4300ms;   /* «Pronta» */
+  --ritardo-avvio: 420ms;   /* il racconto parte dopo che la finestra si è aperta */
+  /* · la composizione della pagina */
+  --palco-terminale-altezza: 88px;   /* il terminale del primo schermo: quattro righe, al posto della bolla */
+  --palco-terminale-sotto: 16px;
+  --oggetto-fermo-sopra: 96px;   /* l'oggetto accanto al testo resta fermo sotto la barra (72) con 24 px d'aria */
+  --passo-distanza: 44px;   /* fra un passo e l'altro, nello stesso tratto */
+  --passo-distanza-telefono: 32px;
+  --passo-nome-grandezza: calc(24px * var(--grandezza-titoli-scrittura));
+  --passo-nome-interlinea: calc(30px * var(--interlinea-titoli-scrittura));
+  --passo-nome-grandezza-telefono: calc(20px * var(--grandezza-titoli-scrittura));
+  --passo-nome-interlinea-telefono: calc(26px * var(--interlinea-titoli-scrittura));
+  --esito-riuscito-bordo: var(--voce);   /* «Riuscito se…»: la riga piena; «Se no…» tratteggiata */
+  --installa-colonne: minmax(0, 500px) minmax(0, 1fr);   /* la cartella dove comincia la riga, i comandi accanto */
+  --apri-colonne: minmax(0, 1fr) minmax(0, 540px);   /* il testo, poi la finestra */
+  --apri-finestra-larghezza: 540px;
+  --apri-stato-altezza: 62px;   /* la riga di stato tiene due righe: le frasi lunghe non spostano la finestra */
+  --microfono-scena-larghezza: 560px;
+  --riprendi-colonne: minmax(0, 1fr) minmax(0, 1fr);
+  --riprendi-larghezza: 1040px;
+  --ripresa-linea-inizio: 11px;   /* la linea che unisce i segni dei passi: al centro del segno (24 px) */
+  --ripresa-segno-scala: 1.15;
+}
+
+/* ---------- Costruzione di «installa» (incarico 3c-b, 20/11/2026) ----------
+   Il comando principale resta nel primo schermo in ogni lingua (installa.js, `adattaPrimo`): se il pulsante non ci sta, il titolo scende di un
+   gradino per volta. Qui l'aria che il pulsante tiene sotto di sé. */
+:root {
+  --primo-comando-aria-sotto: 12px;
+  --righe-prima-dei-file: 3;   /* le righe del terminale che si vedono (il comando e le due del computer) prima che i file comincino a scendere nella cartella */
+  --impronta-cifre-gruppo: 8;   /* le cifre di un gruppo dell'impronta che si confronta */
+  --annuncio-attesa: 60ms;   /* l'annuncio si svuota e poi si riscrive: un lettore di schermo lo legge anche se il testo è uguale al precedente */
+}
+
+/* ---------- La finestra di Kalliope disegnata sulle pagine, versione 0.3 (sito 0.3, 26/11/2026) ----------
+   È la finestra del programma ridotta a un disegno. Colori, carattere, pesi, raggi, tratteggio, tempi e curve sono i suoi ruoli --app-*
+   (componenti/finestra.css li usa così com'è: nessun valore ripetuto); qui stanno soltanto le misure del disegno, che per stare in 470 px non
+   possono essere quelle della finestra a 920 (la scrittura a 30 px non ci starebbe). «scelta:» di chi costruisce, con il perché. */
+:root {
+  --finestra-barra-altezza: 38px;   /* scelta: la barra del disegno (nella finestra 56 px, --app-altezza-barra): il logo, il nome e la voce in una riga bassa */
+  --finestra-marchio: var(--spazio-18);   /* scelta: 24 px, il logo nella barra del disegno (nella finestra --app-marchio, 30 px) */
+  --finestra-nome-corpo: var(--corpo-7);   /* scelta: 16 px, «Kalliope» accanto al logo (nella finestra 18 px) */
+  --finestra-voce-altezza: 26px;   /* scelta: la pillola della voce (nella finestra --app-altezza-comando-piccolo, 34 px) */
+  --finestra-stato-altezza: var(--app-altezza-comando-piccolo);   /* la riga di stato: 34 px come nella finestra */
+  --finestra-stato-corpo: var(--corpo-6);   /* scelta: 15 px, il nome dello stato (nella finestra 16 px, --app-corpo-comando) */
+  --finestra-detto-corpo: var(--corpo-4);   /* scelta: 13 px, ciò che lo stato spiega (nella finestra 15 px, --app-corpo-stato), perché la frase intera stia in una riga */
+  --finestra-scrittura-altezza: 54px;   /* scelta: la bolla tratteggiata della scrittura, una riga (nella finestra 3 righe da 30 px) */
+  --finestra-scrittura-corpo: var(--corpo-8);   /* scelta: 17 px, ciò che si scrive (nella finestra 30 px) */
+  --finestra-comando-altezza: 30px;   /* scelta: «Ferma» e «Di'» dentro la bolla (nella finestra --app-altezza-comando, 44 px) */
+  --finestra-comando-corpo: var(--corpo-5);   /* scelta: 14 px, il testo dei comandi (nella finestra 16 px) */
+  --finestra-nota-corpo: var(--app-corpo-nota);   /* 13 px come nella finestra: la nota sotto la scrittura */
+}
+
+/* ---------- Il distintivo «Made with Slint» (issue #21, sito 0.3, 26/11/2026) ---------- */
+:root {
+  --distintivo-slint-larghezza: 212px;   /* fonte: la dimensione dell'immagine di Slint (212 × 97, un SVG); soltanto in proporzione, come vuole la licenza dell'immagine (CC-BY-ND-4.0) */
+  --distintivo-slint-larghezza-telefono: 170px;   /* scelta: più piccolo sul telefono, sempre in proporzione */
+  --distintivo-slint-spazio: var(--spazio-14);   /* scelta: 16 px fra l'immagine e la frase */
+  --distintivo-slint-sopra: var(--spazio-18);   /* scelta: 24 px dopo l'esito del passo «Scarica» */
+  --distintivo-slint-testo-larghezza: 30ch;   /* scelta: la frase accanto all'immagine non si allarga oltre una colonna di lettura breve */
+}
+
+/* In riunione — scelta: i passaggi discorsivi hanno la stessa misura delle scene interne,
+   per tenere insieme azione, risultato e recupero senza una griglia di schede. */
+:root { --riunione-guida-larghezza: 860px; }
+
+:root { --riunione-catalogo-altezza: 844px; } /* scelta: una finestra viva alta come il telefono di confronto */
+
+:root { --riunione-guida-aria-telefono: 32px; } /* scelta: distacco fra testo e bordo delle scene sovrapposte al telefono */
+
+/* La finestra del programma, direzione «La frase che si accende» (direzione della finestra, 26/11/2026; proposta, non ancora
+   approvata). Il :root è il tema scuro; :root[data-tema="chiaro"] più sotto è il chiaro. Fonti: «fonte:» il sito (base misurata,
+   design/lavoro/4-app/direzione/base.json) o il marchio; «visione:» i colori approvati dal proprietario il 26/11 (visione.json);
+   «scelta:» una scelta di chi rende, con il perché. Ruoli e prove: TOKEN.md, «La finestra: direzione del 26/11». */
+:root {
+  /* Superfici e testo */
+  --app-fondo: var(--fondo);   /* visione: la stanza grafite; il fondo della finestra */
+  --app-barra: var(--barra-piena);   /* visione: la barra in alto, piena */
+  --app-campo: rgba(242, 245, 244, 0.04);   /* scelta: il fondo della scrittura, appena più chiaro della stanza (il --testo al 4%) perché la bolla tratteggiata si legga come un luogo */
+  --app-pannello: var(--riquadro-scuro);   /* visione: un pannello che si apre (voce, informazioni) */
+  --app-velo-modale: rgba(10, 14, 15, 0.6);   /* fonte: il colore di --ombra-bolla, meno denso; il velo sotto un pannello aperto */
+  --app-testo: var(--testo);   /* visione: il testo */
+  --app-testo-tenue: var(--testo-secondario);   /* fonte: il testo di sostegno del sito */
+  --app-testo-spento: var(--testo-spento);   /* fonte: ciò che non si può usare adesso */
+  --app-segnaposto: rgba(242, 245, 244, 0.46);   /* scelta: il suggerimento nel campo, più tenue del testo spento perché non sembri già scritto */
+  --app-bordo: var(--bordo-cornice);   /* fonte: il filo che divide */
+  --app-bordo-comando: var(--bordo-comando-quieto);   /* fonte: il bordo di un comando secondario */
+  --app-velo-sopra: var(--velo-sopra);   /* fonte: al passaggio del puntatore */
+  --app-velo-scelto: var(--velo-scelto);   /* fonte: una frase scelta o al passaggio */
+  --app-velo-premuto: var(--velo-menu-premuto);   /* fonte: premuto */
+  --app-ombra: var(--ombra-bolla);   /* fonte: l'ombra della bolla */
+
+  /* L'azione, la voce, il tratteggio del «non ancora detto» */
+  --app-azione: var(--azione);   /* visione: l'unico colore di ciò che si preme per parlare o per andare avanti */
+  --app-azione-sopra: var(--azione-sopra);   /* fonte: l'azione al passaggio */
+  --app-azione-testo: var(--azione-testo);   /* visione: il testo sull'azione */
+  --app-voce: var(--voce);   /* visione: la voce che suona: barre, anelli, il fuoco */
+  --app-tratteggio: rgba(145, 223, 189, 0.5);   /* scelta: il contorno tratteggiato della scrittura, il --azione a metà: il «non ancora detto» del marchio, in verde acqua perché nella finestra il rosa è del marchio soltanto */
+  --app-tratteggio-fuoco: var(--azione);   /* visione: il tratteggio quando la scrittura ha il fuoco */
+  --app-bolla: var(--testo);   /* fonte: la bolla chiara della home, dove la voce dice la frase */
+  --app-bolla-testo: var(--scuro);   /* visione: le parole già dette nella bolla */
+  --app-bolla-da-dire: rgba(23, 29, 29, 0.34);   /* fonte: le parole non ancora dette della bolla della home (--scuro, attenuato) */
+  --app-detta: var(--velo-comando);   /* fonte: una frase già detta, nella cronologia */
+  --app-registra-fisso: var(--segno-colore);   /* fonte: il rosa del marchio, per il solo «registra»: la voce propria nasce con il colore della bolla del logo */
+  --app-segno-fisso: var(--segno-colore);   /* fonte: il colore del marchio, uguale nei due temi */
+
+  /* Ciò che non va: nessuno ascolta, manca il microfono, la voce non parte */
+  --app-attenzione: var(--paola-pelle);   /* visione: la tinta calda dei partecipanti approvata il 26/11; il solo colore caldo della finestra, per dire che la voce non arriva */
+  --app-attenzione-fondo: rgba(201, 144, 120, 0.16);   /* visione: --paola-corpo al 16%, il fondo della riga di stato quando qualcosa non va */
+
+  /* Le voci come partecipanti: ogni voce ha la tinta di un riquadro della riunione del sito */
+  --app-tinta-propria: var(--tu-fondo-alto);   /* visione: la voce propria ha la tinta di «Tu» */
+  --app-tinta-voce-1: var(--anna-fondo-alto);   /* visione: Giulia, la tinta di Anna (correzione dopo il giudizio: la tinta di Paola è quella dell'avviso) */
+  --app-tinta-voce-2: var(--luca-fondo-alto);   /* visione: Marco, la tinta di Luca */
+  --app-tinta-voce-3: var(--barre-spente);   /* visione: un'altra voce propria, il grigio verde delle barre spente del sito (mai la tinta calda dell'avviso) */
+
+  /* Caratteri e scala del testo (al 100%; il testo regolabile li moltiplica tutti) */
+  --app-peso-medio: var(--peso-medio);   /* fonte: la bolla della home, 500 */
+  --app-peso-titolo: var(--peso-titolo);   /* fonte: il titolo della home, 700 */
+  --app-corpo-scrittura: 30px;   /* scelta: ciò che si scrive, grande come il testo di lettura della finestra di Kalipso fatto stare in una finestra da 920 (~40 px a 800 nelle sue foto): leggibile da chi ha poca energia e da chi guarda lo schermo accanto */
+  --app-corpo-bolla: 24px;   /* fonte: la bolla della home, 24 px (D2) */
+  --app-corpo-detta: var(--corpo-8);   /* fonte: 17 px, una frase già detta */
+  --app-corpo-comando: var(--corpo-7);   /* fonte: 16 px, i comandi */
+  --app-corpo-stato: var(--corpo-6);   /* fonte: 15 px, la spiegazione dello stato */
+  --app-corpo-nota: var(--corpo-4);   /* fonte: 13 px, una nota */
+  --app-corpo-marchio: var(--corpo-9);   /* fonte: 18 px, «Kalliope» accanto al logo */
+  --app-corpo-titolo: 28px;   /* scelta: il titolo di un passo della voce propria, una frase che dice che cosa fare (come «Read the Phrase» di Apple Personal Voice) */
+  --app-corpo-lettura: 34px;   /* scelta: il testo da leggere ad alta voce, il più grande della finestra: si legge a un braccio dallo schermo con il microfono davanti */
+  --app-scala-passo: 0.25;   /* scelta: un gradino del testo regolabile (100, 125, 150, 175, 200%) */
+  --app-scala-massima: 2;   /* scelta: il testo arriva al 200%, come le prove di Kalipso */
+
+  /* Spazi e misure */
+  --app-spazio-minimo: var(--spazio-3);   /* fonte: 4 px */
+  --app-spazio-stretto: var(--spazio-7);   /* fonte: 8 px */
+  --app-spazio-medio: var(--spazio-14);   /* fonte: 16 px */
+  --app-spazio-largo: var(--spazio-18);   /* fonte: 24 px, il margine della finestra */
+  --app-spazio-ampio: var(--spazio-26);   /* fonte: 48 px */
+  --app-altezza-barra: var(--spazio-28);   /* fonte: la barra del sito al telefono, 56 px */
+  --app-altezza-comando: var(--spazio-25);   /* fonte: 44 px, un comando */
+  --app-altezza-comando-piccolo: var(--spazio-21);   /* fonte: 34 px, un comando nella barra e nella cronologia */
+  --app-marchio: var(--spazio-20);   /* fonte: 30 px, il logo nella barra */
+  --app-punto: var(--spazio-8);   /* fonte: 10 px, il punto dello stato */
+  --app-barra-voce: var(--spazio-3);   /* fonte: 4 px, una barra della voce (le barre di «Tu» nella home) */
+  --app-barra-voce-alta: var(--spazio-15);   /* fonte: 18 px, la barra della voce più alta */
+  --app-tratto: var(--spazio-2);   /* fonte: 3 px, il contorno della scrittura e il bordo di chi parla (D2) */
+  --app-tratteggio-pieno: var(--spazio-12);   /* fonte: 14, il trattino del contorno del marchio (marchio/disegno.json, tratteggio 14 9) */
+  --app-tratteggio-vuoto: var(--spazio-8);   /* fonte: 10, lo spazio fra i trattini del marchio (9 nella tela, 10 per stare sulla griglia) */
+  --app-raggio-bolla: var(--raggio-12);   /* fonte: 24 px, la bolla della home */
+  --app-raggio-coda: var(--raggio-4);   /* fonte: 6 px, l'angolo della coda della bolla, in basso all'inizio come nel logo */
+  --app-raggio-scrittura: var(--raggio-13);   /* fonte: 26 px, la scrittura è una bolla più grande */
+  --app-raggio-pannello: var(--raggio-10);   /* fonte: 20 px, i riquadri della riunione */
+  --app-raggio-pillola: 999px;   /* fonte: le pillole del sito */
+  --app-soglia-minima: 560px;   /* scelta: sotto questa larghezza (per il testo regolabile) anche il testo regolabile passa nel menu della voce, lo stato va su due righe e la voce propria impila le sue strade */
+  --app-filo: 1px;   /* fonte: il filo dei bordi del sito, un pixel */
+  --app-opacita-spento: 0.42;   /* scelta: un comando che adesso non si può usare resta leggibile */
+  --app-soglia-stretta: 900px;   /* scelta: la larghezza della barra intera al 100%; sotto questa larghezza (per il testo regolabile) la barra tiene solo il logo, la voce, il testo e «Riunione", e il resto passa nel menu della voce */
+  --app-spazio-parola: var(--spazio-6);   /* fonte: 7 px, lo spazio fra le parole della bolla (circa lo spazio di Lexend a 24 px) */
+  --app-chiusura: 10px;   /* scelta: il segno «freccia» di una tendina */
+  --app-ombra-sfocatura: var(--spazio-18);   /* fonte: 24 px, l'ombra della bolla */
+  --app-ombra-scarto: var(--spazio-7);   /* fonte: 8 px */
+  --app-bolla-larghezza: 720px;   /* scelta: la bolla che parla non va oltre ~60 caratteri per riga a 24 px */
+  --app-quota-scrittura: 2;   /* scelta (correzione B1): lo spazio che avanza va per due parti alla scrittura e per una alla cronologia, a ogni misura: la scrittura è la protagonista */
+  --app-quota-storia: 1;   /* scelta: la cronologia cede spazio e scorre */
+  --app-righe-scrittura: 3;   /* scelta: la scrittura mostra almeno tre righe nella finestra intera */
+  --app-righe-scrittura-raccolta: 1;   /* scelta: nell'impianto raccolto (riunione, finestra bassa) almeno una riga, con il segnaposto corto */
+  --app-interlinea: 1.3;   /* scelta: l'altezza di una riga di Lexend in rapporto al corpo, per contare le righe */
+  --app-corpo-scrittura-raccolta: 24px;   /* scelta: la scrittura nell'impianto raccolto, grande come la bolla */
+  --app-soglia-bassa: 440px;   /* scelta (correzione I5): sotto questa altezza (per il testo regolabile) la finestra usa l'impianto raccolto: niente cronologia, la frase detta su una riga */
+  --app-livello-altezza: 72px;   /* scelta: il livello del microfono mentre si registra */
+  --app-registra-diametro: 76px;   /* scelta: il tondo «registra», grande come lo stop di Apple Personal Voice in proporzione */
+  --app-scelta-altezza: 168px;   /* scelta: le due strade per creare la voce (registra, importa) */
+  --app-compatta-larghezza: 400px;   /* scelta: la modalità riunione accanto alla finestra di Zoom o Meet su uno schermo da 1366 */
+  --app-compatta-altezza: 320px;   /* scelta: stato, scrittura e Ferma, niente altro; quanto la finestra più piccola */
+  --app-spostamento-entrata: var(--spazio-18);   /* fonte: 24 px, i riquadri entrano dal basso di 24 px (D2) */
+  --app-scala-coda: 0.6;   /* fonte: la bolla nasce dalla coda da 0,6 a 1 (D2) */
+
+  /* Movimento */
+  --app-curva-entrata: cubic-bezier(0.19, 1, 0.22, 1);   /* fonte: la curva delle trasformazioni del sito */
+  --app-curva-dolce: var(--curva-dolce);   /* fonte: ease, i colori del sito */
+  --app-curva-lineare: var(--curva-lineare);   /* fonte: linear, le opacità del sito */
+  --app-durata-bolla: 520ms;   /* fonte: la bolla nasce dalla coda in 520 ms (D2) */
+  --app-durata-parola: 360ms;   /* fonte: una parola ogni 0,36 s nella bolla della home (17 parole in 6085 ms, misurato) */
+  --app-durata-scurisce: 200ms;   /* fonte: 200 ms ease, il cambio di colore del sito */
+  --app-durata-dissolvenza: 160ms;   /* fonte: 160 ms lineare, le opacità del sito */
+  --app-durata-pannello: 300ms;   /* fonte: 300 ms, una trasformazione del sito */
+  --app-durata-pannello-uscita: 240ms;   /* fonte: 240 ms, l'uscita un po' più breve dell'entrata */
+  --app-durata-barre: 460ms;   /* fonte: 460 ms, una trasformazione del sito: il respiro delle barre della voce */
+  --app-durata-cammino: 1400ms;   /* fonte: 1,4 s, la durata più lunga del sito: il tratteggio che cammina mentre la voce si prepara */
+  --app-durata-anello: 900ms;   /* fonte: l'anello va da «Tu» all'ultimo riquadro in 900 ms (D2) */
+  --app-ritardo-bolla: 110ms;   /* scelta (costruzione, 26/11/2026): a Invio la bolla nuova nasce quando la vecchia, che si sfuma sul posto, ha perso metà della sua opacità: i due testi non si sovrappongono. La misura sta in costruzione-prove (movimento-visibile, prima e dopo) */
+  --app-intervallo-fotogramma: 16ms;   /* scelta: un fotogramma, il tempo per far ripartire un'entrata da capo */
+  --app-intervallo-registrazione: 100ms;   /* scelta: il contatore dei secondi mentre si registra, a decimi */
+  --app-registrazione-utile: 12s;   /* fonte: 12 secondi utili bastano a Pocket TTS (benchmarks/voce-propria/README.md, V-4) */
+  --app-registrazione-piena: 36s;   /* fonte: tre tratti da 12 s, tre versioni della voce fra cui scegliere a orecchio (V-5, #37) */
+  --app-livello-barre: 28;   /* scelta: le barre del livello del microfono */
+}
+
+:root[data-tema="chiaro"] {
+  --app-fondo: var(--testo);   /* visione: la stanza chiara è il testo chiaro approvato */
+  --app-barra: var(--chiara-fondo-basso);   /* visione: la scena chiara del sito */
+  --app-campo: var(--bianco);   /* fonte: il bianco del sistema */
+  --app-pannello: var(--bianco);   /* fonte: il bianco */
+  --app-velo-modale: rgba(23, 29, 29, 0.32);   /* visione: --scuro al 32% */
+  --app-testo: var(--scuro);   /* visione: il testo scuro */
+  --app-testo-tenue: var(--testo-nota-chiara);   /* fonte: la nota sulla scena chiara */
+  --app-testo-spento: rgba(23, 29, 29, 0.46);   /* visione: --scuro al 46% */
+  --app-segnaposto: rgba(23, 29, 29, 0.42);   /* visione: --scuro al 42% */
+  --app-bordo: rgba(23, 29, 29, 0.12);   /* visione: --scuro al 12% */
+  --app-bordo-comando: var(--bordo-rivedi-chiaro);   /* fonte: il bordo di «Rivedi» sulla scena chiara */
+  --app-velo-sopra: rgba(23, 29, 29, 0.05);   /* visione: --scuro al 5% */
+  --app-velo-scelto: rgba(23, 29, 29, 0.09);   /* visione: --scuro al 9% */
+  --app-velo-premuto: rgba(23, 29, 29, 0.14);   /* visione: --scuro al 14% */
+  --app-ombra: rgba(30, 39, 39, 0.22);   /* fonte: l'ombra della finestra sulla scena chiara, meno densa */
+  --app-azione: var(--magenta);   /* visione: il verde acqua profondo approvato (--magenta, nome storico): sul chiaro il menta non si stacca dal fondo */
+  --app-azione-sopra: #1f6a52;   /* scelta: il verde acqua profondo un gradino più scuro, al passaggio */
+  --app-azione-testo: var(--bianco);   /* fonte: il bianco sui comandi pieni */
+  --app-voce: var(--magenta);   /* visione: la voce che suona, sul chiaro */
+  --app-tratteggio: rgba(39, 121, 95, 0.5);   /* visione: --magenta a metà */
+  --app-tratteggio-fuoco: var(--magenta);   /* visione */
+  --app-bolla: var(--fondo);   /* visione: nella stanza chiara la bolla che parla è grafite: è sempre il contrario della stanza */
+  --app-bolla-testo: var(--testo);   /* visione */
+  --app-bolla-da-dire: rgba(242, 245, 244, 0.4);   /* visione: --testo al 40%, come le parole non ancora dette di D2 */
+  --app-detta: rgba(23, 29, 29, 0.06);   /* visione: --scuro al 6% */
+  --app-attenzione: #8f4f36;   /* scelta: la tinta calda di --paola-ombra scurita perché si legga sul chiaro */
+  --app-attenzione-fondo: rgba(201, 144, 120, 0.2);   /* visione: --paola-corpo al 20% */
+  --app-tinta-propria: var(--voce);   /* visione: «Tu» sul chiaro è la voce */
+  --app-tinta-voce-1: var(--anna-corpo);   /* visione */
+  --app-tinta-voce-2: var(--luca-corpo);   /* visione */
+  --app-tinta-voce-3: var(--rosa);   /* visione */
+}
+
+/* ---------- La pagina «Perché Kalliope» (incarico 3d, 1/12/2026) ----------
+   Componenti nuovi: fuori-dentro.css (la riunione vista da chi non parla: il tuo riquadro fuori, in chat, poi dentro con la voce),
+   corsie.css (i turni della riunione), finestra-righe.css (le frasi pronte e le parole proposte della finestra 1.0), perche.css (la pagina).
+   Ogni colore viene da un token che c'era (i colori del sito approvati il 26/11/2026); misure e tempi sono gradini della scala o derivano
+   da quelli della home. Ruoli e scelte: TOKEN.md, «La pagina «Perché Kalliope»»; il piano: design/lavoro/3d-perche/PIANO.md. */
+:root {
+  /* · fuori e dentro: la fila sopra la riunione */
+  --fuori-altezza: 150px;   /* fonte: --posto-bolla-altezza della home (la fila tiene la bolla di tre righe come lì) */
+  --fuori-altezza-telefono: 96px;   /* scelta: la bolla di quattro righe a 15 px del telefono, accanto al tuo riquadro piccolo */
+  --fuori-altezza-bassa: var(--misura-28);   /* fonte: --posto-bolla-altezza della home sotto i 700 px (124 px: la bolla a 20 px) */
+  --chiamata-fuori-altezza-bassa: clamp(200px, calc(var(--altezza-schermo) - 384px), 362px);   /* fonte: --chiamata-altezza-basso-699 della home; 384 è ciò che sta sopra e sotto la riunione (barra, fila della bolla, comandi) */
+  --chiamata-fuori-resto: 291px;   /* fonte: 441 px di --chiamata-altezza-computer meno i 150 px della fila (--fuori-altezza): ciò che sta sopra e sotto la riunione senza la fila della bolla */
+  --chiamata-fuori-resto-basso: 260px;   /* fonte: 384 px di --chiamata-fuori-altezza-bassa meno i 124 px della fila (--fuori-altezza-bassa) */
+  --chiamata-fuori-altezza-stretta: clamp(190px, calc(var(--altezza-schermo) - 484px), 362px);   /* ricostruzione della correzione 11 (3d-b) */
+  --chiamata-fuori-minima: 160px;   /* scelta (costruzione 3d-c): la riunione non scende sotto questa altezza nemmeno con la fila più alta (prima 190 e 200 px: con la bolla su otto righe i comandi uscivano dallo schermo) */
+  --chiamata-fuori-massima: 362px;   /* fonte: il massimo di --chiamata-altezza-computer */
+  --fuori-spazio-fila: var(--spazio-12);   /* fra il tuo riquadro piccolo e la bolla */
+  --fuori-spazio-fila-telefono: var(--spazio-7);
+  --fuori-spazio-sotto: var(--spazio-15);   /* fra la fila e la cornice della riunione: lo spazio della bolla sopra «Tu» nella home (bottom della bolla) */
+  --fuori-spazio-sotto-telefono: var(--spazio-12);
+  --fuori-posto-larghezza: 132px;   /* scelta: il tuo riquadro «in chat», un quarto di quello nella riunione (rapporto della griglia, 2:1,4) */
+  --fuori-posto-altezza: 92px;
+  --fuori-posto-larghezza-telefono: 64px;   /* scelta: come sopra, alla misura del telefono */
+  --fuori-posto-altezza-telefono: 52px;
+  --fuori-barre-altezza: var(--misura-15);   /* le barre di «Tu» nel riquadro piccolo */
+  --fuori-barre-altezza-telefono: var(--misura-8);
+  --fuori-bolla-sopra: 0px;   /* la bolla in chat sta sulla stessa riga del tuo riquadro */
+  --fuori-bolla-fondo: var(--vetro-cornice);   /* in chat la frase non ha il fondo chiaro della voce: il vetro della cornice */
+  --fuori-coda-scala: 0.4;   /* la coda della bolla, quando non c'è, è piccola: nasce verso «Tu» come la bolla della home (--bolla-nasce-scala 0,6) */
+  --durata-fuori-colore: 380ms;   /* fonte: la durata del titolo dei tratti e delle righe del titolo (370-380 ms, R01 M06) */
+  --durata-fuori-scatto: 1ms;   /* il colore del testo della bolla cambia in un colpo, quando il fondo è a metà strada */
+  --durata-fuori-sposta: var(--durata-riquadro);   /* il riquadro che scende nel suo posto: 520 ms come l'entrata dei riquadri, curva d'entrata */
+  --durata-fuori-esce: 420ms;   /* scelta: l'uscita verso la chat, un po' più breve dell'entrata (convenzione dei riferimenti, giudizio D8) */
+  --ritardo-fuori-paola: 1900ms;   /* scelta: Paola comincia a parlare quando la riunione è entrata (dopo --ritardo-riquadro) */
+  --ritardo-fuori-invio: 3900ms;   /* scelta: la frase resta in chat per due secondi, mentre Paola parla e nessuno la legge; poi Invio */
+
+  --perche-colonne: minmax(0, 460px) minmax(0, 1fr);   /* il testo alla sua misura (--tratto-testo-larghezza-massima), l'oggetto prende il resto: il contrario di --coppia-colonne */
+
+  /* · i turni della riunione */
+  --corsie-spazio: var(--spazio-12);
+  --corsie-spazio-telefono: var(--spazio-7);
+  --corsie-spazio-interno: var(--spazio-20);
+  --corsie-spazio-interno-telefono: var(--spazio-12);
+  --corsia-altezza: var(--misura-23);
+  --corsia-altezza-telefono: var(--misura-19);
+  --corsia-chi-larghezza: 104px;   /* scelta: la figura e il nome più lungo (Paola) a 15 px */
+  --corsia-chi-larghezza-telefono: var(--misura-15);
+  --corsia-mini: var(--misura-19);
+  --corsia-mini-telefono: var(--misura-14);
+  --corsia-pista: rgba(242, 245, 244, 0.05);   /* fonte: --velo-sopra (--testo al 6%), appena più tenue perché è un fondo largo */
+  --corsia-pezzo-margine: var(--spazio-8);
+  --corsia-voce-ombra: 0 0 22px -2px var(--alone-tu);   /* fonte: l'alone di chi parla */
+  --corsia-invio-ombra: 0 6px 18px -8px var(--ombra-cornice);
+  --corsia-invio-da-scala: 0.6;   /* fonte: --bolla-nasce-scala */
+  /* le posizioni dei pezzi, in frazioni della corsia: scelta, perché si legga che tu scrivi mentre gli altri parlano e che la tua frase
+     entra quando premi Invio, fra un turno e l'altro */
+  --corsia-p1-da: 0.02;
+  --corsia-p1-a: 0.29;
+  --corsia-l1-da: 0.31;
+  --corsia-l1-a: 0.55;
+  --corsia-p2-da: 0.57;
+  --corsia-p2-a: 0.64;
+  --corsia-scrive-da: 0.26;
+  --corsia-scrive-a: 0.645;
+  --corsia-invio-a: 0.665;
+  --corsia-t1-da: 0.685;
+  --corsia-t1-a: 0.92;
+  --corsia-a1-da: 0.94;
+  --corsia-a1-a: 0.99;
+  --durata-corsie: 5200ms;   /* scelta: la testina attraversa la riunione in poco più di cinque secondi; la tua frase dura 1,2 s, come «Sono d'accordo con Paola.» */
+  --ritardo-corsie: 300ms;   /* dopo che il titolo del tratto è salito (--durata-entra-titolo) */
+  --durata-corsia-invio: var(--durata-bolla-nasce);
+  --opacita-testina: 0.7;
+
+  /* · la finestra che scrive al passo di una persona */
+  --perche-scrittura-altezza: var(--misura-26);
+  --perche-scrittura-corpo: var(--corpo-10);   /* la scrittura grande della finestra (crates/app: «una grande area di scrittura») alla misura del disegno */
+  --perche-scrittura-corpo-telefono: var(--corpo-8);
+  --passo-scrittura-persona: 150ms;   /* scelta: una lettera ogni 150 ms, il passo di chi scrive con fatica ma scrive (la home accelera a 33 ms e lo dice) */
+  --attesa-proposta: 520ms;   /* scelta: il tempo per vedere la parola proposta prima di prenderla con Tab */
+  --a-chi-non-margine: 40px 0 0;   /* fonte: --spazio-24, fra le tre persone e «Kalliope non fa per tutti» */
+
+  /* · che cosa conta: la scena che cambia */
+  --conta-spazio-punti: var(--spazio-26);
+  --conta-spazio-punti-telefono: var(--spazio-20);
+  --conta-scena-sopra: 240px;   /* scelta: ferma intorno alla metà dello schermo, dove il punto che si legge la cambia (a 900 px la scena alta 270 ha il centro a 375) */
+  --conta-scena-sotto-telefono: var(--spazio-10);   /* al telefono la scena sta ferma in fondo allo schermo, a 12 px dal bordo */
+  --conta-scena-ombra-telefono: 0 -12px 30px -18px var(--ombra-cornice);
+  --conta-filo-larghezza: var(--misura-23);
+  --conta-filo-larghezza-telefono: var(--misura-11);
+  --conta-altri-larghezza: 112px;   /* scelta: chi ascolta, tre riquadri piccoli uno sopra l'altro, alti quanto il computer */
+  --conta-altri-larghezza-telefono: var(--misura-23);
+  --conta-altro-proporzione: 4 / 3;
+  --conta-computer-spazio: var(--spazio-12);
+  --conta-computer-spazio-sopra: var(--spazio-27);
+  --conta-computer-spazio-sopra-telefono: var(--spazio-17);
+  --conta-computer-fondo: var(--fondo);   /* il computer sulla scena chiara è la stanza: lo stesso grafite della pagina */
+  --conta-computer-bordo: var(--bordo-pannello);
+  --conta-computer-acceso: 0 0 0 6px rgba(181, 218, 206, 0.22), 0 24px 60px -30px var(--ombra-cornice);   /* fonte: --voce al 22% (come --bordo-pannello, più denso) */
+  --conta-voce-anello: 0 0 0 3px var(--voce);   /* fonte: il bordo di chi parla (3 px, --voce) */
+  --conta-filo: var(--fondo);   /* il filo della voce, scuro sul chiaro come il computer */
+  --conta-filo-tratteggio: repeating-linear-gradient(90deg, var(--fondo) 0 6px, transparent 6px 12px);   /* la voce degli altri non entra: tratteggio, il segno del «non» */
+  --conta-impulso-ombra: 0 0 14px 2px var(--alone-forte);
+  --conta-scena-velo-telefono: var(--chiara-fondo-basso);   /* al telefono la scena ferma in fondo ha sotto di sé la scena chiara, così i punti le passano dietro */
+  --durata-conta: 360ms;   /* fonte: --durata-requisiti, la riga di un requisito che si accende */
+  --durata-conta-impulso: 900ms;   /* fonte: le onde della home, 900 ms lineari da «Tu» all'ultimo che ascolta */
+  --pausa-conta-impulso: 700ms;   /* scelta (costruzione 3d-b): «nessuna promessa» ripete l'impulso altre due volte, a questa distanza: una volta sola lo stato si leggeva poco */
+  --conta-impulso-promessa-ombra: 0 0 0 var(--filetto-medio) var(--fondo), var(--conta-impulso-ombra);   /* scelta (costruzione 3d-b): nello stato «nessuna promessa» il punto della voce ha il contorno scuro del tratteggio: il verde acqua sul chiaro quasi non si vedeva */
+  --conta-filo-promessa-spessore: var(--filetto-forte);   /* scelta (costruzione 3d-b): nello stato «nessuna promessa» il tratteggio del filo è più spesso, per leggersi sul chiaro */
+  --opacita-conta-punto: 0.55;   /* fonte: --opacita-requisiti (0,45), appena più leggibile perché qui si legge tutto */
+
+  /* · la chiusura */
+  --ritardo-prova-guarda: 600ms;   /* chi ascolta si gira poco dopo che la bolla è nata (--durata-bolla-nasce) */
+}

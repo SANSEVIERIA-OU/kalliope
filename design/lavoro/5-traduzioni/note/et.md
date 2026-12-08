@@ -109,3 +109,7 @@ Review: Ho accorciato l’invito accanto al timer. «Peatamiseks vajuta uuesti»
 «Salvesta» conserva la frase tra le «valmis laused». «Varem öeldud lause» annuncia al lettore di schermo che la frase è già stata detta.
 
 Review: «Väljas» indica che i suggerimenti sono spenti. L’istruzione «Vajuta klahvi Delete» dà subito il tasto a chi ascolta, poi spiega che la frase viene rimossa dalla cronologia.
+
+## Perché Kalliope (#38)
+
+Uso «sa» nel testo e «Sina» sulla tessera. «Vestlusaken» indica il riquadro scritto della chiamata e «sõna võtma» il prendere la parola in riunione. «Valmis laused» e «sõnasoovitused» sono le diciture del programma.

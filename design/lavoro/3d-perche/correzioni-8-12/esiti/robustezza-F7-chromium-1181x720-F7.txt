@@ -1,0 +1,112 @@
+# robustezza · F7 · chromium 1181x720 · conta,conta-basso,conta-presto,conta-scorri,voce-tua,tastiera,tastiera-veloce,scorrimento,ancore,ridotto · 08/12/2026 23:42 · carico: load 1.72 2.04 2.37 · memoria disponibile 9945 MB
+
+== conta · chromium 1181x720
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":240,"bottom":508}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":220,"bottom":488}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":243,"bottom":511}}
+ok   console pulita
+
+== conta-basso · chromium 1181x720
+ok   punto «voce» premuto in basso: la scena resta «voce», un punto solo è premuto · {"stato":"voce","premuti":["voce"],"puntoSotto":666,"puntoSopra":533,"scenaSopra":240,"barra":72}
+ok   punto «tuo» premuto in basso: la scena resta «tuo», un punto solo è premuto · {"stato":"tuo","premuti":["tuo"],"puntoSotto":666,"puntoSopra":533,"scenaSopra":240,"barra":72}
+ok   punto «promessa» premuto in basso: la scena resta «promessa», un punto solo è premuto · {"stato":"promessa","premuti":["promessa"],"puntoSotto":636,"puntoSopra":533,"scenaSopra":240,"barra":72}
+ok   console pulita
+
+== conta-presto · chromium 1181x720
+ok   «tuo» e dopo 250 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 600 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 100 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+
+== conta-scorri · chromium 1181x720
+ok   punto «promessa» premuto con «null» a metà schermo: la scena è «promessa» · a metà schermo: null, prima: pari
+ok   uno scorrimento di 8 px non la cambia (nessun punto ha attraversato il mezzo) · promessa
+ok   uno scorrimento di 400 px porta «null» a metà schermo e la scena lo segue («promessa») · a metà schermo null, scena promessa
+ok   console pulita
+
+== voce-tua · chromium 1181x720
+ok   stato «pari», 1181 px: la pillola «Giulia» sta dentro la finestra (a 183 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"Giulia","sinistra":183,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 1181 px: la pillola «La tua voce» sta dentro la finestra (a 142 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":142,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «tuo», 1181 px: la pillola «La tua voce» sta dentro la finestra (a 142 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":142,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «promessa», 1181 px: la pillola «La tua voce» sta dentro la finestra (a 142 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":142,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   console pulita
+
+== tastiera · chromium 1181x720
+--   ordine · Vai al contenuto › Kalliope, pagina iniziale › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto › Scarica e installa › A chi serve, e a chi no › In chat › Con Kalliope › Rivedi la scrittura › Alla pari. › La tua voce, se vuoi. › Ciò che dici resta tuo. › Nessuna promessa in più. › Scarica e installa › Stato e limiti › Copia l'indirizzo di questa pagina › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto
+ok   26 soste, l'ultima è nel piede · 26
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+ok   nessuna sosta è su qualcosa di velato o non ancora rivelato
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+ok     tra le soste: «Scarica e installa»
+ok     tra le soste: «In chat»
+ok     tra le soste: «Con Kalliope»
+ok     tra le soste: «Rivedi la scrittura»
+ok     tra le soste: «Alla pari.»
+ok     tra le soste: «La tua voce, se vuoi.»
+ok     tra le soste: «Ciò che dici resta tuo.»
+ok     tra le soste: «Nessuna promessa in più.»
+ok     tra le soste: «Stato e limiti»
+ok     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== tastiera-veloce · chromium 1181x720
+--   ordine · Vai al contenuto › Kalliope, pagina iniziale › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto › Scarica e installa › A chi serve, e a chi no › In chat › Con Kalliope › Rivedi la scrittura › Alla pari. › La tua voce, se vuoi. › Ciò che dici resta tuo. › Nessuna promessa in più. › Scarica e installa › Stato e limiti › Copia l'indirizzo di questa pagina › Perché Kalliope › Ascolta › Stato e limiti › Installa › In riunione › Aiuto
+ok   26 soste, l'ultima è nel piede · 26
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+ok   nessuna sosta è su qualcosa di velato o non ancora rivelato
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+ok     tra le soste: «Scarica e installa»
+ok     tra le soste: «In chat»
+ok     tra le soste: «Con Kalliope»
+ok     tra le soste: «Rivedi la scrittura»
+ok     tra le soste: «Alla pari.»
+ok     tra le soste: «La tua voce, se vuoi.»
+ok     tra le soste: «Ciò che dici resta tuo.»
+ok     tra le soste: «Nessuna promessa in più.»
+ok     tra le soste: «Stato e limiti»
+ok     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== scorrimento · chromium 1181x720
+ok   dopo un salto in fondo e un secondo e mezzo di sosta, quello che si vede è rivelato
+ok   tornati in cima: quello che si vede è rivelato
+ok   scorrendo piano, a ogni sosta ciò che occupa lo schermo si vede
+ok   alla fine tutti i pezzi che entrano sono rivelati · {"visti":7,"tutti":7}
+ok   console pulita
+
+== ancore · chromium 1181x720
+ok   #a-chi: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":1248,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     e la finestra comincia a scrivere · 16 lettere dopo 2,8 s
+ok     console pulita
+ok   #conta: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":2055,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+--     stato della scena · pari
+ok     console pulita
+ok   #prova: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":3083,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     console pulita
+ok   #perche: il titolo del tratto arriva sotto la barra e si vede (opacità 1) · {"y":652,"topTratto":88,"titoloTop":200,"barra":72,"opTitolo":1,"visto":true}
+ok     console pulita
+
+== ridotto · chromium 1181x720
+ok   movimento ridotto, subito: la scena è «dentro», la frase detta, tutti girati, niente in attesa · {"d":true,"g":3,"a":0,"an":0}
+ok   «In chat» con movimento ridotto: cambia subito e senza movimento · {"m":[],"an":[0,0]}
+ok   «Con Kalliope» con movimento ridotto: cambia subito, la frase è detta, nessuna voce che si accende parola per parola · {"m":[],"a":0,"g":3}
+ok   turni: tutti i pezzi, il tasto Invio disegnati e fermi · none|1 none|1 none|1 none|1 none|1 matrix(1, 0, 0, 1, -24, -11)|1 none|1
+ok   la finestra ha la frase scritta e «Di'» attivo, subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok     e comincia dall'inizio della frase (la prima lettera sta nel campo)
+ok   «Rivedi la scrittura» con movimento ridotto: la frase è scritta subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok   punto «voce» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"voce","anim":0}
+ok   punto «tuo» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"tuo","anim":0}
+ok   punto «promessa» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"promessa","anim":0}
+ok   punto «pari» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"pari","anim":0}
+ok   la chiusura è già detta e chi ascolta è girato · {"nata":true,"guarda":3}
+ok   console pulita
+# uscita: 0

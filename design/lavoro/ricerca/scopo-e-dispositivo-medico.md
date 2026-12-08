@@ -128,3 +128,7 @@ medico e non serve a diagnosticare, curare o riabilitare.»
 
 Con la scelta: la direzione della pagina resa e mostrata, poi la costruzione, le traduzioni con Codex nelle 29 lingue, le prove
 e la pubblicazione. Se si sceglie B, prima una consulenza regolatoria.
+
+**8/12/2026, proprietario:** «cambia la frase in "per poco tempo o per sempre"». Nella pagina «Perché Kalliope» la frase di
+«Perché esiste» è ora «Per poco tempo o per sempre.», senza «dopo un intervento o un'infiammazione»: erano le sole parole di
+contesto sanitario della pagina (segnalate dal giudice di design e da Codex).

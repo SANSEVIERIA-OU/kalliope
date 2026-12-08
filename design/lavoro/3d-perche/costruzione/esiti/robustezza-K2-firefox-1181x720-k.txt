@@ -1,0 +1,19 @@
+# robustezza · K2 · firefox 1181x720 · comandi-fermi · 01/12/2026 22:44 · carico: load 0.35 0.50 0.53 · memoria disponibile 10083 MB
+node:net:2390
+    const ex = new UVExceptionWithHostPort(err, 'listen', address, port);
+               ^
+
+Error: listen EADDRINUSE: address already in use 127.0.0.1:8893
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at node:net:2728:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 8893
+}
+
+Node.js v26.13.1
+# uscita: 1

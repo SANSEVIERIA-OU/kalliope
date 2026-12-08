@@ -113,3 +113,7 @@ Review: Ho reso più colloquiali l’apertura e la domanda finale del brano. Ho 
 «Merken» aggiunge la frase a «Deine fertigen Sätze» e diventa «Gemerkt». Le scorciatoie usano «Strg» per le proposte e «Entf» per togliere la frase dal «Verlauf».
 
 Review: «Satz aus dem Verlauf» annuncia da dove viene la frase e riprende «Verlauf» dal menu della finestra.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «du», «Meeting», «fertige Sätze» e «Wortvorschläge». «Auf Augenhöhe» descrive il turno di parola. I tasti seguono la finestra, con «Strg» per Control e «Enter» per Invio.

@@ -219,3 +219,44 @@ Il sito mostra la finestra di Kalliope come è nella 0.3, non più quella della 
 - **Il distintivo «Made with Slint»** (`componenti/distintivo.css`, immagine in `terze-parti/slint/`: la versione «dark»), nel passo «Scarica» di «Installa»; `tools/test_site_slint.py` controlla che ci sia in ogni lingua.
 - **Il catalogo** (`catalogo/catalogo-finestra.js`): due sezioni nuove dopo «Componenti», «La finestra di Kalliope, disegnata» (sei stati, scena chiara, tabella dei `--finestra-*`) e «Il distintivo Slint».
 - **Aiuto**: la pillola «Copia il comando» ha il testo scuro anche nelle schede su scena scura (`aiuto.css`).
+
+## La pagina «Perché Kalliope»: quattro pezzi nuovi (1/12/2026, incarico 3d; completata dalla costruzione 3d-b, vedi in fondo alla sezione)
+
+La pagina `website/perche/` (con `perche.js`), sulla cornice delle pagine interne. Idea: **chi non parla resta fuori; con Kalliope ciò che scrive
+entra nella chiamata, con una voce, e lo si vede accadere**. I testi sono quelli decisi con la ricerca #38 (strada A: un programma di
+comunicazione per uso generale, le situazioni e mai le condizioni). Piano dei tratti e fonti: `design/lavoro/3d-perche/PIANO.md`; che cosa
+dice la pagina: `design/lavoro/3d-perche/CONTENUTI.md`.
+
+- **`fuori-dentro.css`**: la riunione della home vista da chi non parla. «In chat»: il tuo riquadro piccolo sopra la riunione, la frase in una
+  bolla tratteggiata senza coda, il tuo posto vuoto e tratteggiato; «Con Kalliope»: il riquadro scende nel posto, la bolla si riempie, le parole
+  si accendono sui tempi veri di `giulia-2` (senza suono), le onde e gli sguardi della home. Senza script la scena è «con Kalliope». I due
+  comandi «In chat» e «Con Kalliope» (`.due-modi`, `.modo`) la portano da una parte e dall'altra; gli spostamenti sono FLIP in `perche.js`.
+- **`corsie.css`**: i turni della riunione, una corsia per ognuno; il tuo pezzo tratteggiato mentre scrivi, Invio, il tuo pezzo pieno. La testina
+  passa una volta quando il tratto arriva (solo CSS, con la classe `visto` della cornice); senza script e con «riduci movimento» è tutto disegnato.
+- **`finestra-righe.css`**: le due righe della finestra dalla 0.8 e dalla 1.0, con l'aspetto della finestra vera: le frasi pronte sopra la scrittura,
+  le parole proposte sotto (Tab, Ctrl 2, Ctrl 3). Si aggiunge a `finestra.css` senza cambiarlo.
+- **`perche.css`**: la pagina. «A chi serve» con la finestra che scrive al passo di una persona (150 ms a lettera, le parole lunghe con Tab);
+  «Che cosa conta per noi»: i quattro punti in colonna e una scena sola (il computer con la finestra, il filo, chi ascolta) che cambia con il punto a
+  metà schermo o premuto (`data-stato`: `pari`, `voce`, `tuo`, `promessa`), ferma accanto al computer e in fondo allo schermo al telefono; la chiusura
+  con la riunione intera, l'azione e «Copia l'indirizzo di questa pagina».
+- I token: blocco «La pagina «Perché Kalliope»» in fondo a `token.css`, documentati in fondo a `TOKEN.md`. Gli stati della pagina sono in
+  `metodo.config.mjs` (riposo, menu, in chat, con Kalliope, «nessuna promessa», indirizzo copiato e non copiato). **Il catalogo** li mostra in
+  `catalogo/catalogo-perche.js` e `.css` (4 schede, con varianti e stati, e la pagina viva a 1440 e 390 con comandi che premono quelli veri).
+- **Che cosa ha aggiunto la costruzione** (3d-b, `design/lavoro/3d-perche/progresso.md`, «Costruzione»): in `perche.js` il volo del riquadro e della bolla riparte da dove si vedono
+  (premuto a metà non salta), le onde in volo spariscono con la voce, la bolla di «con Kalliope» è larga quanto la riunione come nella home (si allarga durante il volo) e
+  «nessuna promessa» ripete l'impulso tre volte; in `perche.css` il punto con il fuoco o il puntatore si legge intero, i titoli dei punti scorrono con un margine pari alla scena appiccicata
+  del telefono (`--conta-scena-alto`, letto dallo script) e senza script non sono pulsanti (`disabled`); in `componenti.js` un'etichetta di «Tu» che non si vede non cancella la misura di quella che si vede
+  (`nome-corto`); in `metodo.config.mjs` gli stati si provano come li prova una persona (la scena in mezzo allo schermo, poi il comando), c'è lo stato della finestra a scrittura finita e i limiti dichiarati (schermo quadrato e telefono girato).
+  Poi: la barra della finestra disegnata di «che cosa conta» lascia andare, nell'ordine, il nome, la freccia e il logo se «La tua voce» non ci sta (`adattaBarra`, misurando: al telefono sporgeva fino a 81 px);
+  la risposta di «Copia l'indirizzo» si porta in vista se è sotto il bordo;
+  **correzioni dopo i giudizi** (3d-c, 1/12/2026): la fila sopra la riunione ha la stessa altezza in «in chat» e in «con Kalliope» (`perche.js` misura la bolla nei due stati e scrive `--fuori-altezza-reale`; l'altezza della
+  riunione la sottrae, con `--chiamata-fuori-resto`, dallo schermo: i comandi non si spostano passando da uno stato all'altro in nessuna larghezza, con o senza barra di scorrimento, e restano nello schermo; prima fra 1181 e 1400 px
+  si spostavano di 34-136 px e a 1181×720 uscivano di 8 px); fra 761 e 1180 px la scena di «che cosa conta» sta ferma in fondo allo schermo come al telefono, e il punto premuto in basso si porta sopra di lei con lo scorrimento minimo
+  (mentre scorre, l'osservatore dei punti sta fermo); la frase della finestra che scrive, finita la scrittura, torna all'inizio con la fine che sfuma (`.f-pronte` sfuma negli ultimi 30%, prima 15%);
+  cambiando punto non resta più il passo dell'impulso di prima (chi ascolta non si gira in «nessuna promessa»).
+  **Correzioni del giudizio** (8/12/2026, `design/lavoro/3d-perche/progresso.md`, «Correzioni del giudizio (8/12)»): le tre del giro 3d-c sono misurate da capo contro la copia giudicata (rosse lì, verdi qui, in tre motori); in più il punto premuto sotto la scena
+  non perde il posto se l'osservatore dei punti arriva tardi: un ingresso nella fascia di lettura conta solo se la pagina si è mossa da dove stava al clic o alla fine del nostro scorrimento (non importa quando arriva), e lo scorrimento da sé finisce con «scrollend» (prima un secondo fisso: su una macchina lenta «voce» premuto
+  diventava «pari»); il token `--chiamata-fuori-altezza-bassa`, rimasto senza uso, non c'è più.
+- **La voce «Perché Kalliope»** (`menu.perche`) è la prima della barra e del piede in tutte le pagine; la home ha in fondo, prima dell'avvertenza,
+  «Perché esiste Kalliope, e a chi serve» (`chiusura.perche`). Con una voce in più la barra della home, quando compare «Scarica e installa», perde la
+  parola «Kalliope» fra 1000 e 1180 px e diventa «Menu» fra 961 e 999 px (le forme «stretta» e «raccolta» di `componenti.js`); le pagine interne no.

@@ -1,0 +1,8 @@
+# robustezza · P0 · chromium 1440x900 · scrittura · 08/12/2026 21:52 · carico: load 2.52 5.20 7.93 · memoria disponibile 7905 MB
+
+== scrittura · chromium 1440x900
+ok   mentre si scrive il cursore sta nel campo (41 letture, riga più lunga del campo: sì, direzione ltr) · []
+NO   finita la frase «Di'» si accende e il campo resta sulla fine per una pausa (0 ms; attesa 900 ms) prima di tornare all'inizio · {"tAttivo":348,"tTorna":348,"scrollPausa":null}
+NO   a scrittura finita la frase comincia dall'inizio («B» dentro il campo) e la fine sfuma (riga più lunga del campo; maschera: nessuna) · {"primoVisibile":false,"primo":"B","maschera":"none","scrivendo":false,"scroll":183,"lunga":true}
+ok   console pulita
+# uscita: 0

@@ -106,3 +106,7 @@ Review: La lista indica da dove vengono le versioni anche quando un ascolto è a
 «Simpan» aggiunge la frase ai «Kalimat siap pakai». «Tersimpan» ne indica lo stato. L’istruzione per Delete usa «riwayat», il termine della finestra per la cronologia.
 
 Review: «Kalimat yang pernah kamu ucapkan» chiarisce a chi ascolta che la frase proposta è una di quelle che ha già detto e riprende il «kamu» della finestra.
+
+## Perché Kalliope (#38)
+
+Uso «kamu» per chi legge e «aku» nelle frasi pronte della scena. «Di chat» e «Dengan Kalliope» distinguono i due modi di intervenire. «Kalimat siap pakai» e «saran kata» riprendono i nomi del programma. Nella ricerca del menu «rapat» indica la situazione d’uso.

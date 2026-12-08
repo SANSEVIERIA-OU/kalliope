@@ -1,0 +1,29 @@
+# robustezza · F1x · chromium 1440x900 · scrittura,etichette,voce-tua,primo · 08/12/2026 21:53 · carico: load 2.53 4.87 7.71 · memoria disponibile 7590 MB
+
+== scrittura · chromium 1440x900 · da destra a sinistra
+ok   mentre si scrive il cursore sta nel campo (42 letture, riga più lunga del campo: sì, direzione rtl) · []
+ok   finita la frase «Di'» si accende e il campo resta sulla fine per una pausa (884 ms; attesa 900 ms) prima di tornare all'inizio · {"tAttivo":459,"tTorna":1343,"scrollPausa":-183}
+NO   a scrittura finita la frase comincia dall'inizio («B» dentro il campo) e la fine sfuma (riga più lunga del campo; maschera: sì) · {"primoVisibile":false,"primo":"B","maschera":"linear-gradient(90deg, rgb(27, 34, 35) 88%, rgba(0, 0, 0, 0))","scrivendo":false,"scroll":-183,"lunga":true}
+ok   console pulita
+
+== etichette · chromium 1440x900 · da destra a sinistra
+ok   «con Kalliope»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"‮Tu · in chat‬","corto":false}}
+ok   «in chat»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"‮Tu · in chat‬","corto":false}}
+ok   di nuovo «con Kalliope»: una riga · {"nome-dentro":{"righe":1,"testo":"‮Tu · microfono «Kalliope»‬","corto":false}}
+ok   console pulita
+
+== voce-tua · chromium 1440x900 · da destra a sinistra
+ok   stato «pari», 1440 px: la pillola «‮Giulia‬» sta dentro la finestra (a 8 px dal bordo iniziale e 442 dal finale; barra: -) · {"pillola":"‮Giulia‬","sinistra":8,"destra":442,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 1440 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 401 dal finale; barra: -) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":401,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «tuo», 1440 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 401 dal finale; barra: -) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":401,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «promessa», 1440 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 401 dal finale; barra: -) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":401,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   console pulita
+
+== primo · chromium 1440x900 · da destra a sinistra
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+NO   il testo della bolla resta la frase intera · ‮Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+# uscita: 0

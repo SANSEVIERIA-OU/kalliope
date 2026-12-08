@@ -1,0 +1,2282 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /workspace/kalliope
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23372-ce6d-7ef0-ae77-f42d24c7846a
+--------
+user
+# Translate the website's new page «Perché Kalliope» and four changed texts (#38)
+
+You are translating texts of Kalliope's website into **several languages**, listed at the end of the prompt as `LANGS`. The owner has
+approved this work and wants it done by you, whole, now: this brief is the go-ahead that CLAUDE.md asks for. Do not stop to ask; finish
+every language of the list.
+
+## What is new and why it is written this way
+
+Kalliope is a free program for the computer (Linux), with its code public: a person types, and a voice says the sentence into a virtual
+microphone, so the others hear it in Zoom, Teams or Meet. The new page **«Perché Kalliope»** (`website/perche/index.html`, keys `pk.*`)
+says why Kalliope exists, who it is for and what matters to the people who make it. Look at the page itself to see where each text goes.
+
+**The rule that matters most** (`CLAUDE.md`, entry «#38»; research in `design/lavoro/ricerca/scopo-e-dispositivo-medico.md`): under the EU
+Medical Device Regulation, what the website says is the program's intended purpose; software presented as an aid for people with a
+communication disorder is a medical device. So Kalliope is presented as **a communication program for general use**, described by
+situations (a meeting, a call with the family, a voice lost for a while after an operation or an inflammation), **never** by conditions or
+care. In your translation: no names of conditions (stroke, aphasia, ALS, laryngectomy, mutism, dysarthria…), no care words (therapy,
+rehabilitation, patient, clinical, speech therapist, disability, assistive/AAC). Where the Italian is general («chi non può parlare o fa
+fatica, per qualunque motivo»), stay general: do not make it more medical than it is. The same holds for the closing notice
+`chiusura.avvertenza`, which says what Kalliope is and is not.
+
+## The entries
+
+In `website/lingue/LANG.po`:
+- **54 new entries with an empty `msgstr`**: `menu.perche`, `chiusura.perche` and all the `pk.*` keys. Read each `#.` note: some are
+  labels for screen readers, some are short buttons, some are keys of the keyboard (`Tab`, `Ctrl`, `Alt`: write them as printed on a
+  keyboard of your language, as the existing translations of the program already do: search the `.po` for `Alt` and `Ctrl`), some are the
+  quick phrases of a recreated program window (`pk.pronta.*`).
+- **4 entries marked `#, fuzzy`**, with the old Italian (`#| msgid`) above the new one and the old translation still in `msgstr`:
+  `chiusura.avvertenza`, `st.d.scrivere.a`, `st.d.frasi.a`, `programma.menu.parole`. Translate the new Italian (the old translations name
+  conditions or therapists, or say there are no suggestions while typing: that is no longer true or no longer allowed), and **remove the
+  `fuzzy` flag and the `#|` lines** of those entries only. `programma.menu.parole` is the search words of the applications menu: follow its
+  note (the words people of your language search with, no medical, therapy or AAC terms).
+
+## How
+
+For each language: read `design/lavoro/5-traduzioni/note/LANG.md` (form of address, glossary) and keep the words the site already uses in
+your translation: search the same `.po` for «Kalliope», «riunione», «microfono», «frasi pronte», «parole proposte», «voce», «chat»,
+«Stato e limiti», «Scarica e installa», and use the same translations. The page speaks to the reader with the same form of address as the
+rest of the site. Natural, plain, warm and short: a family member reads this on the phone and forwards it. Keep the markup tags exactly
+(`<1>…</1>` and the others, same numbers), «Kalliope», Zoom, Teams, Meet, Linux, Giulia, Paola, Luca, Anna as they are. No invisible
+direction marks (U+200E, U+200F, U+202A–U+202E). A text that is a short label or button stays short.
+
+## The only things you may touch
+
+Only these 58 entries in `website/lingue/LANG.po` of the languages of `LANGS`, and a short section `## Perché Kalliope (#38)` at the end of
+`design/lavoro/5-traduzioni/note/LANG.md` with your choices (terms, form of address, anything uncertain). Nothing else, no git. Then run
+`python3 -I tools/translations.py check LANG` for each language: all entries ready. End with one line per language.
+
+
+LANGS = en de fr es pt
+
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the project instructions, the Italian page, and the five language notes, then translate the 58 entries and run the checker for each language.
+exec
+/bin/bash -lc 'cat CLAUDE.md' in /workspace/kalliope
+ succeeded in 0ms:
+# CLAUDE.md — Kalliope
+
+Questo file comanda per tutto il repository, anche per Codex (`AGENTS.md` rimanda qui). Le decisioni datate sono
+del proprietario e prevalgono su note di memoria, documenti di stato e piani più vecchi.
+
+Kalliope è un programma per il computer per chi non può parlare o fa fatica: scrivi una frase e una voce italiana la
+dice in un microfono virtuale, per Zoom, Teams, Meet e gli altri. Che cosa fa e come si costruisce: `README.md`,
+`CONTRIBUTING.md`, `docs/`. Questo file dice ciò che lì non c'è: da dove si riparte sul sito e sul design system, e
+come si lavora.
+
+## Dove conservare i materiali locali
+
+Gli strumenti di prova e i dati di Kalliope si tengono nella cartella del progetto. Playwright, i browser e gli strumenti
+per i caratteri stanno in `materiali-locali/playwright/`. I campioni vocali, i modelli e i dati delle prove stanno in
+`materiali-locali/prove-voce/`. Git ignora `materiali-locali/` per tenere questi file su questa macchina.
+
+## Il sito e il design system: da dove si riparte
+
+**Stato al 1/12/2026.** Aggiorna questa sezione ogni volta che lo stato cambia.
+
+- **Il sito è `website/`** (prima si chiamava `site/`). La home è quella nuova, nella direzione 2 «Alla pari, in
+  riunione», scelta dal proprietario il 14/11/2026 fra tre direzioni rese.
+- **«non ancora» è rifatta** nella direzione 2 (mostrata al proprietario il 17/11/2026) e fissa la cornice delle pagine
+  interne (`website/cornice.js`, `design-system/componenti/pagina.css`). La pagina della scelta della lingua (`/`) è
+  nuova anche lei.
+- **«stato» è rifatta** nella direzione 2 e approvata dal proprietario il 19/11/2026 («ok per tutto»).
+- **«installa» è rifatta** nella direzione 2, approvata dal proprietario il 20/11/2026 («va bene», vista senza giudice per sua
+  scelta) e pubblicata lo stesso giorno («pubblica tutto»). Restano aperti i nove punti d'aspetto della costruzione
+  (`design/lavoro/3c-installa/costruzione/progresso.md`, «Consegna della ripresa»). Il 26/11 la scelta del pacchetto precede la scena anche sul telefono alto, e il menu resta raggiungibile a forte ingrandimento.
+- **Il logo nuovo** (decisione del proprietario del 19/11/2026: «rifarei il logo perché con il nuovo sito c'entra poco»):
+  fra tre direzioni rese e giudicate il proprietario ha scelto la 3, «La frase che si accende», una bolla metà piena (detto)
+  e metà tratteggiata (non ancora detto) (`design/lavoro/L-logo/`). È in `design-system/marchio/`, generato dai token da
+  `tools/marchio.py`: la costruzione lo mette nella barra di ogni pagina e nell'icona della scheda, i pacchetti lo installano
+  come icona del programma. Il verde del logo di prima non c'è più (la nota di `design/direzione-2/D2.md` è superata).
+- **Pubblicare** (19/11/2026): il proprietario ha detto di «cominciare a mergiare in main e caricare il nuovo sito». Il sito
+  nuovo va in linea con le pagine fatte; le altre arrivano una alla volta.
+- **Commit, push e release senza chiedere** (decisione del proprietario del 26/11/2026, che supera le regole «ogni push si chiede»
+  più sotto): «man mano che sviluppi, TESTI (e2e e personas come "utente deficiente", compreso test di UX e UI GUARDANDO) e tutto
+  funziona e ti soddisfa, per me puoi fare commit e push e nuova release». Vale per i commit, il push su `main`, la ripubblicazione
+  del sito, le release con AUR e il caricamento nella release `assets`. La condizione è sempre la stessa: prove da capo a fondo
+  sul programma o sul sito veri, il giro con le personas di #20 (compreso il principiante che non legge e sbaglia), prove di UX e
+  UI con foto e video guardati, e un risultato che soddisfa. Le scelte d'aspetto restano del proprietario: la direzione resa si
+  mostra prima di costruirla.
+- **Il sito completo ha il via alla pubblicazione del 26/11/2026.** La guida «In riunione»
+  comprende la ricerca di «Aiuto». «Ascolta» apre i tre campioni della home, con Giulia e Marco. I vecchi indirizzi
+  passano dalle regole di `website/rimandi.json`. La 404 usa gli stili condivisi e funziona anche a indirizzi profondi.
+- **Il proprietario ha approvato i colori il 26/11/2026.** La home usa fondi grafite, accenti verde acqua e tinte distinte per i partecipanti. Il logo conserva i suoi colori.
+- **Il design system è `design-system/`**, con token, base, componenti, caratteri e catalogo vivo. Lo usano tutte le
+  pagine del sito. Gli alberi `website/stile/`, `website/script/` e `website/sistema/` sono ritirati.
+- **La home su GitHub Pages** è <https://sansevieria-ou.github.io/kalliope/it/>. **Il 27/11/2026 è stata pubblicata la 0.3** per Linux: la finestra nuova «La frase che si accende», la voce propria creata nell'app (registrata o importata, anche dai vocali Opus), la cronologia salvata, la modalità riunione, il testo regolabile, i difetti della 0.2 corretti. Il sito offre la 0.3 e AUR ha `kalliope-bin 0.3-1` (la ricerca di AUR può mostrare per qualche ora la versione prima). [Release](https://github.com/SANSEVIERIA-OU/kalliope/releases/tag/v0.3). **Lo stesso giorno è stata pubblicata la 0.4**: programma e sito nelle 30 lingue (finestra specchiata per arabo e urdu, un carattere per scrittura, le voci sempre solo italiane), la finestra che sta negli schermi piccoli e ricorda dove la si è lasciata, le parole accese quando si sentono, Kalliope che finisce con la sua finestra (#22–#27; #8 verificato su mutter). AUR `kalliope-bin 0.4-1`. [Release](https://github.com/SANSEVIERIA-OU/kalliope/releases/tag/v0.4). **Poi la 0.5** (richiesta del proprietario: «traduci anche la voce del menu applicazioni con codex»): la voce del menu delle applicazioni nelle 30 lingue, dal catalogo unico (`programma.menu.*`, `tools/menu.py`), tradotta e riveduta da Codex (#28). **Poi la 0.6**: tutte le dipendenze all'ultima versione stabile (richiesta del proprietario del 27/11/2026), con il codice di Kyutai `bc4d640` per la voce propria (#2, poi `9c26eb0` con la 0.9; i modelli esportati restano identici byte per byte, nella release `assets` come `pocket-tts-italian-3e82814-2`). Le traduzioni, urdu compreso, le hanno viste dei madrelingua (proprietario, 27/11/2026: «l'Urdu e le altre lingue sono state viste da madrelingua quindi possiamo chiudere»). **Il 30/11/2026 la 0.7**: una voce propria si rinomina o si toglie dal menu della voce («Modifica», direzione A scelta dal proprietario il 30/11/2026 fra due rese; se si toglie la voce che parla, continua Giulia), un clic fuori chiude subito i riquadri, le domande stanno nelle finestre piccole (#30); testi nuovi tradotti e riveduti da Codex. **Poi la 0.8**: le frasi pronte (#34, direzione A scelta dal proprietario il 30/11/2026 fra due rese, e le altre scelte lasciate a Claude: «quello che secondo te è meglio»): una riga sopra la scrittura, Alt e il numero su ogni tastiera, interrompono la voce, al più dieci, in italiano; l'audio non si prepara in anticipo (la voce parte già in 50–140 ms); il suono per attirare l'attenzione è rinviato. **Il 1/12/2026 la 0.9** (#37; proprietario: «evita campioni da ascoltare e fai direttamente la feature»): le misure (`benchmarks/voce-propria`, V-5) dicono che il timbro dipende da quale tratto di 12 s si dà al modello, non dalla lunghezza, dalla pulizia (DPDFNet peggiora) o dalla temperatura, e che nessun giudice automatico lo sceglie; quindi un testo da leggere più lungo che scorre da solo, fino a tre versioni della voce (una per tratto) fatte ascoltare mentre dicono una frase, e la persona sceglie a orecchio. Con la 0.9 anche Rust 1.100.1 (#41) e il codice di Kyutai `9c26eb0` (#40; modelli identici, `pocket-tts-italian-3e82814-3`). #39 la salta Claude: il proprietario prova lui il pacchetto AUR. **Windows e macOS sono sospesi** (proprietario, 30/11/2026: «facciamo che windows e osx sono momentaneamente sospesi e sul sito spieghiamo perché (mostrando il nostro disappunto)»): la pagina «non ancora» lo dice, con un tono duro, e #31–#33 restano per ultime (`design/lavoro/ricerca/windows-macos.md`). Le issue aperte del 30/11 (#30–#39) e l'ordine approvato dal proprietario: #30 → #34 (direzione prima) → #37 → ricerca #35/#36 → #38 → per ultime #31/#32/#33, sospese; #39 la fa il proprietario provando il pacchetto AUR (1/12/2026). I tre seguiti aperti li ha lasciati a Claude (proprietario, 1/12/2026: «sulle scelte aperte vedi tu»), fatti lo stesso giorno: chiudendo la finestra mentre la voce parla il modello si interrompe (`RunOptionsSetTerminate`, uscita da fino a 0,9 s a 0,14 s qui, di più su un computer lento); nella finestra minima la creazione della voce si apre dall'alto (il fuoco scopre solo l'inizio della scelta); il controllo settimanale guarda anche i crate e le versioni Python dell'esportazione (un pin `# held:` resta fuori). Vanno nella prossima release. **Predizione e cronologia (#35/#36)**: il banco (`benchmarks/predizione`) ha scelto il metodo deterministico (trigramma Kneser-Ney, errori accettati, parole e frasi della persona; dati Tatoeba più Wikipedia ridotta, citati). Per l'aspetto il proprietario ha detto il 1/12/2026 «non farmele vedere: fallo e basta»: la riga delle proposte e la ricerca nella cronologia si costruiscono senza mostrare prima le direzioni; restano le prove, le personas e le foto e i video guardati. Costruite il 1/12/2026 per la **1.0** (lo strumento delle versioni vuole 1.0 dopo 0.9): le proposte sotto la scrittura (Tab, Ctrl+2, Ctrl+3; una frase già detta proposta intera; la lingua delle proposte è quella della finestra e si cambia o si spegne in «Altro», «Parole proposte»), la cronologia di mille frasi con quante volte ognuna, «Tieni» e «Togli» sopra ogni frase già detta (Canc la toglie); 29 file, uno per lingua (non il cinese), nella release `assets` come `kalliope-predict-20261201`, fatti da `tools/predict_data.py`.
+- **#38, «Perché Kalliope» e il regolamento sui dispositivi medici** (ricerca `design/lavoro/ricerca/scopo-e-dispositivo-medico.md`):
+  il sito presenta Kalliope come **programma di comunicazione per uso generale**, con le situazioni e non con le malattie (niente
+  ictus, afasia, SLA, laringectomia come destinatari: la guida MDCG 2019-11 rev.1 fa proprio di un'app così, rivolta ai disturbi
+  della comunicazione, l'esempio di dispositivo medico di classe I). Vale per ogni testo nuovo, del sito e del programma. Il
+  proprietario il 1/12/2026: «per me puoi pubblicare direttamente se dopo averlo visto ti piace. Usa codex anche come giudice e
+  utente deficiente per vedere se gli piace e cosa cambierebbe, ma non dargli necessariamente ragione (non essere accondiscendente)».
+- **Il lavoro in corso** (dal 16/11/2026: lingue, poi le altre pagine, poi l'applicazione) è in `design/lavoro/`:
+  `STATO.md` dice fasi, decisioni prese a lavoro avviato e incarichi; `ricerca/lingue.md` i fatti con le fonti.
+- **La voce di chi usa Kalliope** (decisione del proprietario del 17/11/2026: «voglio che lo faccia già adesso (non "la
+  mia voce" ma la voce dell'utente)»): il programma parlerà con la voce della persona che lo usa. Si fa adesso, in
+  parallelo alle pagine: prima ricerca e proposta con le alternative, poi la costruzione (`design/lavoro/STATO.md`, fase V).
+  Strada scelta dal proprietario il 17/11/2026 dopo l'ascolto dei campioni: «Strada 1», un secondo motore che imita la voce
+  dalla registrazione (Pocket TTS; misure in `benchmarks/voce-propria/README.md`). La voce di oggi resta per chi non ha una registrazione. Il 17/11/2026 il proprietario ha chiesto di metterlo nel
+  programma senza ascoltare prove («ti dico già di inserire il trucco senza farmi sentire i test»); «il trucco» (pesi aperti
+  attuali più l'encoder di maggio) non regge, perché Kyutai ha riaddestrato il codec (V-3). Il 19/11/2026 il proprietario ha
+  creato l'account Hugging Face: si usa la versione attuale ufficiale con la clonazione (`kyutai/pocket-tts`), sempre senza
+  prove d'ascolto (`design/lavoro/STATO.md`, V-4). Account, condizioni e chiave li gestisce solo il proprietario.
+- **Modelli e ONNX Runtime dentro il programma** (decisioni del proprietario del 19/11/2026). Il modello di Kyutai si
+  ridistribuisce citandolo («ridistribuiamo con citazione»). ONNX Runtime non si scarica da terzi: «anche onx lo mettiamo nel
+  programma e a noi l'onere di tenerlo aggiornato così come il modello kyutai». Proposta approvata il 19/11/2026 («ok per tutto»): una release
+  di GitHub di Kalliope fa da magazzino dei file, i pacchetti contengono tutto (Giulia e Marco compresi), un controllo ogni
+  settimana segnala le versioni nuove (`design/lavoro/STATO.md`, P-2). Costruito il 19/11/2026: i file stanno in `tools/assets.json`,
+  l'aggiornamento in `docs/releasing.md`. La release `assets` va creata prima del push, perché la CI scarica da lì (caricare e
+  pubblicare: vedi «Commit, push e release senza chiedere»). Le dipendenze del programma si portano tutte all'ultima versione («si, aggiorniamo
+  tutto», P-1).
+- **Rilasci e AUR** (scelte del proprietario del 20/11/2026, fra le alternative proposte dopo la ricerca, `design/lavoro/ricerca/rilasci.md`).
+  - Le release si fanno con il nostro strumento: `tools/version.py` e `CHANGELOG.md` scritto a mano per chi usa Kalliope.
+  - Partono da sole quando la versione cambia su `main`, come in Kalipso.
+  - Niente più versioni di prova: «ogni passo è finale», e la prossima release è la 0.1, marcata latest.
+  - Su AUR va `kalliope-bin`, solo con le versioni finali, pubblicato dalla release con una chiave SSH dedicata a Kalliope. La chiave
+    sta nel secret `AUR_SSH_KEY` e in copia nel `.env`; la parte pubblica sta nel profilo AUR del proprietario.
+  - La ricetta su AUR (PKGBUILD e `.SRCINFO`) resta sotto la SANSEVIERIA 1.1 come il resto del repository, non 0BSD (scelta del
+    proprietario del 20/11/2026).
+  - La 0.1 è pubblicata su GitHub dal 20/11/2026 e su AUR dal 26/11/2026 come [kalliope-bin 0.1-1](https://aur.archlinux.org/packages/kalliope-bin).
+  - Per un repository pubblico GitHub Actions è gratuito. Una release parte con un push su `main` che cambia la versione (dal
+    26/11/2026 senza chiedere, alle condizioni di «Commit, push e release senza chiedere»).
+- **Il telefono** (17/11/2026): «non è per telefono: è solo desktop per il momento». Il sito non dice «non ancora» per
+  il telefono.
+
+**«Riprendiamo dal sito» vuol dire questo, e non altro:** rifare le altre pagine nella direzione 2, sopra
+`design-system/`, partendo dalla home nuova. Non vuol dire riprendere il lavoro del 12/11/2026.
+
+1. Leggi, in quest'ordine: `design/direzione-2/LEGGIMI.md`, `design-system/SISTEMA.md`,
+   `design/direzione-2/CONTENUTI.md`, `design/direzione-2/D2.md`.
+2. ~~Prima di rendere una pagina, i contenuti~~: superato dalla decisione del 16/11/2026 qui sotto («Pronti per
+   le traduzioni»): i testi si rifanno da capo, quindi le domande di `CONTENUTI.md` non sono il lavoro di adesso.
+   Resta vero che il sito non inventa funzioni che il programma non ha.
+3. Ogni pagina si costruisce con i token e i componenti di `design-system/`. Ciò che manca si aggiunge lì, con il
+   suo ruolo, e il catalogo cresce con la pagina: nessun valore scritto a mano nella pagina, nessun secondo
+   sistema. Il metodo è la skill `design-system-generator` del plugin vibe-next, con i suoi ruoli.
+4. Ogni pagina rifatta si mostra al proprietario prima di passare alla successiva.
+5. Quando l'ultima pagina è rifatta, `website/stile/`, `website/script/` e `website/sistema/` si tolgono.
+
+**Che cosa è superato.** Il resto di `design/` (`STATO.md`, `direzione.md`, `incarichi/`, `strumenti/`,
+`metodo.config.mjs`) e le note di memoria del 12/11/2026 descrivono il sito di prima, «Carta e voce», e nominano
+ancora `site/`. Restano come storia: non sono il punto di ripresa, e i loro strumenti generavano le pagine di
+allora. Resta valido `design/progetto.md`, il documento di progetto da cui si prendono i contenuti.
+
+## Il design system vale anche per l'applicazione
+
+Decisione del proprietario del 16/11/2026: «il nuovo sito al posto del vecchio, nella stessa cartella rinominata
+website; il design system in una cartella dedicata (dato che comunque dovrà essere applicato anche
+all'applicazione)».
+
+- `design-system/` è l'unica fonte di colori, caratteri, forme, spazi e tempi, per il sito e per l'applicazione.
+- **L'applicazione ha l'identità di Kalliope** (decisioni del proprietario del 26/11/2026, dopo aver provato la 0.2 e averla
+  giudicata «orripilante»). La finestra della 0.2, fatta con Codex, imitava GTK/libadwaita su GNOME (uno script Python lanciato dal
+  programma) e Qt altrove: è superata. Ora:
+  - un aspetto suo, dai token di `design-system/` come il sito, con tema chiaro e scuro che seguono il sistema; una sola
+    interfaccia Slint per Linux, Windows e macOS, senza Python e senza il backend Qt. Il metro di qualità è la finestra di Kalipso
+    (le idee, non il codice);
+  - il ponte approvato: la compilazione legge `design-system/token.css` e genera per Slint tutti i valori della finestra (colori
+    chiari e scuri, caratteri, raggi, spazi, tempi); la CI rifiuta colori, misure e tempi scritti a mano nei `.slint`; ciò che
+    manca al sistema (il tema chiaro, per esempio) si aggiunge al sistema con il suo ruolo;
+  - la voce propria si crea nell'app, registrandola dal microfono o importando un file audio;
+  - subito anche: una grande area di scrittura dove Invio parla (niente a capo: «ha poco senso andare a capo»), la modalità
+    riunione compatta, il testo regolabile, la cronologia salvata. Le frasi pronte, rinviate allora, sono arrivate con la 0.8 (#34).
+  - **Direzione della finestra approvata dal proprietario il 26/11/2026** («per me va tutto bene»): «La frase che si accende»
+    (`design/lavoro/4-app/direzione/direzione.md`), resa, giudicata (`design/lavoro/4-app/giudizio/giudizio.md`) e corretta una
+    volta; i video e il catalogo visti dal proprietario sono in `design/lavoro/4-app/direzione/per-il-proprietario/`. È il termine
+    di confronto della costruzione.
+  - Attribuzione a Slint (decisione del proprietario del 26/11/2026): entrambe le forme ammesse dalla licenza, il widget
+    `AboutSlint` in «Informazioni» e il distintivo ufficiale «Made with Slint» sulla pagina «installa» (issue #21).
+  - Il lavoro si segue nelle issue della milestone 0.3 (coordinamento in #20, personas e protocollo di verifica lì): ogni issue
+    si chiude solo dopo test automatico, prova e2e, giro con le personas e risultato guardato. Il proprietario vede la
+    direzione resa prima della costruzione, e la finestra finita prima del rilascio.
+- I valori condivisi hanno una sola fonte, senza copie a mano nelle finestre. Ogni nuovo valore di progetto entra nel sistema.
+- Ciò che serve all'applicazione e nel sistema manca si aggiunge al sistema, non all'applicazione.
+
+## Pronti per le traduzioni
+
+Decisione del proprietario del 16/11/2026: «chissenefrega dei testi tanto anno rifatti da capo: preoccupati solo di
+rendere predisposto sito e applicazione per essere tradotta nelle lingue dell'UE + prime dieci lingueparlate al
+mondo.»
+
+- I testi di oggi, del sito e dell'applicazione, verranno riscritti da capo: non si perde tempo a rifinirli né a
+  chiedere contenuti.
+- Il lavoro è la predisposizione: sito, applicazione e design system devono poter ricevere le traduzioni nelle
+  lingue ufficiali dell'UE e nelle dieci lingue più parlate al mondo, comprese scritture non latine e da destra a
+  sinistra. Sono 30 (ricerca del 16/11/2026: le 24 dell'UE da europa.eu; le dieci per parlanti totali da Ethnologue
+  2026, letto attraverso Wikipedia perché il sito di Ethnologue era bloccato): bg cs da de el en es et fi fr ga hr hu
+  it lt lv mt nl pl pt ro sk sl sv, più zh hi ar bn id ur. Scritture: latina, greca, cirillica (bg), cinese,
+  devanagari, bengali, araba (ar, ur; da destra a sinistra; l'urdu di solito in nastaliq).
+- Come farlo: proposto dopo la ricerca e approvato dal proprietario il 16/11/2026 (`.po` unico per sito e
+  applicazione, una cartella per lingua, design system specchiabile, applicazione con `@tr`). **Il sito è pronto**
+  (17/11/2026): struttura, specchio da destra a sinistra, un carattere per scrittura (`design-system/caratteri/LEGGIMI.md`),
+  scelta della lingua. **L'applicazione è pronta anche lei** (27/11/2026, #25): ogni testo della finestra passa dal catalogo unico
+  (`crates/i18n`), la lingua è quella del sistema, la finestra si specchia per arabo e urdu, ogni testo breve ha la nota per chi
+  traduce.
+- **Le traduzioni le fa Codex** (decisione del proprietario del 27/11/2026: «il codice lo fai tu ma tutte le traduzioni le fai
+  fare a codex»). Claude scrive il codice, i controlli e le istruzioni; Codex traduce e rilegge, con le foto della finestra
+  nella sua lingua. Come si è fatto la prima volta, con le istruzioni e le note di ogni lingua: `design/lavoro/5-traduzioni/`.
+  Le 29 lingue sono pubblicate dal 27/11/2026 con la 0.4; la voce del menu delle applicazioni con la 0.5.
+
+## Come si costruisce e si pubblica il sito
+
+- `python3 -I tools/site.py --out DIR` costruisce il sito: copia `website/`, ci mette `design-system/` e riempie i
+  segnaposto della versione (`{{kalliope.version}}` e gli altri). Le pagine non scrivono mai una versione a mano.
+- La home è completa solo nel sito costruito: i suoi stili arrivano da `design-system/`. Per vederla:
+  `docs/releasing.md`, «Website».
+- **Una cartella per lingua** (dal 16/11/2026): `/` è la scelta della lingua, `/it/`, `/en/`… le pagine; i vecchi
+  indirizzi rimandano a `/it/…`. Finché la lingua pubblicata è una sola, `/` manda a `/it/` e il selettore non si
+  mostra; tornano da soli con la seconda lingua (decisione del 17/11/2026, `tools/site.py`). Aggiungere una lingua vuol dire aggiungere `website/lingue/<xx>.po`
+  (`docs/translating.md`); una lingua con voci mancanti o da rivedere non si pubblica. I testi da tradurre si segnano
+  nell'HTML con `data-t`; `tools/translations.py check`, `tools/css_logico.py` (niente sinistra/destra nel CSS) e
+  `tools/test_translations.py` girano in CI. Le pseudo-lingue `en-XA` e `ar-XB` si costruiscono solo per le prove.
+- **Un push su `main` che tocca `website/`, `design-system/` o `tools/site.py` ripubblica il sito.** Dal 26/11/2026 il
+  push non si chiede più, alle condizioni di «Commit, push e release senza chiedere».
+
+## Come si lavora
+
+**Visione del design (decisione del proprietario del 13/11/2026).** Prima il risultato più bello e vivo possibile,
+funzionale per chi lo usa; poi l'ottimizzazione perché giri così com'è anche sui dispositivi datati, senza perdere
+l'effetto. Tutto è vivo, armonioso, pragmatico e mai fine a sé stesso. WCAG non è un obiettivo, una soglia né una
+motivazione, a nessun livello.
+
+**Ricerca e qualità della soluzione**
+- Prima di scegliere o implementare, cerca lo stato dell'arte nelle fonti ufficiali, mai a memoria.
+- Il risultato deve essere il migliore per tecnologia, modalità ed efficienza, non «funziona e basta».
+- **Sempre l'ultimissima versione di ogni dipendenza** (modelli, librerie, programmi, esportazioni; decisione del
+  proprietario del 17/11/2026: «devi sempre usare l'ultimissima versione di qualunque dipendenza usi»). Prima di usarne
+  una, verifica nelle fonti ufficiali che sia l'ultima alla data di oggi. Se l'ultima non si può avere (serve un account,
+  manca un'esportazione, una licenza lo vieta), lo si dice subito al proprietario: non si lavora in silenzio su una vecchia.
+- La prima idea non è necessariamente la migliore: almeno due alternative, smonta la preferita, poi conferma con
+  una motivazione.
+
+**Spiega prima di costruire**
+- Prima di sviluppare qualunque cosa spiega bene che cosa e perché proprio adesso, e aspetta il via.
+- Sfida lo scope: gli opzionali si rinviano, non si costruiscono di default.
+
+**Verifica**
+- Prove iterative, da capo a fondo e «come utente»: far girare davvero, non solo i test tecnici, fino al verde.
+- Ogni modifica di interfaccia: prove funzionali, simulazione dell'utente, prove estetiche, visive e di UX, e vanno
+  viste (con la finestra: video e foto degli stati chiave; dove non si può, foto di tutte le schermate,
+  analizzate). I comandi di avvio dei server per le prove li esegue l'AI.
+- Un bug si corregge alla causa, valutando gli impatti sull'intera codebase, non nell'ultimo miglio.
+- A verde → commit → fase successiva. Versioni, rilasci e controlli: `CONTRIBUTING.md`, `docs/releasing.md`.
+
+Con il proprietario si parla in italiano.
+
+exec
+/bin/bash -lc 'cat website/perche/index.html' in /workspace/kalliope
+ succeeded in 0ms:
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="pk.titolo">Perché esiste Kalliope</title>
+<meta name="description" content="In una videochiamata chi non parla resta fuori: scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce." data-t-content="pk.descrizione">
+<meta name="theme-color" content="#420017">
+<link rel="canonical" href="https://sansevieria-ou.github.io/kalliope/perche/">
+<link rel="preload" href="../design-system/caratteri/lexend/Lexend-wght-latino.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../design-system/token.css">
+<link rel="stylesheet" href="../design-system/base.css">
+<link rel="stylesheet" href="../design-system/componenti/barra.css">
+<link rel="stylesheet" href="../design-system/componenti/marchio.css">
+<link rel="stylesheet" href="../design-system/componenti/pulsanti.css">
+<link rel="stylesheet" href="../design-system/componenti/apertura.css">
+<link rel="stylesheet" href="../design-system/componenti/bolla.css">
+<link rel="stylesheet" href="../design-system/componenti/riunione.css">
+<link rel="stylesheet" href="../design-system/componenti/finestra.css">
+<link rel="stylesheet" href="../design-system/componenti/strada.css">
+<link rel="stylesheet" href="../design-system/componenti/tratti.css">
+<link rel="stylesheet" href="../design-system/componenti/piede.css">
+<link rel="stylesheet" href="../design-system/componenti/arrivo.css">
+<link rel="stylesheet" href="../design-system/componenti/pagina.css">
+<link rel="stylesheet" href="../design-system/componenti/lingue.css">
+<link rel="stylesheet" href="../design-system/componenti/fuori-dentro.css">
+<link rel="stylesheet" href="../design-system/componenti/corsie.css">
+<link rel="stylesheet" href="../design-system/componenti/finestra-righe.css">
+<link rel="stylesheet" href="../design-system/componenti/perche.css">
+<script src="../lingua.js" defer></script>
+<script src="../design-system/marchio/marchio.js" defer></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__pagina||!window.Cornice)document.documentElement.classList.remove('js')},4000)</script>
+<script src="../testi.js" defer></script>
+<script src="../componenti.js" defer></script>
+<script src="../cornice.js" defer></script>
+<script src="perche.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto" data-t="salta">Vai al contenuto</a>
+<p class="solo-lettori" id="annuncio" role="status" aria-live="polite"></p>
+
+<div class="mondo">
+  <div class="luce" aria-hidden="true"></div>
+
+  <header class="barra">
+    <a class="marchio" href="../" aria-label="Kalliope, pagina iniziale" data-t-aria-label="barra.marchio">
+      <svg data-marchio="barra"></svg>
+      <span data-t="marchio.nome" data-t-nota="The name of the program. Keep it, or write it in the script of the language.">Kalliope</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Sezioni del sito" data-t-aria-label="barra.sezioni">
+      <ul>
+        <li><a href="../perche/" aria-current="page" data-t="menu.perche" data-t-nota="The menu entry of the page that says why Kalliope exists and for whom. Short: two or three words.">Perché Kalliope</a></li>
+        <li><a href="../ascolta/" data-t="menu.ascolta">Ascolta</a></li>
+        <li><a href="../stato/" data-t="menu.stato">Stato e limiti</a></li>
+        <li><a href="../installa/" data-t="menu.installa">Installa</a></li>
+        <li><a href="../riunione/" data-t="menu.riunione">In riunione</a></li>
+        <li><a href="../riunione/#aiuto" data-t="menu.aiuto">Aiuto</a></li>
+        <li class="lingua-voce">
+          <details class="lingua-scelta">
+            <summary data-t-title="barra.lingua" title="Cambia lingua"><span data-lingua-corrente data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR">Italiano</span><span class="lingua-segno" aria-hidden="true"></span></summary>
+            <ul class="lingue-elenco" data-lingue="elenco">
+              <li><a data-lingua data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR" href="#">Italiano</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <a class="pulsante-menu" href="#piede-sezioni" aria-controls="menu" data-t="barra.menu">Menu</a>
+  </header>
+
+  <main id="contenuto">
+    <div class="scena scena-pagina">
+      <section class="apertura" aria-labelledby="titolo">
+        <h1 id="titolo" data-t="pk.apertura.titolo" data-t-nota="Three lines, one under the other: words can move from one line to another, but there must still be three lines. It is the reason Kalliope exists: in a video call, whoever does not speak is left out.">
+          <span class="riga">In chiamata,</span>
+          <span class="riga">chi non parla</span>
+          <span class="riga">resta fuori.</span>
+        </h1>
+        <p class="presentazione" data-t="pk.apertura.presentazione">Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce.</p>
+        <div class="comandi" id="comandi-apertura">
+          <a class="pillola azione" href="../installa/" data-t="cta.scarica">Scarica e installa</a>
+          <a class="collegamento" href="#a-chi" data-t="pk.apertura.a-chi">A chi serve, e a chi no<span class="freccia" aria-hidden="true"></span></a>
+        </div>
+        <p class="stato" data-release="prova" data-t="apertura.stato"><strong>Oggi:</strong> versione di prova {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet.</p>
+        <p class="stato" data-release="stabile" data-t="apertura.stato-stabile" data-t-nota="Shown instead of the sentence of the key apertura.stato when the release is not a test version: the same sentence without «of test». The site chooses one of the two by the release data."><strong>Oggi:</strong> versione {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet.</p>
+        <p class="didascalia" data-t="pk.apertura.didascalia" data-t-nota="The caption of the scene: the first word says what it is, the part in tag 1 says what it shows. On narrow screens the part in tag 1 goes to a second line; it is not dropped.">Ricostruzione<span class="d-lunga"> · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio</span></p>
+      </section>
+
+      <section class="palco palco-fuori" aria-label="Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare" data-t-aria-label="pk.palco.etichetta">
+        <div class="fuori" aria-hidden="true">
+          <span class="fuori-posto"></span>
+          <div class="bolla bolla-fuori">
+            <div class="bolla-corpo"><p class="bolla-testo" lang="it" dir="ltr" data-t="frase.2">Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo sentirci venerdì <span class="unita">alle 15:30?</span></p></div>
+            <svg class="coda" width="32" height="24" viewBox="0 0 32 24"><path d="M0 0h31L7.6 21.6A3.5 3.5 0 0 1 2 18.8V0z"/></svg>
+          </div>
+        </div>
+        <div class="chiamata chiamata-fuori" aria-hidden="true">
+          <div class="griglia">
+            <div class="posto-tu">
+              <div class="riquadro tu">
+                <span class="alone"></span><span class="bordo"></span>
+                <span class="barre"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="nome nome-dentro" data-t="riunione.tu-lungo">Tu<span class="nome-lungo"> · microfono «Kalliope»</span></span>
+                <span class="nome nome-fuori" data-t="pk.tu-in-chat" data-t-nota="The name on the tile of the person who writes, while the sentence is only in the chat. The part in tag 1 is the long one and is dropped on narrow screens.">Tu<span class="nome-lungo"> · in chat</span></span>
+              </div>
+            </div>
+            <div class="riquadro persona paola">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.paola">Paola</span>
+            </div>
+            <div class="riquadro persona luca">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.luca">Luca</span>
+            </div>
+            <div class="riquadro persona anna">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.anna">Anna</span>
+            </div>
+          </div>
+          <canvas class="onde onde-fuori"></canvas>
+        </div>
+        <div class="due-modi" role="group" aria-label="La stessa frase" data-t-aria-label="pk.modi.etichetta" hidden>
+          <button class="modo" type="button" data-modo="chat" aria-pressed="false" data-t="pk.modi.chat" data-t-nota="Button: shows the sentence written only in the chat of the call, outside the meeting.">In chat</button>
+          <button class="modo" type="button" data-modo="voce" aria-pressed="true" data-t="pk.modi.voce" data-t-nota="Button: shows the same sentence said by Kalliope inside the meeting. Keep «Kalliope».">Con Kalliope</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="tratto scena-notte coppia perche-esiste" id="perche" aria-labelledby="perche-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="perche-titolo" class="entra entra-titolo" data-t="pk.perche.titolo">Perché esiste Kalliope</h2>
+        <p data-t="pk.perche.chi">Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco, dopo un intervento o un'infiammazione, o per sempre.</p>
+        <p data-t="pk.perche.microfono">Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente.</p>
+      </div>
+      <div class="corsie coppia-oggetto entra" role="img" aria-label="I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te" data-t-aria-label="pk.corsie.etichetta">
+        <div class="corsia corsia-paola">
+          <span class="corsia-chi"><span class="mini paola"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.paola">Paola</span></span>
+          <span class="pista"><i class="pezzo p1"></i><i class="pezzo p2"></i></span>
+        </div>
+        <div class="corsia corsia-luca">
+          <span class="corsia-chi"><span class="mini luca"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.luca">Luca</span></span>
+          <span class="pista"><i class="pezzo l1"></i></span>
+        </div>
+        <div class="corsia corsia-anna">
+          <span class="corsia-chi"><span class="mini anna"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.anna">Anna</span></span>
+          <span class="pista"><i class="pezzo a1"></i></span>
+        </div>
+        <div class="corsia corsia-tu">
+          <span class="corsia-chi"><span class="mini-tu"><span class="barre"><i></i><i></i><i></i></span></span><span class="corsia-nome" data-t="riunione.tu">Tu</span></span>
+          <span class="pista"><i class="pezzo scrive"></i><kbd class="corsia-invio" data-t="finestra.invio">Invio</kbd><i class="pezzo t1"></i></span>
+        </div>
+        <span class="testina" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="tratto scena-stanza coppia a-chi" id="a-chi" aria-labelledby="a-chi-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="a-chi-titolo" class="entra entra-titolo" data-t="pk.chi.titolo">A chi serve</h2>
+        <ul class="a-chi-elenco">
+          <li data-t="pk.chi.1">A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer.</li>
+          <li data-t="pk.chi.2">A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto.</li>
+          <li data-t="pk.chi.3">Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce.</li>
+        </ul>
+        <h3 class="a-chi-non" data-t="pk.chi.non.titolo">Kalliope non fa per tutti.</h3>
+        <p data-t="pk.chi.non.testo">Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire.</p>
+      </div>
+      <div class="persona-scrive coppia-oggetto entra">
+        <div class="finestra finestra-scrive" role="img" aria-label="Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta" data-t-aria-label="pk.scrive.etichetta">
+          <div class="f-barra" aria-hidden="true">
+            <span class="f-marchio"><svg data-marchio="libero" width="24" height="24"></svg></span>
+            <span class="f-app" data-t="marchio.nome">Kalliope</span>
+            <span class="f-voce" data-t="finestra.voce">Giulia</span>
+          </div>
+          <div class="f-corpo" aria-hidden="true">
+            <div class="f-campo fuoco pieno">
+              <svg class="f-tratteggio"><rect/></svg>
+              <span class="f-testo-campo"><span class="f-segnaposto" data-t="finestra.segnaposto">Scrivi qui. Invio la dice.</span><span class="f-linea"><span class="f-scritto" lang="it" dir="ltr" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</span><span class="f-cursore"></span></span></span>
+              <span class="f-comandi"><span class="f-pulsante f-di attivo"><span data-t="finestra.di">Di'</span> <kbd data-t="finestra.invio">Invio</kbd></span></span>
+            </div>
+            <div class="f-proposte">
+              <span class="f-proposta prima vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.tab" data-t-nota="The name of the Tab key, as printed on a keyboard of the language: it takes the first proposed word.">Tab</kbd></span>
+              <span class="f-proposta vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.ctrl2" data-t-nota="The shortcut of the second proposed word: Ctrl and 2, «Ctrl» as written on the keyboard of the language.">Ctrl 2</kbd></span>
+              <span class="f-proposta vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.ctrl3" data-t-nota="The shortcut of the third proposed word: Ctrl and 3.">Ctrl 3</kbd></span>
+            </div>
+          </div>
+          <p class="scrive-frase solo-lettori" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</p>
+        </div>
+        <div class="scrive-piede">
+          <p class="nota-ricostruzione" data-t="pk.scrive.nota" data-t-nota="Caption under the drawn window: it is a reconstruction, and the writing goes at the pace of a person, not sped up.">Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata</p>
+          <button class="rivedi" type="button" hidden data-t="pk.scrive.rivedi" data-t-nota="Button: shows again the sentence being written in the drawn window.">Rivedi la scrittura</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tratto scena-chiara coppia conta" id="conta" aria-labelledby="conta-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="conta-titolo" class="entra entra-titolo" data-t="pk.conta.titolo">Che cosa conta per noi</h2>
+        <ol class="conta-elenco">
+          <li class="conta-punto" data-stato="pari"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="true" data-t="pk.conta.pari.titolo">Alla pari.</button></h3> <p data-t="pk.conta.pari.testo">La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro.</p></li>
+          <li class="conta-punto" data-stato="voce"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.voce.titolo">La tua voce, se vuoi.</button></h3> <p data-t="pk.conta.voce.testo">Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa.</p></li>
+          <li class="conta-punto" data-stato="tuo"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.tuo.titolo">Ciò che dici resta tuo.</button></h3> <p data-t="pk.conta.tuo.testo">Tutto succede sul tuo computer: niente account, niente server, niente registrazioni.</p></li>
+          <li class="conta-punto" data-stato="promessa"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.promessa.titolo">Nessuna promessa in più.</button></h3> <p data-t="pk.conta.promessa.testo">Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi.</p></li>
+        </ol>
+      </div>
+      <div class="conta-scena coppia-oggetto" data-stato="pari" aria-hidden="true">
+        <div class="conta-computer">
+          <span class="computer-nome" data-t="strada.computer">Sul tuo computer</span>
+          <div class="finestra finestra-conta">
+            <div class="f-barra">
+              <span class="f-marchio"><svg data-marchio="libero" width="24" height="24"></svg></span>
+              <span class="f-app" data-t="marchio.nome">Kalliope</span>
+              <span class="f-voce conta-giulia" data-t="finestra.voce">Giulia</span>
+              <span class="f-voce conta-tua" data-t="pk.conta.voce-tua" data-t-nota="The name of the person's own voice in the drawn window's bar, in place of «Giulia»: short.">La tua voce</span>
+            </div>
+            <div class="f-corpo">
+              <div class="f-pronte">
+                <span class="f-pronta detta"><span lang="it" dir="ltr" data-t="pk.pronta.1" data-t-nota="A quick phrase as Kalliope ships it, in Italian like the voices: translate it so the reader understands the drawing.">Un attimo, sto scrivendo</span> <kbd data-t="pk.pronta.tasto.1" data-t-nota="The shortcut of quick phrase 1: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 1</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.2" data-t-nota="A quick phrase as Kalliope ships it: «Yes».">Sì</span> <kbd data-t="pk.pronta.tasto.2" data-t-nota="The shortcut of quick phrase 2: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 2</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.3" data-t-nota="A quick phrase as Kalliope ships it: «No».">No</span> <kbd data-t="pk.pronta.tasto.3" data-t-nota="The shortcut of quick phrase 3: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 3</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.4" data-t-nota="A quick phrase as Kalliope ships it: «I agree».">Sono d'accordo</span> <kbd data-t="pk.pronta.tasto.4" data-t-nota="The shortcut of quick phrase 4: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 4</kbd></span>
+              </div>
+              <div class="f-campo">
+                <svg class="f-tratteggio"><rect/></svg>
+                <span class="f-testo-campo"><span class="f-segnaposto" data-t="finestra.segnaposto">Scrivi qui. Invio la dice.</span></span>
+                <span class="f-comandi"><span class="f-pulsante f-di"><span data-t="finestra.di">Di'</span> <kbd data-t="finestra.invio">Invio</kbd></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="conta-filo"><span class="conta-impulso"></span></span>
+        <div class="conta-altri">
+          <span class="conta-altro mini paola"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+          <span class="conta-altro mini luca"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+          <span class="conta-altro mini anna"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tratto chiusura scena-stanza prova" id="prova" aria-labelledby="prova-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span><span class="luce-tratto luce-chiusa" aria-hidden="true"></span>
+      <h2 id="prova-titolo" class="entra entra-titolo" data-t="pk.chiusura.titolo">Provarlo costa poco.</h2>
+      <p class="sotto-titolo" data-t="pk.chiusura.testo">È gratuito e si toglie come si installa.</p>
+      <div class="tavolo tavolo-pagina entra" aria-hidden="true">
+        <div class="posto-bolla posto-bolla-chiusa">
+          <div class="bolla bolla-chiusa"><div class="bolla-corpo"><p class="bolla-testo" lang="it" dir="ltr" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</p></div><svg class="coda" width="32" height="24" viewBox="0 0 32 24"><path d="M0 0h31L7.6 21.6A3.5 3.5 0 0 1 2 18.8V0z"/></svg></div>
+        </div>
+        <div class="tavolo-cornice">
+          <div class="riquadro tu"><span class="alone"></span><span class="bordo"></span><span class="barre"><i></i><i></i><i></i><i></i><i></i></span><span class="nome" data-t="riunione.tu">Tu</span></div>
+          <div class="riquadro persona paola"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.paola">Paola</span></div>
+          <div class="riquadro persona luca"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.luca">Luca</span></div>
+          <div class="riquadro persona anna"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.anna">Anna</span></div>
+        </div>
+      </div>
+      <div class="comandi">
+        <a class="pillola azione" href="../installa/" data-t="cta.scarica">Scarica e installa</a>
+        <a class="collegamento" href="../stato/" data-t="pk.chiusura.stato" data-t-nota="Link to the page with the state and the limits of Kalliope today, at the end of the page.">Stato e limiti<span class="freccia" aria-hidden="true"></span></a>
+      </div>
+      <div class="manda">
+        <button class="rivedi copia-indirizzo" type="button" hidden data-t="na.copia.pulsante">Copia l'indirizzo di questa pagina</button>
+        <p class="copia-esito" role="status"><span class="copia-fatto" hidden data-t="pk.copia.fatto">Copiato: incollalo in un messaggio a chi può servire.</span><span class="copia-errore" hidden data-t="pk.copia.errore">Non riesco a copiarlo: copia l'indirizzo dalla barra del browser.</span></p>
+      </div>
+      <p class="avvertenza" data-t="chiusura.avvertenza">Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare.</p>
+    </section>
+  </main>
+
+  <footer class="piede scena-notte">
+    <nav aria-label="Sezioni del sito, in fondo" id="piede-sezioni" data-t-aria-label="piede.sezioni">
+      <ul>
+        <li><a href="../perche/" data-t="menu.perche">Perché Kalliope</a></li>
+        <li><a href="../ascolta/" data-t="menu.ascolta">Ascolta</a></li>
+        <li><a href="../stato/" data-t="menu.stato">Stato e limiti</a></li>
+        <li><a href="../installa/" data-t="menu.installa">Installa</a></li>
+        <li><a href="../riunione/" data-t="menu.riunione">In riunione</a></li>
+        <li><a href="../riunione/#aiuto" data-t="menu.aiuto">Aiuto</a></li>
+      </ul>
+    </nav>
+    <nav class="lingue" id="lingue" aria-label="Lingue" data-t-aria-label="piede.lingue">
+      <ul data-lingue="elenco">
+        <li><a data-lingua data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR" href="#">Italiano</a></li>
+      </ul>
+    </nav>
+    <p data-t="piede.testo">Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche.</p>
+  </footer>
+</div>
+
+<template id="testi-pagina">
+  <p data-t="pk.annuncio.chat" data-t-nota="Read by screen readers when the scene shows the sentence only in the chat.">La frase è solo in chat.</p>
+  <p data-t="pk.annuncio.voce" data-t-nota="Read by screen readers when the scene shows the sentence said by Kalliope.">La frase è detta nella riunione, con una voce.</p>
+</template>
+</body>
+</html>
+
+exec
+/bin/bash -lc 'cat design/lavoro/5-traduzioni/note/{en,de,fr,es,pt}.md' in /workspace/kalliope
+ succeeded in 0ms:
+# Kalliope in inglese
+
+Ho usato l’inglese internazionale con ortografia statunitense, per esempio *program*, *license* e *canceled*. Mi rivolgo direttamente a chi legge con *you*. Per le azioni uso l’imperativo breve (*Type*, *Choose*, *Press*). Le contrazioni come *you’ll* e *can’t* mantengono il tono di una conversazione.
+
+Le frasi da far dire a Kalliope restano in italiano, compresa «Ci sono anch'io, scusate il ritardo.» nello schema sulla riservatezza. Ho tradotto il brano che la persona legge ad alta voce quando registra la propria voce. In quel passo è la persona a parlare nel microfono. La voce creata dal programma continua a parlare solo italiano.
+
+## Glossario
+
+| Italiano | Inglese |
+| --- | --- |
+| Altro | More |
+| Attenzione | Attention |
+| Come si risolve | Get help |
+| Crea la tua voce | Create your voice |
+| Di’ | Speak |
+| Ferma | Stop |
+| La voce non parte | The voice won’t start |
+| Manca il microfono | Microphone missing |
+| Nessuno ti sente | No one can hear you |
+| Preparo la voce | I’m getting ready |
+| Pronta | Ready |
+| Riunione | Meeting |
+| Senti anche tu la voce | Hear the voice yourself |
+| Sto parlando | I’m speaking |
+| Invio | Enter |
+| Sempre in primo piano | Always on Top |
+| microfono virtuale | virtual microphone |
+| app della riunione | meeting app |
+| riga di stato | status line |
+| frase da dire | sentence |
+| frase della finestra | message |
+| cronologia | history |
+| registrazione | recording |
+| tratto di una registrazione | clip |
+| messaggio vocale | voice message |
+| pacchetto | package |
+| impronta di un file | checksum |
+
+## Corrispondenza fra guida e finestra
+
+La scena d’installazione riproduce per intero il messaggio sui file mancanti. In Aiuto, «I can’t find the voice files» ne cita l’inizio. I due esempi «I can’t get the voice ready: …» e «I couldn’t say this sentence: …» riprendono le parole della finestra fino al punto in cui compare la causa fornita dal sistema. Nel campione sul preventivo, «Said:» introduce la trascrizione italiana esatta, comprese le virgolette.
+
+«I’m getting ready» e «I’m speaking» sono stati detti da Kalliope in prima persona. «Repeat» fa ripetere una frase. «Get help» apre la guida relativa al problema. «Back to typing» era già corretto per uscire dalla creazione della voce. «Start over» indica che si lascia la registrazione corrente per ricominciare.
+
+## Revisione sui sei fogli della finestra
+
+| Foto | Scene e osservazioni |
+| --- | --- |
+| `en_360x320_s1_scuro_1.png` | In `scrive` si vede solo la parte alta del testo digitato. Le bolle di cronologia e di riproduzione mostrano un tratto della frase italiana. I testi sono della persona che scrive. Il comando A+ arriva al bordo destro della barra. |
+| `en_360x320_s1_scuro_2.png` | In `voce-3`, `voce-nome` e `voce-crea`, il lungo pulsante di ascolto lasciava «Try again» tagliato a destra e pochissimo spazio alla forma d’onda. Ho usato «Play» e, durante l’ascolto, «Stop». Il titolo «Listen, then name it» occupa una riga e il campo si chiama «Voice name». Nelle due scene di registrazione, «6 seconds to go» e «12 seconds to go» si spezzavano al bordo inferiore. Ho usato «6 s left» e «12 s left», con lo stesso simbolo dei secondi del tempo trascorso. Nella prima scheda «Record now» sostituisce «Record your voice now», che occupava tre righe. In `info` si tronca «Kalliope 0.4.0 · dimostrazione». Il suffisso italiano viene direttamente da `vista.rs`. Anche i nomi di microfoni, file e voci di esempio arrivano dalla dimostrazione. |
+| `en_920x640_s1.75_scuro_1.png` | I nomi di stato e i comandi sono leggibili. In `scrive` la zona di scrittura mostra parte della frase italiana. In `compatta` e `compatta-parla` la bolla mostra una sola riga. |
+| `en_920x640_s1.75_scuro_2.png` | In `voce-2` e `voce-suggerimento` il bordo inferiore attraversa le istruzioni sotto il timer. Ho accorciato l’invito a leggere, la spiegazione del cerchio e il consiglio sul microfono. In `voce-3` e `voce-nome` il bordo sfumato sopra il pulsante in basso nasconde parte del campo. Lo stesso bordo compare a 360×320. La pagina scorre sopra il pulsante fisso. Ho accorciato anche il titolo iniziale, l’esempio del nome e i messaggi di attesa durante importazione e creazione, per lasciare più spazio ai comandi. |
+| `en_920x640_s1_scuro_1.png` | Le etichette inglesi della barra, degli stati e degli avvisi sono leggibili. La frase italiana prosegue oltre il bordo della bolla in modalità compatta. |
+| `en_920x640_s1_scuro_2.png` | I controlli di registrazione e ascolto sono leggibili. In `voce-tratti` i tre clip sono visibili e il campo del nome prosegue nella parte scorrevole, sopra il pulsante fisso. |
+
+Nel carattere della finestra a scala normale, il testo di «Play» misura circa 35 px contro i 182 px di «Listen to the recording». Il nuovo titolo dell’ultimo passo misura 283 px nei 312 px disponibili a 360×320. Sono misure del testo. Le sei foto mostrano la versione precedente alla revisione.
+
+Non restano dubbi di traduzione.
+
+## Applications menu
+
+| Voce | Testo esatto | English back-translation |
+| --- | --- | --- |
+| GenericName | Text to Speech for Video Calls | Text to Speech for Video Calls |
+| Comment | Type to speak in video calls | Type to speak in video calls |
+| Keywords | text to speech;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;nonspeaking; | text to speech;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;nonspeaking; |
+
+«Text to speech» e «TTS» coprono il nome comune e la sigla. «Speak», «voice» e «microphone» sono le parole della finestra.
+«Nonspeaking» è una parola usata dalle persone che si descrivono in inglese. Il nome per esteso e la sigla AAC permettono anche una ricerca per tipo di ausilio.
+
+Review: Nessuna modifica. «Type to speak in video calls» riprende la finestra e spiega in sei parole come si partecipa alla chiamata. «AAC» e «nonspeaking» permettono di cercare sia l’ausilio sia il bisogno.
+
+## Personal voices (#30)
+
+Il menu usa *Edit*. La conferma usa *Remove voice* e l’avviso precisa che per riusare la voce occorre ricrearla dalla registrazione.
+
+Review: Ho accorciato l’avviso a 360×320. «Giulia will speak instead» indica chi parlerà dopo la conferma e «recreate it from the recording» spiega come riusare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«A toll stands in our way» dà voce alla protesta. «On hold» è lo stato delle versioni e «whose code is public» descrive il codice.
+
+## Licence texts (30/11)
+
+«A free program whose code is public» riprende la pagina Windows e macOS. «Sell it or offer it for a fee» comprende sia la vendita sia il servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Quick phrases» è il nome della funzione. «Move up» e «Move down» descrivono le frecce a chi usa il lettore di schermo.
+
+Review: «Type in Italian» entra nel campo stretto. «Hold Alt and press its number» chiarisce il gesto e «Remove a phrase» indica cosa togliere quando le scorciatoie sono tutte occupate.
+
+## Versions of the voice (#37)
+
+«Version» indica la voce da ascoltare e «clip» la parte della registrazione da cui è stata creata. «Preparing…» è lo stato breve del pulsante.
+
+Review: Ho tolto «listen to up to» dalle istruzioni e abbreviato l’invito accanto al timer e la scelta delle versioni. «Clip {inizio}–{fine}» rende più facile leggere l’intervallo nella riga stretta.
+
+## Proposed words and history (#35, #36)
+
+«Keep» aggiunge la frase alle «quick phrases». «Kept» indica che è già tra le frasi pronte. Il lettore di schermo annuncia «Sentence you’ve said before» quando propone una frase della cronologia.
+
+Review: «Save» e «Saved» rendono riconoscibili il comando e la conferma del salvataggio tra le frasi pronte. «Remove» e «Repeat» restano distinti.
+# Tedesco di Kalliope
+
+Ho scelto il tedesco standard contemporaneo con l’ortografia usata in Germania. Sito e programma si rivolgono alla persona con il «du», minuscolo all’interno della frase. Le istruzioni parlano direttamente a chi legge («Schreib einen Satz und drücke Enter»). Sui pulsanti uso di solito l’infinito, per esempio «Sprechen» e «Anhören».
+
+## Glossario
+
+| Italiano | Tedesco |
+| --- | --- |
+| voce | Stimme |
+| voce propria | eigene Stimme |
+| Crea la tua voce | Eigene Stimme erstellen |
+| registrazione | Aufnahme |
+| messaggio vocale | Sprachnachricht |
+| tratto di una registrazione | Ausschnitt |
+| microfono virtuale | virtuelles Mikrofon |
+| altoparlanti, casse | Lautsprecher |
+| riunione | Meeting |
+| app della riunione | Meeting-App |
+| finestra | Fenster |
+| area di scrittura | Eingabefeld |
+| bolla | Sprechblase |
+| cronologia | Verlauf |
+| riga di stato | Statuszeile |
+| Altro | Mehr |
+| Come si risolve | Das hilft |
+| Di’ | Sprechen |
+| Ferma | Stoppen |
+| Pronta | Bereit |
+| Preparo la voce | Ich lade die Stimme |
+| Sto parlando | Ich spreche |
+| Nessuno ti sente | Niemand hört dich |
+| Manca il microfono | Mikrofon fehlt |
+| La voce non parte | Stimme startet nicht |
+| Senti anche tu la voce | Stimme selbst hören |
+| impronta di un file | Prüfsumme |
+| Invio | Enter |
+| Alt+Spazio | Alt+Leertaste |
+| Sempre in primo piano | Immer im Vordergrund |
+
+## Campioni e messaggi
+
+Le frasi digitate per essere dette, compresa quella in `st.varco.scritto`, restano in italiano. Ho tradotto il brano di `programma.crea.ciao-sono-io-questa`: lo legge la persona al microfono per registrare la propria voce. Anche la voce creata da questa registrazione parla solo italiano.
+
+## Seconda lettura
+
+Ho riletto le 529 voci del sito e le 175 del programma. «Zurück zum Schreiben» dice dove torna il pulsante. «Ich lade die Stimme» fa parlare Kalliope in prima persona, come «Ich spreche». Anche con l’articolo, la nuova dicitura occupa circa 8 px meno della precedente nel carattere della finestra. «Stoppen» è il verbo sul pulsante che ferma la voce. «Zur Normalansicht» indica come uscire dalla modalità compatta.
+
+La guida cita ora gli errori effettivi del programma. Per i file mancanti riproduce il messaggio intero nell’esempio di installazione e il suo inizio nella spiegazione. Per gli errori del motore usa le due frasi della finestra con «…» al posto della causa variabile. Nell’esempio del preventivo «Gesprochen:» introduce le parole italiane della registrazione.
+
+## Dicitura e spazio nella finestra
+
+- Nel foglio `de_360x320_s1_scuro_2.png`, in `voce-3`, `voce-nome` e `voce-crea`, la riga di ascolto tagliava «Neu aufnehmen» a destra. «Anhören» e «Neu beginnen» fanno risparmiare insieme circa 101 px in Lexend a 16 px. «Neu beginnen» vale anche quando si ricomincia da un file. Durante la riproduzione lo stesso spazio mostra «Stoppen».
+- Nello stesso foglio, in `voce-importa`, il primo passo finiva a metà parola. «1/3 · Aufnahme oder Import» occupa circa 71 px meno della dicitura precedente. Nel secondo passo basta «Vorlesen». Nel primo pannello la scelta «Jetzt aufnehmen» evita che «Nimm deine Stimme jetzt auf» si divida in quattro righe. Ho accorciato anche il titolo della scelta, l’alternativa per le vecchie registrazioni e le relative istruzioni.
+- In `voce-2` e `voce-suggerimento` la parola «Sekunden» finiva sotto il bordo. Il tempo mancante usa «noch 6 s» o «noch 12 s», con l’unità unita al numero. Ho accorciato l’invito a leggere ad alta voce e i suggerimenti accanto al pulsante rotondo. Il brano da leggere conserva le pause e il tono di una conversazione.
+- In `voce-3` e `voce-nome`, «Aufnahme anhören, Stimme benennen» lascia più spazio ai comandi sottostanti. In `voce-tratti` ho accorciato le istruzioni per scegliere, l’intervallo di tempo e il richiamo «Namen eingeben.» accanto al pulsante. In `voce-crea` sul foglio `de_920x640_s1.75_scuro_2.png` i puntini di attesa occupavano una riga da soli. Ora «Erstelle „{}“ …» tiene insieme la fine del nome e i puntini. Lo stesso spazio indivisibile segue il nome del file durante l’importazione.
+
+## Osservazioni sui sei fogli
+
+| Foglio | Scena e punto visibile |
+| --- | --- |
+| `de_360x320_s1_scuro_1.png` | In `scrive` il campo mostra solo le prime righe del testo italiano sopra i comandi. In `parla`, `compatta-parla` e `cronologia-lunga` la bolla su una riga mostra solo un tratto della frase. Sono frasi dimostrative digitate dalla persona. |
+| `de_360x320_s1_scuro_2.png` | In `info` il titolo termina a «dim…». «dimostrazione» è aggiunto dal programma alla versione della demo. In `voce-mic`, `voce-errore` e `voce-tratti` il bordo superiore attraversa il contenuto. Nelle scene di registrazione alcuni comandi o suggerimenti proseguono sotto il bordo inferiore. |
+| `de_920x640_s1.75_scuro_1.png` | In `scrive` si vede solo parte del testo italiano. In `compatta` e `compatta-parla` il messaggio resta su una riga e la frase esce lateralmente. |
+| `de_920x640_s1.75_scuro_2.png` | In `voce-3` e `voce-nome` si vede solo l’inizio del campo del nome sopra il pulsante fisso. In `info` la lista dei componenti prosegue oltre l’area visibile. In `voce-2` e `voce-suggerimento` le indicazioni e «Abbrechen» arrivano al bordo inferiore. |
+| `de_920x640_s1_scuro_1.png` | A dimensione normale le etichette dei comandi sono leggibili. Le scene compatte mostrano solo la parte della frase italiana che entra nella bolla. |
+| `de_920x640_s1_scuro_2.png` | In `voce-mic` il comando di registrazione è in parte sotto il bordo. In `voce-tratti` il campo del nome prosegue oltre l’area visibile sopra il pulsante fisso. |
+
+I passi per creare la voce e i crediti hanno uno scorrimento verticale. I nomi dei microfoni, del file importato e della voce di Anna sono dati della demo. Le osservazioni riguardano le sei foto fornite. Per i nuovi testi ho misurato gli ingombri indicati sopra con il Lexend del progetto. Per confermare la resa finale dei ritagli occorre una nuova foto del programma ricompilato.
+
+**Esito.** `python3 -I tools/translations.py check de --complete` stampa `de: 704/704 entries ready`. I due dubbi della prima lettura riguardavano le vecchie citazioni e sono risolti.
+
+## Applications menu
+
+| Voce | Testo esatto | English back-translation |
+| --- | --- | --- |
+| GenericName | Sprachausgabe für Videoanrufe | Speech output for video calls |
+| Comment | Schreib, was du im Videoanruf sagen möchtest | Type what you want to say in the video call |
+| Keywords | Sprachausgabe;Sprachsynthese;TTS;Stimme;sprechen;Mikrofon;Videoanruf;Unterstützte Kommunikation;UK;nicht sprechen können; | speech output;speech synthesis;TTS;voice;speak;microphone;video call;augmentative and alternative communication;AAC;being unable to speak; |
+
+«Sprachausgabe» indica ciò che si sente, «Sprachsynthese» la tecnologia. «Nicht sprechen können» esprime il bisogno con il verbo usato anche sul sito.
+Il nome «Unterstützte Kommunikation» e la sigla UK seguono l’uso della comunità tedesca. [Lebenshilfe](https://www.lebenshilfe.de/informieren/familie/unterstuetzte-kommunikation)
+
+Review: «Schreib, was du im Videoanruf sagen möchtest» diventa «Schreib, damit die anderen dich im Videoanruf hören können». Il «du» resta quello della finestra e «die anderen dich … hören» rende esplicito che chi partecipa alla chiamata sente la frase.
+
+## Personal voices (#30)
+
+Nelle etichette che citano la voce, il nome precede l’infinito, come in *„{}“ bearbeiten*. *Stimme entfernt* è il titolo breve dopo la conferma.
+
+Review: Ho accorciato l’avviso e il pulsante finale in «Entfernen» per farlo stare accanto ad «Abbrechen» a 360×320. Il titolo identifica già la voce.
+
+## Windows and macOS suspended (30/11)
+
+«Maut» e «versperrt uns den Weg» rendono la protesta. «Öffentlich einsehbarer Code» descrive la possibilità di leggere il codice.
+
+## Licence texts (30/11)
+
+«Mit öffentlich einsehbarem Code» riprende la pagina Windows e macOS. «Gegen Bezahlung anbieten» comprende anche i servizi a pagamento.
+
+## Quick phrases (#34)
+
+«Fertige Sätze» riprende la guida. «Bearbeiten» e «Entfernen» sono i comandi già usati per le voci.
+
+Review: «Auf Italienisch» resta visibile per intero nel campo stretto. La spiegazione subito sopra indica già cosa digitare e cosa leggerà la voce.
+
+## Versions of the voice (#37)
+
+«Version» è la voce che si ascolta, «Ausschnitt» il tratto di partenza. «Stimme anhören» riprende il verbo del pulsante «Anhören».
+
+Review: Ho reso più colloquiali l’apertura e la domanda finale del brano. Ho snellito le istruzioni, la scelta fra le versioni e la riga dei tempi, mantenendo «Ausschnitt» per la parte della registrazione.
+
+## Proposed words and history (#35, #36)
+
+«Merken» aggiunge la frase a «Deine fertigen Sätze» e diventa «Gemerkt». Le scorciatoie usano «Strg» per le proposte e «Entf» per togliere la frase dal «Verlauf».
+
+Review: «Satz aus dem Verlauf» annuncia da dove viene la frase e riprende «Verlauf» dal menu della finestra.
+# Francese
+
+Ho usato il francese standard di Francia e il **vous** in tutto il sito e nel programma. Le istruzioni si rivolgono direttamente alla persona (« Écrivez une phrase »). I pulsanti usano l’infinito (« Dire », « Arrêter »). Nei messaggi in cui parla Kalliope ho mantenuto la prima persona (« Je prépare la voix »). « Prête » si riferisce alla voce.
+
+## Glossario
+
+| Italiano | Francese |
+| --- | --- |
+| microfono | micro |
+| microfono virtuale | micro virtuel |
+| microfono del computer | micro de l’ordinateur |
+| voce propria | voix personnelle |
+| registrazione | enregistrement |
+| messaggio vocale | message vocal |
+| tratto di una registrazione | passage |
+| cronologia | historique |
+| area di scrittura | zone de saisie |
+| bolla | bulle |
+| riga di stato | ligne d’état |
+| riunione | réunion |
+| app della riunione | application de réunion |
+| Altro | Plus |
+| Crea la tua voce | Créer votre voix |
+| Senti anche tu la voce | Entendre aussi la voix |
+| Di’ | Dire |
+| Ferma | Arrêter |
+| Come si risolve | Comment faire |
+| Pronta | Prête |
+| Preparo la voce | Je prépare la voix |
+| Sto parlando | Je parle |
+| Nessuno ti sente | Personne ne vous entend |
+| Manca il microfono | Micro introuvable |
+| La voce non parte | La voix ne démarre pas |
+| pacchetto | paquet |
+| impronta | empreinte |
+| Invio | Entrée |
+| Esc | Échap |
+| Sempre in primo piano | Toujours au premier plan |
+
+## Esempi vocali
+
+Ho conservato in italiano anche « Ci sono anch'io, scusate il ritardo. » in `st.varco.scritto`: è una frase digitata per essere pronunciata. Ho tradotto il brano di `programma.crea.ciao-sono-io-questa` perché è la persona a leggerlo ad alta voce per registrarsi. Le voci prodotte da Kalliope parlano solo italiano.
+
+## Seconda lettura
+
+Ho riletto tutte le 704 voci, comprese le 175 del programma, confrontando le diciture con le note d’uso. Il pulsante « Revenir à la saisie » riporta alla finestra di scrittura. « Choisir une voix » è il titolo del menu delle voci e « active » indica quella in uso. Per il lettore di schermo, « Réduire la taille du texte » esplicita cosa cambia con A−.
+
+Le citazioni di `in.stato.voce.detto`, `ai.testo.21` e `ai.testo.54` riprendono rispettivamente il messaggio intero sui file mancanti, il suo inizio e i due errori del motore. In questi ultimi esempi i puntini prendono il posto della causa fornita dal sistema. Ho allineato anche il messaggio che avverte quando nessuno ha sentito la frase. « Prononcé : » introduce le parole pronunciate in italiano. I dubbi della prima lettura sulle vecchie citazioni sono risolti.
+
+## Dicitura e spazio nei sei fogli fotografici
+
+| Foto e scene | Intervento sul testo francese |
+| --- | --- |
+| `fr_360x320_s1_scuro_2.png`, voce-3, voce-nome e voce-crea | « Écouter l’enregistrement » occupava quasi tutta la riga e tagliava « Recommencer ». I due stati dello stesso pulsante ora sono « Écouter » e « Arrêter ». Con il carattere Lexend a 16 px, il testo del pulsante di ascolto passa da circa 196 a 62 px. |
+| `fr_360x320_s1_scuro_2.png`, voce-1, voce-errore e voce-importa | « Enregistrez-la maintenant » lasciava « la » da solo su una riga. « Enregistrer maintenant » conserva l’azione e il momento. L’altra scelta è « Importer un fichier ». Il titolo diventa « Comment créer votre voix ? » e « 1/3 » lascia più spazio al nome del passo. |
+| `fr_360x320_s1_scuro_2.png` e `fr_920x640_s1.75_scuro_2.png`, voce-2, voce-suggerimento, voce-3, voce-nome e voce-tratti | « reste 12 s » occupa circa 112 px contro i 134 di « encore 12 s » nel carattere del contatore. Ho accorciato anche le istruzioni accanto al pulsante di registrazione, il titolo « Écoutez la voix et nommez-la », la domanda « Quel nom pour cette voix ? » e il riepilogo dei passaggi parlati. La domanda sul nome ora occupa circa 214 px contro 339. |
+| `fr_920x640_s1_scuro_1.png`, compatta e compatta-parla | « Fenêtre complète » identifica il pulsante che riporta alla finestra normale. A 360 px e al 175% la forma breve « Agrandir » era già leggibile. |
+
+## Osservazioni sull’impaginazione e sui dati dimostrativi
+
+- In `fr_360x320_s1_scuro_1.png`, le bolle mostrano solo una parte della frase italiana e in *scrive* l’ultima riga visibile arriva al bordo inferiore dell’area di testo. Si vede lo stesso comportamento in *scrive* e nelle bolle compatte di `fr_920x640_s1.75_scuro_1.png`, e nelle bolle compatte di `fr_920x640_s1_scuro_1.png`. Si tratta di testo digitato o pronunciato.
+- In `fr_360x320_s1_scuro_2.png` e `fr_920x640_s1.75_scuro_2.png`, la foto di *voce-mic* inizia a metà del brano. In *voce-2* e *voce-suggerimento* parte delle istruzioni finisce sotto il bordo. In *voce-3* e *voce-nome* il campo del nome è in parte o del tutto fuori vista sopra la barra inferiore. In *voce-tratti* si vede solo il primo passaggio. Il pannello prevede lo scorrimento verticale. Anche nel foglio normale `fr_920x640_s1_scuro_2.png`, in *voce-tratti*, il campo per il nome prosegue sotto la parte visibile.
+- Nei tre fogli `_2.png`, *info* riporta « dimostrazione » nel titolo di versione, troncato a 360 px. Il programma compone la versione dimostrativa fuori dal catalogo. Anche i nomi dei microfoni in *voce-mic*, « La voce di Anna » e il nome del file Opus sono dati della dimostrazione. A 360 px e al 175% si vede solo una parte dei crediti nella finestra *info*.
+
+Le osservazioni visive riguardano i sei fogli forniti, precedenti alle correzioni. Le larghezze citate misurano solo il testo con il carattere del progetto. Resta da vedere la resa delle nuove diciture in una cattura successiva. Nessun dubbio linguistico aperto.
+
+## Applications menu
+
+| Voce | Testo esatto | English back-translation |
+| --- | --- | --- |
+| GenericName | Synthèse vocale pour les appels vidéo | Speech synthesis for video calls |
+| Comment | Écrivez pour vous faire entendre en appel vidéo | Type to make yourself heard in a video call |
+| Keywords | synthèse vocale;tts;voix;parler;micro;appel vidéo;communication alternative et améliorée;caa;je ne peux pas parler; | speech synthesis;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;I can’t speak; |
+
+«Micro» riprende il nome usato nella finestra. «Je ne peux pas parler» permette di cercare in prima persona con le stesse parole che il sito usa per descrivere il bisogno.
+«Synthèse vocale» è il nome della tecnologia. Il termine «communication alternative et améliorée» e la sigla CAA seguono l’uso francese. [Mon Parcours Handicap](https://www.monparcourshandicap.gouv.fr/actualite/journee-mondiale-de-la-voix-la-communication-alternative-et-amelioree)
+
+Review: Nelle parole chiave «micro» diventa «microphone». Chi digita il nome intero trova ora il programma, e «micro», il termine della finestra, resta ricercabile come prefisso.
+
+## Personal voices (#30)
+
+*Supprimer* compare in entrambi i pulsanti e in *Voix supprimée*. *Enregistrer* salva il nome inserito nel campo *Nom*.
+
+Review: Nella finestra minima «Giulia prendra le relais» accorcia l’avviso e «Supprimer» lascia spazio ad «Annuler». Il titolo indica già la voce da eliminare.
+
+## Windows and macOS suspended (30/11)
+
+«Un péage nous barre la route» conserva l’immagine della strada sbarrata. «Micro virtuel» e «pilote» riprendono i termini della pagina.
+
+## Licence texts (30/11)
+
+«Gratuit dont le code est public» riprende la pagina Windows e macOS. «Le proposer contre paiement» copre l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+« Phrases prêtes à dire » descrive ciò che la persona può far pronunciare subito. Il campo usa il vous di « Écrivez » e il comando « Supprimer » riprende il menu della voce.
+
+Review: «Écrivez en italien» conserva il vous e sta nel campo stretto. L’esempio «Alt+1» mostra come leggere la scorciatoia riportata sul pulsante.
+
+## Versions of the voice (#37)
+
+«Version» indica ciascuna voce creata e «passage» la parte dell’enregistrement usata. «Préparation…» tiene l’attesa su una parola, mentre il lettore di schermo annuncia «Je prépare» con il nome.
+
+Review: Ho alleggerito le istruzioni e l’invito dopo i dodici secondi. «Une par passage» spiega l’origine delle versioni e «{} en préparation» fa sentire per primo il nome al lettore di schermo.
+
+## Proposed words and history (#35, #36)
+
+«Garder» aggiunge la frase alle «phrases prêtes à dire». «Gardée» concorda con «phrase». L’indicazione per il lettore di schermo usa «Appuyez sur Suppr», con il vous della finestra.
+
+Review: no change. «Garder» e «Répéter» usano entrambi l’infinito. «Aucune» si legge bene anche dopo «Suggestions de mots».
+# Spagnolo di Kalliope
+
+Ho usato lo spagnolo di Spagna e il **tú** in tutto il catalogo. Le istruzioni si rivolgono direttamente alla persona («Escribe una frase y pulsa Intro»). I pulsanti usano di solito l’infinito («Escuchar», «Detener», «Volver al texto»). Con «Dilo» la persona chiede alla voce di dire la frase che ha scritto. Kalliope descrive in prima persona quello che sta facendo («Preparo la voz», «Estoy hablando»). «Lista» si riferisce alla voce.
+
+«Ordenador», «vídeo», «altavoces» e il nome del tasto «Intro» seguono l’uso spagnolo. Dove il dispositivo è già chiaro, «en tu equipo» rende più leggere le frasi. «Frase» indica ciò che la persona scrive per parlare. Nella ricerca di aiuto, «mensaje» indica invece il testo che compare nella finestra.
+
+## Glossario
+
+| Italiano | Spagnolo |
+| --- | --- |
+| In riunione | En la reunión |
+| Stato e limiti | Estado y límites |
+| Riunione | Reunión |
+| Altro | Más |
+| Di’ | Dilo |
+| Ferma | Detener |
+| Invio | Intro |
+| Alt+Spazio | Alt+Espacio |
+| Sempre in primo piano | Siempre encima |
+| Pronta | Lista |
+| Preparo la voce | Preparo la voz |
+| Sto parlando | Estoy hablando |
+| Attenzione | Atención |
+| La voce non parte | La voz no arranca |
+| Manca il microfono | Falta el micrófono |
+| Nessuno ti sente | Nadie te oye |
+| Come si risolve | Cómo solucionarlo |
+| Crea la tua voce | Crear tu voz |
+| Senti anche tu la voce | Escuchar también la voz |
+| voce propria | voz propia |
+| riga di stato | línea de estado |
+| cronologia | historial |
+| registrazione | grabación |
+| tratto di registrazione | fragmento |
+| messaggio vocale | mensaje de voz |
+| microfono del computer | micrófono del equipo |
+| pacchetto | paquete |
+| impronta | huella |
+| Torna a scrivere | Volver al texto |
+| Rifai | Descartar |
+
+## Esempi vocali
+
+Le frasi digitate per Kalliope, compresa quella in `st.varco.scritto`, e le trascrizioni delle registrazioni restano in italiano. Il brano in `programma.crea.ciao-sono-io-questa` è in spagnolo perché lo legge la persona al microfono quando registra la propria voce. Le voci di Kalliope parlano solo italiano.
+
+## Revisione della finestra
+
+- In `es_360x320_s1_scuro_2.png`, nelle scene `voce-3` e `voce-nome`, il terzo passo perdeva la fine di «nombre». La riga ora dice «3/3 · Escucha y ponle nombre». Il titolo sotto dice «Escúchala y ponle nombre».
+- Nelle stesse scene e in `voce-crea` si vedeva solo l’inizio di «Volver a empezar». I due pulsanti, separati dall’onda sonora, ora dicono «Escuchar» e «Descartar». Durante l’ascolto il primo diventa «Detener». «Descartar» chiarisce che si rinuncia alla registrazione o al file importato e si può ricominciare.
+- In `voce-2` e `voce-suggerimento` del foglio a 360, «segundos» finiva su una terza riga tagliata. Ora si legge per esempio «7,4 s · faltan 6». L’unità compare già accanto al tempo trascorso. In `voce-tratti` ho accorciato anche il riepilogo dei frammenti e l’intervallo («0:12–0:24 · 12 s de voz»), per tenere vicini durata e unità. In `voce-crea` e `voce-importa` i messaggi «Creo la voz…» e «Leo…» lasciano più spazio al nome scelto o al nome del file.
+- In `es_360x320_s1_scuro_2.png` il titolo della scena `info` si interrompe dentro «dimostrazione», suffisso inserito dalla demo. In `voce-3` e `voce-nome` il bordo del piè di pagina sfuma l’etichetta del campo. In `es_920x640_s1.75_scuro_2.png` si vede solo una parte dell’elenco delle licenze in `info` e della guida sotto il contatore di registrazione. Le foto mostrano la porzione visibile al momento dello scatto. «Cuffia USB» e «Microfono del portatile» sono nomi di dispositivi forniti dalla demo.
+- In `es_360x320_s1_scuro_1.png` e `es_920x640_s1.75_scuro_1.png` si vede solo parte della bozza italiana in `scrive`. Nelle viste compatte dei due fogli e di `es_920x640_s1_scuro_1.png` la bolla mostra una sola riga della frase. La registrazione e la cronologia usano il testo della persona. Nei due fogli al 100% da 920×640 (`es_920x640_s1_scuro_1.png` e `es_920x640_s1_scuro_2.png`) le etichette spagnole brevi risultano leggibili.
+
+## Verifica
+
+Le tre citazioni aggiornate riprendono i messaggi spagnoli della finestra. L’etichetta del campione è «Dijo:» e le parole che seguono sono la trascrizione italiana. Il controllo di completezza restituisce `es: 704/704 entries ready`. Nessun dubbio linguistico aperto. I sei fogli documentano la versione precedente alle correzioni.
+
+## Applications menu
+
+| Campo | Testo del menu | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | Voz para videollamadas | Voice for video calls |
+| Comment | Escribe para que te oigan en las videollamadas | Type so people can hear you on video calls |
+| Keywords | `texto a voz;tts;voz;hablar;micrófono;videollamada;comunicación aumentativa y alternativa;caa;saac;no puedo hablar;` | text to speech; TTS; voice; speak; microphone; video call; augmentative and alternative communication; CAA; augmentative and alternative communication systems (SAAC); I can’t speak |
+
+«Texto a voz» e «tts» servono a chi cerca la funzione. «No puedo hablar» riprende in prima persona le parole usate sul sito.
+«caa» indica la comunicazione aumentativa e alternativa. «saac» serve a chi cerca i sistemi con cui si pratica. [ARASAAC](https://aulaabierta.arasaac.org/que_son_los_sistemas_aumentativos_y_alternativos_de_comunicacion)
+
+Review: no change. «Escribe para que te oigan» usa il tú della finestra e dice chi sente la frase. «Texto a voz» trova la funzione, «no puedo hablar» esprime il bisogno.
+
+## Personal voices (#30)
+
+Ho usato *Eliminar* in entrambi i pulsanti e *Voz eliminada* nello stato. *Vuelve a intentarlo* riprende l’errore di creazione della voce.
+
+Review: Ho accorciato la conferma per la finestra minima. «Este equipo» riprende l’avviso della cronologia e «para siempre» rende esplicita la perdita definitiva.
+
+## Windows and macOS suspended (30/11)
+
+«Peaje» ritorna dal titolo alle condizioni per riprendere il lavoro. «Por eso nos plantamos» esprime la decisione di fermarsi per protesta.
+
+## Licence texts (30/11)
+
+«Cuyo código es público» riprende la pagina Windows e macOS. «Venderlo u ofrecerlo de pago» distingue la vendita dall’offerta di un servizio a pagamento.
+
+## Quick phrases (#34)
+
+«Frases preparadas» riprende la guida. «Subir» e «Bajar» indicano come cambiare l’ordine, mentre «Eliminar» riprende il menu della voce.
+
+Review: «Frase en italiano» resta leggibile nel campo stretto. Per chi usa un lettore di schermo, «Frase asignada a {}» chiarisce il legame con la scorciatoia.
+
+## Versions of the voice (#37)
+
+«Versión» identifica la voce da ascoltare, «fragmento» la parte della registrazione. «Preparo…» mantiene la prima persona anche nel pulsante di riga.
+
+Review: Ho accorciato l’invito accanto al timer. «Una por cada fragmento» lega ciascuna versione alla registrazione e «{} en preparación» fa sentire il nome della versione prima dello stato.
+
+## Proposed words and history (#35, #36)
+
+«Guardar» aggiunge la frase alle «frases preparadas» e «Guardada» ne indica lo stato. «Pulsa Supr» riprende il tú della finestra e il nome spagnolo del tasto.
+
+Review: no change. «Guardar», «Eliminar» e «Repetir» si leggono per intero nella bolla. «Supr» è il nome del tasto richiamato nell’istruzione.
+# Portoghese di Kalliope
+
+## Variante e tono
+
+Un solo catalogo `pt` per Portogallo e Brasile. Il sito si rivolge a una persona con il **tu**, di solito sottinteso («escreve», «escolhe», «podes»). Nei pulsanti l’azione è all’infinito («Falar», «Parar», «Ouvir»). «Pronta» si riferisce alla voce.
+
+Ho preferito parole comuni ai due paesi, fra cui «computador», «microfone», «gravação», «pasta», «teclado» e «navegador». Dove l’uso diverge ho scelto il portoghese europeo. Vale per «ficheiro», «descarregar», «palavra-passe», «aplicação», «telemóvel», «auscultadores», «altifalantes», «leitor de ecrã» e «terapeuta da fala». Anche «Transferências» per la cartella dei download, «carregar em Enter» e la forma progressiva «Estou a falar» seguono l’uso europeo. Nelle istruzioni uso «definições de áudio». Per il menu del prodotto cito «Configurações» in Zoom e «Sempre no topo» per la finestra.
+
+## Glossario
+
+| Italiano | Portoghese |
+| --- | --- |
+| voce | voz |
+| voce propria | voz própria |
+| registrazione | gravação |
+| messaggio vocale | mensagem de voz |
+| tratto di una registrazione | trecho |
+| microfono virtuale | microfone virtual |
+| riunione | reunião |
+| finestra | janela |
+| bolla | balão |
+| riga di stato | linha de estado |
+| cronologia | histórico |
+| Invio | Enter |
+| Di’ | Falar |
+| Ferma | Parar |
+| Altro | Mais |
+| Crea la tua voce | Criar a tua voz |
+| Senti anche tu la voce | Ouvir também a voz |
+| Preparo la voce | Preparo a voz |
+| Pronta | Pronta |
+| Sto parlando | Estou a falar |
+| La voce non parte | A voz não funciona |
+| Manca il microfono | Falta o microfone |
+| Nessuno ti sente | Ninguém te ouve |
+| Attenzione | Atenção |
+| Come si risolve | Como resolver |
+| Torna a scrivere | Voltar à escrita |
+| file | ficheiro |
+| archivio da installare | ficheiro compactado |
+| impronta SHA-256 | soma de controlo SHA-256 |
+
+## Campioni e messaggi della finestra
+
+Le frasi digitate, i frammenti pronunciati e i testi delle registrazioni restano in italiano. Fra questi c’è anche «Ci sono anch'io, scusate il ritardo.» nella pagina sullo stato. Il brano di `programma.crea.ciao-sono-io-questa` è invece in portoghese perché lo legge la persona al microfono quando registra la propria voce. Il programma continua a parlare solo italiano.
+
+«A voz disse:» introduce le parole pronunciate nella terza registrazione. La spiegazione sotto i campioni usa la stessa etichetta. In `in.stato.voce.detto` compare il messaggio completo di `programma.voce.file-mancanti`. La guida cita la sua apertura «Não encontro os ficheiros da voz» in `ai.testo.21`. In `ai.testo.54` le due citazioni sono «Não consigo preparar a voz: …» e «Não consegui dizer esta frase: …». I puntini occupano il posto della causa che il sistema fornisce.
+
+## Seconda lettura nella finestra
+
+«Voltar à escrita» indica la destinazione del pulsante che chiude i passi della voce. «Expandir» riapre la finestra completa dalla modalità compatta. Per il lettore di schermo, «Diminuir o texto» e «Aumentar o texto» dicono che cosa fanno i due comandi. Negli stati «Preparo a voz» e «Estou a falar» è Kalliope a parlare in prima persona.
+
+| Dove | Scelta e motivo |
+| --- | --- |
+| `pt_360x320_s1_scuro_2.png`, voce-1 e voce-errore | «Grava a tua voz agora» occupava tre righe nella scheda. «Grava já» conserva l’invito a registrare subito. |
+| Stesso foglio, voce-2 e voce-suggerimento | Il conteggio andava su tre righe e il numero di secondi mancanti cadeva sotto il bordo. Con «7,4 s · +6 s», il primo valore indica il tempo registrato e il secondo quanti secondi di voce servono ancora. Ho accorciato anche le indicazioni sul livello e sul microfono. |
+| Stesso foglio, voce-3, voce-nome e voce-crea | Tra «Ouvir a gravação» e «Recomeçar» restava una sola barretta della forma d’onda. «Ouvir», «Parar» e «Refazer» lasciano più spazio all’ascolto. «Ouve e dá-lhe nome» accorcia il titolo e «Que nome dás à voz?» la domanda sopra il campo. |
+| Stesso foglio, voce-tratti | «Encontrei 3 trechos com voz» evita un giro di parole accanto a «Refazer». «Ouve e escolhe» mantiene esplicito il passo successivo. |
+
+### Osservazioni sulle foto
+
+- In `pt_360x320_s1_scuro_1.png` e `pt_920x640_s1.75_scuro_1.png`, scena «scrive», la riga inferiore del testo digitato si vede solo in parte sopra il pulsante. Le bolle su una sola riga mostrano solo una porzione delle frasi italiane lunghe, anche nella modalità compatta di `pt_920x640_s1_scuro_1.png`.
+- In «info» di `pt_360x320_s1_scuro_2.png` il titolo della demo si interrompe dopo poche lettere di «dimostrazione». La parola è intera nei due fogli `pt_920x640_s1_scuro_2.png` e `pt_920x640_s1.75_scuro_2.png`. Il titolo e i nomi dei dispositivi «Cuffia USB» e «Microfono del portatile» arrivano dai dati dimostrativi in `crates/app/src/vista.rs`, come «La voce di Anna» e il nome del file Opus importato.
+- In `pt_360x320_s1_scuro_2.png` e `pt_920x640_s1.75_scuro_2.png`, le scene della registrazione inquadrano solo parte del brano e dei comandi. Nei passi del nome e dei tratti, il margine sfumato sopra il pulsante fisso nasconde parte del contenuto nella posizione fotografata. Anche «voce-tratti» in `pt_920x640_s1_scuro_2.png` mostra solo l’inizio del campo del nome. Il pannello prevede lo scorrimento. Le foto documentano la posizione acquisita prima delle modifiche.
+
+## Dubbio residuo
+
+La dicitura del primo menu audio di Zoom può variare con la localizzazione di Zoom. Nel percorso ho usato «Configurações», «Áudio», «Microfone». Non ho verificato la dicitura in una sessione Zoom in portoghese.
+
+## Applications menu
+
+| Campo | Testo del menu | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | Voz para videochamadas | Voice for video calls |
+| Comment | Escreve para que te ouçam nas videochamadas | Type so people can hear you on video calls |
+| Keywords | `conversão de texto em voz;síntese de voz;tts;voz;falar;microfone;videochamada;comunicação aumentativa e alternativa;caa;não consigo falar;` | text to speech; speech synthesis; TTS; voice; speak; microphone; video call; augmentative and alternative communication; CAA; I can’t speak |
+
+«Conversão de texto em voz» descrive la funzione. «Síntese de voz» e «tts» coprono le ricerche più tecniche.
+«Não consigo falar» segue il modo in cui il sito si rivolge alla persona. Il nome della comunicazione aumentativa e la sigla «caa» permettono di cercare l’ausilio anche per ambito. [Instituto Português da Afasia](https://ipafasia.pt/wp-content/uploads/2021/02/5-Tecnologias-de-apoio-a%CC%80-comunicac%CC%A7a%CC%83o-na-afasia.pdf)
+
+Review: no change. «Escreve para que te ouçam» riprende il tu del programma. «Conversão de texto em voz» e «não consigo falar» permettono di cercare sia la funzione sia il bisogno.
+
+## Personal voices (#30)
+
+Ho scelto *Guardar* per salvare il nome. Nel percorso di creazione della voce, *gravar* indica la registrazione al microfono.
+
+Review: Ho accorciato l’avviso nella finestra minima. «A Giulia volta a falar» rende esplicito il cambio e «de vez» indica che la rimozione è definitiva.
+
+## Windows and macOS suspended (30/11)
+
+«Portagem» segue l’uso portoghese europeo. «Cujo código é público» precisa che il codice del programma è consultabile.
+
+## Licence texts (30/11)
+
+«Cujo código é público» riprende la pagina Windows e macOS. Nel piè di pagina «podes» mantiene il tu del sito.
+
+## Quick phrases (#34)
+
+«Frases prontas» riprende la guida. I pulsanti usano l’infinito, mentre «Escreve em italiano» si rivolge direttamente alla persona.
+
+Review: «Frase em italiano» entra nel campo stretto. «Frase associada a {}» rende esplicita la scorciatoia assegnata al campo per chi usa un lettore di schermo.
+
+## Versions of the voice (#37)
+
+«Versão» identifica la voce creata da un «trecho» della registrazione. «Se te apetecer» lascia a chi registra la scelta di continuare dopo i primi dodici secondi.
+
+Review: Ho accorciato l’invito accanto al timer e la spiegazione «uma por cada trecho». Nell’annuncio «{} em preparação» il nome della versione si sente per primo.
+
+## Proposed words and history (#35, #36)
+
+«Guardar» aggiunge la frase alle «frases prontas». «Guardada» concorda con «frase» e «Frase que já disseste» mantiene il tu usato nella finestra.
+
+Review: no change. «Guardar» e «Guardada» distinguono il comando dallo stato. «Frase que já disseste» mantiene il tu della finestra.
+
+exec
+/bin/bash -lc "head -100 website/lingue/en.po; rg -B2 -A3 '"'^msgctxt "(pk'"\\.|menu.perche|chiusura.perche|chiusura.avvertenza|st.d.scrivere.a|st.d.frasi.a|programma.menu.parole)' website/lingue/en.po" in /workspace/kalliope
+ succeeded in 0ms:
+# Kalliope · texts of the website and of the program in en.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kalliope\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n==1 ? 0 : 1);\n"
+
+#: 404.html
+#, kalliope-markup
+msgctxt "nf.titolo"
+msgid "Pagina non trovata · Kalliope"
+msgstr "Page not found · Kalliope"
+
+#. Attribute «content» of an element of the page: plain text, no tags.
+#: 404.html
+msgctxt "nf.descrizione"
+msgid "Questa pagina non c’è. Torna alla pagina iniziale di Kalliope o trova aiuto."
+msgstr "This page isn’t here. Go back to the Kalliope home page or get help."
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "salta"
+msgid "Vai al contenuto"
+msgstr "Skip to content"
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+msgctxt "barra.marchio"
+msgid "Kalliope, pagina iniziale"
+msgstr "Kalliope home"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "marchio.nome"
+msgid "Kalliope"
+msgstr "Kalliope"
+
+#. Tags in the text (move the words, keep every tag, each inside the same tag):
+#.   <1> = <br/>
+#: 404.html
+#, kalliope-markup
+msgctxt "nf.h1"
+msgid "Questa pagina<1/>non c'è."
+msgstr "This page<1/>isn’t here."
+
+#: 404.html
+#, kalliope-markup
+msgctxt "nf.spiegazione"
+msgid "L'indirizzo potrebbe essere cambiato. Riparti dalla pagina iniziale, oppure cerca la frase che vedi in Kalliope."
+msgstr "The address may have changed. Go back to the home page or search for the message you see in Kalliope."
+
+#: 404.html
+#, kalliope-markup
+msgctxt "nf.home"
+msgid "Torna alla pagina iniziale"
+msgstr "Back to the home page"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.aiuto"
+msgid "Aiuto"
+msgstr "Help"
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+msgctxt "piede.sezioni"
+msgid "Sezioni del sito, in fondo"
+msgstr "Footer navigation"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.perche"
+msgid "Perché Kalliope"
+msgstr ""
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.ascolta"
+msgid "Ascolta"
+msgstr "Listen"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.stato"
+msgid "Stato e limiti"
+msgstr "Status and limits"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.installa"
+msgid "Installa"
+msgstr "Install"
+
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.riunione"
+msgid "In riunione"
+#: 404.html index.html installa/index.html non-ancora/index.html perche/index.html riunione/index.html stato/index.html
+#, kalliope-markup
+msgctxt "menu.perche"
+msgid "Perché Kalliope"
+msgstr ""
+
+--
+#: index.html
+#, kalliope-markup
+msgctxt "chiusura.perche"
+msgid "Perché esiste Kalliope, e a chi serve<1/>"
+msgstr ""
+
+--
+#, kalliope-markup, fuzzy
+#| msgid "Kalliope non è un dispositivo medico e non sostituisce la valutazione di un logopedista."
+msgctxt "chiusura.avvertenza"
+msgid "Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare."
+msgstr "Kalliope is not a medical device and cannot replace an assessment by a speech therapist."
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.titolo"
+msgid "Perché esiste Kalliope"
+msgstr ""
+
+#. Attribute «content» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.descrizione"
+msgid "In una videochiamata chi non parla resta fuori: scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.titolo"
+msgid "<1>In chiamata,</1> <2>chi non parla</2> <3>resta fuori.</3>"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.presentazione"
+msgid "Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.a-chi"
+msgid "A chi serve, e a chi no<1/>"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.apertura.didascalia"
+msgid "Ricostruzione<1> · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio</1>"
+msgstr ""
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.palco.etichetta"
+msgid "Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.tu-in-chat"
+msgid "Tu<1> · in chat</1>"
+msgstr ""
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.modi.etichetta"
+msgid "La stessa frase"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.modi.chat"
+msgid "In chat"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.modi.voce"
+msgid "Con Kalliope"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.titolo"
+msgid "Perché esiste Kalliope"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.chi"
+msgid "Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco, dopo un intervento o un'infiammazione, o per sempre."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.perche.microfono"
+msgid "Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente."
+msgstr ""
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.corsie.etichetta"
+msgid "I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.titolo"
+msgid "A chi serve"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.1"
+msgid "A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.2"
+msgid "A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.3"
+msgid "Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.non.titolo"
+msgid "Kalliope non fa per tutti."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chi.non.testo"
+msgid "Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire."
+msgstr ""
+
+#. Attribute «aria-label» of an element of the page: plain text, no tags.
+#: perche/index.html
+msgctxt "pk.scrive.etichetta"
+msgid "Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.tab"
+msgid "Tab"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.ctrl2"
+msgid "Ctrl 2"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.ctrl3"
+msgid "Ctrl 3"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.nota"
+msgid "Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.scrive.rivedi"
+msgid "Rivedi la scrittura"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.titolo"
+msgid "Che cosa conta per noi"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.pari.titolo"
+msgid "Alla pari."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.pari.testo"
+msgid "La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce.titolo"
+msgid "La tua voce, se vuoi."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce.testo"
+msgid "Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.tuo.titolo"
+msgid "Ciò che dici resta tuo."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.tuo.testo"
+msgid "Tutto succede sul tuo computer: niente account, niente server, niente registrazioni."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.promessa.titolo"
+msgid "Nessuna promessa in più."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.promessa.testo"
+msgid "Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.conta.voce-tua"
+msgid "La tua voce"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.1"
+msgid "Un attimo, sto scrivendo"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.1"
+msgid "Alt 1"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.2"
+msgid "Sì"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.2"
+msgid "Alt 2"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.3"
+msgid "No"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.3"
+msgid "Alt 3"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.4"
+msgid "Sono d'accordo"
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.pronta.tasto.4"
+msgid "Alt 4"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.titolo"
+msgid "Provarlo costa poco."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.testo"
+msgid "È gratuito e si toglie come si installa."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.chiusura.stato"
+msgid "Stato e limiti<1/>"
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.copia.fatto"
+msgid "Copiato: incollalo in un messaggio a chi può servire."
+msgstr ""
+
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.copia.errore"
+msgid "Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.annuncio.chat"
+msgid "La frase è solo in chat."
+msgstr ""
+
+--
+#: perche/index.html
+#, kalliope-markup
+msgctxt "pk.annuncio.voce"
+msgid "La frase è detta nella riunione, con una voce."
+msgstr ""
+
+--
+#, kalliope-markup, fuzzy
+#| msgid "Per alcune persone con afasia anche scrivere è difficile: Kalliope può non servire, o servire con un familiare. Non lo sappiamo: va visto con un logopedista. Kalliope non è un dispositivo medico."
+msgctxt "st.d.scrivere.a"
+msgid "Per alcune persone anche scrivere è difficile: allora Kalliope può non servire, o servire con qualcuno accanto. Le parole proposte mentre scrivi tolgono tasti, ma la frase va comunque scritta."
+msgstr "For some people with aphasia, writing is difficult too. Kalliope might help with a family member’s support, or it might not be useful. We don’t know. A speech therapist can help you work that out. Kalliope is not a medical device."
+
+--
+#, kalliope-markup, fuzzy
+#| msgid "No: niente frasi preimpostate, simboli o suggerimenti mentre scrivi. Le frasi già dette restano, anche dopo la chiusura, solo su questo computer, e si ripetono con un clic. Non è un sistema completo di comunicazione aumentativa."
+msgctxt "st.d.frasi.a"
+msgid "Frasi pronte sì: una riga sopra la scrittura, dette subito con un clic o con Alt e il numero, e le cambi tu. Mentre scrivi propone parole, anche se le scrivi sbagliate, e le frasi che hai già detto. Le frasi dette restano solo su questo computer e si ripetono con un clic. Simboli no."
+msgstr "No. There are no preset phrases, symbols or suggestions as you type. The sentences you’ve said stay on this computer, even after you close Kalliope. Click one to say it again. Kalliope isn’t a complete augmentative communication system."
+
+--
+#, kalliope-desktop, fuzzy
+#| msgid "sintesi vocale;voce;parlare;microfono;videochiamata;muto;CAA;"
+msgctxt "programma.menu.parole"
+msgid "sintesi vocale;voce;parlare;microfono;videochiamata;muto;riunione;"
+msgstr "text to speech;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;nonspeaking;"
+
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for i,b in enumerate(x for x in Path('website/lingue/en.po').read_text().split('\\n\\n') if re.search(r'"'^msgctxt "(?:pk'"\\.|menu\\.perche\"|chiusura\\.(?:perche|avvertenza)\"|st\\.d\\.(?:scrivere|frasi)\\.a\"|programma\\.menu\\.parole\")',x,re.M)):
+ print(i+1, re.search('msgctxt \"(.*)\"',b)[1],re.search('"'^msgid (.*)'"',b,re.M)[1]); print(' '.join(t[3:] for t in b.splitlines() if t.startswith('#.')))
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+1 menu.perche "Perché Kalliope"
+
+2 chiusura.perche "Perché esiste Kalliope, e a chi serve<1/>"
+Link at the end of the home page to the page that says why Kalliope exists and for whom. Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="freccia" aria-hidden="true">
+3 chiusura.avvertenza "Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare."
+
+4 pk.titolo "Perché esiste Kalliope"
+
+5 pk.descrizione "In una videochiamata chi non parla resta fuori: scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+Attribute «content» of an element of the page: plain text, no tags.
+6 pk.apertura.titolo "<1>In chiamata,</1> <2>chi non parla</2> <3>resta fuori.</3>"
+Three lines, one under the other: words can move from one line to another, but there must still be three lines. It is the reason Kalliope exists: in a video call, whoever does not speak is left out. Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="riga">   <2> = <span class="riga">   <3> = <span class="riga">
+7 pk.apertura.presentazione "Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce."
+
+8 pk.apertura.a-chi "A chi serve, e a chi no<1/>"
+Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="freccia" aria-hidden="true">
+9 pk.apertura.didascalia "Ricostruzione<1> · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio</1>"
+The caption of the scene: the first word says what it is, the part in tag 1 says what it shows. On narrow screens the part in tag 1 goes to a second line; it is not dropped. Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="d-lunga">
+10 pk.palco.etichetta "Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare"
+Attribute «aria-label» of an element of the page: plain text, no tags.
+11 pk.tu-in-chat "Tu<1> · in chat</1>"
+The name on the tile of the person who writes, while the sentence is only in the chat. The part in tag 1 is the long one and is dropped on narrow screens. Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="nome-lungo">
+12 pk.modi.etichetta "La stessa frase"
+Attribute «aria-label» of an element of the page: plain text, no tags.
+13 pk.modi.chat "In chat"
+Button: shows the sentence written only in the chat of the call, outside the meeting.
+14 pk.modi.voce "Con Kalliope"
+Button: shows the same sentence said by Kalliope inside the meeting. Keep «Kalliope».
+15 pk.perche.titolo "Perché esiste Kalliope"
+
+16 pk.perche.chi "Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco, dopo un intervento o un'infiammazione, o per sempre."
+
+17 pk.perche.microfono "Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente."
+
+18 pk.corsie.etichetta "I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te"
+Attribute «aria-label» of an element of the page: plain text, no tags.
+19 pk.chi.titolo "A chi serve"
+
+20 pk.chi.1 "A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer."
+
+21 pk.chi.2 "A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto."
+
+22 pk.chi.3 "Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce."
+
+23 pk.chi.non.titolo "Kalliope non fa per tutti."
+
+24 pk.chi.non.testo "Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire."
+
+25 pk.scrive.etichetta "Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta"
+Attribute «aria-label» of an element of the page: plain text, no tags.
+26 pk.scrive.tab "Tab"
+The name of the Tab key, as printed on a keyboard of the language: it takes the first proposed word.
+27 pk.scrive.ctrl2 "Ctrl 2"
+The shortcut of the second proposed word: Ctrl and 2, «Ctrl» as written on the keyboard of the language.
+28 pk.scrive.ctrl3 "Ctrl 3"
+The shortcut of the third proposed word: Ctrl and 3.
+29 pk.scrive.nota "Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata"
+Caption under the drawn window: it is a reconstruction, and the writing goes at the pace of a person, not sped up.
+30 pk.scrive.rivedi "Rivedi la scrittura"
+Button: shows again the sentence being written in the drawn window.
+31 pk.conta.titolo "Che cosa conta per noi"
+
+32 pk.conta.pari.titolo "Alla pari."
+
+33 pk.conta.pari.testo "La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro."
+
+34 pk.conta.voce.titolo "La tua voce, se vuoi."
+
+35 pk.conta.voce.testo "Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa."
+
+36 pk.conta.tuo.titolo "Ciò che dici resta tuo."
+
+37 pk.conta.tuo.testo "Tutto succede sul tuo computer: niente account, niente server, niente registrazioni."
+
+38 pk.conta.promessa.titolo "Nessuna promessa in più."
+
+39 pk.conta.promessa.testo "Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi."
+
+40 pk.conta.voce-tua "La tua voce"
+The name of the person's own voice in the drawn window's bar, in place of «Giulia»: short.
+41 pk.pronta.1 "Un attimo, sto scrivendo"
+A quick phrase as Kalliope ships it, in Italian like the voices: translate it so the reader understands the drawing.
+42 pk.pronta.tasto.1 "Alt 1"
+The shortcut of quick phrase 1: Alt and the number, «Alt» as written on the keyboard of the language.
+43 pk.pronta.2 "Sì"
+A quick phrase as Kalliope ships it: «Yes».
+44 pk.pronta.tasto.2 "Alt 2"
+The shortcut of quick phrase 2: Alt and the number, «Alt» as written on the keyboard of the language.
+45 pk.pronta.3 "No"
+A quick phrase as Kalliope ships it: «No».
+46 pk.pronta.tasto.3 "Alt 3"
+The shortcut of quick phrase 3: Alt and the number, «Alt» as written on the keyboard of the language.
+47 pk.pronta.4 "Sono d'accordo"
+A quick phrase as Kalliope ships it: «I agree».
+48 pk.pronta.tasto.4 "Alt 4"
+The shortcut of quick phrase 4: Alt and the number, «Alt» as written on the keyboard of the language.
+49 pk.chiusura.titolo "Provarlo costa poco."
+
+50 pk.chiusura.testo "È gratuito e si toglie come si installa."
+
+51 pk.chiusura.stato "Stato e limiti<1/>"
+Link to the page with the state and the limits of Kalliope today, at the end of the page. Tags in the text (move the words, keep every tag, each inside the same tag):   <1> = <span class="freccia" aria-hidden="true">
+52 pk.copia.fatto "Copiato: incollalo in un messaggio a chi può servire."
+
+53 pk.copia.errore "Non riesco a copiarlo: copia l'indirizzo dalla barra del browser."
+
+54 pk.annuncio.chat "La frase è solo in chat."
+Read by screen readers when the scene shows the sentence only in the chat.
+55 pk.annuncio.voce "La frase è detta nella riunione, con una voce."
+Read by screen readers when the scene shows the sentence said by Kalliope.
+56 st.d.scrivere.a "Per alcune persone anche scrivere è difficile: allora Kalliope può non servire, o servire con qualcuno accanto. Le parole proposte mentre scrivi tolgono tasti, ma la frase va comunque scritta."
+
+57 st.d.frasi.a "Frasi pronte sì: una riga sopra la scrittura, dette subito con un clic o con Alt e il numero, e le cambi tu. Mentre scrivi propone parole, anche se le scrivi sbagliate, e le frasi che hai già detto. Le frasi dette restano solo su questo computer e si ripetono con un clic. Simboli no."
+
+58 programma.menu.parole "sintesi vocale;voce;parlare;microfono;videochiamata;muto;riunione;"
+Words a person may type in the search of the applications menu to find Kalliope, besides its name: what they would look for in your language (the technology, the need, the meeting). Not a translation word by word: the words people of your language search with. Separate the words with «;» and end with «;», no spaces around «;», about 6 to 10 words or short phrases, lower case where the language allows it. Kalliope is a communication program for everyone: no medical, therapy or AAC terms and no names of conditions (it would change what the law considers it). A line of the desktop file (the applications menu): plain text on one line, no tags, no backslash.
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for l in 'en de fr es pt'.split():
+ notes=Path('design/lavoro/5-traduzioni/note',l+'.md').read_text()
+ print('\\n',l,notes[:1450])
+ for b in Path('website/lingue',l+'.po').read_text().split('\\n\\n'):
+  k=re.search('"'^msgctxt "(.+)"'"',b,re.M)
+  if not k: continue
+  s=re.search('"'^msgid "(.*)"'"',b,re.M)[1];t=re.search('"'^msgstr "(.*)"'"',b,re.M)[1]
+  if k[1] in ('apertura.didascalia','finestra.invio','riunione.tu','menu.stato','cta.scarica','programma.menu.parole','st.d.scrivere.q','st.d.frasi.q') or s in ('Parole proposte','Frasi pronte','La tua voce') or ('Ctrl' in s or 'Ricostruzione<' in s) and len(s)<200:
+   print(k[1],t)
+PY" in /workspace/kalliope
+ exited 1 in 0ms:
+
+ en # Kalliope in inglese
+
+Ho usato l’inglese internazionale con ortografia statunitense, per esempio *program*, *license* e *canceled*. Mi rivolgo direttamente a chi legge con *you*. Per le azioni uso l’imperativo breve (*Type*, *Choose*, *Press*). Le contrazioni come *you’ll* e *can’t* mantengono il tono di una conversazione.
+
+Le frasi da far dire a Kalliope restano in italiano, compresa «Ci sono anch'io, scusate il ritardo.» nello schema sulla riservatezza. Ho tradotto il brano che la persona legge ad alta voce quando registra la propria voce. In quel passo è la persona a parlare nel microfono. La voce creata dal programma continua a parlare solo italiano.
+
+## Glossario
+
+| Italiano | Inglese |
+| --- | --- |
+| Altro | More |
+| Attenzione | Attention |
+| Come si risolve | Get help |
+| Crea la tua voce | Create your voice |
+| Di’ | Speak |
+| Ferma | Stop |
+| La voce non parte | The voice won’t start |
+| Manca il microfono | Microphone missing |
+| Nessuno ti sente | No one can hear you |
+| Preparo la voce | I’m getting ready |
+| Pronta | Ready |
+| Riunione | Meeting |
+| Senti anche tu la voce | Hear the voice yourself |
+| Sto parlando | I’m speaking |
+| Invio | Enter |
+| Sempre in primo piano | Always on Top |
+| microfono virtuale | virtual microphone |
+| app della riunione | meeting app |
+| riga di stato | status line |
+| frase da dire | sentence |
+| frase della finestra | message |
+| cronologia | history |
+| registrazione | recor
+menu.stato Status and limits
+cta.scarica Download and install
+apertura.didascalia Demo<1> of the Kalliope window</1> · actual voice recording<2> · typing sped up, sample participants</2>
+finestra.invio Enter
+riunione.tu You
+in.apertura.didascalia Demo<1> · from the install command in the terminal to the “Kalliope” microphone in the meeting app, sped up</1>
+na.apertura.didascalia Demo<1> · on Windows and macOS, “Kalliope” doesn’t appear in the meeting app’s microphone list</1>
+pk.apertura.didascalia 
+pk.scrive.ctrl2 
+pk.scrive.ctrl3 
+pk.conta.voce-tua 
+riu.scrivi.testo-grande Use A− and A+ to make all the text smaller or larger. You can also hold Ctrl and press − or +. Kalliope remembers the size and uses your system’s light or dark theme.
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+TypeError: 'NoneType' object is not subscriptable
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for l in 'en de fr es pt'.split():
+ notes=Path('design/lavoro/5-traduzioni/note',l+'.md').read_text()
+ print('\\n',l,notes[:800])
+ for b in Path('website/lingue',l+'.po').read_text().split('\\n\\n'):
+  k=re.search('"'^msgctxt "(.+)"'"',b,re.M);s=re.search('"'^msgid "(.*)"'"',b,re.M);t=re.search('"'^msgstr "(.*)"'"',b,re.M)
+  if not (k and s and t): continue
+  if k[1] in ('apertura.didascalia','finestra.invio','riunione.tu','menu.stato','cta.scarica','programma.menu.parole','st.d.scrivere.q','st.d.frasi.q') or s[1] in ('Parole proposte','Frasi pronte','La tua voce') or 'Ctrl' in s[1] and 'Tab' in s[1] or 'st.apertura.didascalia'==k[1]:
+   print(k[1],t[1])
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+
+ en # Kalliope in inglese
+
+Ho usato l’inglese internazionale con ortografia statunitense, per esempio *program*, *license* e *canceled*. Mi rivolgo direttamente a chi legge con *you*. Per le azioni uso l’imperativo breve (*Type*, *Choose*, *Press*). Le contrazioni come *you’ll* e *can’t* mantengono il tono di una conversazione.
+
+Le frasi da far dire a Kalliope restano in italiano, compresa «Ci sono anch'io, scusate il ritardo.» nello schema sulla riservatezza. Ho tradotto il brano che la persona legge ad alta voce quando registra la propria voce. In quel passo è la persona a parlare nel microfono. La voce creata dal programma continua a parlare solo italiano.
+
+## Glossario
+
+| Italiano | Inglese |
+| --- | --- |
+| Altro | More |
+| Attenzione | Attention |
+| Come si risolve | Get help |
+| Crea la
+menu.stato Status and limits
+cta.scarica Download and install
+apertura.didascalia Demo<1> of the Kalliope window</1> · actual voice recording<2> · typing sped up, sample participants</2>
+finestra.invio Enter
+riunione.tu You
+pk.conta.voce-tua 
+st.apertura.didascalia Demo<1> · we’ve tested the voice up to the “Kalliope” microphone. The next step, in the meeting app, is still untested</1>
+st.d.scrivere.q What if writing is difficult too?
+st.d.frasi.q Does it have preset phrases or symbols?
+programma.finestra.parole-proposte-titolo Word suggestions
+programma.menu.parole text to speech;tts;voice;speak;microphone;video call;augmentative and alternative communication;aac;nonspeaking;
+
+ de # Tedesco di Kalliope
+
+Ho scelto il tedesco standard contemporaneo con l’ortografia usata in Germania. Sito e programma si rivolgono alla persona con il «du», minuscolo all’interno della frase. Le istruzioni parlano direttamente a chi legge («Schreib einen Satz und drücke Enter»). Sui pulsanti uso di solito l’infinito, per esempio «Sprechen» e «Anhören».
+
+## Glossario
+
+| Italiano | Tedesco |
+| --- | --- |
+| voce | Stimme |
+| voce propria | eigene Stimme |
+| Crea la tua voce | Eigene Stimme erstellen |
+| registrazione | Aufnahme |
+| messaggio vocale | Sprachnachricht |
+| tratto di una registrazione | Ausschnitt |
+| microfono virtuale | virtuelles Mikrofon |
+| altoparlanti, casse | Lautsprecher |
+| riunione | Meeting |
+| app della riunione | Meeting-App |
+| finestra | Fenster |
+| area di scr
+menu.stato Stand und Grenzen
+cta.scarica Herunterladen und installieren
+apertura.didascalia Nachstellung<1> des Kalliope-Fensters</1> · Originalaufnahme der Stimme<2> · beschleunigte Texteingabe, fiktive Teilnehmende</2>
+finestra.invio Enter
+riunione.tu Du
+pk.conta.voce-tua 
+st.apertura.didascalia Nachstellung<1> · getestet bis zum Mikrofon „Kalliope“. Der Test in der Meeting-App steht noch aus.</1>
+st.d.scrivere.q Und wenn das Schreiben schwerfällt?
+st.d.frasi.q Gibt es fertige Sätze oder Symbole?
+programma.finestra.parole-proposte-titolo Wortvorschläge
+programma.menu.parole Sprachausgabe;Sprachsynthese;TTS;Stimme;sprechen;Mikrofon;Videoanruf;Unterstützte Kommunikation;UK;nicht sprechen können;
+
+ fr # Francese
+
+Ho usato il francese standard di Francia e il **vous** in tutto il sito e nel programma. Le istruzioni si rivolgono direttamente alla persona (« Écrivez une phrase »). I pulsanti usano l’infinito (« Dire », « Arrêter »). Nei messaggi in cui parla Kalliope ho mantenuto la prima persona (« Je prépare la voix »). « Prête » si riferisce alla voce.
+
+## Glossario
+
+| Italiano | Francese |
+| --- | --- |
+| microfono | micro |
+| microfono virtuale | micro virtuel |
+| microfono del computer | micro de l’ordinateur |
+| voce propria | voix personnelle |
+| registrazione | enregistrement |
+| messaggio vocale | message vocal |
+| tratto di una registrazione | passage |
+| cronologia | historique |
+| area di scrittura | zone de saisie |
+| bolla | bulle |
+| riga di stato | ligne d’état |
+| riunion
+menu.stato État et limites
+cta.scarica Télécharger et installer
+apertura.didascalia Reconstitution<1> de la fenêtre de Kalliope</1> · vous entendez la voix enregistrée<2> · saisie accélérée, participants fictifs</2>
+finestra.invio Entrée
+riunione.tu Vous
+pk.conta.voce-tua 
+st.apertura.didascalia Reconstitution<1> · la voix arrive jusqu’au micro « Kalliope ». Nous l’avons vérifié. Le passage du micro à l’application de réunion reste à tester</1>
+st.d.scrivere.q Et si écrire est difficile ?
+st.d.frasi.q Y a-t-il des phrases toutes faites ou des symboles ?
+programma.finestra.parole-proposte-titolo Suggestions de mots
+programma.menu.parole synthèse vocale;tts;voix;parler;microphone;appel vidéo;communication alternative et améliorée;caa;je ne peux pas parler;
+
+ es # Spagnolo di Kalliope
+
+Ho usato lo spagnolo di Spagna e il **tú** in tutto il catalogo. Le istruzioni si rivolgono direttamente alla persona («Escribe una frase y pulsa Intro»). I pulsanti usano di solito l’infinito («Escuchar», «Detener», «Volver al texto»). Con «Dilo» la persona chiede alla voce di dire la frase che ha scritto. Kalliope descrive in prima persona quello che sta facendo («Preparo la voz», «Estoy hablando»). «Lista» si riferisce alla voce.
+
+«Ordenador», «vídeo», «altavoces» e il nome del tasto «Intro» seguono l’uso spagnolo. Dove il dispositivo è già chiaro, «en tu equipo» rende più leggere le frasi. «Frase» indica ciò che la persona scrive per parlare. Nella ricerca di aiuto, «mensaje» indica invece il testo che compare nella finestra.
+
+## Glossario
+
+| Italiano | Spagnolo
+menu.stato Estado y límites
+cta.scarica Descargar e instalar
+apertura.didascalia Simulación<1> de la ventana de Kalliope</1> · la grabación de la voz es real<2> · escritura acelerada y participantes de ejemplo</2>
+finestra.invio Intro
+riunione.tu Tú
+pk.conta.voce-tua 
+st.apertura.didascalia Simulación<1> · hemos comprobado que la voz llega al micrófono «Kalliope». Falta probar el paso a la aplicación de la reunión</1>
+st.d.scrivere.q ¿Y si le cuesta escribir?
+st.d.frasi.q ¿Tiene frases preparadas o símbolos?
+programma.finestra.parole-proposte-titolo Palabras sugeridas
+programma.menu.parole texto a voz;tts;voz;hablar;micrófono;videollamada;comunicación aumentativa y alternativa;caa;saac;no puedo hablar;
+
+ pt # Portoghese di Kalliope
+
+## Variante e tono
+
+Un solo catalogo `pt` per Portogallo e Brasile. Il sito si rivolge a una persona con il **tu**, di solito sottinteso («escreve», «escolhe», «podes»). Nei pulsanti l’azione è all’infinito («Falar», «Parar», «Ouvir»). «Pronta» si riferisce alla voce.
+
+Ho preferito parole comuni ai due paesi, fra cui «computador», «microfone», «gravação», «pasta», «teclado» e «navegador». Dove l’uso diverge ho scelto il portoghese europeo. Vale per «ficheiro», «descarregar», «palavra-passe», «aplicação», «telemóvel», «auscultadores», «altifalantes», «leitor de ecrã» e «terapeuta da fala». Anche «Transferências» per la cartella dei download, «carregar em Enter» e la forma progressiva «Estou a falar» seguono l’uso europeo. Nelle istruzioni uso «definições de áudio».
+menu.stato Estado e limites
+cta.scarica Descarregar e instalar
+apertura.didascalia Simulação<1> da janela do Kalliope</1> · a voz é uma gravação real<2> · escrita acelerada e participantes fictícios</2>
+finestra.invio Enter
+riunione.tu Tu
+pk.conta.voce-tua 
+st.apertura.didascalia Simulação<1> · já testámos a voz até ao microfone «Kalliope». Do microfone à aplicação da reunião, ainda não</1>
+st.d.scrivere.q E se também for difícil escrever?
+st.d.frasi.q Tem frases prontas ou símbolos?
+programma.finestra.parole-proposte-titolo Palavras sugeridas
+programma.menu.parole conversão de texto em voz;síntese de voz;tts;voz;falar;microfone;videochamada;comunicação aumentativa e alternativa;caa;não consigo falar;
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for l in 'en de fr es pt'.split():
+ print(l)
+ for b in Path('website/lingue',l+'.po').read_text().split('\\n\\n'):
+  if re.search(r'"'^msgid ".*(chat|[Ff]rasi pronte|Tab|Ctrl|Alt e).*"$'"',b,re.M) and not re.search('"'^msgstr ""'"',b,re.M):
+   print(re.search('"'^msgstr.*'"',b,re.M)[0][:220]) if re.search('"'^msgstr '"',b,re.M) else None
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+en
+msgstr "Use A− and A+ to make all the text smaller or larger. You can also hold Ctrl and press − or +. Kalliope remembers the size and uses your system’s light or dark theme."
+msgstr "Does it have preset phrases or symbols?"
+msgstr "No. There are no preset phrases, symbols or suggestions as you type. The sentences you’ve said stay on this computer, even after you close Kalliope. Click one to say it again. Kalliope isn’t a complete augmentati
+msgstr "Each word lights up here as I say it. To repeat a sentence, click it or select it with Tab and press Enter."
+msgstr "Edit quick phrases"
+msgstr "Your quick phrases"
+msgstr "Write your phrases in Italian. Even while typing, you can click a phrase or hold Alt and press its number. The voice stops what it’s saying and reads the phrase aloud in Italian right away."
+msgstr "Tab"
+msgstr "Ctrl+{}"
+de
+msgstr "Mit A− und A+ (oder Strg und − bzw. Strg und +) machst du den gesamten Text kleiner oder größer. Kalliope merkt sich die Größe. Ob das Fenster hell oder dunkel ist, richtet sich nach deinem System."
+msgstr "Gibt es fertige Sätze oder Symbole?"
+msgstr "Nein. Es gibt keine vorgegebenen Sätze, Symbole oder Vorschläge beim Schreiben. Deine gesprochenen Sätze bleiben auch nach dem Schließen auf diesem Computer. Mit einem Klick kannst du sie wiederholen. Kalliope is
+msgstr "Hier erscheinen deine Sätze. Jedes Wort leuchtet auf, wenn die Stimme es spricht. Die Sätze bleiben hier. Mit einem Klick oder mit Tab und Enter kannst du sie noch einmal sprechen lassen."
+msgstr "Fertige Sätze bearbeiten"
+msgstr "Deine fertigen Sätze"
+msgstr "Schreib die Sätze auf Italienisch. Auch beim Tippen kannst du auf einen Satz klicken oder Alt und die zugehörige Ziffer drücken. Die Stimme bricht den aktuellen Satz ab und liest den gewählten Satz sofort auf Ita
+msgstr "Tab"
+msgstr "Strg+{}"
+fr
+msgstr "A− et A+ (ou Ctrl et −, Ctrl et +) réduisent ou agrandissent tout le texte. Kalliope garde la taille choisie en mémoire. Le thème clair ou sombre suit celui de votre système."
+msgstr "Y a-t-il des phrases toutes faites ou des symboles ?"
+msgstr "Non. Il n’y a ni phrases prédéfinies, ni symboles, ni suggestions pendant la saisie. Les phrases déjà prononcées restent sur cet ordinateur uniquement, même après la fermeture. Un clic suffit pour les répéter. Ka
+msgstr "Ici, vos phrases s’éclairent mot à mot quand la voix les prononce. Elles restent à l’écran. Pour en répéter une, cliquez dessus ou sélectionnez-la avec Tab, puis appuyez sur Entrée."
+msgstr "Modifier les phrases prêtes à dire"
+msgstr "Vos phrases prêtes à dire"
+msgstr "Écrivez vos phrases en italien. Même en cours de saisie, cliquez sur une phrase ou utilisez son raccourci (par exemple Alt+1). La voix s’interrompt et lit aussitôt la phrase en italien."
+msgstr "Tab"
+msgstr "Ctrl+{}"
+es
+msgstr "A− y A+ (o Ctrl y −, Ctrl y +) reducen y amplían el tamaño de todo el texto. Kalliope recuerda el tamaño que elijas. El tema claro u oscuro depende del sistema."
+msgstr "¿Tiene frases preparadas o símbolos?"
+msgstr "No hay frases predefinidas, símbolos ni sugerencias mientras escribes. Las frases que ya has dicho se guardan solo en este equipo y puedes repetirlas con un clic, incluso después de cerrar y volver a abrir Kallio
+msgstr "Aquí la voz dirá tus frases, palabra por palabra. Se quedan aquí. Para repetir una, haz clic en ella o selecciónala con Tab y pulsa Intro."
+msgstr "Editar las frases preparadas"
+msgstr "Tus frases preparadas"
+msgstr "Escribe las frases en italiano. Incluso mientras escribes, puedes hacer clic en una frase o pulsar Alt y su número. La voz interrumpe la lectura y dice enseguida la frase en italiano."
+msgstr "Tab"
+msgstr "Ctrl+{}"
+pt
+msgstr "A− e A+ (ou Ctrl e −, Ctrl e +) diminuem ou aumentam o tamanho de todo o texto. O Kalliope guarda o tamanho que escolheste. O tema claro ou escuro segue o do sistema."
+msgstr "Tem frases prontas ou símbolos?"
+msgstr "Não tem frases predefinidas, símbolos nem sugestões enquanto escreves. As frases que já disseste ficam guardadas só neste computador, mesmo depois de fechares o programa. Basta um clique para repetir uma frase. O
+msgstr "A voz diz as tuas frases palavra por palavra e elas ficam aqui. Para repetir uma frase, clica nela ou escolhe-a com Tab e carrega em Enter."
+msgstr "Editar as frases prontas"
+msgstr "As tuas frases prontas"
+msgstr "Escreve as frases em italiano. Mesmo enquanto escreves, podes clicar numa frase ou premir Alt e o número da frase. A voz interrompe o que estava a dizer e lê logo a frase em italiano."
+msgstr "Tab"
+msgstr "Ctrl+{}"
+
+exec
+/bin/bash -lc "for lang in en de fr es pt; do rg -i --max-count=5 '"'^msgstr ".*(chat|tchat|conversa escrita|messagerie|discussion écrite)'"' website/lingue/"'$lang.po; done' in /workspace/kalliope
+ exited 1 in 0ms:
+codex
+I’ve matched the translations to the existing app labels, including German “Strg”, Spanish “Intro”, and French “phrases prêtes à dire”. The revised notice keeps the explicit limits in the Italian, and the audience descriptions stay focused on everyday situations.
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for l in 'en de fr es pt'.split():
+ print(l)
+ for b in Path('website/lingue',l+'.po').read_text().split('\\n\\n'):
+  k=re.search('"'^msgctxt "(.+)"'"',b,re.M);s=re.search('"'^msgid "(.*)"'"',b,re.M);t=re.search('"'^msgstr "(.*)"'"',b,re.M)
+  if not (k and s and t and t[1]): continue
+  if ('copia' in s[1].lower() and ('link' in s[1] or 'indirizzo' in s[1]) or 'Un attimo, sto scrivendo' in s[1] or k[1].endswith('scorciatoia') or 'Alla pari' in s[1] or 'area di scrittura'==s[1].lower() or 'Provarlo' in s[1]):
+   print(k[1],t[1][:220])
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+en
+in.inoltra.testo Send them the address of this page. They’ll find the steps to follow and the commands to copy.
+in.inoltra.copia Copy address
+in.inoltra.errore I couldn’t copy it. Select the address and copy it.
+na.copia.pulsante Copy this page’s address
+riu.aiuto.scorciatoia If no one can hear you<1/>
+st.inoltra.errore I couldn’t copy it. Select the text in the bubble and copy it, or send the address of this page.
+st.inoltra.senza-js Select the text in the bubble and copy it, or send the address of this page.
+de
+in.inoltra.testo Schick der Person die Adresse dieser Seite. Hier findet sie alle Schritte und die Befehle zum Kopieren.
+in.inoltra.copia Adresse kopieren
+in.inoltra.errore Die Adresse ließ sich nicht kopieren. Markiere sie und kopiere sie selbst.
+na.copia.pulsante Adresse dieser Seite kopieren
+riu.aiuto.scorciatoia Wenn dich niemand hört<1/>
+st.inoltra.errore Das Kopieren hat nicht geklappt. Markiere den Text in der Sprechblase und kopiere ihn oder schick die Adresse dieser Seite.
+st.inoltra.senza-js Markiere den Text in der Sprechblase und kopiere ihn oder schick die Adresse dieser Seite.
+fr
+in.inoltra.testo Envoyez-lui l’adresse de cette page. Elle contient les étapes à suivre et les commandes à copier.
+in.inoltra.copia Copier l’adresse
+in.inoltra.errore Je n’arrive pas à copier l’adresse. Sélectionnez-la et copiez-la.
+na.copia.pulsante Copier l’adresse de cette page
+riu.aiuto.scorciatoia Si les autres ne vous entendent pas<1/>
+st.inoltra.errore Je n’arrive pas à copier le texte. Sélectionnez le texte de la bulle et copiez-le, ou envoyez l’adresse de cette page.
+st.inoltra.senza-js Sélectionnez le texte de la bulle et copiez-le, ou envoyez l’adresse de cette page.
+es
+in.inoltra.testo Envíale la dirección de esta página. Aquí encontrará los pasos y los comandos que debe copiar.
+in.inoltra.copia Copiar la dirección
+in.inoltra.errore No he podido copiarla. Selecciona la dirección y cópiala.
+na.copia.pulsante Copiar la dirección de esta página
+riu.aiuto.scorciatoia Si no te oyen<1/>
+st.inoltra.errore No he podido copiarlo. Selecciona el texto de la burbuja y cópialo, o envía la dirección de esta página.
+st.inoltra.senza-js Selecciona el texto de la burbuja y cópialo, o envía la dirección de esta página.
+pt
+in.inoltra.testo Envia-lhe o endereço desta página. Aqui encontra os passos e os comandos que pode copiar.
+in.inoltra.copia Copiar o endereço
+in.inoltra.errore Não consegui copiar o endereço. Seleciona-o e copia-o.
+na.copia.pulsante Copiar o endereço desta página
+riu.aiuto.scorciatoia Se não te ouvirem<1/>
+st.inoltra.errore Não consegui copiar o texto. Seleciona o texto do balão e copia-o ou envia o endereço desta página.
+st.inoltra.senza-js Seleciona o texto do balão e copia-o ou envia o endereço desta página.
+
+exec
+/bin/bash -lc "rg -n 'copia|chiusura|voce-tua' website/perche/{index.html,perche.js}
+rg -A2 'msgctxt \"programma.finestra.(scorciatoia|proposta|rapida|pronta)' website/lingue/en.po | tail -65" in /workspace/kalliope
+ succeeded in 0ms:
+website/perche/perche.js:7:// la finestra che scrive al passo di una persona con le parole proposte, i quattro punti che cambiano la scena accanto, la chiusura.
+website/perche/perche.js:378:  const copia = prova && $('.copia-indirizzo', prova), fatto = prova && $('.copia-fatto', prova), errore = prova && $('.copia-errore', prova);
+website/perche/perche.js:379:  if (copia && navigator.clipboard && window.isSecureContext) {
+website/perche/perche.js:380:    copia.hidden = false;
+website/perche/perche.js:385:      // sta intera nello schermo si porta in vista, di quanto basta (progettuale, costruzione 3d-b: la prova «indirizzo copiato» a 390×699-760 la trovava sotto il bordo)
+website/perche/perche.js:388:    copia.addEventListener('click', () => navigator.clipboard.writeText(location.href.split('#')[0]).then(() => rispondi(true), () => rispondi(false)));
+website/perche/index.html:275:              <span class="f-voce conta-tua" data-t="pk.conta.voce-tua" data-t-nota="The name of the person's own voice in the drawn window's bar, in place of «Giulia»: short.">La tua voce</span>
+website/perche/index.html:330:    <section class="tratto chiusura scena-stanza prova" id="prova" aria-labelledby="prova-titolo">
+website/perche/index.html:332:      <h2 id="prova-titolo" class="entra entra-titolo" data-t="pk.chiusura.titolo">Provarlo costa poco.</h2>
+website/perche/index.html:333:      <p class="sotto-titolo" data-t="pk.chiusura.testo">È gratuito e si toglie come si installa.</p>
+website/perche/index.html:376:        <a class="collegamento" href="../stato/" data-t="pk.chiusura.stato" data-t-nota="Link to the page with the state and the limits of Kalliope today, at the end of the page.">Stato e limiti<span class="freccia" aria-hidden="true"></span></a>
+website/perche/index.html:379:        <button class="rivedi copia-indirizzo" type="button" hidden data-t="na.copia.pulsante">Copia l'indirizzo di questa pagina</button>
+website/perche/index.html:380:        <p class="copia-esito" role="status"><span class="copia-fatto" hidden data-t="pk.copia.fatto">Copiato: incollalo in un messaggio a chi può servire.</span><span class="copia-errore" hidden data-t="pk.copia.errore">Non riesco a copiarlo: copia l'indirizzo dalla barra del browser.</span></p>
+website/perche/index.html:382:      <p class="avvertenza" data-t="chiusura.avvertenza">Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare.</p>
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+import json,re
+from pathlib import Path
+texts=json.loads(r'''{\"en\":{\"menu.perche\":\"Why Kalliope?\",\"chiusura.perche\":\"Why Kalliope exists and who it’s for<1/>\",\"chiusura.avvertenza\":\"Kalliope is a general-purpose communication program. It isn’t a medical device and isn’t intended for diagnosis, treatment or rehabilitation.\",\"pk.titolo\":\"Why Kalliope exists\",\"pk.descrizione\":\"On a video call, if you don’t speak, you get left out. You can type in the chat, but only the people who notice your message will read it. Kalliope says what you type so everyone on the call can hear it.\",\"pk.apertura.titolo\":\"<1>On a call,</1> <2>if you don’t speak,</2> <3>you get left out.</3>\",\"pk.apertura.presentazione\":\"You can type in the chat, but only the people who notice your message will read it. Kalliope says what you type so everyone on the call can hear it.\",\"pk.apertura.a-chi\":\"Who it’s for and who it won’t suit<1/>\",\"pk.apertura.didascalia\":\"Demo<1> · the same sentence, first in the chat, then spoken with Kalliope · sample participants</1>\",\"pk.palco.etichetta\":\"Demo. At first the sentence appears only in the chat, outside the conversation. Then Kalliope says it in the meeting and the others turn to listen.\",\"pk.tu-in-chat\":\"You<1> · in the chat</1>\",\"pk.modi.etichetta\":\"The same sentence\",\"pk.modi.chat\":\"In the chat\",\"pk.modi.voce\":\"With Kalliope\",\"pk.perche.titolo\":\"Why Kalliope exists\",\"pk.perche.chi\":\"Some people have a lot to say but find it hard or impossible to say it aloud. For some, that lasts a short time, after an operation or inflammation. For others, it lasts a lifetime.\",\"pk.perche.microfono\":\"Zoom, Teams and Meet see Kalliope as a microphone like any other. Type and press Enter, and everyone hears your sentence just when you want to say it. No one else needs to install anything.\",\"pk.corsie.etichetta\":\"In the meeting, Paola speaks, then Luca, then Paola again. Meanwhile, you type. When you press Enter, everyone hears your sentence. You get your turn just like the others, and Anna answers you.\",\"pk.chi.titolo\":\"Who it’s for\",\"pk.chi.1\":\"Anyone who types on a computer and finds it hard or impossible to speak, for whatever reason.\",\"pk.chi.2\":\"Anyone who wants to speak up in a meeting without asking someone else to read their words aloud.\",\"pk.chi.3\":\"Family members and coworkers who want a simple way to give someone a turn to speak when they can’t use their voice.\",\"pk.chi.non.titolo\":\"Kalliope isn’t for everyone.\",\"pk.chi.non.testo\":\"If typing is hard too, Kalliope can feel slow, even with word suggestions. Having someone beside you might help, or Kalliope might not work for you.\",\"pk.scrive.etichetta\":\"Demo of the Kalliope window. A person types a sentence letter by letter. Word suggestions complete some words, but the person still has to type the sentence.\",\"pk.scrive.tab\":\"Tab\",\"pk.scrive.ctrl2\":\"Ctrl+2\",\"pk.scrive.ctrl3\":\"Ctrl+3\",\"pk.scrive.nota\":\"Demo of the Kalliope window · real-time typing, at a person’s own pace\",\"pk.scrive.rivedi\":\"Replay typing\",\"pk.conta.titolo\":\"What matters to us\",\"pk.conta.pari.titolo\":\"On equal terms.\",\"pk.conta.pari.testo\":\"You choose when to say your sentence, and everyone hears it in a natural voice. Quick phrases help you keep up with the conversation.\",\"pk.conta.voce.titolo\":\"Your own voice, if you like.\",\"pk.conta.voce.testo\":\"With a recording of your voice, even an old one, Kalliope can sound like you.\",\"pk.conta.tuo.titolo\":\"What you say stays yours.\",\"pk.conta.tuo.testo\":\"Everything happens on your computer. No accounts, no servers, no recordings.\",\"pk.conta.promessa.titolo\":\"We only promise what Kalliope can do.\",\"pk.conta.promessa.testo\":\"Kalliope doesn’t listen, transcribe or interpret. It says what you type.\",\"pk.conta.voce-tua\":\"Your voice\",\"pk.pronta.1\":\"One moment, I’m typing\",\"pk.pronta.tasto.1\":\"Alt+1\",\"pk.pronta.2\":\"Yes\",\"pk.pronta.tasto.2\":\"Alt+2\",\"pk.pronta.3\":\"No\",\"pk.pronta.tasto.3\":\"Alt+3\",\"pk.pronta.4\":\"I agree\",\"pk.pronta.tasto.4\":\"Alt+4\",\"pk.chiusura.titolo\":\"It’s easy to give it a try.\",\"pk.chiusura.testo\":\"It’s free and as easy to remove as it is to install.\",\"pk.chiusura.stato\":\"Status and limits<1/>\",\"pk.copia.fatto\":\"Address copied. Paste it into a message for someone who might find it useful.\",\"pk.copia.errore\":\"I couldn’t copy the address. Copy it from your browser’s address bar.\",\"pk.annuncio.chat\":\"The sentence is only in the chat.\",\"pk.annuncio.voce\":\"Everyone in the meeting can hear the sentence spoken aloud.\",\"st.d.scrivere.a\":\"Some people find typing difficult too. Kalliope might help if someone is there with you, or it might not work for you. Word suggestions save keystrokes, but you still have to type the sentence.\",\"st.d.frasi.a\":\"Yes. Your quick phrases sit just above where you type. Click one or press Alt and its number to say it right away. You can change them yourself. As you type, Kalliope suggests words, even if you misspell them, and sentences you’ve said before. Those sentences stay on this computer. Click one to say it again. There are no symbols.\",\"programma.menu.parole\":\"text to speech;tts;voice;speak;microphone;video call;meeting;type to speak;\"},\"de\":{\"menu.perche\":\"Warum Kalliope?\",\"chiusura.perche\":\"Warum es Kalliope gibt und wem es hilft<1/>\",\"chiusura.avvertenza\":\"Kalliope ist ein Kommunikationsprogramm für den allgemeinen Gebrauch. Es ist kein Medizinprodukt und dient weder der Diagnose noch der Behandlung oder Rehabilitation.\",\"pk.titolo\":\"Warum es Kalliope gibt\",\"pk.descrizione\":\"Wer bei einem Videoanruf nicht spricht, bleibt außen vor. Du kannst im Chat schreiben, aber nur wer deine Nachricht bemerkt, liest sie auch. Kalliope liest laut vor, was du schreibst. So hören es alle im Anruf.\",\"pk.apertura.titolo\":\"<1>Wer im Anruf</1> <2>nicht spricht,</2> <3>bleibt außen vor.</3>\",\"pk.apertura.presentazione\":\"Du kannst im Chat schreiben, aber nur wer deine Nachricht bemerkt, liest sie auch. Kalliope liest laut vor, was du schreibst. So hören es alle im Anruf.\",\"pk.apertura.a-chi\":\"Für wen es passt und für wen nicht<1/>\",\"pk.apertura.didascalia\":\"Nachstellung<1> · derselbe Satz, erst im Chat, dann mit Kalliope gesprochen · fiktive Teilnehmende</1>\",\"pk.palco.etichetta\":\"Nachstellung. Zuerst steht der Satz nur im Chat und bleibt außerhalb des Gesprächs. Dann spricht Kalliope ihn im Meeting. Die anderen drehen sich um und hören zu.\",\"pk.tu-in-chat\":\"Du<1> · im Chat</1>\",\"pk.modi.etichetta\":\"Derselbe Satz\",\"pk.modi.chat\":\"Im Chat\",\"pk.modi.voce\":\"Mit Kalliope\",\"pk.perche.titolo\":\"Warum es Kalliope gibt\",\"pk.perche.chi\":\"Manche Menschen haben viel zu sagen, können aber gar nicht oder nur mit Mühe sprechen. Das kann vorübergehen, etwa nach einer Operation oder einer Entzündung, oder ein Leben lang so bleiben.\",\"pk.perche.microfono\":\"Für Zoom, Teams oder Meet ist Kalliope ein Mikrofon wie jedes andere. Du schreibst, drückst Enter, und alle hören deinen Satz genau dann, wenn du ihn sagen möchtest. Die anderen müssen nichts installieren.\",\"pk.corsie.etichetta\":\"Im Meeting spricht erst Paola, dann Luca, dann wieder Paola. Währenddessen schreibst du. Wenn du Enter drückst, hören alle deinen Satz. Du kommst genauso zu Wort wie die anderen. Danach antwortet Anna.\",\"pk.chi.titolo\":\"Für wen es gedacht ist\",\"pk.chi.1\":\"Für alle, die am Computer schreiben und aus irgendeinem Grund gar nicht oder nur mit Mühe sprechen können.\",\"pk.chi.2\":\"Für alle, die sich im Meeting zu Wort melden möchten, ohne jemanden bitten zu müssen, ihren Beitrag vorzulesen.\",\"pk.chi.3\":\"Für alle, die in der Familie oder bei der Arbeit einen einfachen Weg suchen, jemanden zu Wort kommen zu lassen, der die eigene Stimme nicht nutzen kann.\",\"pk.chi.non.titolo\":\"Kalliope passt nicht für alle.\",\"pk.chi.non.testo\":\"Wenn dir auch das Schreiben schwerfällt, geht es dir vielleicht trotz der Wortvorschläge zu langsam. Vielleicht hilft dir Kalliope, wenn jemand neben dir sitzt. Vielleicht passt es für dich auch dann nicht.\",\"pk.scrive.etichetta\":\"Nachstellung des Kalliope-Fensters. Jemand tippt einen Satz Buchstabe für Buchstabe. Wortvorschläge ergänzen einzelne Wörter. Den Satz muss die Person trotzdem selbst schreiben.\",\"pk.scrive.tab\":\"Tab\",\"pk.scrive.ctrl2\":\"Strg+2\",\"pk.scrive.ctrl3\":\"Strg+3\",\"pk.scrive.nota\":\"Nachstellung des Kalliope-Fensters · jemand tippt im eigenen Tempo, ohne Zeitraffer\",\"pk.scrive.rivedi\":\"Eingabe noch mal ansehen\",\"pk.conta.titolo\":\"Was uns wichtig ist\",\"pk.conta.pari.titolo\":\"Auf Augenhöhe.\",\"pk.conta.pari.testo\":\"Dein Satz ist mit einer natürlichen Stimme zu hören, und du bestimmst, wann. Fertige Sätze helfen dir, im Gespräch mitzuhalten.\",\"pk.conta.voce.titolo\":\"Deine eigene Stimme, wenn du möchtest.\",\"pk.conta.voce.testo\":\"Kalliope kann mit deiner Stimme sprechen. Dafür kannst du auch eine alte Aufnahme von dir verwenden.\",\"pk.conta.tuo.titolo\":\"Was du sagst, gehört dir.\",\"pk.conta.tuo.testo\":\"Alles passiert auf deinem Computer. Keine Konten, keine Server, keine Aufzeichnungen.\",\"pk.conta.promessa.titolo\":\"Keine leeren Versprechen.\",\"pk.conta.promessa.testo\":\"Kalliope hört nicht zu, schreibt nicht mit und deutet nichts. Es spricht aus, was du schreibst.\",\"pk.conta.voce-tua\":\"Deine Stimme\",\"pk.pronta.1\":\"Moment, ich schreibe noch\",\"pk.pronta.tasto.1\":\"Alt+1\",\"pk.pronta.2\":\"Ja\",\"pk.pronta.tasto.2\":\"Alt+2\",\"pk.pronta.3\":\"Nein\",\"pk.pronta.tasto.3\":\"Alt+3\",\"pk.pronta.4\":\"Sehe ich auch so\",\"pk.pronta.tasto.4\":\"Alt+4\",\"pk.chiusura.titolo\":\"Du kannst es einfach ausprobieren.\",\"pk.chiusura.testo\":\"Kalliope ist kostenlos und lässt sich so leicht entfernen wie installieren.\",\"pk.chiusura.stato\":\"Stand und Grenzen<1/>\",\"pk.copia.fatto\":\"Adresse kopiert. Füge sie in eine Nachricht an jemanden ein, für den Kalliope nützlich sein könnte.\",\"pk.copia.errore\":\"Ich konnte die Adresse nicht kopieren. Kopiere sie aus der Adressleiste deines Browsers.\",\"pk.annuncio.chat\":\"Der Satz steht nur im Chat.\",\"pk.annuncio.voce\":\"Der Satz wird im Meeting laut gesprochen.\",\"st.d.scrivere.a\":\"Manchen fällt auch das Schreiben schwer. Dann hilft Kalliope vielleicht, wenn jemand daneben sitzt. Vielleicht eignet es sich auch nicht. Die Wortvorschläge sparen dir beim Tippen Tastenanschläge. Den Satz musst du trotzdem schreiben.\",\"st.d.frasi.a\":\"Ja. Deine fertigen Sätze stehen in einer Reihe über dem Eingabefeld. Ein Klick oder Alt und die zugehörige Ziffer genügen, und Kalliope spricht den Satz sofort. Du kannst die Sätze ändern. Beim Tippen schlägt Kalliope dir Wörter vor, auch wenn du dich vertippst, und Sätze, die du schon gesagt hast. Gesprochene Sätze bleiben nur auf diesem Computer. Mit einem Klick kannst du sie wiederholen. Symbole gibt es nicht.\",\"programma.menu.parole\":\"Sprachausgabe;Sprachsynthese;TTS;Stimme;sprechen;Mikrofon;Videoanruf;Meeting;nicht sprechen können;\"},\"fr\":{\"menu.perche\":\"Pourquoi Kalliope ?\",\"chiusura.perche\":\"Pourquoi Kalliope existe et à qui il s’adresse<1/>\",\"chiusura.avvertenza\":\"Kalliope est un logiciel de communication à usage général. Ce n’est pas un dispositif médical. Il n’est destiné ni au diagnostic, ni au traitement, ni à la rééducation.\",\"pk.titolo\":\"Pourquoi Kalliope existe\",\"pk.descrizione\":\"En appel vidéo, si vous ne parlez pas, vous restez à l’écart. Vous écrivez dans le chat, mais seules les personnes qui remarquent votre message le lisent. Kalliope dit à voix haute ce que vous écrivez. Tout le monde l’entend pendant l’appel.\",\"pk.apertura.titolo\":\"<1>En appel,</1> <2>si vous ne parlez pas,</2> <3>vous restez à l’écart.</3>\",\"pk.apertura.presentazione\":\"Vous écrivez dans le chat, mais seules les personnes qui remarquent votre message le lisent. Kalliope dit à voix haute ce que vous écrivez. Tout le monde l’entend pendant l’appel.\",\"pk.apertura.a-chi\":\"À qui il convient et à qui il ne convient pas<1/>\",\"pk.apertura.didascalia\":\"Reconstitution<1> · la même phrase, d’abord dans le chat, puis dite avec Kalliope · participants fictifs</1>\",\"pk.palco.etichetta\":\"Reconstitution. La phrase apparaît d’abord dans le chat, en marge de la conversation. Puis Kalliope la dit en réunion et les autres se tournent pour écouter.\",\"pk.tu-in-chat\":\"Vous<1> · dans le chat</1>\",\"pk.modi.etichetta\":\"La même phrase\",\"pk.modi.chat\":\"Dans le chat\",\"pk.modi.voce\":\"Avec Kalliope\",\"pk.perche.titolo\":\"Pourquoi Kalliope existe\",\"pk.perche.chi\":\"Certaines personnes ont beaucoup à dire, mais ne peuvent pas le dire à voix haute ou ont du mal à le faire. Parfois, cela ne dure qu’un temps, après une opération ou une inflammation. Parfois, cela dure toute la vie.\",\"pk.perche.microfono\":\"Pour Zoom, Teams ou Meet, Kalliope est un micro comme les autres. Vous écrivez, vous appuyez sur Entrée et tout le monde entend votre phrase au moment où vous voulez la dire. Les autres n’ont rien à installer.\",\"pk.corsie.etichetta\":\"En réunion, Paola prend la parole, puis Luca, puis de nouveau Paola. Pendant ce temps, vous écrivez. Quand vous appuyez sur Entrée, on entend votre phrase. Vous avez la parole comme les autres. Anna vous répond ensuite.\",\"pk.chi.titolo\":\"À qui s’adresse Kalliope\",\"pk.chi.1\":\"Aux personnes qui écrivent sur ordinateur et qui ne peuvent pas parler ou ont du mal à le faire, quelle qu’en soit la raison.\",\"pk.chi.2\":\"À celles qui veulent intervenir en réunion sans demander à quelqu’un de lire leur phrase à voix haute.\",\"pk.chi.3\":\"Aux proches et aux collègues qui cherchent un moyen simple de donner la parole à une personne qui ne peut pas utiliser sa voix.\",\"pk.chi.non.titolo\":\"Kalliope ne convient pas à tout le monde.\",\"pk.chi.non.testo\":\"Si écrire aussi vous demande un effort, vous risquez de trouver Kalliope lent, même avec les suggestions de mots. Il pourra peut-être vous servir avec quelqu’un à vos côtés, ou ne pas vous convenir.\",\"pk.scrive.etichetta\":\"Reconstitution de la fenêtre de Kalliope. Une personne tape sa phrase lettre par lettre. Les suggestions complètent certains mots, mais la personne doit tout de même écrire la phrase.\",\"pk.scrive.tab\":\"Tab\",\"pk.scrive.ctrl2\":\"Ctrl+2\",\"pk.scrive.ctrl3\":\"Ctrl+3\",\"pk.scrive.nota\":\"Reconstitution de la fenêtre de Kalliope · la personne écrit à son rythme, sans accélération\",\"pk.scrive.rivedi\":\"Revoir la saisie\",\"pk.conta.titolo\":\"Ce qui compte pour nous\",\"pk.conta.pari.titolo\":\"Sur un pied d’égalité.\",\"pk.conta.pari.testo\":\"Une voix naturelle dit votre phrase au moment que vous choisissez. Les phrases prêtes à dire vous aident à suivre le rythme de la conversation.\",\"pk.conta.voce.titolo\":\"Votre voix, si vous le souhaitez.\",\"pk.conta.voce.testo\":\"Kalliope peut parler avec votre voix à partir d’un enregistrement, même ancien.\",\"pk.conta.tuo.titolo\":\"Vos paroles vous appartiennent.\",\"pk.conta.tuo.testo\":\"Tout se passe sur votre ordinateur. Aucun compte, aucun serveur, aucun enregistrement.\",\"pk.conta.promessa.titolo\":\"Pas de promesses en l’air.\",\"pk.conta.promessa.testo\":\"Kalliope n’écoute pas, ne transcrit pas et n’interprète pas. Il dit ce que vous écrivez.\",\"pk.conta.voce-tua\":\"Votre voix\",\"pk.pronta.1\":\"Un instant, j’écris\",\"pk.pronta.tasto.1\":\"Alt+1\",\"pk.pronta.2\":\"Oui\",\"pk.pronta.tasto.2\":\"Alt+2\",\"pk.pronta.3\":\"Non\",\"pk.pronta.tasto.3\":\"Alt+3\",\"pk.pronta.4\":\"Je suis d’accord\",\"pk.pronta.tasto.4\":\"Alt+4\",\"pk.chiusura.titolo\":\"C’est facile de l’essayer.\",\"pk.chiusura.testo\":\"Il est gratuit et aussi simple à désinstaller qu’à installer.\",\"pk.chiusura.stato\":\"État et limites<1/>\",\"pk.copia.fatto\":\"Adresse copiée. Collez-la dans un message pour quelqu’un à qui Kalliope pourrait servir.\",\"pk.copia.errore\":\"Je n’arrive pas à copier l’adresse. Copiez-la dans la barre d’adresse de votre navigateur.\",\"pk.annuncio.chat\":\"La phrase apparaît uniquement dans le chat.\",\"pk.annuncio.voce\":\"La phrase est dite à voix haute pendant la réunion.\",\"st.d.scrivere.a\":\"Pour certaines personnes, écrire aussi est difficile. Kalliope peut alors leur servir avec quelqu’un à leurs côtés, ou ne pas leur convenir. Les suggestions de mots vous évitent des frappes, mais il faut tout de même écrire la phrase.\",\"st.d.frasi.a\":\"Oui. Les phrases prêtes à dire se trouvent juste au-dessus de la zone de saisie. Cliquez sur l’une d’elles ou appuyez sur Alt et sur son numéro pour la dire aussitôt. Vous pouvez les modifier. Kalliope suggère des mots pendant que vous écrivez, même en cas de faute de frappe, ainsi que des phrases que vous avez déjà dites. Ces phrases restent uniquement sur cet ordinateur. Un clic suffit pour les répéter. Il n’y a pas de symboles.\",\"programma.menu.parole\":\"synthèse vocale;lecture à voix haute;tts;voix;parler;microphone;appel vidéo;réunion;je ne peux pas parler;\"},\"es\":{\"menu.perche\":\"¿Por qué Kalliope?\",\"chiusura.perche\":\"Por qué existe Kalliope y a quién le sirve<1/>\",\"chiusura.avvertenza\":\"Kalliope es un programa de comunicación de uso general. No es un producto sanitario ni sirve para diagnosticar, tratar o rehabilitar.\",\"pk.titolo\":\"Por qué existe Kalliope\",\"pk.descrizione\":\"En una videollamada, si no hablas, te quedas fuera. Escribes en el chat, pero solo lee tu mensaje quien se fija en él. Kalliope dice en voz alta lo que escribes para que todos lo oigan en la llamada.\",\"pk.apertura.titolo\":\"<1>En una llamada,</1> <2>si no hablas,</2> <3>te quedas fuera.</3>\",\"pk.apertura.presentazione\":\"Escribes en el chat, pero solo lee tu mensaje quien se fija en él. Kalliope dice en voz alta lo que escribes para que todos lo oigan en la llamada.\",\"pk.apertura.a-chi\":\"A quién le sirve y a quién no<1/>\",\"pk.apertura.didascalia\":\"Simulación<1> · la misma frase, primero en el chat y luego en voz alta con Kalliope · participantes de ejemplo</1>\",\"pk.palco.etichetta\":\"Simulación. La frase aparece primero en el chat, al margen de la conversación. Después, Kalliope la dice en la reunión y los demás se giran para escuchar.\",\"pk.tu-in-chat\":\"Tú<1> · en el chat</1>\",\"pk.modi.etichetta\":\"La misma frase\",\"pk.modi.chat\":\"En el chat\",\"pk.modi.voce\":\"Con Kalliope\",\"pk.perche.titolo\":\"Por qué existe Kalliope\",\"pk.perche.chi\":\"Hay personas que tienen mucho que decir y no pueden hacerlo en voz alta, o les cuesta. Puede ser por poco tiempo, tras una operación o una inflamación, o para siempre.\",\"pk.perche.microfono\":\"Para Zoom, Teams o Meet, Kalliope es un micrófono como cualquier otro. Escribes, pulsas Intro y todos oyen tu frase justo cuando quieres decirla. Los demás no tienen que instalar nada.\",\"pk.corsie.etichetta\":\"En una reunión habla Paola, luego Luca y después Paola otra vez. Mientras tanto, tú escribes. Al pulsar Intro, se oye tu frase y tomas la palabra igual que los demás. Después te responde Anna.\",\"pk.chi.titolo\":\"A quién le sirve\",\"pk.chi.1\":\"A quienes escriben con el ordenador y no pueden hablar o les cuesta, sea por el motivo que sea.\",\"pk.chi.2\":\"A quienes quieren intervenir en una reunión sin tener que pedir a otra persona que lea su frase en voz alta.\",\"pk.chi.3\":\"A familiares y compañeros de trabajo que buscan una forma sencilla de dar la palabra a alguien que no puede usar la voz.\",\"pk.chi.non.titolo\":\"Kalliope no es para todo el mundo.\",\"pk.chi.non.testo\":\"Si también te cuesta escribir, puede que Kalliope te resulte lento, incluso con las palabras sugeridas. Quizá te sirva con alguien a tu lado, o quizá no te sirva.\",\"pk.scrive.etichetta\":\"Simulación de la ventana de Kalliope. Una persona escribe la frase letra a letra. Las sugerencias completan algunas palabras, pero la frase hay que escribirla.\",\"pk.scrive.tab\":\"Tab\",\"pk.scrive.ctrl2\":\"Ctrl+2\",\"pk.scrive.ctrl3\":\"Ctrl+3\",\"pk.scrive.nota\":\"Simulación de la ventana de Kalliope · se ve cómo escribe una persona a su ritmo, sin acelerar\",\"pk.scrive.rivedi\":\"Volver a ver cómo se escribe\",\"pk.conta.titolo\":\"Lo que nos importa\",\"pk.conta.pari.titolo\":\"En igualdad de condiciones.\",\"pk.conta.pari.testo\":\"La frase se oye con una voz natural en el momento que tú elijas. Las frases preparadas te ayudan a seguir el ritmo de la conversación.\",\"pk.conta.voce.titolo\":\"Tu propia voz, si quieres.\",\"pk.conta.voce.testo\":\"A partir de una grabación, aunque sea antigua, Kalliope puede hablar con tu voz.\",\"pk.conta.tuo.titolo\":\"Lo que dices sigue siendo tuyo.\",\"pk.conta.tuo.testo\":\"Todo ocurre en tu ordenador. Sin cuentas, sin servidores, sin grabaciones.\",\"pk.conta.promessa.titolo\":\"Sin prometer más de la cuenta.\",\"pk.conta.promessa.testo\":\"Kalliope no escucha, no transcribe ni interpreta. Dice lo que escribes.\",\"pk.conta.voce-tua\":\"Tu voz\",\"pk.pronta.1\":\"Un momento, estoy escribiendo\",\"pk.pronta.tasto.1\":\"Alt+1\",\"pk.pronta.2\":\"Sí\",\"pk.pronta.tasto.2\":\"Alt+2\",\"pk.pronta.3\":\"No\",\"pk.pronta.tasto.3\":\"Alt+3\",\"pk.pronta.4\":\"Estoy de acuerdo\",\"pk.pronta.tasto.4\":\"Alt+4\",\"pk.chiusura.titolo\":\"Es fácil probarlo.\",\"pk.chiusura.testo\":\"Es gratis y se desinstala tan fácilmente como se instala.\",\"pk.chiusura.stato\":\"Estado y límites<1/>\",\"pk.copia.fatto\":\"Dirección copiada. Pégala en un mensaje para alguien a quien le pueda servir.\",\"pk.copia.errore\":\"No he podido copiar la dirección. Cópiala de la barra de direcciones del navegador.\",\"pk.annuncio.chat\":\"La frase solo aparece en el chat.\",\"pk.annuncio.voce\":\"La frase se oye en voz alta en la reunión.\",\"st.d.scrivere.a\":\"A algunas personas también les cuesta escribir. En ese caso, puede que Kalliope les sirva con alguien a su lado o que no les sirva. Las palabras sugeridas te ahorran pulsaciones, pero la frase hay que escribirla.\",\"st.d.frasi.a\":\"Sí. Las frases preparadas están en una fila sobre la zona de escritura. Haz clic en una o pulsa Alt y su número para decirla al instante. Puedes cambiarlas. Mientras escribes, Kalliope te sugiere palabras, aunque te equivoques al escribirlas, y frases que ya has dicho. Esas frases se guardan solo en este ordenador y se repiten con un clic. No hay símbolos.\",\"programma.menu.parole\":\"texto a voz;síntesis de voz;tts;voz;hablar;micrófono;videollamada;reunión;no puedo hablar;\"},\"pt\":{\"menu.perche\":\"Porquê o Kalliope?\",\"chiusura.perche\":\"Porque existe o Kalliope e a quem pode servir<1/>\",\"chiusura.avvertenza\":\"O Kalliope é um programa de comunicação de uso geral. Não é um dispositivo médico nem se destina a diagnóstico, tratamento ou reabilitação.\",\"pk.titolo\":\"Porque existe o Kalliope\",\"pk.descrizione\":\"Numa videochamada, quem não fala fica de fora. Podes escrever no chat, mas só lê a tua mensagem quem dá por ela. O Kalliope diz em voz alta o que escreves e todos te ouvem na chamada.\",\"pk.apertura.titolo\":\"<1>Numa chamada,</1> <2>quem não fala</2> <3>fica de fora.</3>\",\"pk.apertura.presentazione\":\"Podes escrever no chat, mas só lê a tua mensagem quem dá por ela. O Kalliope diz em voz alta o que escreves e todos te ouvem na chamada.\",\"pk.apertura.a-chi\":\"A quem serve e a quem não serve<1/>\",\"pk.apertura.didascalia\":\"Simulação<1> · a mesma frase, primeiro no chat e depois dita com o Kalliope · participantes fictícios</1>\",\"pk.palco.etichetta\":\"Simulação. Primeiro, a frase aparece só no chat, à margem da conversa. Depois, o Kalliope diz a frase na reunião e os outros viram-se para ouvir.\",\"pk.tu-in-chat\":\"Tu<1> · no chat</1>\",\"pk.modi.etichetta\":\"A mesma frase\",\"pk.modi.chat\":\"No chat\",\"pk.modi.voce\":\"Com o Kalliope\",\"pk.perche.titolo\":\"Porque existe o Kalliope\",\"pk.perche.chi\":\"Há quem tenha muito para dizer e não consiga dizê-lo em voz alta, ou só o faça com esforço. Pode ser por pouco tempo, depois de uma operação ou de uma inflamação, ou pode ser para sempre.\",\"pk.perche.microfono\":\"Para o Zoom, o Teams ou o Meet, o Kalliope é um microfone como os outros. Escreves, carregas em Enter e todos ouvem a frase no momento em que a queres dizer. Os outros não precisam de instalar nada.\",\"pk.corsie.etichetta\":\"Na reunião, fala a Paola, depois o Luca e a seguir a Paola outra vez. Entretanto, tu escreves. Quando carregas em Enter, todos ouvem a tua frase. Tens a palavra como os outros. A seguir, a Anna responde-te.\",\"pk.chi.titolo\":\"A quem serve\",\"pk.chi.1\":\"A quem escreve no computador e, seja por que motivo for, não consegue falar ou tem dificuldade em fazê-lo.\",\"pk.chi.2\":\"A quem quer intervir numa reunião sem pedir a outra pessoa que leia a frase em voz alta.\",\"pk.chi.3\":\"A familiares e colegas que procuram uma forma simples de dar a palavra a quem não consegue usar a voz.\",\"pk.chi.non.titolo\":\"O Kalliope não serve para toda a gente.\",\"pk.chi.non.testo\":\"Se também te custa escrever, podes achar o Kalliope lento, mesmo com as palavras sugeridas. Talvez te sirva com alguém ao teu lado, ou talvez não te sirva.\",\"pk.scrive.etichetta\":\"Simulação da janela do Kalliope. Uma pessoa escreve a frase letra a letra. As sugestões completam algumas palavras, mas a pessoa tem de escrever a frase.\",\"pk.scrive.tab\":\"Tab\",\"pk.scrive.ctrl2\":\"Ctrl+2\",\"pk.scrive.ctrl3\":\"Ctrl+3\",\"pk.scrive.nota\":\"Simulação da janela do Kalliope · vês a pessoa a escrever ao seu ritmo, sem acelerar\",\"pk.scrive.rivedi\":\"Voltar a ver a escrita\",\"pk.conta.titolo\":\"O que conta para nós\",\"pk.conta.pari.titolo\":\"Em pé de igualdade.\",\"pk.conta.pari.testo\":\"A frase ouve-se numa voz natural no momento que escolheres. As frases prontas ajudam-te a acompanhar o ritmo da conversa.\",\"pk.conta.voce.titolo\":\"A tua voz, se quiseres.\",\"pk.conta.voce.testo\":\"A partir de uma gravação, mesmo antiga, o Kalliope pode falar com a tua voz.\",\"pk.conta.tuo.titolo\":\"O que dizes continua a ser teu.\",\"pk.conta.tuo.testo\":\"Tudo acontece no teu computador. Sem contas, sem servidores, sem gravações.\",\"pk.conta.promessa.titolo\":\"Só prometemos o que o Kalliope faz.\",\"pk.conta.promessa.testo\":\"O Kalliope não escuta, não transcreve nem interpreta. Diz o que escreves.\",\"pk.conta.voce-tua\":\"A tua voz\",\"pk.pronta.1\":\"Só um momento, estou a escrever\",\"pk.pronta.tasto.1\":\"Alt+1\",\"pk.pronta.2\":\"Sim\",\"pk.pronta.tasto.2\":\"Alt+2\",\"pk.pronta.3\":\"Não\",\"pk.pronta.tasto.3\":\"Alt+3\",\"pk.pronta.4\":\"Concordo\",\"pk.pronta.tasto.4\":\"Alt+4\",\"pk.chiusura.titolo\":\"É fácil experimentar.\",\"pk.chiusura.testo\":\"É gratuito e tão fácil de desinstalar como de instalar.\",\"pk.chiusura.stato\":\"Estado e limites<1/>\",\"pk.copia.fatto\":\"Endereço copiado. Cola-o numa mensagem para alguém a quem o Kalliope possa servir.\",\"pk.copia.errore\":\"Não consegui copiar o endereço. Copia-o da barra de endereços do navegador.\",\"pk.annuncio.chat\":\"A frase aparece só no chat.\",\"pk.annuncio.voce\":\"Ouve-se a frase em voz alta na reunião.\",\"st.d.scrivere.a\":\"Para algumas pessoas, escrever também é difícil. O Kalliope pode servir com alguém ao lado, ou pode não servir. Com as palavras sugeridas, carregas em menos teclas, mas tens de escrever a frase na mesma.\",\"st.d.frasi.a\":\"Sim. As frases prontas ficam numa fila por cima da área de escrita. Clica numa frase ou carrega em Alt e no número dela para a dizeres de imediato. Podes mudar as frases. Enquanto escreves, o Kalliope sugere palavras, mesmo que te enganes a escrevê-las, e frases que já disseste. Essas frases ficam guardadas só neste computador. Basta um clique para as repetir. Não há símbolos.\",\"programma.menu.parole\":\"conversão de texto em voz;síntese de voz;tts;voz;falar;microfone;videochamada;reunião;não consigo falar;\"}}''')
+notes=json.loads(r'''{\"en\":\"Ho mantenuto il «you» e le contrazioni. «Quick phrases» e «word suggestions» riprendono la finestra. «On equal terms» parla del turno in riunione. Nell’avvertenza ho scelto «general-purpose communication program».\",\"de\":\"Ho mantenuto il «du», «Meeting», «fertige Sätze» e «Wortvorschläge». «Auf Augenhöhe» descrive il turno di parola. I tasti seguono la finestra, con «Strg» per Control e «Enter» per Invio.\",\"fr\":\"Ho mantenuto il «vous» e gli infiniti sui pulsanti. «Phrases prêtes à dire» e «suggestions de mots» riprendono la finestra. «En marge de la conversation» descrive dove resta la frase scritta in chat.\",\"es\":\"Ho mantenuto il «tú» e i termini della finestra «frases preparadas», «palabras sugeridas» e «Intro». «Te quedas fuera» descrive cosa succede nella chiamata. Nell’avvertenza ho conservato «producto sanitario», in uso in Spagna.\",\"pt\":\"Ho mantenuto il «tu» e le forme europee «estou a escrever» e «carregas em Enter». «Frases prontas» e «palavras sugeridas» riprendono la finestra. «Ter a palavra» rende il momento in cui chi scrive interviene nella riunione.\"}''')
+fuzzy={'chiusura.avvertenza','st.d.scrivere.a','st.d.frasi.a','programma.menu.parole'}
+updates={}
+for lang, translations in texts.items():
+    path=Path(f'website/lingue/{lang}.po')
+    original=path.read_bytes().decode()
+    blocks=original.split('\\n\\n')
+    seen=set()
+    for i,b in enumerate(blocks):
+        m=re.search(r'"'^msgctxt "([''^"]+)"$'"',b,re.M)
+        if not m or m[1] not in translations:
+            continue
+        key=m[1]
+        assert key not in seen
+        seen.add(key)
+        value=translations[key]
+        source=json.loads(re.search(r'"'^msgid (".*")$'"',b,re.M)[1])
+        assert re.findall(r'</?\\d+/?>',value)==re.findall(r'</?\\d+/?>',source), (lang,key)
+        assert not re.search('[\\u200e\\u200f\\u202a-\\u202e]',value)
+        if key in fuzzy:
+            assert ', fuzzy\\n#| msgid ' in b
+            b=re.sub(r'"'^#'"\\| .*\\n','',b,flags=re.M).replace(', fuzzy\\n','\\n')
+        else:
+            assert 'msgstr \"\"' in b
+        b,n=re.subn(r'"'^msgstr ".*"$'"',lambda _: 'msgstr '+json.dumps(value,ensure_ascii=False),b,flags=re.M)
+        assert n==1
+        blocks[i]=b
+    assert len(seen)==58 and seen==set(translations)
+    updates[path]='\\n\\n'.join(blocks)
+    note=Path(f'design/lavoro/5-traduzioni/note/{lang}.md')
+    old=note.read_bytes().decode()
+    assert '## Perché Kalliope (#38)' not in old
+    updates[note]=old+('' if old.endswith('\\n\\n') else '\\n' if old.endswith('\\n') else '\\n\\n')+'## Perché Kalliope (#38)\\n\\n'+notes[lang]+'\\n'
+for path,content in updates.items():
+    path.write_bytes(content.encode())
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check en' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check fr' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check de' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check pt' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check es' in /workspace/kalliope
+ succeeded in 343ms:
+en: 807/807 entries ready
+
+ succeeded in 344ms:
+de: 807/807 entries ready
+
+ succeeded in 364ms:
+fr: 807/807 entries ready
+
+ succeeded in 371ms:
+pt: 807/807 entries ready
+
+ succeeded in 389ms:
+es: 807/807 entries ready
+
+codex
+- Inglese (`en`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Tedesco (`de`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Francese (`fr`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Spagnolo (`es`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Portoghese (`pt`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+hook: Stop
+hook: Stop Completed
+tokens used
+47.559
+- Inglese (`en`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Tedesco (`de`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Francese (`fr`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Spagnolo (`es`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Portoghese (`pt`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.

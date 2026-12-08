@@ -111,3 +111,7 @@ Review: Nel brano ho eliminato il secondo «obiad» e diviso la frase sul dolce 
 «Zapisane» concorda con «zdanie», come l’etichetta letta per una frase già detta. «Brak» funziona da solo in fondo all’elenco delle lingue.
 
 Review: «Zdanie z historii» fa riconoscere all’ascolto la provenienza della frase con tre parole, riprendendo «historia» dalla finestra.
+
+## Perché Kalliope (#38)
+
+Il lettore riceve il *ty* informale. *Na czacie* indica la frase visibile in chat, *na spotkaniu* quella che gli altri sentono. *Gotowe zdania* e *proponowane słowa* riprendono la finestra. Per la ricerca ho mantenuto *syntezator mowy* e aggiunto *spotkanie*.

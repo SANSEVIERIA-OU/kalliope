@@ -1,0 +1,51 @@
+== soglie 20:53
+
+A CAPO NEL MEZZO: 7
+7 cose da guardare (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-soglie/esame/chromium)
+# uscita: 1
+== soglie-scrittura 21:02
+
+A CAPO NEL MEZZO: 1
+1 cose da guardare (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-soglie-scrittura/esame/chromium)
+# uscita: 1
+== nuove 21:04
+
+
+Tutto pulito (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-nuove/esame/chromium)
+# uscita: 0
+== altezze 21:12
+
+
+Tutto pulito (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-altezze-1440/esame/chromium)
+# uscita: 0
+== misure 21:25
+A CAPO NEL MEZZO: 7
+LIMITE NON USATO FUORI VISTA «div.riquadro.tu» (perche-con-kalliope a 326x326): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+7 cose da guardare; 14 limiti dichiarati, elencati a parte e non contati (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-misure/esame/chromium)
+# uscita: 1
+== scrittura 21:32
+A CAPO NEL MEZZO: 1
+LIMITE NON USATO COPERTO DOPO IL GESTO «div.finestra.finestra-scrive» (perche-scrittura-finita a 326x326): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+1 cose da guardare; un limite dichiarato, elencato a parte e non contato (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-misure-scrittura/esame/chromium)
+# uscita: 1
+== dispositivi 21:33
+
+8 cose da guardare su 118 casi (118 in questo giro; foto in /tmp/lavoro-3d-costruzione/qa-H4-dispositivi-chromium/dispositivi/chromium). Sono simulazioni, non telefoni veri.
+  14 limiti dichiarati, elencati a parte e non contati
+# uscita: 1
+== testo 21:39
+
+STRETTO: 22 · FUORI VISTA: 5 · COPERTO DOPO IL GESTO: 1 · A CAPO NEL MEZZO: 3
+31 cose da guardare (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-testo-grande/esame/chromium)
+# uscita: 1
+== contrasto 21:42
+
+1675 testi misurati. Il progetto non dichiara un minimo di contrasto: lo strumento riporta i valori e i più bassi di ogni pagina, non giudica.
+Dettagli in /tmp/lavoro-3d-costruzione/qa-H4-contrasto/contrasto/chromium/risultati.json. Il contrasto misurato non sostituisce la revisione visiva.
+# uscita: 0
+== motori 21:46
+
+6 casi puliti (6 in questo giro; foto in /tmp/lavoro-3d-costruzione/qa-H4-dispositivi-webkit-Computer/dispositivi/webkit). Sono simulazioni, non telefoni veri.
+  98 casi della matrice non eseguiti (filtro o giro interrotto: --continua li riprende)
+# uscita: 0
+== fine corsia A 21:52

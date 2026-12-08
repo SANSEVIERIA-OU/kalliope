@@ -109,3 +109,7 @@ Review: «পারলে পড়া চালিয়ে যান» invita 
 «রাখুন» invita a tenere il বাক্য tra i «তৈরি বাক্য». «রাখা হয়েছে» conferma che la frase è stata tenuta. L’istruzione per Delete riprende «আগের কথাগুলো», il nome delle frasi precedenti nella finestra.
 
 Review: Il menu e il titolo usano «প্রস্তাবিত শব্দ», la stessa espressione che il lettore di schermo usa per annunciare la parola suggerita.
+
+## Perché Kalliope (#38)
+
+Mantengo «আপনি» e gli imperativi cortesi. «তৈরি বাক্য» e «প্রস্তাবিত শব্দ» riprendono la finestra. Le scorciatoie come «Ctrl+2» conservano le cifre stampate sui tasti. «লিখছি» è il breve “sto scrivendo” della prima frase pronta.

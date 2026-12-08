@@ -1,0 +1,62 @@
+// Il catalogo vivo, sezione «Pagina «Perché Kalliope»»: si apre senza errori, si contano le schede e le prove, si provano i comandi che premono i comandi veri dei riquadri,
+// si fotografano le schede. Uso: node catalogo.mjs <cartella-sito> <uscita> <motore> <WxH>     (PORTA=… per la porta)
+const SKILL = process.env.SKILL;
+const {servi} = await import(SKILL + '/scripts/lib/servi.mjs');
+const {avvia, pagina, assesta, tocco} = await import(SKILL + '/scripts/lib/comune.mjs');
+import {mkdirSync} from 'node:fs';
+const [cartella, uscita, motore = 'chromium', misura = '1440x900'] = process.argv.slice(2);
+const [W, H] = misura.split('x').map(Number);
+mkdirSync(uscita, {recursive: true});
+const server = await servi(cartella, {porta: +process.env.PORTA || 0, fresco: true}), base = `http://127.0.0.1:${server.address().port}/`;
+const b = await avvia(motore);
+const ctx = await b.newContext({viewport: {width: W, height: H}, ...tocco(motore, false)});
+const errori = []; const p = pagina(await ctx.newPage(), errori);
+p.on('response', r => { if (r.status() >= 400) errori.push(`${r.status()} ${r.url()}`); });
+const ok = (n, v, d = '') => console.log(`${v ? 'ok   ' : 'NO   '}${n}${d ? ' · ' + d : ''}`);
+await p.goto(base + 'design-system/catalogo/', {waitUntil: 'load'});
+await p.waitForFunction(() => window.__catalogoPerche, null, {timeout: 90000});
+await p.waitForTimeout(1500);
+const stato = await p.evaluate(() => ({cat: window.__catalogo && window.__catalogo.errori, perche: window.__catalogoPerche, testo: (document.querySelector('#stato-catalogo') || {}).textContent}));
+ok('il catalogo principale si costruisce senza errori', stato.cat && stato.cat.length === 0, JSON.stringify(stato.cat));
+ok('la sezione «perché» si costruisce senza errori', stato.perche && stato.perche.errori.length === 0, JSON.stringify(stato.perche));
+const n = await p.evaluate(() => ({schede: document.querySelectorAll('#pagina-perche .cat-scheda').length, prove: document.querySelectorAll('#pagina-perche .cat-prova').length, viva: document.querySelectorAll('#pagina-perche iframe').length,
+  indice: [...document.querySelectorAll('#indice a')].map(a => a.textContent).join(' | '), titoli: [...document.querySelectorAll('#pagina-perche .cat-scheda > h3')].map(h => h.textContent), dopo: document.querySelector('#pagina-installa').nextElementSibling && document.querySelector('#pagina-installa').nextElementSibling.id}));
+ok('quattro schede', n.schede === 4, `${n.schede} schede, ${n.prove} prove, ${n.viva} pagine vive: ${n.titoli.join(' | ')}`);
+ok('la sezione sta nell\'indice e dopo quella di «installa»', /Perché Kalliope/.test(n.indice) && n.dopo === 'pagina-perche', n.dopo);
+const completa = await p.evaluate(() => [...document.querySelectorAll('#pagina-perche .cat-scheda')].map(s => ({dt: [...s.querySelectorAll('dt')].map(x => x.textContent).join(','), prove: s.querySelectorAll('.cat-prova').length})));
+ok('ogni scheda ha le sette voci e almeno tre prove', completa.every(c => c.dt === 'Identificatore,Regola d\'uso,Non si usa,Persona e compito,Provenienza,Movimento,Verifica' && c.prove >= 3), JSON.stringify(completa));
+await p.locator('#pagina-perche').scrollIntoViewIfNeeded();
+const largo = await p.evaluate(() => { const s = document.querySelector('#pagina-perche'); return {sezione: s.scrollWidth, finestra: document.documentElement.clientWidth, sporgono: [...s.querySelectorAll('*')].filter(e => !e.closest('.cap-schermo') && e.getBoundingClientRect().right > document.documentElement.clientWidth + 2).length}; });
+ok('la sezione non scorre di lato', largo.sezione <= largo.finestra && largo.sporgono === 0, JSON.stringify(largo));
+const vuote = await p.evaluate(() => [...document.querySelectorAll('#pagina-perche .cat-prova:not(.intero) .cat-quadro, #pagina-perche .cat-prova.intero:not(:has(iframe)) .cat-quadro')].filter(q => { const r = q.getBoundingClientRect(); return r.height < 20 || !q.textContent.trim() && !q.querySelector('svg, canvas, img, .riquadro, .bolla, .finestra, .corsie, .conta-scena'); }).map(q => q.previousElementSibling.textContent.slice(0, 60)));
+ok('nessun quadro di prova è vuoto', vuote.length === 0, vuote.join(' | '));
+const fuori = await p.evaluate(() => [...document.querySelectorAll('#pagina-perche .cat-quadro')].filter(q => q.scrollWidth > q.clientWidth + 2).map(q => q.previousElementSibling.textContent.slice(0, 70)));
+ok('nessun contenuto esce dal suo quadro', fuori.length === 0, fuori.join(' | '));
+const schede = p.locator('#pagina-perche .cat-scheda');
+for (let i = 0; i < await schede.count(); i++) { await schede.nth(i).scrollIntoViewIfNeeded(); await p.waitForTimeout(3500); await assesta(p); await schede.nth(i).screenshot({path: `${uscita}/scheda-${i + 1}-${motore}-${misura}.png`}); }
+// i quadri vivi: la pagina vera si apre in ogni riquadro, senza errori, e i comandi del catalogo premono i comandi veri
+const quadri = p.locator('#pagina-perche .cat-prova.intero').filter({has: p.locator('iframe')});
+const nq = await quadri.count();
+ok('i riquadri vivi sono sette (primo schermo a 1440 e a 390, turni, finestra, che cosa conta a 1440 e a 390, chiusura)', nq === 7, String(nq));
+async function dentro(q, f, arg) { const h = await q.locator('iframe').elementHandle(); const fr = await h.contentFrame(); return fr.evaluate(f, arg); }
+const primo = quadri.nth(0); await primo.scrollIntoViewIfNeeded(); await p.waitForTimeout(3500);
+await primo.getByRole('button', {name: '«In chat»'}).click(); await p.waitForTimeout(1600);
+let s = await dentro(primo, () => ({dentro: document.querySelector('.palco-fuori').classList.contains('dentro'), premuto: [...document.querySelectorAll('.modo')].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.modo).join()}));
+ok('«In chat» del catalogo preme il comando vero nel riquadro', !s.dentro && s.premuto === 'chat', JSON.stringify(s));
+await primo.getByRole('button', {name: '«Con Kalliope»'}).click(); await p.waitForTimeout(2200);
+s = await dentro(primo, () => ({dentro: document.querySelector('.palco-fuori').classList.contains('dentro'), premuto: [...document.querySelectorAll('.modo')].filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.modo).join()}));
+ok('«Con Kalliope» del catalogo preme il comando vero', s.dentro && s.premuto === 'voce', JSON.stringify(s));
+const tel = quadri.filter({hasText: 'al telefono la scena sta ferma'});
+await tel.scrollIntoViewIfNeeded(); await p.waitForTimeout(3000);
+await tel.getByRole('button', {name: '«Nessuna promessa»'}).click(); await p.waitForTimeout(2200);
+s = await dentro(tel, () => document.querySelector('.conta-scena').dataset.stato);
+ok('«Nessuna promessa» del catalogo (al telefono) preme il punto vero: la scena è «promessa»', s === 'promessa', s);
+const fin = quadri.filter({hasText: 'la frase si scrive al passo di una persona'});
+await fin.scrollIntoViewIfNeeded(); await p.waitForTimeout(3000);
+await fin.getByRole('button', {name: '«Rivedi la scrittura»'}).click(); await p.waitForTimeout(800);
+s = await dentro(fin, () => document.querySelector('.f-scritto').textContent.length);
+ok('«Rivedi la scrittura» del catalogo riparte dal vuoto (poche lettere dopo 0,8 s)', s < 12, String(s));
+const err = await p.evaluate(() => (window.__catalogoPerche || {}).errori || []);
+ok('nessun errore della sezione dopo i gesti', err.length === 0, JSON.stringify(err));
+ok('console pulita', errori.length === 0, errori.join(' | '));
+await b.close(); server.close();

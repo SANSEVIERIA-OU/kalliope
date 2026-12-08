@@ -1,0 +1,5 @@
+- Bulgaro (`bg`) — 58 voci tradotte o aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Greco (`el`) — 58 voci tradotte o aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Romeno (`ro`) — 58 voci tradotte o aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Ungherese (`hu`) — 58 voci tradotte o aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Lituano (`lt`) — 58 voci tradotte o aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.

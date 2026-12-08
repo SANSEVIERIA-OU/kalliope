@@ -1,0 +1,5 @@
+- Neerlandese (`nl`) — 54 voci tradotte, 4 aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Svedese (`sv`) — 54 voci tradotte, 4 aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Danese (`da`) — 54 voci tradotte, 4 aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Finlandese (`fi`) — 54 voci tradotte, 4 aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.
+- Estone (`et`) — 54 voci tradotte, 4 aggiornate, nota #38 aggiunta. Verifica superata: 807/807 voci pronte.

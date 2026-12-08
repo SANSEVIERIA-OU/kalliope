@@ -108,3 +108,7 @@ Review: Ho alleggerito le istruzioni e l’invito dopo i dodici secondi. «Une p
 «Garder» aggiunge la frase alle «phrases prêtes à dire». «Gardée» concorda con «phrase». L’indicazione per il lettore di schermo usa «Appuyez sur Suppr», con il vous della finestra.
 
 Review: no change. «Garder» e «Répéter» usano entrambi l’infinito. «Aucune» si legge bene anche dopo «Suggestions de mots».
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «vous» e gli infiniti sui pulsanti. «Phrases prêtes à dire» e «suggestions de mots» riprendono la finestra. «En marge de la conversation» descrive dove resta la frase scritta in chat.

@@ -1,0 +1,141 @@
+{
+ "video": "c1-voce-poi-chat-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 208,
+ "durata": 8115,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 700,
+  "y": 100,
+  "l": 660,
+  "a": 600
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 445,
+   "fine": 2711,
+   "durata": 2266,
+   "fotogrammi": 69,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.3744,
+   "quota_finale": 0.2989,
+   "transitorio": 0.4213,
+   "come": {
+    "salta": 0.081,
+    "sfuma": 0.708,
+    "altro": 0.211
+   },
+   "meta": 965,
+   "novanta": 1798,
+   "passaggio": {
+    "mediana": 266,
+    "novanta": 366
+   },
+   "rettangolo": {
+    "x": 0.004524886877828055,
+    "y": 0.029850746268656716,
+    "l": 0.9592760180995475,
+    "a": 0.9502487562189055
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 445,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 911,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1344,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1810,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2243,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2711,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-c1-voce-poi-chat-1440/tratto-1.jpg"
+  },
+  {
+   "inizio": 3344,
+   "fine": 7077,
+   "durata": 3733,
+   "fotogrammi": 113,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.3011,
+   "quota_finale": 0.301,
+   "transitorio": 0.4383,
+   "come": {
+    "salta": 0.192,
+    "sfuma": 0.608,
+    "altro": 0.201
+   },
+   "meta": 2266,
+   "novanta": 3234,
+   "passaggio": {
+    "mediana": 233,
+    "novanta": 466
+   },
+   "rettangolo": {
+    "x": 0.004524886877828055,
+    "y": 0.029850746268656716,
+    "l": 0.9592760180995475,
+    "a": 0.9502487562189055
+   },
+   "celle": [
+    {
+     "ms": 3310,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3344,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4076,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4844,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5577,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6343,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7077,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-c1-voce-poi-chat-1440/tratto-2.jpg"
+  }
+ ]
+}

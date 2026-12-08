@@ -1,0 +1,4 @@
+- Hindi (`hi`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Bengalese (`bn`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Arabo (`ar`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Urdu (`ur`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.

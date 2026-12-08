@@ -108,3 +108,7 @@ Review: «Citește textul cu voce tare» indica subito cosa fare. Nel brano ho s
 «Păstrează» aggiunge la frase alle «frazele pregătite» e «Păstrată» concorda con «frază». Nella scelta della lingua «Niciuna» sottintende «limbă».
 
 Review: «Fără sugestii» spiega cosa succede scegliendo la voce e si legge bene anche dopo «Cuvinte sugerate».
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu», «întâlnire» per la riunione e «fraze pregătite» per le frasi pronte. «De la egal la egal» riprende la home. Nell’avvertenza «de uz general» precisa lo scopo del programma.

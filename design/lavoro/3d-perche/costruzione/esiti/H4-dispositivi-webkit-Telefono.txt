@@ -1,0 +1,35 @@
+# H4-dispositivi-webkit-Telefono · 01/12/2026 21:51 · carico: load 2.36 1.65 1.72 · memoria disponibile 9481 MB · sito: /tmp/lavoro-3d-costruzione/sito-H4 · dispositivi-qa.mjs webkit perche Telefono
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+ok  perche · Telefono 390×844
+ok  perche-menu · Telefono 390×844
+ok  perche-in-chat · Telefono 390×844
+ok  perche-con-kalliope · Telefono 390×844
+ok  perche-promessa · Telefono 390×844
+ok  perche-indirizzo-copiato · Telefono 390×844
+ok  perche-indirizzo-non-copiato · Telefono 390×844
+ok  perche · Telefono piccolo 360×740
+ok  perche-menu · Telefono piccolo 360×740
+ok  perche-in-chat · Telefono piccolo 360×740
+ok  perche-con-kalliope · Telefono piccolo 360×740
+ok  perche-promessa · Telefono piccolo 360×740
+ok  perche-indirizzo-copiato · Telefono piccolo 360×740
+ok  perche-indirizzo-non-copiato · Telefono piccolo 360×740
+ok  perche · Telefono girato 844×390
+ok  perche-menu · Telefono girato 844×390
+NO  perche-in-chat · Telefono girato 844×390
+  COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è header.barra.compatta
+  COPERTO DOPO IL GESTO div.riquadro.tu: sopra c'è path.m-bordo
+NO  perche-con-kalliope · Telefono girato 844×390
+  COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è span «Kalliope»
+ok  perche-promessa · Telefono girato 844×390
+  LIMITE DICHIARATO FUORI VISTA div.conta-scena.coppia-oggetto: 249 px sotto (schermo 844×390) · sotto i 1181 px la scena sta sotto i quattro punti (cornice: l'oggetto va sotto il testo) e non è appiccicata come al telefono: dove lo schermo è più basso di circa 850 px il punto premuto e la scena non stanno insieme; si scorre (da confermare alla direzione, foto difetto-promessa-*.png)
+ok  perche-indirizzo-copiato · Telefono girato 844×390
+ok  perche-indirizzo-non-copiato · Telefono girato 844×390
+LIMITE NON USATO FUORI VISTA «div.bolla.bolla-fuori» (perche-in-chat, perche-con-kalliope a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+LIMITE NON USATO FUORI VISTA «div.riquadro.tu» (perche-in-chat a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+LIMITE NON USATO COPERTO DOPO IL GESTO «div.riquadro.tu» (perche-con-kalliope a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+
+3 cose da guardare su 21 casi (21 in questo giro; foto in /tmp/lavoro-3d-costruzione/qa-H4-dispositivi-webkit-Telefono/dispositivi/webkit). Sono simulazioni, non telefoni veri.
+  un limite dichiarato, elencato a parte e non contato
+  84 casi della matrice non eseguiti (filtro o giro interrotto: --continua li riprende)
+# uscita: 1

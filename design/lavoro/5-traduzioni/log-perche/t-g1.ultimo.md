@@ -1,0 +1,5 @@
+- Inglese (`en`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Tedesco (`de`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Francese (`fr`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Spagnolo (`es`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.
+- Portoghese (`pt`) — 58 voci tradotte e note aggiornate. Verifica superata, 807/807 voci pronte.

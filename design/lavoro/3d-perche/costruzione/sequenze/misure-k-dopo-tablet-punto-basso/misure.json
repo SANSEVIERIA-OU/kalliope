@@ -1,0 +1,136 @@
+{
+ "video": "k-dopo-tablet-punto-basso-1024x768.mp4",
+ "larghezza": 1024,
+ "altezza": 768,
+ "fotogrammi": 48,
+ "durata": 5987,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 487,
+   "fine": 970,
+   "durata": 483,
+   "fotogrammi": 15,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1196,
+   "quota_finale": 0.119,
+   "transitorio": 0.0943,
+   "come": {
+    "salta": 0.511,
+    "sfuma": 0.247,
+    "altro": 0.241
+   },
+   "meta": 33,
+   "novanta": 117,
+   "passaggio": {
+    "mediana": 34,
+    "novanta": 134
+   },
+   "rettangolo": {
+    "x": 0.05,
+    "y": 0.09722222222222222,
+    "l": 0.5625,
+    "a": 0.9
+   },
+   "celle": [
+    {
+     "ms": 454,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 487,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 604,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 704,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 770,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 870,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 970,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-k-dopo-tablet-punto-basso/tratto-1.jpg"
+  },
+  {
+   "inizio": 1236,
+   "fine": 1603,
+   "durata": 367,
+   "fotogrammi": 12,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0033,
+   "quota_finale": 0.0006,
+   "transitorio": 0.0028,
+   "come": {
+    "salta": 0.743,
+    "sfuma": 0.248,
+    "altro": 0.009
+   },
+   "meta": 167,
+   "novanta": 333,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.5916666666666667,
+    "y": 0.8,
+    "l": 0.05625,
+    "a": 0.17777777777777778
+   },
+   "celle": [
+    {
+     "ms": 1203,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1236,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1303,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1370,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1470,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1536,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1603,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-k-dopo-tablet-punto-basso/tratto-2.jpg"
+  }
+ ]
+}

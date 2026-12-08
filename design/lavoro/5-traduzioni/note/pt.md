@@ -111,3 +111,7 @@ Review: Ho accorciato l’invito accanto al timer e la spiegazione «uma por cad
 «Guardar» aggiunge la frase alle «frases prontas». «Guardada» concorda con «frase» e «Frase que já disseste» mantiene il tu usato nella finestra.
 
 Review: no change. «Guardar» e «Guardada» distinguono il comando dallo stato. «Frase que já disseste» mantiene il tu della finestra.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu» e le forme europee «estou a escrever» e «carregas em Enter». «Frases prontas» e «palavras sugeridas» riprendono la finestra. «Ter a palavra» rende il momento in cui chi scrive interviene nella riunione.

@@ -1,0 +1,5 @@
+- Lettone (`lv`) — 58 voci aggiornate, note aggiunte, 807/807 voci pronte.
+- Maltese (`mt`) — 58 voci aggiornate, note aggiunte, 807/807 voci pronte.
+- Irlandese (`ga`) — 58 voci aggiornate, note aggiunte, 807/807 voci pronte.
+- Indonesiano (`id`) — 58 voci aggiornate, note aggiunte, 807/807 voci pronte.
+- Cinese semplificato (`zh`) — 58 voci aggiornate, note aggiunte, 807/807 voci pronte.

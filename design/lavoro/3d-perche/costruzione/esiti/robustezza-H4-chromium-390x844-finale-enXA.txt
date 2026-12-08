@@ -1,0 +1,44 @@
+# robustezza · H4 · chromium 390x844 · primo,etichette,voce-tua,tastiera · 01/12/2026 21:44 · carico: load 1.07 1.33 1.81 · memoria disponibile 9323 MB
+
+== primo · chromium 390x844
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+NO   il testo della bolla resta la frase intera · [Šöñö ð'áççöŕðö çöñ Þáöļá. Þéŕò ļá çöñšéĝñá ðéļ 14/3 ḿî šéḿβŕá šţŕéţţá: þöššîáḿö
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+
+== etichette · chromium 390x844
+ok   «con Kalliope»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"[Ţû· · îñ çĥáţ Ĺöŕ]","corto":false}}
+ok   «in chat»: l'etichetta di «Tu» sta in una riga · {"nome-fuori":{"righe":1,"testo":"[Ţû· · îñ çĥáţ Ĺöŕ]","corto":false}}
+ok   di nuovo «con Kalliope»: una riga · {"nome-dentro":{"righe":1,"testo":"[Ţû· · ḿîçŕöƒöñö «Ķáļļîöþé» Ĺöŕéḿ ĩṕ]","corto":true}}
+ok   console pulita
+
+== voce-tua · chromium 390x844
+ok   stato «pari», 390 px: la pillola «[Ĝîûļîá Ĺö]» sta dentro la finestra (a 111 px dal bordo iniziale e 8 dal finale; barra: senza-nome) · {"pillola":"[Ĝîûļîá Ĺö]","sinistra":111,"destra":8,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   stato «voce», 390 px: la pillola «[Ļá ţûá ṽöçé Ĺöŕé]» sta dentro la finestra (a 55 px dal bordo iniziale e 8 dal finale; barra: senza-nome) · {"pillola":"[Ļá ţûá ṽöçé Ĺöŕé]","sinistra":55,"destra":8,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   stato «tuo», 390 px: la pillola «[Ļá ţûá ṽöçé Ĺöŕé]» sta dentro la finestra (a 55 px dal bordo iniziale e 8 dal finale; barra: senza-nome) · {"pillola":"[Ļá ţûá ṽöçé Ĺöŕé]","sinistra":55,"destra":8,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   stato «promessa», 390 px: la pillola «[Ļá ţûá ṽöçé Ĺöŕé]» sta dentro la finestra (a 55 px dal bordo iniziale e 8 dal finale; barra: senza-nome) · {"pillola":"[Ļá ţûá ṽöçé Ĺöŕé]","sinistra":55,"destra":8,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   console pulita
+
+== tastiera · chromium 390x844
+--   ordine · [Ṽáî áļ çöñţéñûţö Ĺöŕéḿ·] › [Ķáļļîöþé, þáĝîñá îñîžîáļé Ĺöŕéḿ ĩṕš] › [Ḿéñû Ĺ] › [Îñ çĥáţ Ĺö] › [Çöñ Ķáļļîöþé Ĺöŕé] › [Šçáŕîçá é îñšţáļļá Ĺöŕéḿ ĩ] › [Å çĥî šéŕṽé, é á çĥî ñö Ĺöŕéḿ ĩṕš] › [Ŕîṽéðî ļá šçŕîţţûŕá Ĺöŕéḿ ĩ] › [Åļļá þáŕî. Ĺöŕ] › [Ļá ţûá ṽöçé, šé ṽûöî. Ĺöŕéḿ ĩṕ] › [Çîò çĥé ðîçî ŕéšţá ţûö. Ĺöŕéḿ ĩṕš] › [Ñéššûñá þŕöḿéššá îñ þîù. Ĺöŕéḿ ĩṕš] › [Šçáŕîçá é îñšţáļļá Ĺöŕéḿ ĩ] › [Šţáţö é ļîḿîţî Ĺöŕéḿ] › [Çöþîá ļ'îñðîŕîžžö ðî ǫûéšţá þáĝîñá Ĺöŕé › [Þéŕçĥé Ķáļļîöþé Ĺöŕéḿ] › [Åšçöļţá Ĺö] › [Šţáţö é ļîḿîţî Ĺöŕéḿ] › [Îñšţáļļá Ĺöŕ] › [Îñ ŕîûñîöñé Ĺöŕé] › [Åîûţö Ĺ]
+ok   21 soste, l'ultima è nel piede · 21
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+ok   nessuna sosta è su qualcosa di velato o non ancora rivelato
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+NO     tra le soste: «Scarica e installa»
+NO     tra le soste: «In chat»
+NO     tra le soste: «Con Kalliope»
+NO     tra le soste: «Rivedi la scrittura»
+NO     tra le soste: «Alla pari.»
+NO     tra le soste: «La tua voce, se vuoi.»
+NO     tra le soste: «Ciò che dici resta tuo.»
+NO     tra le soste: «Nessuna promessa in più.»
+NO     tra le soste: «Stato e limiti»
+NO     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+# uscita: 0

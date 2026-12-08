@@ -109,3 +109,7 @@ Review: Ho accorciato l’invito accanto al timer. «Tryck igen för att stoppa�
 «Spara» aggiunge la frase alle «färdiga meningar» e «Sparad» concorda con «mening». «Inga» riprende il plurale «ordförslag».
 
 Review: «Mening du har sagt förut» conserva il du della finestra e accorcia l’attesa prima che il lettore di schermo pronunci la frase.
+
+## Perché Kalliope (#38)
+
+Mantengo il «du» e distinguo «mening», la frase detta in riunione, da «meddelande», il messaggio in cui incollare il link. «På lika villkor» riprende il senso dei turni di parola. I termini «färdiga meningar» e «ordförslag» sono quelli della finestra.

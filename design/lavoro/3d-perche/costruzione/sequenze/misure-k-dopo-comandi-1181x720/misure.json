@@ -1,0 +1,196 @@
+{
+ "video": "k-dopo-comandi-1181x720.mp4",
+ "larghezza": 1180,
+ "altezza": 720,
+ "fotogrammi": 173,
+ "durata": 7285,
+ "frequenza": "variabile",
+ "zona": null,
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 431,
+   "fine": 997,
+   "durata": 566,
+   "fotogrammi": 18,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1396,
+   "quota_finale": 0.1194,
+   "transitorio": 0.0331,
+   "come": {
+    "salta": 0.228,
+    "sfuma": 0.487,
+    "altro": 0.286
+   },
+   "meta": 100,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 200,
+    "novanta": 267
+   },
+   "rettangolo": {
+    "x": 0.5958333333333333,
+    "y": 0.14726027397260275,
+    "l": 0.3229166666666667,
+    "a": 0.7602739726027398
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 431,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 531,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 664,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 764,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 897,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 997,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-k-dopo-comandi-1181x720/tratto-1.jpg"
+  },
+  {
+   "inizio": 2480,
+   "fine": 4780,
+   "durata": 2300,
+   "fotogrammi": 70,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1363,
+   "quota_finale": 0.1212,
+   "transitorio": 0.0767,
+   "come": {
+    "salta": 0.12,
+    "sfuma": 0.633,
+    "altro": 0.247
+   },
+   "meta": 266,
+   "novanta": 1667,
+   "passaggio": {
+    "mediana": 233,
+    "novanta": 333
+   },
+   "rettangolo": {
+    "x": 0.59375,
+    "y": 0.1952054794520548,
+    "l": 0.3229166666666667,
+    "a": 0.708904109589041
+   },
+   "celle": [
+    {
+     "ms": 1299,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 2480,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2946,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3412,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 3847,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4313,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4780,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-k-dopo-comandi-1181x720/tratto-2.jpg"
+  },
+  {
+   "inizio": 5446,
+   "fine": 7285,
+   "durata": 1839,
+   "fotogrammi": 57,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0213,
+   "quota_finale": 0.0093,
+   "transitorio": 0.0533,
+   "come": {
+    "salta": 0.083,
+    "sfuma": 0.597,
+    "altro": 0.32
+   },
+   "meta": 867,
+   "novanta": 1700,
+   "passaggio": {
+    "mediana": 1066,
+    "novanta": 1565
+   },
+   "rettangolo": {
+    "x": 0.5958333333333333,
+    "y": 0.4178082191780822,
+    "l": 0.31666666666666665,
+    "a": 0.3972602739726027
+   },
+   "celle": [
+    {
+     "ms": 5412,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5446,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5814,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6180,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6580,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 6946,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 7285,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "misure-k-dopo-comandi-1181x720/tratto-3.jpg"
+  }
+ ]
+}

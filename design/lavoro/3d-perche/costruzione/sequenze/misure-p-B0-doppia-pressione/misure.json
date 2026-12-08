@@ -1,0 +1,141 @@
+{
+ "video": "p-B0-doppia-pressione-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 157,
+ "durata": 5789,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 700,
+  "y": 100,
+  "l": 660,
+  "a": 200
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 636,
+   "fine": 2869,
+   "durata": 2233,
+   "fotogrammi": 68,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5817,
+   "quota_finale": 0.0933,
+   "transitorio": 0.7016,
+   "come": {
+    "salta": 0.009,
+    "sfuma": 0.085,
+    "altro": 0.907
+   },
+   "meta": 100,
+   "novanta": 1065,
+   "passaggio": {
+    "mediana": 366,
+    "novanta": 400
+   },
+   "rettangolo": {
+    "x": 0.004524886877828055,
+    "y": 0.07462686567164178,
+    "l": 0.9366515837104072,
+    "a": 0.9253731343283582
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 636,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1069,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1535,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1968,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2434,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 2869,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-p-B0-doppia-pressione/tratto-1.jpg"
+  },
+  {
+   "inizio": 3635,
+   "fine": 5789,
+   "durata": 2154,
+   "fotogrammi": 66,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": true,
+   "quota_massima": 0.0816,
+   "quota_finale": 0.0393,
+   "transitorio": 0.0923,
+   "come": {
+    "salta": 0.158,
+    "sfuma": 0.624,
+    "altro": 0.218
+   },
+   "meta": 1034,
+   "novanta": 1900,
+   "passaggio": {
+    "mediana": 100,
+    "novanta": 1800
+   },
+   "rettangolo": {
+    "x": 0.00904977375565611,
+    "y": 0.22388059701492538,
+    "l": 0.9502262443438914,
+    "a": 0.7761194029850746
+   },
+   "celle": [
+    {
+     "ms": 3601,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 3635,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4068,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4501,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4935,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5368,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5789,
+     "ruolo": "movimento"
+    }
+   ],
+   "striscia": "misure-p-B0-doppia-pressione/tratto-2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+# H4-esame-webkit-2 · 01/12/2026 21:54 · carico: load 0.80 1.37 1.61 · memoria disponibile 9482 MB · sito: /tmp/lavoro-3d-costruzione/sito-H4 · esame-impaginazione.mjs webkit normale perche 390x844,1440x900,844x390,360x640,1024x768,1366x640
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+perche · 390×844 · testo 100%: pulito
+perche-menu · 390×844 · testo 100%: pulito
+perche-in-chat · 390×844 · testo 100%: pulito
+perche-con-kalliope · 390×844 · testo 100%: pulito
+perche-promessa · 390×844 · testo 100%: pulito
+perche-indirizzo-copiato · 390×844 · testo 100%: pulito
+perche-indirizzo-non-copiato · 390×844 · testo 100%: pulito
+perche-menu · 1440×900 · testo 100%: lo stato non c'è a questa misura
+perche · 1440×900 · testo 100%: pulito
+perche-in-chat · 1440×900 · testo 100%: pulito
+perche-con-kalliope · 1440×900 · testo 100%: pulito
+perche-promessa · 1440×900 · testo 100%: pulito
+perche-indirizzo-copiato · 1440×900 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1440×900 · testo 100%: pulito
+perche · 844×390 · testo 100%: pulito
+perche-menu · 844×390 · testo 100%: pulito
+perche-in-chat · 844×390 · testo 100%: pulito, con 2 limiti dichiarati
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è header.barra.compatta · come sopra, come lo vede WebKit: la bolla sta sotto la barra compatta finché non si scorre
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.riquadro.tu: sopra c'è path.m-bordo · come sopra, come lo vede WebKit: il tuo riquadro piccolo sta sotto il bordo della bolla e della barra finché non si scorre
+perche-con-kalliope · 844×390 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è span «Kalliope» · come sopra, come lo vede WebKit: la bolla sta sotto la barra compatta finché non si scorre
+perche-promessa · 844×390 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO FUORI VISTA div.conta-scena.coppia-oggetto: 249 px sotto (schermo 844×390) · sotto i 1181 px la scena sta sotto i quattro punti (cornice: l'oggetto va sotto il testo) e non è appiccicata come al telefono: dove lo schermo è più basso di circa 850 px il punto premuto e la scena non stanno insieme; si scorre (da confermare alla direzione, foto difetto-promessa-*.png)
+perche-indirizzo-copiato · 844×390 · testo 100%: pulito
+perche-indirizzo-non-copiato · 844×390 · testo 100%: pulito
+perche · 360×640 · testo 100%: pulito
+perche-menu · 360×640 · testo 100%: pulito
+perche-in-chat · 360×640 · testo 100%: pulito
+perche-con-kalliope · 360×640 · testo 100%: pulito
+perche-promessa · 360×640 · testo 100%: pulito
+perche-indirizzo-copiato · 360×640 · testo 100%: pulito
+perche-indirizzo-non-copiato · 360×640 · testo 100%: pulito
+perche-menu · 1024×768 · testo 100%: lo stato non c'è a questa misura
+perche · 1024×768 · testo 100%: pulito
+perche-in-chat · 1024×768 · testo 100%: pulito
+perche-con-kalliope · 1024×768 · testo 100%: pulito
+perche-promessa · 1024×768 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO FUORI VISTA div.conta-scena.coppia-oggetto: 60 px sotto (schermo 1024×768) · sotto i 1181 px la scena sta sotto i quattro punti (cornice: l'oggetto va sotto il testo) e non è appiccicata come al telefono: dove lo schermo è più basso di circa 850 px il punto premuto e la scena non stanno insieme; si scorre (da confermare alla direzione, foto difetto-promessa-*.png)
+perche-indirizzo-copiato · 1024×768 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1024×768 · testo 100%: pulito
+perche-menu · 1366×640 · testo 100%: lo stato non c'è a questa misura
+perche · 1366×640 · testo 100%: pulito
+perche-in-chat · 1366×640 · testo 100%: pulito
+perche-con-kalliope · 1366×640 · testo 100%: pulito
+perche-promessa · 1366×640 · testo 100%: pulito
+perche-indirizzo-copiato · 1366×640 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1366×640 · testo 100%: pulito
+
+
+LIMITE NON USATO FUORI VISTA «div.bolla.bolla-fuori» (perche-in-chat, perche-con-kalliope a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+LIMITE NON USATO FUORI VISTA «div.riquadro.tu» (perche-in-chat a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+LIMITE NON USATO COPERTO DOPO IL GESTO «div.riquadro.tu» (perche-con-kalliope a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+Tutto pulito; 5 limiti dichiarati, elencati a parte e non contati (foto in /tmp/lavoro-3d-costruzione/qa-H4-esame-webkit-2/esame/webkit)
+# uscita: 0

@@ -107,3 +107,7 @@ Review: «Egy percig sem tart» esprime la durata in modo colloquiale. Nel brano
 «Mentsd» e «Töröld» seguono l’imperativo di «Ismételd». «Mentve» indica che la frase è già tra quelle pronte. «Nincs» segnala che le proposte sono disattivate.
 
 Review: «Mondat az előzményekből» identifica la frase della cronologia con lo stesso termine del menu. Nel foglio i tre comandi della cronologia non sono visibili.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il tegezés e i termini «értekezlet», «kész mondatok» e «szójavaslatok». «Egy pillanat, még írok» chiede un momento per finire di scrivere. «Könnyű kipróbálni» si riferisce alla facilità della prova.

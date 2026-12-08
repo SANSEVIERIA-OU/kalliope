@@ -1,0 +1,42 @@
+# robustezza · H4 · chromium 390x844 · primo,voce-tua,tastiera,scrittura · 01/12/2026 21:45 · carico: load 1.05 1.25 1.72 · memoria disponibile 9281 MB
+
+== primo · chromium 390x844 · da destra a sinistra
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+NO   il testo della bolla resta la frase intera · ‮Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+
+== voce-tua · chromium 390x844 · da destra a sinistra
+ok   stato «pari», 390 px: la pillola «‮Giulia‬» sta dentro la finestra (a 8 px dal bordo iniziale e 144 dal finale; barra: -) · {"pillola":"‮Giulia‬","sinistra":8,"destra":144,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 390 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 103 dal finale; barra: senza-nome) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":103,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   stato «tuo», 390 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 103 dal finale; barra: senza-nome) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":103,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   stato «promessa», 390 px: la pillola «‮La tua voce‬» sta dentro la finestra (a 8 px dal bordo iniziale e 103 dal finale; barra: senza-nome) · {"pillola":"‮La tua voce‬","sinistra":8,"destra":103,"barra":"senza-nome","nome":false,"marchio":true,"sporge":0}
+ok   console pulita
+
+== tastiera · chromium 390x844 · da destra a sinistra
+--   ordine · ‮Vai al contenuto‬ › ‮Kalliope, pagina iniziale‬ › ‮Menu‬ › ‮In chat‬ › ‮Con Kalliope‬ › ‮Scarica e installa‬ › ‮A chi serve, e a chi no‬ › ‮Rivedi la scrittura‬ › ‮Alla pari.‬ › ‮La tua voce, se vuoi.‬ › ‮Ciò che dici resta tuo.‬ › ‮Nessuna promessa in più.‬ › ‮Scarica e installa‬ › ‮Stato e limiti‬ › ‮Copia l'indirizzo di questa pagina‬ › ‮Perché Kalliope‬ › ‮Ascolta‬ › ‮Stato e limiti‬ › ‮Installa‬ › ‮In riunione‬ › ‮Aiuto‬
+ok   21 soste, l'ultima è nel piede · 21
+ok   ogni sosta ha il fuoco visibile (un contorno)
+ok   nessuna sosta finisce sotto la barra
+ok   nessuna sosta finisce sotto la scena appiccicata di «Che cosa conta»
+ok   ogni sosta sta nello schermo
+ok   nessuna sosta è su qualcosa di velato o non ancora rivelato
+ok   l'ordine del fuoco segue la pagina dall'alto in basso
+NO     tra le soste: «Scarica e installa»
+NO     tra le soste: «In chat»
+NO     tra le soste: «Con Kalliope»
+NO     tra le soste: «Rivedi la scrittura»
+NO     tra le soste: «Alla pari.»
+NO     tra le soste: «La tua voce, se vuoi.»
+NO     tra le soste: «Ciò che dici resta tuo.»
+NO     tra le soste: «Nessuna promessa in più.»
+NO     tra le soste: «Stato e limiti»
+NO     tra le soste: «Copia l'indirizzo di questa pagina»
+ok   console pulita
+
+== scrittura · chromium 390x844 · da destra a sinistra
+ok   mentre si scrive il cursore sta nel campo (57 letture, riga più lunga del campo: sì, direzione rtl) · []
+ok   console pulita
+# uscita: 0

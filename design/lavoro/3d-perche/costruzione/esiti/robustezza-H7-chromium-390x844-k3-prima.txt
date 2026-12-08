@@ -1,0 +1,30 @@
+# robustezza · H7 · chromium 390x844 · primo,scrittura,ridotto · 01/12/2026 22:54 · carico: load 5.97 4.10 2.47 · memoria disponibile 8945 MB
+
+== primo · chromium 390x844
+ok   all'arrivo la frase è in chat (fuori), il comando «In chat» è premuto · {"dentro":false,"premuto":["chat"]}
+ok   dopo l'arrivo: la frase è detta (dentro), «Con Kalliope» premuto, nessuna parola in attesa, tutti si sono girati, riquadro fermo · {"d":true,"p":["voce"],"a":0,"g":3,"pa":false,"an":0,"v":false,"px":0}
+ok   il testo della bolla resta la frase intera · Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo 
+ok   nel primo schermo stanno «Scarica e installa», i due comandi e il titolo · {"azione":true,"chat":true,"voce":true,"h1":true}
+ok   la pagina non scorre di lato · 0
+ok   console pulita
+
+== scrittura · chromium 390x844
+ok   mentre si scrive il cursore sta nel campo (41 letture, riga più lunga del campo: sì, direzione ltr) · []
+NO   a scrittura finita la frase comincia dall'inizio («B» dentro il campo) e la fine sfuma (riga più lunga del campo; maschera: nessuna) · {"primoVisibile":false,"primo":"B","maschera":"none","scrivendo":false,"scroll":306,"lunga":true}
+ok   console pulita
+
+== ridotto · chromium 390x844
+ok   movimento ridotto, subito: la scena è «dentro», la frase detta, tutti girati, niente in attesa · {"d":true,"g":3,"a":0,"an":0}
+ok   «In chat» con movimento ridotto: cambia subito e senza movimento · {"m":[],"an":[0,0]}
+ok   «Con Kalliope» con movimento ridotto: cambia subito, la frase è detta, nessuna voce che si accende parola per parola · {"m":[],"a":0,"g":3}
+ok   turni: tutti i pezzi, il tasto Invio disegnati e fermi · none|1 none|1 none|1 none|1 none|1 matrix(1, 0, 0, 1, -19.7734, -11)|1 none|1
+ok   la finestra ha la frase scritta e «Di'» attivo, subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+NO     e comincia dall'inizio della frase (la prima lettera sta nel campo)
+ok   «Rivedi la scrittura» con movimento ridotto: la frase è scritta subito · {"t":"Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.","di":true}
+ok   punto «voce» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"voce","anim":0}
+ok   punto «tuo» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"tuo","anim":0}
+ok   punto «promessa» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"promessa","anim":0}
+ok   punto «pari» con movimento ridotto: la scena cambia stato subito, senza impulso · {"stato":"pari","anim":0}
+ok   la chiusura è già detta e chi ascolta è girato · {"nata":true,"guarda":3}
+ok   console pulita
+# uscita: 0

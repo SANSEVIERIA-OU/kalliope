@@ -1471,3 +1471,109 @@ Il disegno usa anche i token che c'erano già: `--finestra-larghezza-2` (470 px)
 | `--distintivo-slint-spazio` | `var(--spazio-14)` (16 px) | fra l'immagine e la frase | scelta |
 | `--distintivo-slint-sopra` | `var(--spazio-18)` (24 px) | dopo l'esito del passo «Scarica» | scelta |
 | `--distintivo-slint-testo-larghezza` | `30ch` | la frase accanto all'immagine | scelta |
+
+
+## La pagina «Perché Kalliope» (incarico 3d, 1/12/2026)
+
+Il blocco in fondo a `token.css`. Componenti: `fuori-dentro.css` (la riunione vista da chi non parla: fuori, in chat; dentro, con la voce),
+`corsie.css` (i turni della riunione), `finestra-righe.css` (le frasi pronte e le parole proposte della finestra 1.0), `perche.css` (la pagina).
+Nessun colore nuovo: i colori vengono da token che c'erano (due veli, `--corsia-pista` e l'anello di `--conta-computer-acceso`, sono il testo e la voce
+del sito con un'altra opacità; `controlla-valori.mjs` li traccia nella base: `design/lavoro/3d-perche/esiti/controlla-valori.txt`). Le scelte senza fonte
+sono dette sulla riga. Il piano: `design/lavoro/3d-perche/PIANO.md`.
+
+| Token | Valore | Ruolo | Fonte |
+| --- | --- | --- | --- |
+| `--fuori-altezza` | `150px` | fonte: --posto-bolla-altezza della home (la fila tiene la bolla di tre righe come lì) | fonte |
+| `--fuori-altezza-telefono` | `96px` | scelta: la bolla di quattro righe a 15 px del telefono, accanto al tuo riquadro piccolo | scelta |
+| `--fuori-altezza-bassa` | `var(--misura-28)` | fonte: --posto-bolla-altezza della home sotto i 700 px (124 px: la bolla a 20 px) | fonte |
+| `--chiamata-fuori-resto` | `291px` | fonte: 441 px di `--chiamata-altezza-computer` meno i 150 px della fila (`--fuori-altezza`) | fonte |
+| `--chiamata-fuori-resto-basso` | `260px` | fonte: i 384 px che stanno sopra e sotto la riunione sotto i 820 px d'altezza (barra, fila della bolla, comandi: il 336 di `--chiamata-altezza-basso-699` della home con la fila più alta) meno i 124 px della fila (`--fuori-altezza-bassa`) | fonte |
+| `--chiamata-fuori-minima` | `160px` | scelta (costruzione 3d-c): la riunione non scende sotto questa altezza nemmeno con la fila più alta | scelta |
+| `--chiamata-fuori-massima` | `362px` | fonte: il massimo di `--chiamata-altezza-computer` | fonte |
+| `--fuori-spazio-fila` | `var(--spazio-12)` | fra il tuo riquadro piccolo e la bolla | dal sistema |
+| `--fuori-spazio-fila-telefono` | `var(--spazio-7)` | — | dal sistema |
+| `--fuori-spazio-sotto` | `var(--spazio-15)` | fra la fila e la cornice della riunione: lo spazio della bolla sopra «Tu» nella home (bottom della bolla) | dal sistema |
+| `--fuori-spazio-sotto-telefono` | `var(--spazio-12)` | — | dal sistema |
+| `--fuori-posto-larghezza` | `132px` | scelta: il tuo riquadro «in chat», un quarto di quello nella riunione (rapporto della griglia, 2:1,4) | scelta |
+| `--fuori-posto-altezza` | `92px` | — | scelta |
+| `--fuori-posto-larghezza-telefono` | `64px` | scelta: come sopra, alla misura del telefono | scelta |
+| `--fuori-posto-altezza-telefono` | `52px` | — | scelta |
+| `--fuori-barre-altezza` | `var(--misura-15)` | le barre di «Tu» nel riquadro piccolo | dal sistema |
+| `--fuori-barre-altezza-telefono` | `var(--misura-8)` | — | dal sistema |
+| `--fuori-bolla-sopra` | `0px` | la bolla in chat sta sulla stessa riga del tuo riquadro | scelta |
+| `--fuori-bolla-fondo` | `var(--vetro-cornice)` | in chat la frase non ha il fondo chiaro della voce: il vetro della cornice | dal sistema |
+| `--fuori-coda-scala` | `0.4` | la coda della bolla, quando non c'è, è piccola: nasce verso «Tu» come la bolla della home (--bolla-nasce-scala 0,6) | scelta |
+| `--durata-fuori-colore` | `380ms` | fonte: la durata del titolo dei tratti e delle righe del titolo (370-380 ms, R01 M06) | fonte |
+| `--durata-fuori-scatto` | `1ms` | il colore del testo della bolla cambia in un colpo, a metà del passaggio del fondo | scelta |
+| `--durata-fuori-sposta` | `var(--durata-riquadro)` | il riquadro che scende nel suo posto: 520 ms come l'entrata dei riquadri, curva d'entrata | dal sistema |
+| `--durata-fuori-esce` | `420ms` | scelta: l'uscita verso la chat, un po' più breve dell'entrata (convenzione dei riferimenti, giudizio D8) | scelta |
+| `--ritardo-fuori-paola` | `1900ms` | scelta: Paola comincia a parlare quando la riunione è entrata (dopo --ritardo-riquadro) | scelta |
+| `--ritardo-fuori-invio` | `3900ms` | scelta: la frase resta in chat per due secondi, mentre Paola parla e nessuno la legge; poi Invio | scelta |
+| `--perche-colonne` | `minmax(0, 460px) minmax(0, 1fr)` | il testo alla sua misura (--tratto-testo-larghezza-massima), l'oggetto prende il resto: il contrario di --coppia-colonne | scelta |
+| `--corsie-spazio` | `var(--spazio-12)` | — | dal sistema |
+| `--corsie-spazio-telefono` | `var(--spazio-7)` | — | dal sistema |
+| `--corsie-spazio-interno` | `var(--spazio-20)` | — | dal sistema |
+| `--corsie-spazio-interno-telefono` | `var(--spazio-12)` | — | dal sistema |
+| `--corsia-altezza` | `var(--misura-23)` | — | dal sistema |
+| `--corsia-altezza-telefono` | `var(--misura-19)` | — | dal sistema |
+| `--corsia-chi-larghezza` | `104px` | scelta: la figura e il nome più lungo (Paola) a 15 px | scelta |
+| `--corsia-chi-larghezza-telefono` | `var(--misura-15)` | — | dal sistema |
+| `--corsia-mini` | `var(--misura-19)` | — | dal sistema |
+| `--corsia-mini-telefono` | `var(--misura-14)` | — | dal sistema |
+| `--corsia-pista` | `rgba(242, 245, 244, 0.05)` | fonte: --velo-sopra (--testo al 6%), appena più tenue perché è un fondo largo | fonte |
+| `--corsia-pezzo-margine` | `var(--spazio-8)` | — | dal sistema |
+| `--corsia-voce-ombra` | `0 0 22px -2px var(--alone-tu)` | fonte: l'alone di chi parla | fonte |
+| `--corsia-invio-ombra` | `0 6px 18px -8px var(--ombra-cornice)` | — | scelta |
+| `--corsia-invio-da-scala` | `0.6` | fonte: --bolla-nasce-scala | fonte |
+| `--corsia-p1-da` | `0.02` | — | scelta |
+| `--corsia-p1-a` | `0.29` | — | scelta |
+| `--corsia-l1-da` | `0.31` | — | scelta |
+| `--corsia-l1-a` | `0.55` | — | scelta |
+| `--corsia-p2-da` | `0.57` | — | scelta |
+| `--corsia-p2-a` | `0.64` | — | scelta |
+| `--corsia-scrive-da` | `0.26` | — | scelta |
+| `--corsia-scrive-a` | `0.645` | — | scelta |
+| `--corsia-invio-a` | `0.665` | — | scelta |
+| `--corsia-t1-da` | `0.685` | — | scelta |
+| `--corsia-t1-a` | `0.92` | — | scelta |
+| `--corsia-a1-da` | `0.94` | — | scelta |
+| `--corsia-a1-a` | `0.99` | — | scelta |
+| `--durata-corsie` | `5200ms` | scelta: la testina attraversa la riunione in poco più di cinque secondi; la tua frase dura 1,2 s, come «Sono d'accordo con Paola.» | scelta |
+| `--ritardo-corsie` | `300ms` | dopo che il titolo del tratto è salito (--durata-entra-titolo) | scelta |
+| `--durata-corsia-invio` | `var(--durata-bolla-nasce)` | — | dal sistema |
+| `--opacita-testina` | `0.7` | · la finestra che scrive al passo di una persona | scelta |
+| `--perche-scrittura-altezza` | `var(--misura-26)` | — | dal sistema |
+| `--perche-scrittura-corpo` | `var(--corpo-10)` | la scrittura grande della finestra (crates/app: «una grande area di scrittura») alla misura del disegno | dal sistema |
+| `--perche-scrittura-corpo-telefono` | `var(--corpo-8)` | — | dal sistema |
+| `--passo-scrittura-persona` | `150ms` | scelta: una lettera ogni 150 ms, il passo di chi scrive con fatica ma scrive (la home accelera a 33 ms e lo dice) | scelta |
+| `--attesa-proposta` | `520ms` | scelta: il tempo per vedere la parola proposta prima di prenderla con Tab | scelta |
+| `--pausa-scrittura-fine` | `900ms` | scelta (giudizio dell'8/12): finita la frase il campo resta sulla sua fine, con «Di'» acceso, il tempo di rileggerla; poi torna all'inizio e la fine sfuma | scelta |
+| `--a-chi-non-margine` | `40px 0 0` | fonte: --spazio-24, fra le tre persone e «Kalliope non fa per tutti» | fonte |
+| `--conta-spazio-punti` | `var(--spazio-26)` | — | dal sistema |
+| `--conta-spazio-punti-telefono` | `var(--spazio-20)` | — | dal sistema |
+| `--conta-scena-sopra` | `240px` | scelta: ferma intorno alla metà dello schermo, dove il punto che si legge la cambia (a 900 px la scena alta 270 ha il centro a 375) | scelta |
+| `--conta-scena-sotto-telefono` | `var(--spazio-10)` | al telefono la scena sta ferma in fondo allo schermo, a 12 px dal bordo | dal sistema |
+| `--conta-scena-ombra-telefono` | `0 -12px 30px -18px var(--ombra-cornice)` | — | scelta |
+| `--conta-filo-larghezza` | `var(--misura-23)` | — | dal sistema |
+| `--conta-filo-larghezza-telefono` | `var(--misura-11)` | — | dal sistema |
+| `--conta-altri-larghezza` | `112px` | scelta: chi ascolta, tre riquadri piccoli uno sopra l'altro, alti quanto il computer | scelta |
+| `--conta-altri-larghezza-telefono` | `var(--misura-23)` | — | dal sistema |
+| `--conta-altro-proporzione` | `4 / 3` | — | scelta |
+| `--conta-computer-spazio` | `var(--spazio-12)` | — | dal sistema |
+| `--conta-computer-spazio-sopra` | `var(--spazio-27)` | — | dal sistema |
+| `--conta-computer-spazio-sopra-telefono` | `var(--spazio-17)` | — | dal sistema |
+| `--conta-computer-fondo` | `var(--fondo)` | il computer sulla scena chiara è la stanza: lo stesso grafite della pagina | dal sistema |
+| `--conta-computer-bordo` | `var(--bordo-pannello)` | — | dal sistema |
+| `--conta-computer-acceso` | `0 0 0 6px rgba(181, 218, 206, 0.22), 0 24px 60px -30px var(--ombra-cornice)` | fonte: --voce al 22% (come --bordo-pannello, più denso) | fonte |
+| `--conta-voce-anello` | `0 0 0 3px var(--voce)` | fonte: il bordo di chi parla (3 px, --voce) | fonte |
+| `--conta-filo` | `var(--fondo)` | il filo della voce, scuro sul chiaro come il computer | dal sistema |
+| `--conta-filo-tratteggio` | `repeating-linear-gradient(90deg, var(--fondo) 0 6px, transparent 6px 12px)` | la voce degli altri non entra: tratteggio, il segno del «non» | scelta |
+| `--conta-impulso-ombra` | `0 0 14px 2px var(--alone-forte)` | — | scelta |
+| `--conta-scena-velo-telefono` | `var(--chiara-fondo-basso)` | al telefono la scena ferma in fondo ha sotto di sé la scena chiara, così i punti le passano dietro | dal sistema |
+| `--durata-conta` | `360ms` | fonte: --durata-requisiti, la riga di un requisito che si accende | fonte |
+| `--durata-conta-impulso` | `900ms` | fonte: le onde della home, 900 ms lineari da «Tu» all'ultimo che ascolta | fonte |
+| `--pausa-conta-impulso` | `700ms` | scelta (costruzione 3d-b): «nessuna promessa» ripete l'impulso altre due volte, a questa distanza: una volta sola lo stato si leggeva poco | scelta |
+| `--conta-impulso-promessa-ombra` | `0 0 0 var(--filetto-medio) var(--fondo), var(--conta-impulso-ombra)` | scelta (costruzione 3d-b): nello stato «nessuna promessa» il punto della voce ha il contorno scuro del tratteggio: il verde acqua sul chiaro quasi non si vedeva | scelta |
+| `--conta-filo-promessa-spessore` | `var(--filetto-forte)` | scelta (costruzione 3d-b): nello stato «nessuna promessa» il tratteggio del filo è più spesso, per leggersi sul chiaro | scelta |
+| `--opacita-conta-punto` | `0.55` | fonte: --opacita-requisiti (0,45), appena più leggibile perché qui si legge tutto | fonte |
+| `--ritardo-prova-guarda` | `600ms` | chi ascolta si gira poco dopo che la bolla è nata (--durata-bolla-nasce) | scelta |

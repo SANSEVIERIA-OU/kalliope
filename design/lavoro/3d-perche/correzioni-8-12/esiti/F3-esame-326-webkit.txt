@@ -1,0 +1,57 @@
+# F3-esame-326-webkit · 08/12/2026 22:25 · carico: load 19.48 12.68 8.53 · memoria disponibile 6429 MB · sito: /tmp/claude-1000/s/850526880662/scratchpad/lav/sito-F3 · esame-impaginazione.mjs webkit normale perche 326x326,844x390,390x844,1024x768,1366x640,1440x900
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+perche · 326×326 · testo 100%: pulito
+perche-menu · 326×326 · testo 100%: pulito
+perche-in-chat · 326×326 · testo 100%: 
+  COPERTO DOPO IL GESTO div.riquadro.tu: sopra c'è rect.m-detto
+  LIMITE DICHIARATO FUORI VISTA div.bolla.bolla-fuori: 72 px sopra (schermo 326×326) · telefono girato e schermo quadrato: la riunione, la bolla e il comando non ci stanno insieme sotto la barra; vince il comando e la scena si vede scorrendo (regola della cornice, 3a-non-ancora/PIANO.md «La cornice»)
+perche-con-kalliope · 326×326 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO FUORI VISTA div.bolla.bolla-fuori: 30 px sopra (schermo 326×326) · telefono girato e schermo quadrato: la riunione, la bolla e il comando non ci stanno insieme sotto la barra; vince il comando e la scena si vede scorrendo (regola della cornice, 3a-non-ancora/PIANO.md «La cornice»)
+perche-promessa · 326×326 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO li.conta-punto: sopra c'è div.conta-computer · schermo quadrato da 326 px: la scena appiccicata in fondo (146 px) e la barra lasciano 108 px ai punti: il punto premuto sta sotto la scena finché non si scorre
+perche-indirizzo-copiato · 326×326 · testo 100%: pulito
+perche-indirizzo-non-copiato · 326×326 · testo 100%: pulito
+perche · 844×390 · testo 100%: pulito
+perche-menu · 844×390 · testo 100%: pulito
+perche-in-chat · 844×390 · testo 100%: pulito, con 2 limiti dichiarati
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è header.barra.compatta · come sopra, come lo vede WebKit: la bolla sta sotto la barra compatta finché non si scorre
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.riquadro.tu: sopra c'è header.barra.compatta · come sopra, come lo vede WebKit: il tuo riquadro piccolo sta sotto il bordo della bolla e della barra finché non si scorre
+perche-con-kalliope · 844×390 · testo 100%: pulito, con un limite dichiarato
+  LIMITE DICHIARATO COPERTO DOPO IL GESTO div.bolla.bolla-fuori: sopra c'è header.barra.compatta · come sopra, come lo vede WebKit: la bolla sta sotto la barra compatta finché non si scorre
+perche-promessa · 844×390 · testo 100%: pulito
+perche-indirizzo-copiato · 844×390 · testo 100%: pulito
+perche-indirizzo-non-copiato · 844×390 · testo 100%: pulito
+perche · 390×844 · testo 100%: pulito
+perche-menu · 390×844 · testo 100%: pulito
+perche-in-chat · 390×844 · testo 100%: pulito
+perche-con-kalliope · 390×844 · testo 100%: pulito
+perche-promessa · 390×844 · testo 100%: pulito
+perche-indirizzo-copiato · 390×844 · testo 100%: pulito
+perche-indirizzo-non-copiato · 390×844 · testo 100%: pulito
+perche-menu · 1024×768 · testo 100%: lo stato non c'è a questa misura
+perche · 1024×768 · testo 100%: pulito
+perche-in-chat · 1024×768 · testo 100%: pulito
+perche-con-kalliope · 1024×768 · testo 100%: pulito
+perche-promessa · 1024×768 · testo 100%: pulito
+perche-indirizzo-copiato · 1024×768 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1024×768 · testo 100%: pulito
+perche-menu · 1366×640 · testo 100%: lo stato non c'è a questa misura
+perche · 1366×640 · testo 100%: pulito
+perche-in-chat · 1366×640 · testo 100%: pulito
+perche-con-kalliope · 1366×640 · testo 100%: pulito
+perche-promessa · 1366×640 · testo 100%: pulito
+perche-indirizzo-copiato · 1366×640 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1366×640 · testo 100%: pulito
+perche-menu · 1440×900 · testo 100%: lo stato non c'è a questa misura
+perche · 1440×900 · testo 100%: pulito
+perche-in-chat · 1440×900 · testo 100%: pulito
+perche-con-kalliope · 1440×900 · testo 100%: pulito
+perche-promessa · 1440×900 · testo 100%: pulito
+perche-indirizzo-copiato · 1440×900 · testo 100%: pulito
+perche-indirizzo-non-copiato · 1440×900 · testo 100%: pulito
+
+COPERTO DOPO IL GESTO: 1
+LIMITE NON USATO FUORI VISTA «div.riquadro.tu» (perche-in-chat a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+LIMITE NON USATO COPERTO DOPO IL GESTO «div.riquadro.tu» (perche-con-kalliope a 326x326, 844x390): alle misure provate la segnalazione non c'è più. Togli la voce: coprirebbe un difetto nuovo.
+1 cose da guardare; 6 limiti dichiarati, elencati a parte e non contati (foto in /tmp/claude-1000/s/850526880662/scratchpad/lav/qa-F3-esame-326-webkit/esame/webkit)
+# uscita: 1

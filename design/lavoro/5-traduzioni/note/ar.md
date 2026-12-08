@@ -104,3 +104,7 @@ Review: «ما سجلته» chiarisce che basta quanto è già registrato. «م�
 «احفظ» aggiunge la frase a «جملك الجاهزة». Lo stato «محفوظة» concorda con «جملة». La scorciatoia «Ctrl مع {}» riprende «Alt مع {}».
 
 Review: Nessuna modifica. «احفظ» e «احذف» sono brevi come «كرّر». «محفوظة» concorda con «جملة» e «بلا اقتراحات» si legge anche come scelta autonoma.
+
+## Perché Kalliope (#38)
+
+Uso il singolare diretto dell’interfaccia. «خارج الحوار» descrive chi resta fuori dalla conversazione anche quando è presente nella chiamata. «الجمل الجاهزة» e «الكلمات المقترحة» riprendono la finestra, così come «Ctrl مع 2» e «Alt مع 1».

@@ -111,3 +111,7 @@ Review: Ho legato la voce alle situazioni in cui la persona la usa e reso più c
 «Coinnigh» e «Bain» usano l’imperativo singolare di «Abair arís». «Coinnithe» segnala che l’abairt è già tra le «Abairtí réamhdhéanta».
 
 Review: Nessuna modifica. «Coinnigh», «Bain» e «Abair arís» si rivolgono alla persona con lo stesso imperativo. «Dada» funziona anche da solo nella lista.
+
+## Perché Kalliope (#38)
+
+Uso «tú» per chi legge e «Tusa» nel riquadro. «Focail mholta» e «abairtí réamhdhéanta» riprendono il programma. «Tá» e «Níl» sono le due risposte brevi della scena. «Ní thaifeadann Kalliope an comhrá» si riferisce alla conversazione durante la chiamata.

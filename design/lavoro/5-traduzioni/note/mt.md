@@ -118,3 +118,7 @@ Review: Il saluto identifica chi parla e la seconda frase dice in quali occasion
 «Żomm» conserva la frase tra le «Sentenzi lesti». Il participio «Miżmuma» concorda con «sentenza». «Neħħi» riprende il comando di rimozione già presente nella finestra.
 
 Review: Nessuna modifica. «Żomm» e «Neħħi» si leggono per intero accanto a «Irrepeti». «Miżmuma» concorda con «sentenza».
+
+## Perché Kalliope (#38)
+
+Uso la seconda persona singolare, con «Int» nel riquadro di chi scrive. «Sentenzi lesti» e «kliem issuġġerit» riprendono il programma. «Sehem indaqs» richiama la home e il turno di parola in riunione.

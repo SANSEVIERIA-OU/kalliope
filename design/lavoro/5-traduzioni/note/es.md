@@ -99,3 +99,7 @@ Review: Ho accorciato l’invito accanto al timer. «Una por cada fragmento» le
 «Guardar» aggiunge la frase alle «frases preparadas» e «Guardada» ne indica lo stato. «Pulsa Supr» riprende il tú della finestra e il nome spagnolo del tasto.
 
 Review: no change. «Guardar», «Eliminar» e «Repetir» si leggono per intero nella bolla. «Supr» è il nome del tasto richiamato nell’istruzione.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tú» e i termini della finestra «frases preparadas», «palabras sugeridas» e «Intro». «Te quedas fuera» descrive cosa succede nella chiamata. Nell’avvertenza ho conservato «producto sanitario», in uso in Spagna.

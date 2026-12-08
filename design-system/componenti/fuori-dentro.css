@@ -1,0 +1,153 @@
+/* SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 */
+/* Componente · Fuori e dentro la riunione
+   La riunione della home (riunione.css, bolla.css) vista dal punto di chi non parla. «Fuori»: il tuo riquadro sta sopra la riunione,
+   piccolo, accanto alla frase scritta in chat; la frase è una bolla tratteggiata (il segno del «non ancora detto» del marchio e di «non
+   ancora»), il tuo posto nella riunione è un tratteggio vuoto e gli altri non si girano. «Dentro»: il tuo riquadro scende nel suo posto,
+   la bolla si riempie e le parole si accendono mentre la voce le dice, gli altri si girano verso di te.
+   Senza JavaScript, e prima che lo script scelga, la scena è «dentro», la frase già detta: l'aspetto di riposo è quello finale. Con lo
+   script la pagina comincia «fuori» (.js senza .dentro) e passa «dentro»; i due comandi «In chat» e «Con Kalliope» la portano da una
+   parte e dall'altra. Gli spostamenti li anima lo script (perche.js, FLIP): qui ci sono soltanto i due stati e i passaggi di colore.
+   Prima pagina che lo usa: website/perche/. Ogni valore viene da ../token.css. */
+
+.palco-fuori { gap: 0; }
+
+/* la fila sopra la riunione: il posto del tuo riquadro quando sei «in chat», e la bolla della frase */
+.fuori {
+  position: relative;
+  z-index: var(--livello-posto-bolla);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--fuori-spazio-fila);
+  min-height: var(--fuori-altezza-reale, var(--fuori-altezza));   /* la più alta delle due file, «in chat» e «con Kalliope», misurata da perche.js: la riunione e i comandi non si spostano passando dall'una all'altra */
+  margin-bottom: var(--fuori-spazio-sotto);
+}
+.fuori-posto {
+  flex: none;
+  width: 0;
+  height: var(--fuori-posto-altezza);
+  margin-inline-end: calc(-1 * var(--fuori-spazio-fila));
+}
+.palco-fuori .bolla-fuori {
+  position: relative;
+  inset-inline-start: auto;
+  bottom: auto;
+  flex: none;
+  /* «dentro» (e senza script): come la bolla della home, larga quanto il suo testo fino a tutta la riunione; «fuori» sotto, dove il posto del tuo riquadro le toglie la parte iniziale.
+     Prima la larghezza di «fuori» valeva anche «dentro» (la bolla si spostava e basta, per non far riandare a capo il testo) e restava un vuoto a destra: la bolla finiva a 146 px dal bordo
+     della riunione, che nella home è il suo bordo (costruzione 3d-b). Ora la bolla si allarga insieme al volo (perche.js, `cambia`). */
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: var(--fuori-bolla-sopra);
+}
+.js .palco-fuori:not(.dentro) .bolla-fuori { width: calc(100% - var(--fuori-posto-larghezza) - var(--fuori-spazio-fila)); max-width: none; }
+.bolla-fuori .bolla-corpo {
+  border: var(--filetto-medio) dashed transparent;
+  transition: background-color var(--durata-fuori-colore) var(--curva-dolce), color var(--durata-fuori-scatto) var(--curva-a-scatti) calc(var(--durata-fuori-colore) / 4), border-color var(--durata-fuori-colore) var(--curva-dolce), box-shadow var(--durata-fuori-colore) var(--curva-dolce);
+}
+.bolla-fuori .coda { transform-origin: var(--origine-inizio-x) 0; transition: opacity var(--durata-fuori-colore) var(--curva-dolce), transform var(--durata-fuori-colore) var(--entra); }
+/* il testo cambia colore di colpo quando il fondo è a metà strada (la curva del fondo arriva a metà verso un quarto del tempo): grigio su grigio, non si leggerebbe (visto nella striscia del primo giro) */
+.bolla-fuori .bolla-testo { transition: color var(--durata-fuori-scatto) var(--curva-a-scatti) calc(var(--durata-fuori-colore) / 4); }
+
+/* il tuo posto nella riunione: un tratteggio sotto il tuo riquadro, che si vede quando il riquadro è fuori */
+.posto-tu { position: relative; min-width: 0; }
+.posto-tu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raggio-8);
+  border: var(--filetto-medio) dashed var(--tratteggio);
+  pointer-events: none;
+}
+.posto-tu > .riquadro.tu { height: 100%; }
+.nome-fuori { display: none; }
+/* il nome del tuo riquadro: durante il volo non si vede, poi compare (lo script mette «in-volo» finché il riquadro si sposta) */
+.posto-tu > .riquadro.tu .nome { transition: opacity var(--durata-fuori-colore) var(--curva-dolce); }
+.posto-tu > .riquadro.tu.in-volo .nome { opacity: 0; transition: none; }
+
+/* ---------- «fuori»: la frase è solo in chat ---------- */
+.js .palco-fuori:not(.dentro) .fuori-posto { width: var(--fuori-posto-larghezza); margin-inline-end: 0; }
+.js .palco-fuori:not(.dentro) .bolla-fuori .bolla-corpo { background-color: var(--fuori-bolla-fondo); color: var(--testo-spiegazione); border-color: var(--tratteggio); box-shadow: none; }
+.js .palco-fuori:not(.dentro) .bolla-fuori .coda { opacity: 0; transform: scale(var(--fuori-coda-scala)); }
+.js .palco-fuori:not(.dentro) .bolla-fuori .p.attesa { opacity: 1; }
+/* il tuo riquadro, piccolo, sopra la riunione: nel posto della fila (la sua altezza e la distanza dalla cornice sono token, così il posto
+   è giusto anche senza misurare) */
+.js .palco-fuori:not(.dentro) .posto-tu > .riquadro.tu {
+  position: absolute;
+  z-index: var(--livello-posto-bolla);
+  inset-inline-start: calc(-1 * (var(--spazio-7) + var(--filetto-sottile)));
+  top: calc(-1 * (var(--spazio-7) + var(--filetto-sottile) + var(--fuori-spazio-sotto) + var(--fuori-posto-altezza)));
+  width: var(--fuori-posto-larghezza);
+  height: var(--fuori-posto-altezza);
+}
+.js .palco-fuori:not(.dentro) .riquadro.tu .barre { height: var(--fuori-barre-altezza); gap: var(--spazio-4); }
+.js .palco-fuori:not(.dentro) .riquadro.tu .barre i { width: var(--misura-3); background: var(--barre-spente); }
+.js .palco-fuori:not(.dentro) .nome-dentro { display: none; }
+.js .palco-fuori:not(.dentro) .nome-fuori { display: block; }
+/* chi parla in riunione, mentre la frase resta in chat: la luce di Paola */
+.palco-fuori .paola.parla .lume { opacity: 1; transition: opacity var(--durata-fuori-colore) var(--curva-dolce); }
+
+/* ---------- i due comandi: la stessa frase in chat e con Kalliope ---------- */
+.due-modi { display: flex; flex-wrap: wrap; gap: var(--spazio-7); margin-top: var(--spazio-15); }
+.modo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--voce-altezza-minima);
+  padding-block: 0;
+  padding-inline: var(--spazio-17);
+  border-radius: var(--raggio-pillola);
+  background: transparent;
+  border: var(--filetto-comando) solid var(--bordo-voce);
+  color: var(--testo);
+  font: inherit;
+  font-size: var(--corpo-7);
+  font-weight: var(--peso-forte);
+  cursor: pointer;
+  transition: background-color var(--durata-pillola) var(--curva-dolce), border-color var(--durata-pillola) var(--curva-dolce), color var(--durata-pillola) var(--curva-dolce);
+}
+.modo:hover, .modo:focus-visible { border-color: var(--testo); background: var(--velo-sopra); }
+.modo[aria-pressed="true"] { background: var(--testo); color: var(--bordeaux); border-color: var(--testo); box-shadow: var(--voce-scelta-ombra); }
+.modo:active { transform: scale(var(--voce-premuto-scala)); }
+.js .due-modi { animation: sale var(--durata-sotto) var(--entra) var(--ritardo-sotto) backwards; }
+
+/* l'arrivo: la fila nasce quando i riquadri sono entrati (la bolla dalla coda, come nella home; in chat, senza coda, dal suo inizio) */
+.fuori { animation: sale12 var(--durata-posto-bolla) var(--entra) var(--ritardo-posto-bolla) backwards; }
+
+/* sugli schermi bassi del computer (un portatile 1366×768 lascia alla pagina circa 640 px) la riunione si abbassa perché i due comandi stiano
+   nel primo schermo, come la riunione della home sotto i 700 px (--chiamata-altezza-basso-699) */
+@media (min-width: 761px) and (max-height: 819px) {
+  .fuori { min-height: var(--fuori-altezza-reale, var(--fuori-altezza-bassa)); }
+}
+
+/* l'altezza della riunione tiene conto della fila vera (perche.js la misura nei due stati): fra 1181 e 1400 px la bolla «in chat» sta accanto al riquadro piccolo in 240-350 px e va a capo su sette-otto righe,
+   e prima la riunione e i comandi si spostavano di 34-136 px passando da «in chat» a «con Kalliope» (costruzione 3d-c) */
+@media (min-width: 761px) {
+  .chiamata-fuori { height: clamp(var(--chiamata-fuori-minima), calc(var(--altezza-schermo) - var(--chiamata-fuori-resto) - var(--fuori-altezza-reale, var(--fuori-altezza))), var(--chiamata-fuori-massima)); }
+}
+@media (min-width: 761px) and (max-height: 819px) {
+  .chiamata-fuori { height: clamp(var(--chiamata-fuori-minima), calc(var(--altezza-schermo) - var(--chiamata-fuori-resto-basso) - var(--fuori-altezza-reale, var(--fuori-altezza-bassa))), var(--chiamata-fuori-massima)); }
+}
+
+@media (max-width: 760px) {
+  .palco-fuori { margin-top: var(--spazio-14); }
+  .fuori { min-height: var(--fuori-altezza-reale, var(--fuori-altezza-telefono)); margin-bottom: var(--fuori-spazio-sotto-telefono); gap: var(--fuori-spazio-fila-telefono); }
+  .fuori-posto { height: var(--fuori-posto-altezza-telefono); margin-inline-end: calc(-1 * var(--fuori-spazio-fila-telefono)); }
+  .palco-fuori .bolla-fuori { margin-bottom: 0; }
+  .js .palco-fuori:not(.dentro) .bolla-fuori { width: calc(100% - var(--fuori-posto-larghezza-telefono) - var(--fuori-spazio-fila-telefono)); }
+  .js .palco-fuori:not(.dentro) .fuori-posto { width: var(--fuori-posto-larghezza-telefono); }
+  .js .palco-fuori:not(.dentro) .posto-tu > .riquadro.tu {
+    inset-inline-start: calc(-1 * (var(--spazio-4) + var(--filetto-sottile)));
+    top: calc(-1 * (var(--spazio-4) + var(--filetto-sottile) + var(--fuori-spazio-sotto-telefono) + var(--fuori-posto-altezza-telefono)));
+    width: var(--fuori-posto-larghezza-telefono);
+    height: var(--fuori-posto-altezza-telefono);
+  }
+  .js .palco-fuori:not(.dentro) .nome-fuori .nome-lungo { display: none; }
+  .js .palco-fuori:not(.dentro) .riquadro.tu .barre { height: var(--fuori-barre-altezza-telefono); gap: var(--spazio-2); }
+  .js .palco-fuori:not(.dentro) .riquadro.tu .barre i { width: var(--misura-2); }
+  .posto-tu::before { border-radius: var(--raggio-6); }
+  .due-modi { margin-top: var(--spazio-10); }
+  .modo { flex: 1; justify-content: center; min-height: var(--misura-21); font-size: var(--corpo-6); padding-inline: var(--spazio-12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolla-fuori .bolla-corpo, .bolla-fuori .coda, .bolla-fuori .bolla-testo { transition: none; }
+}

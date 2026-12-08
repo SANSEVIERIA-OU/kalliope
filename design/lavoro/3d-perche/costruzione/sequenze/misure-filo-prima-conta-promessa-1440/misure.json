@@ -1,0 +1,61 @@
+{
+ "video": "conta-promessa-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 90,
+ "durata": 6945,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 1185,
+  "y": 355,
+  "l": 70,
+  "a": 40
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 410,
+   "fine": 410,
+   "durata": 0,
+   "fotogrammi": 1,
+   "intervallo": null,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.1756,
+   "quota_finale": 0.1756,
+   "transitorio": 0,
+   "come": {
+    "salta": 1,
+    "sfuma": 0,
+    "altro": 0
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.625,
+    "y": 0.21428571428571427,
+    "l": 0.375,
+    "a": 0.5
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 410,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-filo-prima-conta-promessa-1440/tratto-1.jpg"
+  }
+ ]
+}

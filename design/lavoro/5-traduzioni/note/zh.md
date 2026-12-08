@@ -116,3 +116,7 @@ Review: Ho accorciato il titolo del primo campione con «取自最清晰的一�
 «候选词» è il termine per le parole tra cui scegliere mentre si scrive. «保存» aggiunge la frase alle «快捷短语» e «已保存» conferma che è già fra queste.
 
 Review: «候选词语言» nomina la lingua che si sceglie nella lista. Con «无» indica che nessuna lingua è selezionata per le parole, anche quando compare una frase della cronologia.
+
+## Perché Kalliope (#38)
+
+Uso «你» e, per la scena della chiamata, «聊天窗口» per il riquadro dei messaggi e «插不上话» per chi non riesce a intervenire. «快捷短语» e «候选词» riprendono il lessico della finestra. «会议» è la parola per cercare una riunione nel menu.

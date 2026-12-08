@@ -1,0 +1,33 @@
+# robustezza · F6 · firefox 1024x768 · conta,conta-basso,conta-presto,voce-tua · 08/12/2026 23:30 · carico: load 1.75 1.76 2.80 · memoria disponibile 9852 MB
+
+== conta · firefox 1024x768
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":610,"bottom":756}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":610,"bottom":756}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":478,"bottom":624}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":610,"bottom":756}}
+ok   console pulita
+
+== conta-basso · firefox 1024x768
+ok   punto «voce» premuto in basso: la scena resta «voce», un punto solo è premuto · {"stato":"voce","premuti":["voce"],"puntoSotto":602,"puntoSopra":499,"scenaSopra":610,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"voce","premuti":["voce"],"puntoSotto":602,"puntoSopra":499,"scenaSopra":610,"barra":72}
+ok   punto «tuo» premuto in basso: la scena resta «tuo», un punto solo è premuto · {"stato":"tuo","premuti":["tuo"],"puntoSotto":602,"puntoSopra":469,"scenaSopra":610,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"tuo","premuti":["tuo"],"puntoSotto":602,"puntoSopra":469,"scenaSopra":610,"barra":72}
+ok   punto «promessa» premuto in basso: la scena resta «promessa», un punto solo è premuto · {"stato":"promessa","premuti":["promessa"],"puntoSotto":602,"puntoSopra":499,"scenaSopra":610,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"promessa","premuti":["promessa"],"puntoSotto":602,"puntoSopra":499,"scenaSopra":610,"barra":72}
+ok   console pulita
+
+== conta-presto · firefox 1024x768
+ok   «tuo» e dopo 250 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 600 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 100 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+
+== voce-tua · firefox 1024x768
+ok   stato «pari», 1024 px: la pillola «Giulia» sta dentro la finestra (a 414 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"Giulia","sinistra":414,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 1024 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «tuo», 1024 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «promessa», 1024 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   console pulita
+# uscita: 0

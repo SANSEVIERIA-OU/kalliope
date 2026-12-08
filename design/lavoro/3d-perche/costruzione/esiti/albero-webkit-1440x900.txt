@@ -1,0 +1,117 @@
+- link "Vai al contenuto":
+  - /url: "#contenuto"
+- status
+- banner:
+  - link "Kalliope, pagina iniziale":
+    - /url: ../
+    - text: Kalliope
+  - navigation "Sezioni del sito":
+    - list:
+      - listitem:
+        - link "Perché Kalliope":
+          - /url: ./
+      - listitem:
+        - link "Ascolta":
+          - /url: ../#campioni
+      - listitem:
+        - link "Stato e limiti":
+          - /url: ../stato/
+      - listitem:
+        - link "Installa":
+          - /url: ../installa/
+      - listitem:
+        - link "In riunione":
+          - /url: ../riunione/
+      - listitem:
+        - link "Aiuto":
+          - /url: ../riunione/#aiuto
+- main:
+  - region "In chiamata, chi non parla resta fuori.":
+    - heading "In chiamata, chi non parla resta fuori." [level=1]
+    - paragraph: Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce.
+    - link "Scarica e installa":
+      - /url: ../installa/
+    - link "A chi serve, e a chi no":
+      - /url: "#a-chi"
+    - paragraph:
+      - strong: "Oggi:"
+      - text: versione 1.0, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet.
+    - paragraph: Ricostruzione · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio
+  - 'region "Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare"':
+    - group "La stessa frase":
+      - button "In chat"
+      - button "Con Kalliope" [pressed]
+  - region "Perché esiste Kalliope":
+    - heading "Perché esiste Kalliope" [level=2]
+    - paragraph: Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco, dopo un intervento o un'infiammazione, o per sempre.
+    - paragraph: "Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente."
+    - 'img "I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te"':
+      - img
+      - text: Paola
+      - img
+      - text: Luca
+      - img
+      - text: Anna Tu Invio
+  - region "A chi serve":
+    - heading "A chi serve" [level=2]
+    - list:
+      - listitem: A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer.
+      - listitem: A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto.
+      - listitem: Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce.
+    - heading "Kalliope non fa per tutti." [level=3]
+    - paragraph: Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire.
+    - 'img "Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta"':
+      - paragraph: Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.
+    - paragraph: Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata
+    - button "Rivedi la scrittura"
+  - region "Che cosa conta per noi":
+    - heading "Che cosa conta per noi" [level=2]
+    - list:
+      - listitem:
+        - heading "Alla pari." [level=3]:
+          - button "Alla pari." [pressed]
+        - paragraph: La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro.
+      - listitem:
+        - heading "La tua voce, se vuoi." [level=3]:
+          - button "La tua voce, se vuoi."
+        - paragraph: Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa.
+      - listitem:
+        - heading "Ciò che dici resta tuo." [level=3]:
+          - button "Ciò che dici resta tuo."
+        - paragraph: "Tutto succede sul tuo computer: niente account, niente server, niente registrazioni."
+      - listitem:
+        - heading "Nessuna promessa in più." [level=3]:
+          - button "Nessuna promessa in più."
+        - paragraph: "Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi."
+  - region "Provarlo costa poco.":
+    - heading "Provarlo costa poco." [level=2]
+    - paragraph: È gratuito e si toglie come si installa.
+    - link "Scarica e installa":
+      - /url: ../installa/
+    - link "Stato e limiti":
+      - /url: ../stato/
+    - button "Copia l'indirizzo di questa pagina"
+    - status
+    - paragraph: Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare.
+- contentinfo:
+  - navigation "Sezioni del sito, in fondo":
+    - list:
+      - listitem:
+        - link "Perché Kalliope":
+          - /url: ./
+      - listitem:
+        - link "Ascolta":
+          - /url: ../#campioni
+      - listitem:
+        - link "Stato e limiti":
+          - /url: ../stato/
+      - listitem:
+        - link "Installa":
+          - /url: ../installa/
+      - listitem:
+        - link "In riunione":
+          - /url: ../riunione/
+      - listitem:
+        - link "Aiuto":
+          - /url: ../riunione/#aiuto
+  - paragraph: "Versione 1.0 del 1 dicembre 2026. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche."

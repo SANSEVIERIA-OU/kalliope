@@ -13,8 +13,8 @@ Name=Kalliope
 GenericName=@tr("programma.menu.genere" => "Voce per le videochiamate")
 # TRANSLATORS: The one-line description of Kalliope in the applications menu (its tooltip, and the line under the name in some menus). Addressed to the person who uses it, in the form of address of the program; short; no full stop at the end.
 Comment=@tr("programma.menu.descrizione" => "Scrivi e fatti sentire nelle videochiamate")
-# TRANSLATORS: Words a person may type in the search of the applications menu to find Kalliope, besides its name: what they would look for in your language (the technology, the need, the meeting). Not a translation word by word: the words people of your language search with. Separate the words with «;» and end with «;», no spaces around «;», about 6 to 10 words or short phrases, lower case where the language allows it.
-Keywords=@tr("programma.menu.parole" => "sintesi vocale;voce;parlare;microfono;videochiamata;muto;CAA;")
+# TRANSLATORS: Words a person may type in the search of the applications menu to find Kalliope, besides its name: what they would look for in your language (the technology, the need, the meeting). Not a translation word by word: the words people of your language search with. Separate the words with «;» and end with «;», no spaces around «;», about 6 to 10 words or short phrases, lower case where the language allows it. Kalliope is a communication program for everyone: no medical, therapy or AAC terms and no names of conditions (it would change what the law considers it).
+Keywords=@tr("programma.menu.parole" => "sintesi vocale;voce;parlare;microfono;videochiamata;muto;riunione;")
 Exec=kalliope
 Icon=io.github.sansevieria_ou.kalliope
 Terminal=false

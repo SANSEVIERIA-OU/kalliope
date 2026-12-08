@@ -1,0 +1,261 @@
+{
+ "video": "conta-promessa-1440.mp4",
+ "larghezza": 1440,
+ "altezza": 900,
+ "fotogrammi": 90,
+ "durata": 6945,
+ "frequenza": "variabile",
+ "zona": {
+  "x": 620,
+  "y": 100,
+  "l": 760,
+  "a": 450
+ },
+ "da": 0,
+ "a": null,
+ "soglia": 12,
+ "minimo": 400,
+ "pausa": 250,
+ "tratti": [
+  {
+   "inizio": 410,
+   "fine": 743,
+   "durata": 333,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.5097,
+   "quota_finale": 0.4991,
+   "transitorio": 0.0161,
+   "come": {
+    "salta": 0.968,
+    "sfuma": 0.007,
+    "altro": 0.025
+   },
+   "meta": 0,
+   "novanta": 0,
+   "passaggio": {
+    "mediana": 0,
+    "novanta": 0
+   },
+   "rettangolo": {
+    "x": 0.011811023622047244,
+    "y": 0,
+    "l": 0.9606299212598425,
+    "a": 0.9735099337748344
+   },
+   "celle": [
+    {
+     "ms": 0,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 410,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 477,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 543,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 610,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 676,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 743,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-conta-promessa-1440/tratto-1.jpg"
+  },
+  {
+   "inizio": 1176,
+   "fine": 1575,
+   "durata": 399,
+   "fotogrammi": 13,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0193,
+   "quota_finale": 0.0055,
+   "transitorio": 0.0148,
+   "come": {
+    "salta": 0.607,
+    "sfuma": 0.341,
+    "altro": 0.052
+   },
+   "meta": 266,
+   "novanta": 399,
+   "passaggio": {
+    "mediana": 33,
+    "novanta": 133
+   },
+   "rettangolo": {
+    "x": 0.7440944881889764,
+    "y": 0.31788079470198677,
+    "l": 0.2125984251968504,
+    "a": 0.5894039735099338
+   },
+   "celle": [
+    {
+     "ms": 1143,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 1176,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1242,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1342,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1409,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1509,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 1575,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-conta-promessa-1440/tratto-2.jpg"
+  },
+  {
+   "inizio": 4775,
+   "fine": 5041,
+   "durata": 266,
+   "fotogrammi": 9,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0135,
+   "quota_finale": 0.0135,
+   "transitorio": 0.0008,
+   "come": {
+    "salta": 0.293,
+    "sfuma": 0.689,
+    "altro": 0.017
+   },
+   "meta": 100,
+   "novanta": 233,
+   "passaggio": {
+    "mediana": 133,
+    "novanta": 167
+   },
+   "rettangolo": {
+    "x": 0.5275590551181102,
+    "y": 0.31125827814569534,
+    "l": 0.42913385826771655,
+    "a": 0.5165562913907285
+   },
+   "celle": [
+    {
+     "ms": 4742,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 4775,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4842,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4875,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4941,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 4975,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5041,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-conta-promessa-1440/tratto-3.jpg"
+  },
+  {
+   "inizio": 5543,
+   "fine": 5876,
+   "durata": 333,
+   "fotogrammi": 11,
+   "intervallo": 33,
+   "iniziato_prima": false,
+   "non_finito": false,
+   "quota_massima": 0.0192,
+   "quota_finale": 0.005,
+   "transitorio": 0.0145,
+   "come": {
+    "salta": 0.611,
+    "sfuma": 0.358,
+    "altro": 0.031
+   },
+   "meta": 66,
+   "novanta": 299,
+   "passaggio": {
+    "mediana": 33,
+    "novanta": 100
+   },
+   "rettangolo": {
+    "x": 0.8070866141732284,
+    "y": 0.31788079470198677,
+    "l": 0.14960629921259844,
+    "a": 0.5894039735099338
+   },
+   "celle": [
+    {
+     "ms": 5509,
+     "ruolo": "prima"
+    },
+    {
+     "ms": 5543,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5609,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5676,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5743,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5809,
+     "ruolo": "movimento"
+    },
+    {
+     "ms": 5876,
+     "ruolo": "posato"
+    }
+   ],
+   "striscia": "misure-conta-promessa-1440/tratto-4.jpg"
+  }
+ ]
+}

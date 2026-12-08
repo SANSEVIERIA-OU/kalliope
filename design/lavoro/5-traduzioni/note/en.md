@@ -101,3 +101,7 @@ Review: Ho tolto «listen to up to» dalle istruzioni e abbreviato l’invito ac
 «Keep» aggiunge la frase alle «quick phrases». «Kept» indica che è già tra le frasi pronte. Il lettore di schermo annuncia «Sentence you’ve said before» quando propone una frase della cronologia.
 
 Review: «Save» e «Saved» rendono riconoscibili il comando e la conferma del salvataggio tra le frasi pronte. «Remove» e «Repeat» restano distinti.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «you» e le contrazioni. «Quick phrases» e «word suggestions» riprendono la finestra. «On equal terms» parla del turno in riunione. Nell’avvertenza ho scelto «general-purpose communication program».

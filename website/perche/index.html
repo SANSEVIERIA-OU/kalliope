@@ -1,0 +1,411 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="pk.titolo">Perché esiste Kalliope</title>
+<meta name="description" content="In una videochiamata chi non parla resta fuori: scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce." data-t-content="pk.descrizione">
+<meta name="theme-color" content="#420017">
+<link rel="canonical" href="https://sansevieria-ou.github.io/kalliope/perche/">
+<link rel="preload" href="../design-system/caratteri/lexend/Lexend-wght-latino.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../design-system/token.css">
+<link rel="stylesheet" href="../design-system/base.css">
+<link rel="stylesheet" href="../design-system/componenti/barra.css">
+<link rel="stylesheet" href="../design-system/componenti/marchio.css">
+<link rel="stylesheet" href="../design-system/componenti/pulsanti.css">
+<link rel="stylesheet" href="../design-system/componenti/apertura.css">
+<link rel="stylesheet" href="../design-system/componenti/bolla.css">
+<link rel="stylesheet" href="../design-system/componenti/riunione.css">
+<link rel="stylesheet" href="../design-system/componenti/finestra.css">
+<link rel="stylesheet" href="../design-system/componenti/strada.css">
+<link rel="stylesheet" href="../design-system/componenti/tratti.css">
+<link rel="stylesheet" href="../design-system/componenti/piede.css">
+<link rel="stylesheet" href="../design-system/componenti/arrivo.css">
+<link rel="stylesheet" href="../design-system/componenti/pagina.css">
+<link rel="stylesheet" href="../design-system/componenti/lingue.css">
+<link rel="stylesheet" href="../design-system/componenti/fuori-dentro.css">
+<link rel="stylesheet" href="../design-system/componenti/corsie.css">
+<link rel="stylesheet" href="../design-system/componenti/finestra-righe.css">
+<link rel="stylesheet" href="../design-system/componenti/perche.css">
+<script src="../lingua.js" defer></script>
+<script src="../design-system/marchio/marchio.js" defer></script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__pagina||!window.Cornice)document.documentElement.classList.remove('js')},4000)</script>
+<script src="../testi.js" defer></script>
+<script src="../componenti.js" defer></script>
+<script src="../cornice.js" defer></script>
+<script src="perche.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto" data-t="salta">Vai al contenuto</a>
+<p class="solo-lettori" id="annuncio" role="status" aria-live="polite"></p>
+
+<div class="mondo">
+  <div class="luce" aria-hidden="true"></div>
+
+  <header class="barra">
+    <a class="marchio" href="../" aria-label="Kalliope, pagina iniziale" data-t-aria-label="barra.marchio">
+      <svg data-marchio="barra"></svg>
+      <span data-t="marchio.nome" data-t-nota="The name of the program. Keep it, or write it in the script of the language.">Kalliope</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Sezioni del sito" data-t-aria-label="barra.sezioni">
+      <ul>
+        <li><a href="../perche/" aria-current="page" data-t="menu.perche" data-t-nota="The menu entry of the page that says why Kalliope exists and for whom. Short: two or three words.">Perché Kalliope</a></li>
+        <li><a href="../ascolta/" data-t="menu.ascolta">Ascolta</a></li>
+        <li><a href="../stato/" data-t="menu.stato">Stato e limiti</a></li>
+        <li><a href="../installa/" data-t="menu.installa">Installa</a></li>
+        <li><a href="../riunione/" data-t="menu.riunione">In riunione</a></li>
+        <li><a href="../riunione/#aiuto" data-t="menu.aiuto">Aiuto</a></li>
+        <li class="lingua-voce">
+          <details class="lingua-scelta">
+            <summary data-t-title="barra.lingua" title="Cambia lingua"><span data-lingua-corrente data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR">Italiano</span><span class="lingua-segno" aria-hidden="true"></span></summary>
+            <ul class="lingue-elenco" data-lingue="elenco">
+              <li><a data-lingua data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR" href="#">Italiano</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <a class="pulsante-menu" href="#piede-sezioni" aria-controls="menu" data-t="barra.menu">Menu</a>
+  </header>
+
+  <main id="contenuto">
+    <div class="scena scena-pagina">
+      <section class="apertura" aria-labelledby="titolo">
+        <h1 id="titolo" data-t="pk.apertura.titolo" data-t-nota="Three lines, one under the other: words can move from one line to another, but there must still be three lines. It is the reason Kalliope exists: in a video call, whoever does not speak is left out.">
+          <span class="riga">In chiamata,</span>
+          <span class="riga">chi non parla</span>
+          <span class="riga">resta fuori.</span>
+        </h1>
+        <p class="presentazione" data-t="pk.apertura.presentazione">Scrive in chat, e la chat la legge chi se ne accorge. Kalliope fa entrare nella chiamata ciò che scrivi, con una voce.</p>
+        <div class="comandi" id="comandi-apertura">
+          <a class="pillola azione" href="../installa/" data-t="cta.scarica">Scarica e installa</a>
+          <a class="collegamento" href="#a-chi" data-t="pk.apertura.a-chi">A chi serve, e a chi no<span class="freccia" aria-hidden="true"></span></a>
+        </div>
+        <p class="stato" data-release="prova" data-t="apertura.stato"><strong>Oggi:</strong> versione di prova {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet.</p>
+        <p class="stato" data-release="stabile" data-t="apertura.stato-stabile" data-t-nota="Shown instead of the sentence of the key apertura.stato when the release is not a test version: the same sentence without «of test». The site chooses one of the two by the release data."><strong>Oggi:</strong> versione {{kalliope.version}}, solo per Linux (x86_64 con PipeWire). Non ancora provata in una riunione vera con Zoom, Teams o Meet.</p>
+        <p class="didascalia" data-t="pk.apertura.didascalia" data-t-nota="The caption of the scene: the first word says what it is, the part in tag 1 says what it shows. On narrow screens the part in tag 1 goes to a second line; it is not dropped.">Ricostruzione<span class="d-lunga"> · la stessa frase, prima in chat, poi detta con Kalliope · partecipanti di esempio</span></p>
+      </section>
+
+      <section class="palco palco-fuori" aria-label="Ricostruzione: la stessa frase, prima scritta in chat, fuori dalla riunione, poi detta con Kalliope, dentro la riunione, mentre gli altri si girano ad ascoltare" data-t-aria-label="pk.palco.etichetta">
+        <div class="fuori" aria-hidden="true">
+          <span class="fuori-posto"></span>
+          <div class="bolla bolla-fuori">
+            <div class="bolla-corpo"><p class="bolla-testo" lang="it" dir="ltr" data-t="frase.2">Sono d'accordo con Paola. Però la consegna del 14/3 mi sembra stretta: possiamo sentirci venerdì <span class="unita">alle 15:30?</span></p></div>
+            <svg class="coda" width="32" height="24" viewBox="0 0 32 24"><path d="M0 0h31L7.6 21.6A3.5 3.5 0 0 1 2 18.8V0z"/></svg>
+          </div>
+        </div>
+        <div class="chiamata chiamata-fuori" aria-hidden="true">
+          <div class="griglia">
+            <div class="posto-tu">
+              <div class="riquadro tu">
+                <span class="alone"></span><span class="bordo"></span>
+                <span class="barre"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="nome nome-dentro" data-t="riunione.tu-lungo">Tu<span class="nome-lungo"> · microfono «Kalliope»</span></span>
+                <span class="nome nome-fuori" data-t="pk.tu-in-chat" data-t-nota="The name on the tile of the person who writes, while the sentence is only in the chat. The part in tag 1 is the long one and is dropped on narrow screens.">Tu<span class="nome-lungo"> · in chat</span></span>
+              </div>
+            </div>
+            <div class="riquadro persona paola">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.paola">Paola</span>
+            </div>
+            <div class="riquadro persona luca">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.luca">Luca</span>
+            </div>
+            <div class="riquadro persona anna">
+              <svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg>
+              <span class="lume"></span><span class="nome" data-t="persona.anna">Anna</span>
+            </div>
+          </div>
+          <canvas class="onde onde-fuori"></canvas>
+        </div>
+        <div class="due-modi" role="group" aria-label="La stessa frase" data-t-aria-label="pk.modi.etichetta" hidden>
+          <button class="modo" type="button" data-modo="chat" aria-pressed="false" data-t="pk.modi.chat" data-t-nota="Button: shows the sentence written only in the chat of the call, outside the meeting.">In chat</button>
+          <button class="modo" type="button" data-modo="voce" aria-pressed="true" data-t="pk.modi.voce" data-t-nota="Button: shows the same sentence said by Kalliope inside the meeting. Keep «Kalliope».">Con Kalliope</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="tratto scena-notte coppia perche-esiste" id="perche" aria-labelledby="perche-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="perche-titolo" class="entra entra-titolo" data-t="pk.perche.titolo">Perché esiste Kalliope</h2>
+        <p data-t="pk.perche.chi">Ci sono persone che hanno molto da dire e non possono dirlo con la voce, o la usano con fatica. Per poco tempo o per sempre.</p>
+        <p data-t="pk.perche.microfono">Per Zoom, Teams o Meet è un microfono come gli altri: scrivi, premi Invio, e tutti sentono la frase nel momento in cui la vuoi dire. Non serve che gli altri installino niente.</p>
+      </div>
+      <div class="corsie coppia-oggetto entra" role="img" aria-label="I turni di una riunione: Paola, Luca e poi ancora Paola parlano; intanto tu scrivi, e quando premi Invio la tua frase entra nella riunione, alla pari, e Anna risponde dopo di te" data-t-aria-label="pk.corsie.etichetta">
+        <div class="corsia corsia-paola">
+          <span class="corsia-chi"><span class="mini paola"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.paola">Paola</span></span>
+          <span class="pista"><i class="pezzo p1"></i><i class="pezzo p2"></i></span>
+        </div>
+        <div class="corsia corsia-luca">
+          <span class="corsia-chi"><span class="mini luca"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.luca">Luca</span></span>
+          <span class="pista"><i class="pezzo l1"></i></span>
+        </div>
+        <div class="corsia corsia-anna">
+          <span class="corsia-chi"><span class="mini anna"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg></span><span class="corsia-nome" data-t="persona.anna">Anna</span></span>
+          <span class="pista"><i class="pezzo a1"></i></span>
+        </div>
+        <div class="corsia corsia-tu">
+          <span class="corsia-chi"><span class="mini-tu"><span class="barre"><i></i><i></i><i></i></span></span><span class="corsia-nome" data-t="riunione.tu">Tu</span></span>
+          <span class="pista"><i class="pezzo scrive"></i><kbd class="corsia-invio" data-t="finestra.invio">Invio</kbd><i class="pezzo t1"></i></span>
+        </div>
+        <span class="testina" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="tratto scena-stanza coppia a-chi" id="a-chi" aria-labelledby="a-chi-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="a-chi-titolo" class="entra entra-titolo" data-t="pk.chi.titolo">A chi serve</h2>
+        <ul class="a-chi-elenco">
+          <li data-t="pk.chi.1">A chi non può parlare o fa fatica, per qualunque motivo, e scrive al computer.</li>
+          <li data-t="pk.chi.2">A chi vuole intervenire in riunione senza chiedere a qualcuno di leggere al suo posto.</li>
+          <li data-t="pk.chi.3">Alle persone accanto, in famiglia o al lavoro, che cercano un modo semplice per lasciare la parola a chi non può usare la voce.</li>
+        </ul>
+        <h3 class="a-chi-non" data-t="pk.chi.non.titolo">Kalliope non fa per tutti.</h3>
+        <p data-t="pk.chi.non.testo">Chi fa fatica anche a scrivere può trovarlo lento, anche con le parole proposte; allora può servire con qualcuno accanto, o non servire.</p>
+      </div>
+      <div class="persona-scrive coppia-oggetto entra">
+        <div class="finestra finestra-scrive" role="img" aria-label="Ricostruzione della finestra di Kalliope: la frase si scrive lettera per lettera, le parole proposte ne completano qualcuna, ma va scritta" data-t-aria-label="pk.scrive.etichetta">
+          <div class="f-barra" aria-hidden="true">
+            <span class="f-marchio"><svg data-marchio="libero" width="24" height="24"></svg></span>
+            <span class="f-app" data-t="marchio.nome">Kalliope</span>
+            <span class="f-voce" data-t="finestra.voce">Giulia</span>
+          </div>
+          <div class="f-corpo" aria-hidden="true">
+            <div class="f-campo fuoco pieno">
+              <svg class="f-tratteggio"><rect/></svg>
+              <span class="f-testo-campo"><span class="f-segnaposto" data-t="finestra.segnaposto">Scrivi qui. Invio la dice.</span><span class="f-linea"><span class="f-scritto" lang="it" dir="ltr" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</span><span class="f-cursore"></span></span></span>
+              <span class="f-comandi"><span class="f-pulsante f-di attivo"><span data-t="finestra.di">Di'</span> <kbd data-t="finestra.invio">Invio</kbd></span></span>
+            </div>
+            <div class="f-proposte">
+              <span class="f-proposta prima vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.tab" data-t-nota="The name of the Tab key, as printed on a keyboard of the language: it takes the first proposed word.">Tab</kbd></span>
+              <span class="f-proposta vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.ctrl2" data-t-nota="The shortcut of the second proposed word: Ctrl and 2, «Ctrl» as written on the keyboard of the language.">Ctrl 2</kbd></span>
+              <span class="f-proposta vuota"><span class="f-proposta-parola"></span> <kbd data-t="pk.scrive.ctrl3" data-t-nota="The shortcut of the third proposed word: Ctrl and 3.">Ctrl 3</kbd></span>
+            </div>
+          </div>
+          <p class="scrive-frase solo-lettori" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</p>
+        </div>
+        <div class="scrive-piede">
+          <p class="nota-ricostruzione" data-t="pk.scrive.nota" data-t-nota="Caption under the drawn window: it is a reconstruction, and the writing goes at the pace of a person, not sped up.">Ricostruzione della finestra di Kalliope · la scrittura va al passo di una persona, non accelerata</p>
+          <button class="rivedi" type="button" hidden data-t="pk.scrive.rivedi" data-t-nota="Button: shows again the sentence being written in the drawn window.">Rivedi la scrittura</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tratto scena-chiara coppia conta" id="conta" aria-labelledby="conta-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span>
+      <div class="tratto-testo">
+        <h2 id="conta-titolo" class="entra entra-titolo" data-t="pk.conta.titolo">Che cosa conta per noi</h2>
+        <ol class="conta-elenco">
+          <li class="conta-punto" data-stato="pari"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="true" data-t="pk.conta.pari.titolo">Alla pari.</button></h3> <p data-t="pk.conta.pari.testo">La frase arriva con una voce naturale, quando la scegli tu. Le frasi pronte servono a non restare indietro.</p></li>
+          <li class="conta-punto" data-stato="voce"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.voce.titolo">La tua voce, se vuoi.</button></h3> <p data-t="pk.conta.voce.testo">Da una registrazione, anche vecchia, Kalliope può parlare con la voce di chi lo usa.</p></li>
+          <li class="conta-punto" data-stato="tuo"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.tuo.titolo">Ciò che dici resta tuo.</button></h3> <p data-t="pk.conta.tuo.testo">Tutto succede sul tuo computer: niente account, niente server. Le frasi dette e la voce restano lì.</p></li>
+          <li class="conta-punto" data-stato="promessa"><h3 class="conta-nome"><button class="conta-voce" type="button" disabled aria-pressed="false" data-t="pk.conta.promessa.titolo">Nessuna promessa in più.</button></h3> <p data-t="pk.conta.promessa.testo">Kalliope non ascolta, non trascrive e non interpreta: dice ciò che scrivi.</p></li>
+        </ol>
+      </div>
+      <div class="conta-scena coppia-oggetto" data-stato="pari" aria-hidden="true">
+        <div class="conta-computer">
+          <span class="computer-nome" data-t="strada.computer">Sul tuo computer</span>
+          <div class="finestra finestra-conta">
+            <div class="f-barra">
+              <span class="f-marchio"><svg data-marchio="libero" width="24" height="24"></svg></span>
+              <span class="f-app" data-t="marchio.nome">Kalliope</span>
+              <span class="f-voce conta-giulia" data-t="finestra.voce">Giulia</span>
+              <span class="f-voce conta-tua" data-t="pk.conta.voce-tua" data-t-nota="The name of the person's own voice in the drawn window's bar, in place of «Giulia»: short.">La tua voce</span>
+            </div>
+            <div class="f-corpo">
+              <div class="f-pronte">
+                <span class="f-pronta detta"><span lang="it" dir="ltr" data-t="pk.pronta.1" data-t-nota="A quick phrase as Kalliope ships it, in Italian like the voices: translate it so the reader understands the drawing.">Un attimo, sto scrivendo</span> <kbd data-t="pk.pronta.tasto.1" data-t-nota="The shortcut of quick phrase 1: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 1</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.2" data-t-nota="A quick phrase as Kalliope ships it: «Yes».">Sì</span> <kbd data-t="pk.pronta.tasto.2" data-t-nota="The shortcut of quick phrase 2: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 2</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.3" data-t-nota="A quick phrase as Kalliope ships it: «No».">No</span> <kbd data-t="pk.pronta.tasto.3" data-t-nota="The shortcut of quick phrase 3: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 3</kbd></span>
+                <span class="f-pronta"><span lang="it" dir="ltr" data-t="pk.pronta.4" data-t-nota="A quick phrase as Kalliope ships it: «I agree».">Sono d'accordo</span> <kbd data-t="pk.pronta.tasto.4" data-t-nota="The shortcut of quick phrase 4: Alt and the number, «Alt» as written on the keyboard of the language.">Alt 4</kbd></span>
+              </div>
+              <div class="f-campo">
+                <svg class="f-tratteggio"><rect/></svg>
+                <span class="f-testo-campo"><span class="f-segnaposto" data-t="finestra.segnaposto">Scrivi qui. Invio la dice.</span></span>
+                <span class="f-comandi"><span class="f-pulsante f-di"><span data-t="finestra.di">Di'</span> <kbd data-t="finestra.invio">Invio</kbd></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="conta-filo"><span class="conta-impulso"></span></span>
+        <div class="conta-altri">
+          <span class="conta-altro mini paola"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+          <span class="conta-altro mini luca"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+          <span class="conta-altro mini anna"><svg class="figura" width="92" height="106" viewBox="54 14 92 106" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg><span class="lume"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tratto chiusura scena-stanza prova" id="prova" aria-labelledby="prova-titolo">
+      <span class="luce-tratto" aria-hidden="true"></span><span class="luce-tratto luce-chiusa" aria-hidden="true"></span>
+      <h2 id="prova-titolo" class="entra entra-titolo" data-t="pk.chiusura.titolo">Provarlo costa poco.</h2>
+      <p class="sotto-titolo" data-t="pk.chiusura.testo">È gratuito e si toglie come si installa.</p>
+      <div class="tavolo tavolo-pagina entra" aria-hidden="true">
+        <div class="posto-bolla posto-bolla-chiusa">
+          <div class="bolla bolla-chiusa"><div class="bolla-corpo"><p class="bolla-testo" lang="it" dir="ltr" data-t="frase.1">Buongiorno a tutti! Scrivo invece di parlare, ma vi seguo benissimo.</p></div><svg class="coda" width="32" height="24" viewBox="0 0 32 24"><path d="M0 0h31L7.6 21.6A3.5 3.5 0 0 1 2 18.8V0z"/></svg></div>
+        </div>
+        <div class="tavolo-cornice">
+          <div class="riquadro tu"><span class="alone"></span><span class="bordo"></span><span class="barre"><i></i><i></i><i></i><i></i><i></i></span><span class="nome" data-t="riunione.tu">Tu</span></div>
+          <div class="riquadro persona paola"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="capelli-dietro" d="M75 56C74 30 126 30 125 56L128 98C118 104 82 104 72 98Z"/>
+                <path class="corpo" d="M50 120C50 95 73 84 100 84C127 84 150 95 150 120Z"/>
+                <rect class="collo" x="92" y="72" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="55" rx="21" ry="24"/>
+                  <path class="capelli" d="M78 52C78 30 122 28 122 52C118 41 104 36 92 39C86 41 81 45 78 52Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="58" rx="2.4" ry="3.1"/><ellipse cx="108" cy="58" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 67.5Q100 70.5 104.5 67.5"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.paola">Paola</span></div>
+          <div class="riquadro persona luca"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M48 120C48 94 72 83 100 83C128 83 152 94 152 120Z"/>
+                <rect class="collo" x="92" y="71" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <ellipse class="pelle" cx="100" cy="54" rx="21" ry="24"/>
+                  <path class="capelli" d="M79 51C77 31 123 29 121 51C117 42 108 39 100 39C91 39 83 42 79 51Z"/>
+                  <path class="cuffia" d="M76 58C74 26 126 26 124 58" fill="none"/>
+                  <rect class="cuffia-pad" x="71" y="50" width="8" height="15" rx="4"/><rect class="cuffia-pad" x="121" y="50" width="8" height="15" rx="4"/>
+                  <path class="cuffia" d="M75 63C76 74 84 78 92 78" fill="none"/>
+                  <g class="occhi"><ellipse cx="92" cy="57" rx="2.4" ry="3.1"/><ellipse cx="108" cy="57" rx="2.4" ry="3.1"/></g><path class="bocca" d="M95.5 66.5Q100 69.5 104.5 66.5"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.luca">Luca</span></div>
+          <div class="riquadro persona anna"><svg class="figura" width="200" height="120" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax meet">
+                <path class="corpo" d="M52 120C52 96 74 85 100 85C126 85 148 96 148 120Z"/>
+                <rect class="collo" x="92" y="73" width="16" height="17" rx="6"/>
+                <g class="cenno"><g class="testa">
+                  <circle class="capelli" cx="100" cy="27" r="10"/>
+                  <ellipse class="pelle" cx="100" cy="56" rx="20" ry="23"/>
+                  <path class="capelli" d="M80 54C78 33 122 31 120 54C114 44 106 40 100 40C93 40 85 44 80 54Z"/>
+                  <g class="occhi"><ellipse cx="92" cy="59" rx="2.3" ry="3"/><ellipse cx="108" cy="59" rx="2.3" ry="3"/></g><path class="bocca" d="M96 68Q100 70.8 104 68"/>
+                </g></g>
+              </svg><span class="lume"></span><span class="nome" data-t="persona.anna">Anna</span></div>
+        </div>
+      </div>
+      <div class="comandi">
+        <a class="pillola azione" href="../installa/" data-t="cta.scarica">Scarica e installa</a>
+        <a class="collegamento" href="../stato/" data-t="pk.chiusura.stato" data-t-nota="Link to the page with the state and the limits of Kalliope today, at the end of the page.">Stato e limiti<span class="freccia" aria-hidden="true"></span></a>
+      </div>
+      <div class="manda">
+        <button class="rivedi copia-indirizzo" type="button" hidden data-t="na.copia.pulsante">Copia l'indirizzo di questa pagina</button>
+        <p class="copia-esito" role="status"><span class="copia-fatto" hidden data-t="pk.copia.fatto">Copiato: incollalo in un messaggio a chi può servire.</span><span class="copia-errore" hidden data-t="pk.copia.errore">Non riesco a copiarlo: copia l'indirizzo dalla barra del browser.</span></p>
+      </div>
+      <p class="avvertenza" data-t="chiusura.avvertenza">Kalliope è un programma di comunicazione per uso generale. Non è un dispositivo medico e non serve a diagnosticare, curare o riabilitare.</p>
+    </section>
+  </main>
+
+  <footer class="piede scena-notte">
+    <nav aria-label="Sezioni del sito, in fondo" id="piede-sezioni" data-t-aria-label="piede.sezioni">
+      <ul>
+        <li><a href="../perche/" data-t="menu.perche">Perché Kalliope</a></li>
+        <li><a href="../ascolta/" data-t="menu.ascolta">Ascolta</a></li>
+        <li><a href="../stato/" data-t="menu.stato">Stato e limiti</a></li>
+        <li><a href="../installa/" data-t="menu.installa">Installa</a></li>
+        <li><a href="../riunione/" data-t="menu.riunione">In riunione</a></li>
+        <li><a href="../riunione/#aiuto" data-t="menu.aiuto">Aiuto</a></li>
+      </ul>
+    </nav>
+    <nav class="lingue" id="lingue" aria-label="Lingue" data-t-aria-label="piede.lingue">
+      <ul data-lingue="elenco">
+        <li><a data-lingua data-t-no="il nome della lingua lo mette la costruzione, dai dati CLDR" href="#">Italiano</a></li>
+      </ul>
+    </nav>
+    <p data-t="piede.testo">Versione {{kalliope.version}} del {{kalliope.date}}. Gratis, con il codice pubblico: puoi usarlo, studiarlo, modificarlo e condividerlo, ma non rivenderlo. Modello fair-code, licenza SANSEVIERIA 1.1. Prodotto da SANSEVIERIA OÜ. Questo sito non usa cookie né statistiche.</p>
+  </footer>
+</div>
+
+<template id="testi-pagina">
+  <p data-t="pk.annuncio.chat" data-t-nota="Read by screen readers when the scene shows the sentence only in the chat.">La frase è solo in chat.</p>
+  <p data-t="pk.annuncio.voce" data-t-nota="Read by screen readers when the scene shows the sentence said by Kalliope.">La frase è detta nella riunione, con una voce.</p>
+</template>
+</body>
+</html>

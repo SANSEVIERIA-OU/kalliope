@@ -99,3 +99,7 @@ Review: Ho accorciato l’invito accanto al timer. «Lopeta painamalla uudelleen
 «Tallenna» conserva la frase tra le «valmiit lauseet». «Pois» indica in una parola che i suggerimenti sono disattivati.
 
 Review: «Pois käytöstä» chiarisce anche da solo, in fondo all’elenco delle lingue, che la scelta disattiva i suggerimenti.
+
+## Perché Kalliope (#38)
+
+Mantengo il *sinuttelu* e uso «Sinä» sulla tessera per distinguere chi scrive da chi ascolta. «Valmiit lauseet» e «sanaehdotukset» riprendono la finestra. «Kokeileminen on helppoa» esprime la facilità della prova, mentre la riga successiva chiarisce che il programma è gratuito.

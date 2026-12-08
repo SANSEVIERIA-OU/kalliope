@@ -1,0 +1,30 @@
+# robustezza · K1 · chromium 861x609 · conta,conta-scorri,conta-presto,voce-tua · 01/12/2026 22:42 · carico: load 0.59 0.55 0.54 · memoria disponibile 10450 MB
+
+== conta · chromium 861x609
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":451,"bottom":597}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":451,"bottom":597}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":398,"bottom":544}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":451,"bottom":597}}
+ok   console pulita
+
+== conta-scorri · chromium 861x609
+ok   punto «promessa» premuto con «promessa» a metà schermo: la scena è «promessa» · a metà schermo: promessa, prima: pari
+ok   uno scorrimento di 8 px non la cambia (nessun punto ha attraversato il mezzo) · promessa
+ok   uno scorrimento di 400 px porta «null» a metà schermo e la scena lo segue («promessa») · a metà schermo null, scena promessa
+ok   console pulita
+
+== conta-presto · chromium 861x609
+ok   «tuo» e dopo 250 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 600 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 100 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+
+== voce-tua · chromium 861x609
+ok   stato «pari», 861 px: la pillola «Giulia» sta dentro la finestra (a 414 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"Giulia","sinistra":414,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «voce», 861 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «tuo», 861 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   stato «promessa», 861 px: la pillola «La tua voce» sta dentro la finestra (a 373 px dal bordo iniziale e 8 dal finale; barra: -) · {"pillola":"La tua voce","sinistra":373,"destra":8,"barra":"-","nome":true,"marchio":true,"sporge":0}
+ok   console pulita
+# uscita: 0

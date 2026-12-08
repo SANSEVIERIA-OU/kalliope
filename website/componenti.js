@@ -92,6 +92,9 @@ window.Finestra = {
   function misuraEtichette() {
     for (const n of etichette) {
       const r = n.closest('.riquadro');
+      // un'etichetta che non si vede non misura, e soprattutto non cancella la misura di quella che si vede: la scena di «Perché Kalliope» ha due etichette nello stesso
+      // riquadro («Tu · microfono» dentro, «Tu · in chat» fuori) e ne mostra una; la seconda del giro, nascosta, toglieva «nome-corto» alla prima (en-XA al telefono: due righe sopra le barre)
+      if (!n.getClientRects().length) continue;
       r.classList.remove('nome-corto');
       // sta in una riga? Si contano le righe vere dell'etichetta, a capo compreso (come per l'azione della barra): la larghezza del testo contro quella del riquadro
       // si confrontava a meno di un pixel, e con un carattere di riserva più largo di quello del sito (se non arriva) l'etichetta andava su due righe sopra le
@@ -170,6 +173,13 @@ window.Finestra = {
     new MutationObserver(() => { const ora = barra.classList.contains('con-azione'); if (ora !== c) { c = ora; requestAnimationFrame(misuraBarra); } }).observe(barra, {attributes: true, attributeFilter: ['class']});
   }
   // un'etichetta che cambia (la parte lunga che compare in una scena) si rimisura
-  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { misuraEtichette(); misuraBarreTu(); }); etichette.forEach(n => { ro.observe(n.closest('.riquadro')); ro.observe(n); }); }
+  // La misura cambia le classi, e le classi cambiano la misura di ciò che l'osservatore guarda: fatta dentro la sua stessa consegna può far segnalare «ResizeObserver loop completed
+  // with undelivered notifications» (WebKit, la console, due volte su quattro giri di prova di «Perché Kalliope» quando il tuo riquadro passa fra «in chat» e «con Kalliope»; non riprodotto
+  // poi da giri mirati: la correzione è preventiva). Si rimisura al fotogramma dopo.
+  if (window.ResizeObserver) {
+    let chiesta = false;
+    const ro = new ResizeObserver(() => { if (chiesta) return; chiesta = true; requestAnimationFrame(() => { chiesta = false; misuraEtichette(); misuraBarreTu(); }); });
+    etichette.forEach(n => { ro.observe(n.closest('.riquadro')); ro.observe(n); });
+  }
   window.Componenti = {misura};
 })();

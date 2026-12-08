@@ -1,0 +1,18 @@
+# robustezza · F1 · chromium 951x669 · conta,conta-basso · 08/12/2026 22:05 · carico: load 5.50 5.40 6.39 · memoria disponibile 7324 MB
+
+== conta · chromium 951x669
+ok   punto «voce» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"voce","premuti":["voce"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":511,"bottom":657}}
+ok   punto «tuo» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"tuo","premuti":["tuo"],"giulia":"none","tua":"flex","bordo":"rgb(181, 232, 210)","lumeP":"0","scena":{"top":511,"bottom":657}}
+ok   punto «promessa» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"promessa","premuti":["promessa"],"giulia":"none","tua":"flex","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"1","scena":{"top":428,"bottom":574}}
+ok   punto «pari» premuto: la scena è nel suo stato, un solo punto premuto, la scena sta nello schermo · {"stato":"pari","premuti":["pari"],"giulia":"flex","tua":"none","bordo":"rgba(181, 218, 206, 0.2)","lumeP":"0","scena":{"top":511,"bottom":657}}
+ok   console pulita
+
+== conta-basso · chromium 951x669
+ok   punto «voce» premuto in basso: la scena resta «voce», un punto solo è premuto · {"stato":"voce","premuti":["voce"],"puntoSotto":503,"puntoSopra":400,"scenaSopra":511,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"voce","premuti":["voce"],"puntoSotto":503,"puntoSopra":400,"scenaSopra":511,"barra":72}
+ok   punto «tuo» premuto in basso: la scena resta «tuo», un punto solo è premuto · {"stato":"tuo","premuti":["tuo"],"puntoSotto":503,"puntoSopra":370,"scenaSopra":511,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"tuo","premuti":["tuo"],"puntoSotto":503,"puntoSopra":370,"scenaSopra":511,"barra":72}
+ok   punto «promessa» premuto in basso: la scena resta «promessa», un punto solo è premuto · {"stato":"promessa","premuti":["promessa"],"puntoSotto":503,"puntoSopra":400,"scenaSopra":511,"barra":72}
+ok     e il punto intero sta sopra la scena, sotto la barra · {"stato":"promessa","premuti":["promessa"],"puntoSotto":503,"puntoSopra":400,"scenaSopra":511,"barra":72}
+ok   console pulita
+# uscita: 0

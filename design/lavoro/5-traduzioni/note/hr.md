@@ -111,3 +111,7 @@ Review: L’apertura descrive quando si sente la voce e la frase sul libro ha un
 «Spremi» conserva la frase tra le «pripremljene rečenice». «Spremljena» concorda con «rečenica» e «Nijedna» sottintende «riječ».
 
 Review: «Već izgovorena rečenica» dice a chi ascolta che la frase è già stata pronunciata. Nella foto della cronologia i comandi sono nascosti. Nel catalogo si leggono «Spremi», «Ukloni» e «Ponovi».
+
+## Perché Kalliope (#38)
+
+Uso il *ti* informale e l’imperativo *Ponovo prikaži pisanje*. *U chatu* distingue il messaggio scritto dalla frase sentita *na sastanku*. *Pripremljene rečenice* e *predložene riječi* seguono il lessico del programma.

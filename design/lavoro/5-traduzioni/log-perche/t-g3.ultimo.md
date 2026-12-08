@@ -1,0 +1,5 @@
+- Polacco (`pl`) — 58 voci aggiornate, nota aggiunta, 807/807 pronte. Titolo verificato su tre righe a 360 e 1440 px.
+- Ceco (`cs`) — 58 voci aggiornate, nota aggiunta, 807/807 pronte.
+- Slovacco (`sk`) — 58 voci aggiornate, nota aggiunta, 807/807 pronte.
+- Sloveno (`sl`) — 58 voci aggiornate, nota aggiunta, 807/807 pronte.
+- Croato (`hr`) — 58 voci aggiornate, nota aggiunta, 807/807 pronte.

@@ -110,3 +110,7 @@ Review: Nel brano «celý dom vonia koláčom» e la domanda su cosa si fa la do
 «Uložiť» e «Odstrániť» seguono l’infinito di «Zopakovať». Nell’annuncio del tasto Delete, «odstránite» mantiene la forma di cortesia.
 
 Review: no change.
+
+## Perché Kalliope (#38)
+
+Uso il *vykanie* nelle istruzioni e l’infinito sul pulsante *Znova prehrať písanie*. *V čete* indica dove si legge la frase, *na stretnutí* dove la si sente. *Pripravené vety* e *navrhované slová* riprendono la finestra.

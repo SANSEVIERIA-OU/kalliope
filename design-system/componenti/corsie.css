@@ -1,0 +1,141 @@
+/* SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 */
+/* Componente · I turni della riunione
+   Una corsia per ognuno, come la traccia di chi parla: Paola, Luca e Anna con il colore della loro maglia, tu con la voce. Mentre gli
+   altri parlano tu scrivi (un tratto tratteggiato: la frase non ancora detta, il segno del marchio); quando premi Invio la tua frase entra
+   nella tua corsia, piena, nel momento che hai scelto, e chi ascolta si gira. Una testina scorre una volta da sinistra a destra quando il
+   tratto arriva sullo schermo, e ogni pezzo cresce mentre lei passa; poi tutto resta fermo.
+   Senza JavaScript, con «riduci movimento» e prima dell'arrivo senza script, i pezzi sono già tutti disegnati. Le posizioni dei pezzi sono
+   frazioni della corsia (token --corsia-*-da / -a, da 0 a 1), e i tempi derivano da una sola durata: --durata-corsie.
+   Prima pagina che lo usa: website/perche/. Ogni valore viene da ../token.css. */
+
+.corsie {
+  position: relative;
+  display: grid;
+  gap: var(--corsie-spazio);
+  padding: var(--corsie-spazio-interno);
+  border-radius: var(--raggio-13);
+  background: var(--vetro-cornice);
+  border: var(--filetto-sottile) solid var(--bordo-cornice);
+  box-shadow: var(--chiamata-ombra);
+}
+.corsia {
+  display: grid;
+  grid-template-columns: var(--corsia-chi-larghezza) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--spazio-14);
+  height: var(--corsia-altezza);
+}
+.corsia-chi { display: flex; align-items: center; gap: var(--spazio-8); min-width: 0; }
+.corsia-nome { font-size: var(--corpo-6); font-weight: var(--peso-medio); color: var(--testo); overflow-wrap: anywhere; }
+.corsia .mini {
+  position: relative;
+  flex: none;
+  width: var(--corsia-mini);
+  height: var(--corsia-mini);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.corsia .mini .figura { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 92%; }
+.corsia .mini.paola { background: var(--paola-fondo); }
+.corsia .mini.luca { background: var(--luca-fondo); }
+.corsia .mini.anna { background: var(--anna-fondo); }
+.mini-tu {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--corsia-mini);
+  height: var(--corsia-mini);
+  border-radius: 50%;
+  background: var(--riquadro-fondo);
+  box-shadow: 0 0 0 var(--filetto-sottile) var(--bordo-cornice);
+}
+.mini-tu .barre { position: static; transform: none; height: var(--misura-8); gap: var(--spazio-1); }
+.mini-tu .barre i { width: var(--misura-2); background: var(--voce); }
+
+.pista {
+  position: relative;
+  height: 100%;
+  border-radius: var(--raggio-pillola);
+  background: var(--corsia-pista);
+}
+.pezzo {
+  position: absolute;
+  top: var(--corsia-pezzo-margine);
+  bottom: var(--corsia-pezzo-margine);
+  inset-inline-start: calc(var(--da) * 100%);
+  width: calc((var(--a) - var(--da)) * 100%);
+  border-radius: var(--raggio-pillola);
+  transform-origin: var(--origine-inizio-x) 50%;
+}
+.corsia-paola .pezzo { background: var(--paola-corpo); }
+.corsia-luca .pezzo { background: var(--luca-corpo); }
+.corsia-anna .pezzo { background: var(--anna-corpo); }
+.pezzo.t1 { background: var(--voce); box-shadow: var(--corsia-voce-ombra); }
+/* mentre gli altri parlano, tu scrivi: la frase non ancora detta è tratteggiata, come nella finestra e nel marchio */
+.pezzo.scrive { background: transparent; border: var(--filetto-medio) dashed var(--tratteggio); }
+.p1 { --da: var(--corsia-p1-da); --a: var(--corsia-p1-a); }
+.p2 { --da: var(--corsia-p2-da); --a: var(--corsia-p2-a); }
+.l1 { --da: var(--corsia-l1-da); --a: var(--corsia-l1-a); }
+.a1 { --da: var(--corsia-a1-da); --a: var(--corsia-a1-a); }
+.scrive { --da: var(--corsia-scrive-da); --a: var(--corsia-scrive-a); }
+.t1 { --da: var(--corsia-t1-da); --a: var(--corsia-t1-a); }
+
+/* il tasto Invio, dove finisce la scrittura e comincia la voce */
+.corsia-invio {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--corsia-invio-a) * 100%);
+  transform: translate(calc(-50% * var(--verso)), -50%);
+  z-index: var(--livello-tappe);
+  padding-block: var(--spazio-2);
+  padding-inline: var(--spazio-7);
+  border-radius: var(--raggio-4);
+  background: var(--testo);
+  color: var(--bordeaux);
+  font: inherit;
+  font-size: var(--corpo-3);
+  font-weight: var(--peso-forte);
+  line-height: var(--interlinea-2);
+  box-shadow: var(--corsia-invio-ombra);
+  white-space: nowrap;
+}
+
+/* la testina: la linea dell'adesso, che passa una volta */
+.testina {
+  position: absolute;
+  top: var(--corsie-spazio-interno);
+  bottom: var(--corsie-spazio-interno);
+  --testina-da: calc(var(--corsie-spazio-interno) + var(--corsia-chi-larghezza) + var(--spazio-14));
+  --testina-a: calc(100% - var(--corsie-spazio-interno));
+  inset-inline-start: var(--testina-da);
+  width: var(--filetto-medio);
+  border-radius: var(--raggio-1);
+  background: var(--testo);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- l'arrivo (con lo script: la classe «visto» la mette la cornice) ---------- */
+@keyframes corsia-cresce { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes corsia-testina {
+  0% { opacity: 0; inset-inline-start: var(--testina-da); }
+  3%, 97% { opacity: var(--opacita-testina); }
+  100% { opacity: 0; inset-inline-start: var(--testina-a); }
+}
+@keyframes corsia-invio { from { opacity: 0; transform: translate(calc(-50% * var(--verso)), -50%) scale(var(--corsia-invio-da-scala)); } to { opacity: 1; transform: translate(calc(-50% * var(--verso)), -50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .corsie:not(.visto) .pezzo { transform: scaleX(0); }
+  .js .corsie:not(.visto) .corsia-invio { opacity: 0; }
+  .js .corsie.visto .pezzo { animation: corsia-cresce calc((var(--a) - var(--da)) * var(--durata-corsie)) var(--curva-lineare) calc(var(--ritardo-corsie) + var(--da) * var(--durata-corsie)) both; }
+  .js .corsie.visto .corsia-invio { animation: corsia-invio var(--durata-corsia-invio) var(--entra) calc(var(--ritardo-corsie) + var(--corsia-invio-a) * var(--durata-corsie)) both; }
+  .js .corsie.visto .testina { animation: corsia-testina var(--durata-corsie) var(--curva-lineare) var(--ritardo-corsie) both; }
+}
+
+@media (max-width: 760px) {
+  .corsie { padding: var(--corsie-spazio-interno-telefono); gap: var(--corsie-spazio-telefono); }
+  .corsia { grid-template-columns: var(--corsia-chi-larghezza-telefono) minmax(0, 1fr); height: var(--corsia-altezza-telefono); column-gap: var(--spazio-8); }
+  .corsia .mini, .mini-tu { width: var(--corsia-mini-telefono); height: var(--corsia-mini-telefono); }
+  .corsia-nome { display: none; }
+  .testina { top: var(--corsie-spazio-interno-telefono); bottom: var(--corsie-spazio-interno-telefono); --testina-da: calc(var(--corsie-spazio-interno-telefono) + var(--corsia-chi-larghezza-telefono) + var(--spazio-8)); --testina-a: calc(100% - var(--corsie-spazio-interno-telefono)); }
+  .corsia-invio { font-size: var(--corpo-2); padding-inline: var(--spazio-4); }
+}

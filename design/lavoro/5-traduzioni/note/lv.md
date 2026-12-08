@@ -114,3 +114,7 @@ Review: «Nolasi tekstu skaļi» invita direttamente alla lettura. Nel brano lo 
 «Saglabāt» e «Dzēst» seguono l’infinito di «Atkārtot». Lo stato «Saglabāta» concorda con «frāze», mentre l’istruzione «nospied Delete» dà del tu.
 
 Review: no change.
+
+## Perché Kalliope (#38)
+
+Uso «tu» e l’infinito nei pulsanti, come «Skatīt rakstīšanu vēlreiz». «Gatavās frāzes» e «ieteiktie vārdi» sono i termini del programma. «Kalliope sarunu neieraksta» precisa che Kalliope non registra la conversazione.

@@ -1,0 +1,33 @@
+# robustezza · H4 · chromium 1440x900 · volo,onde,senza-js,conta-presto · 01/12/2026 21:52 · carico: load 1.68 1.58 1.69 · memoria disponibile 9050 MB
+
+== volo · chromium 1440x900
+ok   voce→chat, dopo 150 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 104 su un volo di 119) e la bolla pure (0 su 128) · riquadro 0.0 px (limite 45.7), bolla 0.0 px (limite 56.0); fotogramma a 7 ms
+ok   chat→voce, dopo 150 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 101 su un volo di 119) e la bolla pure (0 su 124) · riquadro 0.0 px (limite 44.4), bolla 0.0 px (limite 54.7); fotogramma a 15 ms
+ok   voce→chat, dopo 60 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 66 su un volo di 119) e la bolla pure (0 su 81) · riquadro 0.0 px (limite 30.3), bolla 0.0 px (limite 37.2); fotogramma a 12 ms
+ok   chat→voce, dopo 300 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 117 su un volo di 119) e la bolla pure (0 su 144) · riquadro 0.0 px (limite 50.9), bolla 0.0 px (limite 62.7); fotogramma a 16 ms
+ok   voce→chat, dopo 30 ms di nuovo voce: il riquadro riparte da dov'è (0 px in un fotogramma, restano 25 su un volo di 119) e la bolla pure (0 su 30) · riquadro 0.0 px (limite 13.8), bolla 0.0 px (limite 17.0); fotogramma a 5 ms
+ok   chat→voce, dopo 30 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 19 su un volo di 118) e la bolla pure (0 su 24) · riquadro 0.0 px (limite 11.6), bolla 0.0 px (limite 14.7); fotogramma a 10 ms
+
+== onde · chromium 1440x900
+ok   una onda parte mentre la voce dice la frase · dopo 690 ms
+ok   premuto «In chat» con un'onda in volo: la scena è «in chat», nessuno si gira, nessuna onda sulla tela · {"d":false,"g":0,"px":0,"a":0}
+
+== senza-js · chromium 1440x900
+ok   senza JavaScript tutto il testo si vede (niente a opacità 0 o nascosto)
+ok   i comandi che servono a JavaScript non ci sono («In chat», «Con Kalliope», «Rivedi», «Copia») · {"modi":"none","copia":"none","rivedi":"none"}
+ok   la scena del primo schermo è nello stato finale: il tuo riquadro nel suo posto, la frase detta (coda visibile, fondo pieno, nome «Tu · microfono») · {"pos":"relative","coda":"1","nf":"none","nd":"block","bolla":"rgb(242, 245, 244)"}
+ok   la finestra ha la frase scritta e «Di'» attivo; il primo punto in scena; i pezzi dei turni disegnati · {"s":68,"di":"f-pulsante f-di attivo","stato":"pari","pezzi":0}
+ok   la pagina non scorre di lato · 0
+ok   il «Menu» porta al piede (un'ancora, senza script) · #piede-sezioni
+ok   senza script nessun pulsante si può premere (e nessuno resta nell'ordine del fuoco senza fare niente)
+ok   senza script il fuoco passa solo da collegamenti
+ok   console pulita
+
+== conta-presto · chromium 1440x900
+ok   «tuo» e dopo 250 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 600 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+ok   «voce» e dopo 100 ms «promessa»: la scena è «promessa» e nessuno si gira (conta 0,0,0,0,0,0,0,0) · {"st":"promessa","guardano":[0,0,0,0,0,0,0,0]}
+ok     console pulita
+# uscita: 0

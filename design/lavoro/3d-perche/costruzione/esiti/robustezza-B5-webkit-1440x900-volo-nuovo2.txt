@@ -1,0 +1,10 @@
+# robustezza · B5 · webkit 1440x900 · volo · 01/12/2026 19:06 · carico: load 1.78 2.55 2.15 · memoria disponibile 8933 MB
+
+== volo · webkit 1440x900
+ok   voce→chat, dopo 150 ms di nuovo voce: il riquadro riparte da dov'è (19 px in un fotogramma, restano 112 su un volo di 119) e la bolla pure (23 su 137) · riquadro 18.9 px (limite 48.8), bolla 23.1 px (limite 59.8); fotogramma a 20 ms
+ok   chat→voce, dopo 150 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 106 su un volo di 119) e la bolla pure (0 su 130) · riquadro 0.2 px (limite 46.5), bolla 0.2 px (limite 57.1); fotogramma a 23 ms
+ok   voce→chat, dopo 60 ms di nuovo voce: il riquadro riparte da dov'è (14 px in un fotogramma, restano 77 su un volo di 119) e la bolla pure (17 su 94) · riquadro 13.8 px (limite 34.7), bolla 16.8 px (limite 42.6); fotogramma a 18 ms
+ok   chat→voce, dopo 300 ms di nuovo chat: il riquadro riparte da dov'è (0 px in un fotogramma, restano 118 su un volo di 119) e la bolla pure (0 su 144) · riquadro 0.0 px (limite 51.1), bolla 0.0 px (limite 62.8); fotogramma a 23 ms
+ok   voce→chat, dopo 30 ms di nuovo voce: il riquadro riparte da dov'è (20 px in un fotogramma, restano 51 su un volo di 119) e la bolla pure (24 su 63) · riquadro 19.5 px (limite 24.6), bolla 23.9 px (limite 30.2); fotogramma a 43 ms
+ok   chat→voce, dopo 30 ms di nuovo chat: il riquadro riparte da dov'è (1 px in un fotogramma, restano 40 su un volo di 119) e la bolla pure (1 su 49) · riquadro 1.1 px (limite 20.0), bolla 1.3 px (limite 24.8); fotogramma a 25 ms
+# uscita: 0

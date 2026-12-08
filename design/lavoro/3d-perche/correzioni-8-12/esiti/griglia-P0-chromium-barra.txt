@@ -1,0 +1,11 @@
+con la barra di scorrimento (−15 px) · «salto/+fuori»: salto = di quanto si sposta la cima dei comandi, +fuori = px sotto il bordo nello stato peggiore (solo se fuori)
+        | 1000    1100    1180    1181    1200    1250    1300    1366    1400    1440    1600    1920    
+  600 | 46      18      18      56      56      46      18      0       0       0       0       0       
+  640 | 46      18      18      56      56      46      18      0       0       0       0       0       
+  700 | 52      24      24      136/+8  102     68      68      34      34      0       0       0       
+  720 | 52      24      24      136/+8  102     68      68      34      34      0       0       0       
+  768 | 52      24      24      136/+8  102     68      68      34      34      0       0       0       
+  800 | 52      24      24      136/+8  102     68      68      34      34      0       0       0       
+  900 | 26      0       0       136     102     68      56      22      22      0       0       0       
+ 1080 | 26      0       0       136     102     68      56      22      22      0       0       0       
+salto massimo 136 px; celle con i comandi fuori da 1000 px in su: 4 su 96

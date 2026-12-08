@@ -1,0 +1,218 @@
+/* SPDX-License-Identifier: LicenseRef-SANSEVIERIA-1.1 */
+/* Componente · La pagina «Perché Kalliope»
+   La composizione della pagina sopra la cornice delle pagine interne (pagina.css, tratti.css): il primo schermo con la riunione vista da
+   fuori (fuori-dentro.css), i turni della riunione (corsie.css), la finestra che scrive al passo di una persona con le parole proposte
+   (finestra-righe.css), le quattro cose che contano con una scena sola che cambia, la chiusura con la riunione intera.
+   Idea e tratti: design/lavoro/3d-perche/PIANO.md. Ogni valore viene da ../token.css. */
+
+/* i tratti di questa pagina danno all'oggetto della scena la parte larga: la riunione e la finestra si leggono solo grandi */
+@media (min-width: 1181px) {
+  .perche-esiste.coppia, .a-chi.coppia, .conta.coppia { grid-template-columns: var(--perche-colonne); }
+}
+
+/* ---------- «Perché esiste Kalliope» (notte): il testo e i turni ---------- */
+.perche-esiste .luce-tratto { inset-inline-start: 70%; top: 50%; }
+.perche-esiste .corsie { width: 100%; }
+
+/* ---------- «A chi serve» (stanza): tre persone, poi per chi non fa; accanto la finestra che scrive ---------- */
+.a-chi .luce-tratto { inset-inline-start: 30%; top: 55%; }
+.a-chi-elenco { list-style: none; margin: var(--spazi-12); padding: 0; display: grid; gap: var(--spazio-14); max-width: var(--tratto-testo-larghezza-massima); }
+.a-chi-elenco li {
+  position: relative;
+  padding-inline-start: var(--spazio-19);
+  font-size: var(--corpo-10);
+  line-height: var(--interlinea-12);
+  color: var(--testo-spiegazione);
+  text-wrap: pretty;
+}
+/* ogni persona ha la riga della voce accanto, come i requisiti della home (non una spunta) */
+.a-chi-elenco li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--spazio-2);
+  bottom: var(--spazio-2);
+  width: var(--misura-2);
+  border-radius: var(--raggio-1);
+  background: var(--voce);
+}
+.a-chi-non {
+  margin: var(--a-chi-non-margine);
+  font-size: var(--corpo-12);
+  line-height: var(--interlinea-14);
+  font-weight: var(--peso-titolo);
+  letter-spacing: var(--spaziatura-tratto);
+}
+.a-chi-non + p { margin-top: var(--spazio-10); }
+.persona-scrive { display: flex; flex-direction: column; gap: var(--spazio-12); min-width: 0; }
+.finestra-scrive { width: 100%; max-width: var(--misura-31); }
+.finestra-scrive .f-campo { min-height: var(--perche-scrittura-altezza); }
+.finestra-scrive .f-testo-campo { font-size: var(--perche-scrittura-corpo); }
+.scrive-piede { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spazio-12) var(--spazio-18); }
+.scrive-piede .nota-ricostruzione { margin: 0; max-width: var(--misura-29); color: var(--testo-didascalia); }
+.scrive-piede .rivedi { margin-top: 0; color: var(--testo); }
+.js .persona-scrive:not(.visto) .finestra-scrive { opacity: 0; transform: translateY(var(--entra-finestra-sposta-y)) scale(var(--entra-finestra-scala)); }
+.js .persona-scrive.visto .finestra-scrive { transition: opacity var(--durata-entra-finestra-opacita) var(--curva-dolce), transform var(--durata-entra-finestra-trasforma) var(--entra); }
+
+/* ---------- «Che cosa conta per noi» (chiara): quattro punti, una scena che cambia ---------- */
+.conta .luce-tratto { inset-inline-start: 72%; top: 40%; }
+.conta.coppia { align-items: start; }
+.conta-elenco { list-style: none; margin: var(--spazi-12); padding: 0; display: grid; gap: var(--conta-spazio-punti); }
+.conta-punto { position: relative; padding-inline-start: var(--spazio-19); }
+.conta-punto::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--spazio-3);
+  bottom: var(--spazio-3);
+  width: var(--misura-2);
+  border-radius: var(--raggio-1);
+  background: var(--requisito-traccia);
+  transition: background-color var(--durata-conta) var(--curva-dolce);
+}
+.conta-punto:has(.conta-voce[aria-pressed="true"])::before { background: var(--magenta); }
+.conta-nome { margin: 0; font: inherit; }
+.conta-voce {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--corpo-12);
+  line-height: var(--interlinea-14);
+  font-weight: var(--peso-titolo);
+  letter-spacing: var(--spaziatura-tratto);
+  color: var(--bordeaux);
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline var(--filetto-sottile) transparent;
+  text-underline-offset: var(--spazio-5);
+  transition: text-decoration-color var(--durata-conta) var(--curva-dolce);
+}
+.conta-voce:enabled:hover { text-decoration-color: var(--bordo-rivedi-chiaro); }
+/* senza script i quattro titoli non sono comandi (nascono «disabled», li accende lo script): restano titoli, senza la mano */
+.conta-voce:disabled { cursor: default; }
+.conta-punto p {
+  margin: var(--spazio-5) 0 0;
+  max-width: var(--tratto-testo-larghezza-massima);
+  font-size: var(--corpo-10);
+  line-height: var(--interlinea-12);
+  color: var(--testo-spiegazione-chiara);
+  text-wrap: pretty;
+}
+/* con lo script il punto che non è in scena è più tenue (non sparisce: si legge tutto) */
+.js .conta-punto:not(:has(.conta-voce[aria-pressed="true"])) { opacity: var(--opacita-conta-punto); }
+.js .conta-punto { transition: opacity var(--durata-conta) var(--curva-dolce); }
+/* il punto su cui sta il fuoco o il puntatore si legge intero (un comando a metà opacità aveva anche il contorno del fuoco a metà: visto con la tastiera, costruzione 3d-b) */
+.js .conta-punto:has(.conta-voce:focus-visible), .js .conta-punto:has(.conta-voce:hover) { opacity: 1; }
+
+/* la scena: il computer con la finestra, il filo della voce, chi ascolta. Resta ferma accanto ai punti mentre si leggono */
+.conta-scena {
+  position: sticky;
+  top: var(--conta-scena-sopra);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--conta-filo-larghezza) var(--conta-altri-larghezza);
+  align-items: center;
+}
+.conta-computer {
+  position: relative;
+  padding: var(--conta-computer-spazio);
+  padding-top: var(--conta-computer-spazio-sopra);
+  border-radius: var(--computer-raggio);
+  background: var(--conta-computer-fondo);
+  border: var(--filetto-medio) solid var(--conta-computer-bordo);
+  transition: border-color var(--durata-conta) var(--curva-dolce), box-shadow var(--durata-conta) var(--curva-dolce);
+}
+.conta-computer .computer-nome { position: absolute; inset-inline-start: var(--spazio-17); top: var(--spazio-12); color: var(--testo); transition: color var(--durata-conta) var(--curva-dolce); }
+.finestra-conta { width: 100%; }
+.finestra-conta .f-voce { transition: opacity var(--durata-conta) var(--curva-dolce), box-shadow var(--durata-conta) var(--curva-dolce); }
+.finestra-conta .conta-tua { display: none; }
+/* la barra della finestra disegnata sta in uno spazio stretto (al telefono la finestra ha 170-240 px): se «La tua voce» (o una traduzione più lunga) non ci sta, prima va via il nome,
+   poi la freccia, poi il logo (lo decide perche.js, `adattaBarra`, misurando; prima la pillola sporgeva di 11-81 px sotto i 412 px e la finestra la tagliava) */
+.finestra-conta .f-barra.senza-nome .f-app { display: none; }
+.finestra-conta .f-barra.senza-freccia .f-voce::after { display: none; }
+.finestra-conta .f-barra.senza-marchio .f-marchio { display: none; }
+.conta-filo { position: relative; height: var(--filetto-medio); background: var(--conta-filo); }
+.conta-impulso {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0;
+  width: var(--misura-6);
+  height: var(--misura-6);
+  margin-top: calc(-1 * var(--misura-6) / 2);
+  border-radius: 50%;
+  background: var(--voce);
+  box-shadow: var(--conta-impulso-ombra);
+  opacity: 0;
+}
+.conta-altri { display: grid; gap: var(--spazio-7); }
+.conta-altro { position: relative; display: block; width: 100%; aspect-ratio: var(--conta-altro-proporzione); border-radius: var(--raggio-6); overflow: hidden; }
+.conta-altro.paola { background: var(--paola-fondo); }
+.conta-altro.luca { background: var(--luca-fondo); }
+.conta-altro.anna { background: var(--anna-fondo); }
+.conta-altro .figura { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 90%; }
+.conta-altro .lume { position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lume-ombra); opacity: 0; pointer-events: none; transition: opacity var(--durata-conta) var(--curva-dolce); }
+
+/* gli stati della scena (data-stato), uno per punto */
+.conta-scena .f-pronta { transition: background-color var(--durata-conta) var(--curva-dolce), color var(--durata-conta) var(--curva-dolce), border-color var(--durata-conta) var(--curva-dolce); }
+.conta-scena:not([data-stato="pari"]) .f-pronta.detta { background: transparent; border-color: var(--app-bordo-comando); color: var(--app-testo); }
+.conta-scena:not([data-stato="pari"]) .f-pronta.detta kbd { color: var(--app-testo-spento); }
+/* la tua voce: nella barra della finestra al posto di Giulia, con l'anello della voce */
+.conta-scena[data-stato="voce"] .conta-giulia, .conta-scena[data-stato="tuo"] .conta-giulia, .conta-scena[data-stato="promessa"] .conta-giulia { display: none; }
+.conta-scena[data-stato="voce"] .conta-tua, .conta-scena[data-stato="tuo"] .conta-tua, .conta-scena[data-stato="promessa"] .conta-tua { display: inline-flex; }
+.conta-scena[data-stato="voce"] .conta-tua { box-shadow: var(--conta-voce-anello); }
+/* resta tuo: il bordo del computer si accende; fuori passa soltanto la voce */
+.conta-scena[data-stato="tuo"] .conta-computer { border-color: var(--voce); box-shadow: var(--conta-computer-acceso); }
+/* nessuna promessa: Paola parla; la sua voce arriva fino al bordo del computer e lì si ferma, la finestra resta com'era */
+.conta-scena[data-stato="promessa"] .conta-altro.paola .lume { opacity: 1; }
+.conta-scena[data-stato="promessa"] .conta-impulso { box-shadow: var(--conta-impulso-promessa-ombra); }
+.conta-scena[data-stato="promessa"] .conta-filo { height: var(--conta-filo-promessa-spessore); background: var(--conta-filo-tratteggio); }
+
+/* ---------- la chiusura: la riunione intera, l'azione, l'indirizzo da mandare ---------- */
+.prova .tavolo { margin-top: var(--spazio-26); }
+.manda { display: flex; flex-direction: column; align-items: center; gap: var(--spazio-7); margin-top: var(--spazio-22); }
+.manda .rivedi { margin-top: 0; color: var(--testo); }
+.manda .copia-esito { min-height: var(--interlinea-6); margin: 0; font-size: var(--corpo-6); line-height: var(--interlinea-6); color: var(--testo-spiegazione); }
+.prova .avvertenza { margin: var(--chiusura-avvertenza-margine); max-width: var(--misura-32); font-size: var(--corpo-5) !important; line-height: var(--interlinea-5); color: var(--testo-avvertenza-chiusura) !important; }
+.prova .bolla-chiusa { transform-origin: var(--bolla-chiusa-origine); }
+.js .prova .riquadro.persona .testa, .js .prova .riquadro.persona .occhi { transition-delay: var(--ritardo-prova-guarda); }
+
+/* ---------- larghezze ---------- */
+
+@media (max-width: 760px) {
+  .a-chi-elenco li { font-size: var(--corpo-8); line-height: var(--tratto-testo-interlinea-telefono); padding-inline-start: var(--spazio-15); }
+  .a-chi-non { font-size: var(--corpo-11); line-height: var(--interlinea-13); }
+  .finestra-scrive .f-testo-campo { font-size: var(--perche-scrittura-corpo-telefono); }
+  .finestra-scrive .f-barra { display: none; }
+  .conta-elenco { gap: var(--conta-spazio-punti-telefono); }
+  .conta-punto { padding-inline-start: var(--spazio-15); }
+  .conta-voce { font-size: var(--corpo-10); line-height: var(--interlinea-10); }
+  .conta-punto p { font-size: var(--corpo-8); line-height: var(--tratto-testo-interlinea-telefono); }
+}
+
+/* la scena sta ferma in fondo allo schermo mentre si leggono i punti sopra di lei: al telefono a tutta larghezza, sul tablet (sotto i 1181 px i punti e la scena stanno in una colonna) larga quanto la finestra della scena;
+   prima, fra 761 e 1180 px, stava sotto i punti e premendone uno la scena era fuori dallo schermo (1024×768: tutta sotto il bordo) */
+@media (max-width: 760px) {
+  .conta-voce, .conta-punto { scroll-margin-block-end: calc(var(--conta-scena-alto, 0px) + var(--conta-scena-sotto-telefono) + var(--spazio-7)); }
+  /* al telefono la scena resta in fondo allo schermo mentre si leggono i punti sopra di lei (sticky in basso: viene dopo i punti) */
+  .conta-scena { top: auto; bottom: var(--conta-scena-sotto-telefono); z-index: var(--livello-tappe); grid-template-columns: minmax(0, 1fr) var(--conta-filo-larghezza-telefono) var(--conta-altri-larghezza-telefono); padding: var(--spazio-5); border-radius: var(--raggio-11); background: var(--conta-scena-velo-telefono); box-shadow: var(--conta-scena-ombra-telefono); }
+  .conta-computer { padding: var(--spazio-5); padding-top: var(--conta-computer-spazio-sopra-telefono); border-radius: var(--raggio-9); }
+  .conta-computer .computer-nome { inset-inline-start: var(--spazio-10); top: var(--spazio-5); font-size: var(--corpo-2); }
+  .finestra-conta .f-barra { min-height: var(--misura-19); }
+  .finestra-conta .f-voce { white-space: nowrap; }
+  .finestra-conta .f-corpo { padding: var(--spazio-4); }
+  .finestra-conta .f-campo { display: none; }
+  .finestra-conta .f-pronte { margin-bottom: 0; }
+  .finestra-conta .f-pronta { height: var(--misura-15); padding-inline: var(--spazio-7); font-size: var(--corpo-3); }
+  .conta-altri { gap: var(--spazio-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conta-punto::before, .conta-computer, .conta-altro .lume, .js .conta-punto { transition: none; }
+}
+
+/* sul tablet (761-999 px) la cornice mette di seguito le prime due righe del titolo: qui «In chiamata, chi non parla» non ci sta e lasciava
+   «parla» da sola. Le tre righe restano tre, come al computer (il titolo è corto) */
+@media (min-width: 761px) and (max-width: 999px) {
+  .scena-pagina:has(.palco-fuori) h1 .riga { display: block; }
+  .scena-pagina:has(.palco-fuori) h1 .riga:nth-child(2)::after { content: none; }
+}

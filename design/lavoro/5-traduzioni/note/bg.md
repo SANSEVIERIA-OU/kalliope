@@ -109,3 +109,7 @@ Review: Ho tolto il doppio «ми» dalla frase sulla telefonata e ho messo in f
 «Запази» conserva la frase tra le «готови фрази». Lo stato «Запазена» concorda con il femminile «фраза».
 
 Review: no change.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu» e ripreso «наравно с другите» dalla home. Nella finestra «И аз мисля така» rende «Sono d’accordo» senza indicare il genere di chi parla.
