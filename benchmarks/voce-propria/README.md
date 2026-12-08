@@ -15,6 +15,25 @@ Le tre strade per far parlare Kalliope con la voce della persona:
 La pagina d'ascolto per il proprietario è in `/workspace/kalliope/materiali-locali/prove-voce/bench/voce-propria/ascolto/index.html`
 (statica, solo HTML e `<audio>`; si può servire da sola, per esempio `python3 -m http.server 8900` in quella cartella).
 
+## Domande, esclamazioni e musicalità (V-6, seguito di #37, 8/12/2026)
+
+Il proprietario, dopo aver provato la 0.9: timbro ottimo, ma la voce «si perde un po' sulle domande, i punti esclamativi, i
+testi enfatizzati in genere e perde di musicalità». Misure senza ascolto: le quattro letture di V-m più Pinocchio (LibriVox,
+capitoli 1-3, pieni di dialoghi), 26 tratti di 12 s (i più e meno vari e quelli con domande), voce e frasi dal programma vero,
+due semi; l'altezza della voce con Praat (parselmouth), in semitoni; Whisper small per trascrivere letture e frasi.
+
+| Domanda | Risposta | Script, esiti |
+|---|---|---|
+| La musicalità della voce viene dal tratto? | **sì**: la deviazione dell'altezza della voce segue quella del tratto letto, correlazione +0,76 su 26 tratti; un tratto piatto dà una voce piatta anche sulle esclamazioni | `scripts/v6_prosodia.py`, `esiti/v6/prosodia.json`, `scripts/v6_resoconto.py` |
+| Il modello distingue la domanda dalle stesse parole con il punto? | poco: «?» meno «.» +0,5…+5,4 semitoni secondo il lettore, più alta in 37–85% delle coppie, di solito scendendo meno invece di salire; Giulia e Marco (Klein) quasi per niente | idem |
+| Un tratto con domande dentro aiuta le domande? | non in modo chiaro (meglio per F1 e F2, peggio per Pinocchio) | idem |
+| La temperatura? | 0,7 invece di 0,3: domanda contro affermazione +0,98 semitoni (intervallo al 95% +0,19…+1,75, migliore in 69% delle coppie, 55 coppie); musicalità uguale; frasi trascritte giuste 86% → 85% (gli sbagli sono gli stessi a ogni temperatura); il timbro non cambia (V-5) | `scripts/v6_temperatura.py`, `esiti/v6/temperatura.json` |
+
+Che cosa ne segue: la persona deve leggere come parla, non «con calma» come le chiede oggi il passo «Leggi ad alta voce, con
+calma» e il testo stesso («La leggo con calma»), e ogni tratto di 12 s deve avere qualcosa da intonare; la temperatura più alta
+aiuta un poco le domande. Il resto è un limite del modello piccolo (Kyutai, issue #115 e #323: le domande piatte di un
+checkpoint inglese corrette con un nuovo addestramento); i 24 strati non sono stati misurati qui.
+
 ## Un timbro più vicino: quale leva conta (V-5, #37, 1/12/2026)
 
 Il proprietario, dopo aver provato la 0.6: la copia del timbro non è abbastanza precisa. Il 1/12/2026 ha chiesto di costruire
