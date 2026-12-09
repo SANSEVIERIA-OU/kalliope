@@ -34,6 +34,12 @@ calma» e il testo stesso («La leggo con calma»), e ogni tratto di 12 s deve a
 aiuta un poco le domande. Il resto è un limite del modello piccolo (Kyutai, issue #115 e #323: le domande piatte di un
 checkpoint inglese corrette con un nuovo addestramento); i 24 strati non sono stati misurati qui.
 
+**Che cosa è entrato nel programma** (via del proprietario del 9/12/2026, Kalliope 1.1): il testo da leggere è una chiacchierata con
+un'amica o un amico, con una domanda e un'esclamazione ogni tre o quattro righe e nessuna parola che dica se chi legge è un uomo o una
+donna. È lungo circa 200 sillabe più un quinto, perché anche chi parla svelto arrivi a 36 s di voce. Il passo si intitola «Leggi ad
+alta voce, come parli», tradotto e adattato da Codex nelle 29 lingue. Ogni voce propria, anche quelle già fatte, parla con la
+temperatura 0,7 (`OWN_VOICE_TEMPERATURE` in `crates/voice/src/pocket/mod.rs`).
+
 ## Un timbro più vicino: quale leva conta (V-5, #37, 1/12/2026)
 
 Il proprietario, dopo aver provato la 0.6: la copia del timbro non è abbastanza precisa. Il 1/12/2026 ha chiesto di costruire

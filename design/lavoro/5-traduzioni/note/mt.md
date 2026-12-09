@@ -122,3 +122,7 @@ Review: Nessuna modifica. «Żomm» e «Neħħi» si leggono per intero accanto 
 ## Perché Kalliope (#38)
 
 Uso la seconda persona singolare, con «Int» nel riquadro di chi scrive. «Sentenzi lesti» e «kliem issuġġerit» riprendono il programma. «Sehem indaqs» richiama la home e il turno di parola in riunione.
+
+## Text to read, talking pace (V-6)
+
+La sorella invita a pranzo e chi parla propone di scendere al mare con il pallone. «Mela le!» è una risposta spontanea all’invito. Le forme «ħriġt» e «għedtilha» raccontano ciò che ha fatto chi legge senza rivelarne il genere.

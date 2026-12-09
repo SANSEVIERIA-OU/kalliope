@@ -1,0 +1,5 @@
+- **nl** — 128 parole, 38,4 s stimati a 200 parole/min. Verifica superata, 807/807 voci pronte.
+- **pl** — 120 parole, 36,0 s stimati a 200 parole/min. Verifica superata, 807/807 voci pronte.
+- **pt** — 128 parole, 38,4 s stimati a 200 parole/min. Verifica superata, 807/807 voci pronte.
+- **ro** — 121 parole, 36,3 s stimati a 200 parole/min. Verifica superata, 807/807 voci pronte.
+- **sk** — 122 parole, 36,6 s stimati a 200 parole/min. Verifica superata, 807/807 voci pronte.

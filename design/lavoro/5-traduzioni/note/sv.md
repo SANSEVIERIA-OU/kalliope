@@ -113,3 +113,7 @@ Review: «Mening du har sagt förut» conserva il du della finestra e accorcia l
 ## Perché Kalliope (#38)
 
 Mantengo il «du» e distinguo «mening», la frase detta in riunione, da «meddelande», il messaggio in cui incollare il link. «På lika villkor» riprende il senso dei turni di parola. I termini «färdiga meningar» e «ordförslag» sono quelli della finestra.
+
+## Text to read, talking pace (V-6)
+
+Ho tenuto la *fika* della domenica e la torta di mele. La domanda sulle chiavi ha una risposta di tre parole, *I min sko!*, che viene spontaneo mettere in risalto. *Jag hittade* vale per chiunque legga e l’invito finale usa il *du* della finestra.

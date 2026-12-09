@@ -118,3 +118,7 @@ Review: no change.
 ## Perché Kalliope (#38)
 
 Uso «tu» e l’infinito nei pulsanti, come «Skatīt rakstīšanu vēlreiz». «Gatavās frāzes» e «ieteiktie vārdi» sono i termini del programma. «Kalliope sarunu neieraksta» precisa che Kalliope non registra la conversazione.
+
+## Text to read, talking pace (V-6)
+
+Chi parla incontra la sorella al cancello e si ricorda di quando metà della plātsmaize era già sparita con la teglia ancora calda. «Skrēju» e «izcepšu» si possono dire con qualsiasi voce. «Čau» e l’appuntamento alla passerella danno alla lettura il tono di una telefonata fra amici.

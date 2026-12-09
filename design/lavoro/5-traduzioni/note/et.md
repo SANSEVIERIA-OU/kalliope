@@ -113,3 +113,7 @@ Review: «Väljas» indica che i suggerimenti sono spenti. L’istruzione «Vaju
 ## Perché Kalliope (#38)
 
 Uso «sa» nel testo e «Sina» sulla tessera. «Vestlusaken» indica il riquadro scritto della chiamata e «sõna võtma» il prendere la parola in riunione. «Valmis laused» e «sõnasoovitused» sono le diciture del programma.
+
+## Text to read, talking pace (V-6)
+
+Jüri invita a pranzo mentre il cane porta il pane. «Tead» e «mäletad» chiamano in causa chi ascolta. «Jõin», «panin» e «jooksin» scandiscono l’uscita di corsa e hanno la stessa forma per chiunque legga.

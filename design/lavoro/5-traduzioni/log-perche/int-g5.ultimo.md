@@ -1,0 +1,5 @@
+- **nl · Neerlandese** — «Lees hardop zoals je praat». Brano e nota V-6 aggiornati. 807/807 voci pronte.
+- **pl · Polacco** — «Czytaj na głos tak, jak mówisz». Brano e nota V-6 aggiornati. 807/807 voci pronte.
+- **pt · Portoghese** — «Lê em voz alta como costumas falar». Brano e nota V-6 aggiornati. 807/807 voci pronte.
+- **ro · Romeno** — «Citește cu voce tare, așa cum vorbești». Brano e nota V-6 aggiornati. 807/807 voci pronte.
+- **sk · Slovacco** — «Čítajte nahlas tak, ako bežne hovoríte». Brano e nota V-6 aggiornati. 807/807 voci pronte.

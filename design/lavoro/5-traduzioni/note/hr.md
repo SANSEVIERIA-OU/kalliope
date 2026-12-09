@@ -115,3 +115,7 @@ Review: «Već izgovorena rečenica» dice a chi ascolta che la frase è già st
 ## Perché Kalliope (#38)
 
 Uso il *ti* informale e l’imperativo *Ponovo prikaži pisanje*. *U chatu* distingue il messaggio scritto dalla frase sentita *na sastanku*. *Pripremljene rečenice* e *predložene riječi* seguono il lessico del programma.
+
+## Text to read, talking pace (V-6)
+
+La sorella invita a pranzo mentre il cane corre con un guanto tra i denti. «Pijem», «grabim» e «trčim» raccontano la mattina al presente senza indicare il genere di chi legge. «Nije zvonila» si riferisce alla sveglia. «Dođi i ti!» mantiene il tu della finestra.

@@ -105,3 +105,7 @@ Review: «Save» e «Saved» rendono riconoscibili il comando e la conferma del 
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «you» e le contrazioni. «Quick phrases» e «word suggestions» riprendono la finestra. «On equal terms» parla del turno in riunione. Nell’avvertenza ho scelto «general-purpose communication program».
+
+## Text to read, talking pace (V-6)
+
+Sam invita a pranzo dopo l’incontro col cane. «Got a minute?» e «Want to come?» sono domande che si farebbero a un amico. Le contrazioni tengono il ritmo del parlato e i verbi in prima persona vanno bene per chiunque legga.

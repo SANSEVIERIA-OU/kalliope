@@ -4964,12 +4964,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Is liomsa an guth seo, nó tá cead agam ón té atá ag caint é a úsáid."
 
-#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
+#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
-msgstr "Dia duit, mise atá ann. Seo an guth a úsáidim ag cruinnithe agus nuair a bhím ag caint leis na daoine a bhfuil grá agam dóibh. Ar maidin d’oscail mé an doras chun an cat a ligean amach. Nach breá an lá é! Bhí mo dheirfiúr ag teacht aníos an bóthar agus mála beag ina lámh aici. “An bhfuil am agat cupán tae a ól?” arsa mise. Chuir mé an citeal ar siúl agus leag mé arán, im agus subh sútha talún ar an mbord. Shuíomar cois na fuinneoige agus bhí comhrá breá againn. Cad is maith leatsa a ithe le do chuid tae?"
+msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+msgstr "Dia duit, mise atá ann! Seo é mo ghnáthghuth. An bhfuil nóiméad agat? Níor bhuail an clog aláraim ar maidin. A leithéid de dheifir! D’ól mé mo chaife i mo sheasamh agus rug mé ar mo chóta. Cé a bhí ag an ngeata romham? Mo dheirfiúr agus an madra beag léi! “An dtiocfaidh tú chugam don dinnéar Dé Domhnaigh?” ar sise. Tiocfaidh mé cinnte! Dúirt mé go dtabharfainn cáca liom. An cuimhin leat an cáca úll a rinne mé an uair dheireanach? Níor fágadh fiú blúirín de! Ba í mo sheanmháthair a thug an t-oideas dom. Ar mhaith leat cóip de? Ba bhreá liom dul síos go dtí an loch tar éis an dinnéir. Tabharfaidh mé blaincéad linn le suí air cois uisce! Tar linn! An mbeidh tú saor?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4978,12 +4978,12 @@ msgctxt "programma.crea.titolo-scegli"
 msgid "Come vuoi creare la tua voce?"
 msgstr "Conas ba mhaith leat do ghuth a chruthú?"
 
-#. The title of the step where the person reads a text aloud, calmly.
+#. The title of the step where the person reads a text aloud the way they talk every day, with the questions and exclamations heard as such (not slowly, not like a news reader).
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.titolo-leggi"
-msgid "Leggi ad alta voce, con calma"
-msgstr "Léigh os ard ar do shuaimhneas"
+msgid "Leggi ad alta voce, come parli"
+msgstr "Léigh os ard mar a labhraíonn tú"
 
 #. The title of the last step: listen to the voice and give it a name («la» is the voice).
 #: crates/app/ui/kalliope/voce-propria.slint

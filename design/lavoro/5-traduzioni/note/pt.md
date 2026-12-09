@@ -115,3 +115,7 @@ Review: no change. «Guardar» e «Guardada» distinguono il comando dallo stato
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tu» e le forme europee «estou a escrever» e «carregas em Enter». «Frases prontas» e «palavras sugeridas» riprendono la finestra. «Ter a palavra» rende il momento in cui chi scrive interviene nella riunione.
+
+## Text to read, talking pace (V-6)
+
+Rui incontra chi legge sulla porta e invita a pranzo. «Bebi», «peguei» e «saí» raccontano la corsa del mattino senza indicare il genere. «Tens um minuto?» e «Anda daí!» usano il tu del catalogo.

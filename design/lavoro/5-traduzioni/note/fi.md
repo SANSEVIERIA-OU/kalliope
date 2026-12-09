@@ -103,3 +103,7 @@ Review: «Pois käytöstä» chiarisce anche da solo, in fondo all’elenco dell
 ## Perché Kalliope (#38)
 
 Mantengo il *sinuttelu* e uso «Sinä» sulla tessera per distinguere chi scrive da chi ascolta. «Valmiit lauseet» e «sanaehdotukset» riprendono la finestra. «Kokeileminen on helppoa» esprime la facilità della prova, mentre la riga successiva chiarisce che il programma è gratuito.
+
+## Text to read, talking pace (V-6)
+
+Il racconto passa dalla sveglia al pranzo della domenica e al caffè sul pontile. «Moi, minä tässä!» apre come una telefonata. «Arvaa» e «syötkö» si rivolgono a un amico al singolare. Le forme «join» e «lupasin» vanno bene per chiunque legga.

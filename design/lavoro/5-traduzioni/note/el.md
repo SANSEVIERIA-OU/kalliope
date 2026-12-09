@@ -121,3 +121,7 @@ Review: «Κράτα» è l’imperativo breve e colloquiale per conservare la f
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tu» e «συνάντηση» per la riunione. «Στο τσατ» e «Με την Kalliope» distinguono i due modi di partecipare. «Μισό λεπτό, γράφω» è la breve frase per chiedere tempo.
+
+## Text to read, talking pace (V-6)
+
+Giorgio invita a pranzo e chi racconta si ricorda del profumo della torta. «Ήπια», «έφυγα» e «πέτυχα» raccontano la mattina al passato senza indicare il genere. «Θυμάσαι» e «Να σε πάρω αύριο;» si rivolgono a un amico con il tu.

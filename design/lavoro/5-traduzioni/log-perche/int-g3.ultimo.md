@@ -1,0 +1,5 @@
+- Finlandese (`fi`) — titolo, brano e nota V-6 aggiornati. 807/807 voci pronte.
+- Francese (`fr`) — titolo, brano e nota V-6 aggiornati. 807/807 voci pronte.
+- Irlandese (`ga`) — titolo, brano e nota V-6 aggiornati. 807/807 voci pronte.
+- Hindi (`hi`) — titolo, brano e nota V-6 aggiornati. 807/807 voci pronte.
+- Croato (`hr`) — titolo, brano e nota V-6 aggiornati. 807/807 voci pronte.

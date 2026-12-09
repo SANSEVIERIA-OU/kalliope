@@ -116,3 +116,7 @@ Review: «Siūlomų žodžių kalba» indica che si sceglie la lingua dei sugger
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tu» nel testo e l’infinito nel pulsante di ripetizione. «Žinutėse» indica dove si legge la frase in chat, «Su „Kalliope“» dove la si sente. «Paruošti sakiniai» riprende il nome delle frasi pronte nel programma.
+
+## Text to read, talking pace (V-6)
+
+Le mele che la sorella porta in cortile danno lo spunto per ricordare il profumo della torta. «Griebiau» e «pažadėjau» raccontano la mattina al passato senza indicare il genere. Le forme brevi «su tavim» e «susitinkam» suonano familiari fra amici.

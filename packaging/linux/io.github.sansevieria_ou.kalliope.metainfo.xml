@@ -37,6 +37,11 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.1" date="2026-12-09" type="development">
+      <description>
+        <p>A voice of your own that asks and exclaims: the text to read for a new voice is a chat with a friend, with a question and an exclamation every few lines, and the step asks to read it the way one talks, because the voice learns its melody from the recording. Every voice of one's own, old ones too, now ends a question a little higher, with the same words understood.</p>
+      </description>
+    </release>
     <release version="1.0" date="2026-12-01">
       <description>
         <p>Proposed words while writing: the word being typed, even typed wrong, and the next one, in a row under the writing; Tab, Ctrl+2 and Ctrl+3 or a click take them. A phrase said before that starts the same way is proposed whole. Everything is counted on the computer from free texts (Tatoeba and Wikipedia) and from the person's own phrases, with no neural model, in every language of Kalliope but Chinese; the language can be changed or the proposals turned off. Over a phrase already said, «Tieni» keeps it among the quick phrases and «Togli» takes it out of the history. Closing the window while the voice speaks ends Kalliope at once.</p>

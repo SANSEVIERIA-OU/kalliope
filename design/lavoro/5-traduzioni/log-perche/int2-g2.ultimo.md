@@ -1,0 +1,5 @@
+- **de** — 122 parole, 36,6 s stimati a 200 parole/min. Controllo superato, 807/807 voci pronte.
+- **el** — 122 parole, 36,6 s stimati a 200 parole/min. Controllo superato, 807/807 voci pronte.
+- **en** — 120 parole, 36,0 s stimati a 200 parole/min. Controllo superato, 807/807 voci pronte.
+- **es** — 121 parole, 36,3 s stimati a 200 parole/min. Controllo superato, 807/807 voci pronte.
+- **et** — 120 parole, 36,0 s stimati a 200 parole/min. Controllo superato, 807/807 voci pronte.

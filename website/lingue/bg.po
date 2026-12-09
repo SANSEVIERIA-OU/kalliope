@@ -4955,12 +4955,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Това е моят глас или имам разрешение да използвам гласа на човека от записа."
 
-#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
+#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
-msgstr "Здравей, аз съм. Това е гласът ми за срещите и за разговорите с хората, които обичам. Сутрин отварям прозореца. В двора цъфти липа. Колко хубаво ухае! Тъкмо си правя чай, когато сестра ми се обажда. Пита ме: „Ще дойдеш ли в неделя на обяд?“ Казвам ѝ, че ще донеса нещо сладко. На масата вече ме чакат ябълки, орехи и малко канела. Обичам да беля ябълките край прозореца и да слушам как децата си играят навън. А ти какво обичаш да правиш в неделя?"
+msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+msgstr "Здрасти, аз съм! Така си говоря всеки ден. Имаш ли минутка? Да знаеш как тръгна денят ми! Будилникът изобщо не звънна. А кафето? За него не остана време! Грабнах си шала и хукнах по стълбите. И кого виждам пред входа? Жоро с две пълни торби, а кучето му дърпа каишката! Поех едната торба. Той ме пита: „Ще дойдеш ли в неделя на обяд?“ Как ще пропусна! От мен ще има ябълков сладкиш с орехи и канела. Още пазя рецептата на баба. Помниш ли как ни даваше да чупим орехите? Усещаш ли вече как ухае? Само да остане и за нас! А ти какво ще правиш в неделя? Хайде след обяда да се разходим край езерото! Ако хванем първия влак след обяда, ще имаме време да го обиколим цялото! Да ти звънна ли довечера?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4969,12 +4969,12 @@ msgctxt "programma.crea.titolo-scegli"
 msgid "Come vuoi creare la tua voce?"
 msgstr "Нов запис или файл?"
 
-#. The title of the step where the person reads a text aloud, calmly.
+#. The title of the step where the person reads a text aloud the way they talk every day, with the questions and exclamations heard as such (not slowly, not like a news reader).
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.titolo-leggi"
-msgid "Leggi ad alta voce, con calma"
-msgstr "Прочети спокойно на глас"
+msgid "Leggi ad alta voce, come parli"
+msgstr "Чети на глас, както говориш"
 
 #. The title of the last step: listen to the voice and give it a name («la» is the voice).
 #: crates/app/ui/kalliope/voce-propria.slint

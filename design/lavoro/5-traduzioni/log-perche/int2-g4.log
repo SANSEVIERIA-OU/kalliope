@@ -1,0 +1,1481 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /workspace/kalliope
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25adb-6297-7c82-9ee1-847d41338b95
+--------
+user
+# The text to read, longer (V-6, second round)
+
+You translated `programma.crea.ciao-sono-io-questa` (the text to read for the own voice, read the way one talks) a few minutes ago,
+following `design/lavoro/5-traduzioni/intonazione-brief-codex.md`: read it again, every rule there still holds. The owner has approved
+this work and wants it done by you, whole, now. Do not stop to ask; finish every language of `LANGS`.
+
+What changed: read at a talking pace the text was too short. The recording must give **at least 36 seconds of voice even to a fast
+talker**, so the Italian grew by about a fifth (two more lines near the end: a question about the grandmother's recipe, «Che ne dici,
+ci stai?» and «Prendiamo il primo treno, così abbiamo tutta la giornata!»).
+
+In `website/lingue/LANG.po` the entry is marked `#, fuzzy` again, with your translation in `msgstr`. **Keep your scene and wording**
+and make it about a fifth longer in the same spirit (one more question and one more exclamation near the end, spread as before), then
+remove the `fuzzy` flag and the `#|` lines. Touch nothing else in the `.po`; you may add one line to your section `## Text to read,
+talking pace (V-6)` in `design/lavoro/5-traduzioni/note/LANG.md`. No git. Then run `python3 -I tools/translations.py check LANG
+--complete` for each language. End with one line per language.
+
+
+LANGS = hu id lt lv mt
+
+hook: SessionStart
+hook: SessionStart Completed
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+codex
+I’ll read the repository instructions and the translation brief, then extend the five existing scenes and run the complete check for each language.
+exec
+/bin/bash -lc 'cat CLAUDE.md' in /workspace/kalliope
+ succeeded in 0ms:
+# CLAUDE.md — Kalliope
+
+Questo file comanda per tutto il repository, anche per Codex (`AGENTS.md` rimanda qui). Le decisioni datate sono
+del proprietario e prevalgono su note di memoria, documenti di stato e piani più vecchi.
+
+Kalliope è un programma per il computer per chi non può parlare o fa fatica: scrivi una frase e una voce italiana la
+dice in un microfono virtuale, per Zoom, Teams, Meet e gli altri. Che cosa fa e come si costruisce: `README.md`,
+`CONTRIBUTING.md`, `docs/`. Questo file dice ciò che lì non c'è: da dove si riparte sul sito e sul design system, e
+come si lavora.
+
+## Dove conservare i materiali locali
+
+Gli strumenti di prova e i dati di Kalliope si tengono nella cartella del progetto. Playwright, i browser e gli strumenti
+per i caratteri stanno in `materiali-locali/playwright/`. I campioni vocali, i modelli e i dati delle prove stanno in
+`materiali-locali/prove-voce/`. Git ignora `materiali-locali/` per tenere questi file su questa macchina.
+
+## Il sito e il design system: da dove si riparte
+
+**Stato al 9/12/2026.** Aggiorna questa sezione ogni volta che lo stato cambia.
+
+- **Il sito è `website/`** (prima si chiamava `site/`). La home è quella nuova, nella direzione 2 «Alla pari, in
+  riunione», scelta dal proprietario il 14/11/2026 fra tre direzioni rese.
+- **«non ancora» è rifatta** nella direzione 2 (mostrata al proprietario il 17/11/2026) e fissa la cornice delle pagine
+  interne (`website/cornice.js`, `design-system/componenti/pagina.css`). La pagina della scelta della lingua (`/`) è
+  nuova anche lei.
+- **«stato» è rifatta** nella direzione 2 e approvata dal proprietario il 19/11/2026 («ok per tutto»).
+- **«installa» è rifatta** nella direzione 2, approvata dal proprietario il 20/11/2026 («va bene», vista senza giudice per sua
+  scelta) e pubblicata lo stesso giorno («pubblica tutto»). Restano aperti i nove punti d'aspetto della costruzione
+  (`design/lavoro/3c-installa/costruzione/progresso.md`, «Consegna della ripresa»). Il 26/11 la scelta del pacchetto precede la scena anche sul telefono alto, e il menu resta raggiungibile a forte ingrandimento.
+- **Il logo nuovo** (decisione del proprietario del 19/11/2026: «rifarei il logo perché con il nuovo sito c'entra poco»):
+  fra tre direzioni rese e giudicate il proprietario ha scelto la 3, «La frase che si accende», una bolla metà piena (detto)
+  e metà tratteggiata (non ancora detto) (`design/lavoro/L-logo/`). È in `design-system/marchio/`, generato dai token da
+  `tools/marchio.py`: la costruzione lo mette nella barra di ogni pagina e nell'icona della scheda, i pacchetti lo installano
+  come icona del programma. Il verde del logo di prima non c'è più (la nota di `design/direzione-2/D2.md` è superata).
+- **Pubblicare** (19/11/2026): il proprietario ha detto di «cominciare a mergiare in main e caricare il nuovo sito». Il sito
+  nuovo va in linea con le pagine fatte; le altre arrivano una alla volta.
+- **Commit, push e release senza chiedere** (decisione del proprietario del 26/11/2026, che supera le regole «ogni push si chiede»
+  più sotto): «man mano che sviluppi, TESTI (e2e e personas come "utente deficiente", compreso test di UX e UI GUARDANDO) e tutto
+  funziona e ti soddisfa, per me puoi fare commit e push e nuova release». Vale per i commit, il push su `main`, la ripubblicazione
+  del sito, le release con AUR e il caricamento nella release `assets`. La condizione è sempre la stessa: prove da capo a fondo
+  sul programma o sul sito veri, il giro con le personas di #20 (compreso il principiante che non legge e sbaglia), prove di UX e
+  UI con foto e video guardati, e un risultato che soddisfa. Le scelte d'aspetto restano del proprietario: la direzione resa si
+  mostra prima di costruirla.
+- **Il sito completo ha il via alla pubblicazione del 26/11/2026.** La guida «In riunione»
+  comprende la ricerca di «Aiuto». «Ascolta» apre i tre campioni della home, con Giulia e Marco. I vecchi indirizzi
+  passano dalle regole di `website/rimandi.json`. La 404 usa gli stili condivisi e funziona anche a indirizzi profondi.
+- **Il proprietario ha approvato i colori il 26/11/2026.** La home usa fondi grafite, accenti verde acqua e tinte distinte per i partecipanti. Il logo conserva i suoi colori.
+- **Il design system è `design-system/`**, con token, base, componenti, caratteri e catalogo vivo. Lo usano tutte le
+  pagine del sito. Gli alberi `website/stile/`, `website/script/` e `website/sistema/` sono ritirati.
+- **La home su GitHub Pages** è <https://sansevieria-ou.github.io/kalliope/it/>. **Il 27/11/2026 è stata pubblicata la 0.3** per Linux: la finestra nuova «La frase che si accende», la voce propria creata nell'app (registrata o importata, anche dai vocali Opus), la cronologia salvata, la modalità riunione, il testo regolabile, i difetti della 0.2 corretti. Il sito offre la 0.3 e AUR ha `kalliope-bin 0.3-1` (la ricerca di AUR può mostrare per qualche ora la versione prima). [Release](https://github.com/SANSEVIERIA-OU/kalliope/releases/tag/v0.3). **Lo stesso giorno è stata pubblicata la 0.4**: programma e sito nelle 30 lingue (finestra specchiata per arabo e urdu, un carattere per scrittura, le voci sempre solo italiane), la finestra che sta negli schermi piccoli e ricorda dove la si è lasciata, le parole accese quando si sentono, Kalliope che finisce con la sua finestra (#22–#27; #8 verificato su mutter). AUR `kalliope-bin 0.4-1`. [Release](https://github.com/SANSEVIERIA-OU/kalliope/releases/tag/v0.4). **Poi la 0.5** (richiesta del proprietario: «traduci anche la voce del menu applicazioni con codex»): la voce del menu delle applicazioni nelle 30 lingue, dal catalogo unico (`programma.menu.*`, `tools/menu.py`), tradotta e riveduta da Codex (#28). **Poi la 0.6**: tutte le dipendenze all'ultima versione stabile (richiesta del proprietario del 27/11/2026), con il codice di Kyutai `bc4d640` per la voce propria (#2, poi `9c26eb0` con la 0.9; i modelli esportati restano identici byte per byte, nella release `assets` come `pocket-tts-italian-3e82814-2`). Le traduzioni, urdu compreso, le hanno viste dei madrelingua (proprietario, 27/11/2026: «l'Urdu e le altre lingue sono state viste da madrelingua quindi possiamo chiudere»). **Il 30/11/2026 la 0.7**: una voce propria si rinomina o si toglie dal menu della voce («Modifica», direzione A scelta dal proprietario il 30/11/2026 fra due rese; se si toglie la voce che parla, continua Giulia), un clic fuori chiude subito i riquadri, le domande stanno nelle finestre piccole (#30); testi nuovi tradotti e riveduti da Codex. **Poi la 0.8**: le frasi pronte (#34, direzione A scelta dal proprietario il 30/11/2026 fra due rese, e le altre scelte lasciate a Claude: «quello che secondo te è meglio»): una riga sopra la scrittura, Alt e il numero su ogni tastiera, interrompono la voce, al più dieci, in italiano; l'audio non si prepara in anticipo (la voce parte già in 50–140 ms); il suono per attirare l'attenzione è rinviato. **Il 1/12/2026 la 0.9** (#37; proprietario: «evita campioni da ascoltare e fai direttamente la feature»): le misure (`benchmarks/voce-propria`, V-5) dicono che il timbro dipende da quale tratto di 12 s si dà al modello, non dalla lunghezza, dalla pulizia (DPDFNet peggiora) o dalla temperatura, e che nessun giudice automatico lo sceglie; quindi un testo da leggere più lungo che scorre da solo, fino a tre versioni della voce (una per tratto) fatte ascoltare mentre dicono una frase, e la persona sceglie a orecchio. Con la 0.9 anche Rust 1.100.1 (#41) e il codice di Kyutai `9c26eb0` (#40; modelli identici, `pocket-tts-italian-3e82814-3`). #39 la salta Claude: il proprietario prova lui il pacchetto AUR. **Windows e macOS sono sospesi** (proprietario, 30/11/2026: «facciamo che windows e osx sono momentaneamente sospesi e sul sito spieghiamo perché (mostrando il nostro disappunto)»): la pagina «non ancora» lo dice, con un tono duro, e #31–#33 restano per ultime (`design/lavoro/ricerca/windows-macos.md`). Le issue aperte del 30/11 (#30–#39) e l'ordine approvato dal proprietario: #30 → #34 (direzione prima) → #37 → ricerca #35/#36 → #38 → per ultime #31/#32/#33, sospese; #39 la fa il proprietario provando il pacchetto AUR (1/12/2026). I tre seguiti aperti li ha lasciati a Claude (proprietario, 1/12/2026: «sulle scelte aperte vedi tu»), fatti lo stesso giorno: chiudendo la finestra mentre la voce parla il modello si interrompe (`RunOptionsSetTerminate`, uscita da fino a 0,9 s a 0,14 s qui, di più su un computer lento); nella finestra minima la creazione della voce si apre dall'alto (il fuoco scopre solo l'inizio della scelta); il controllo settimanale guarda anche i crate e le versioni Python dell'esportazione (un pin `# held:` resta fuori). Vanno nella prossima release. **Predizione e cronologia (#35/#36)**: il banco (`benchmarks/predizione`) ha scelto il metodo deterministico (trigramma Kneser-Ney, errori accettati, parole e frasi della persona; dati Tatoeba più Wikipedia ridotta, citati). Per l'aspetto il proprietario ha detto il 1/12/2026 «non farmele vedere: fallo e basta»: la riga delle proposte e la ricerca nella cronologia si costruiscono senza mostrare prima le direzioni; restano le prove, le personas e le foto e i video guardati. Costruite il 1/12/2026 per la **1.0** (lo strumento delle versioni vuole 1.0 dopo 0.9): le proposte sotto la scrittura (Tab, Ctrl+2, Ctrl+3; una frase già detta proposta intera; la lingua delle proposte è quella della finestra e si cambia o si spegne in «Altro», «Parole proposte»), la cronologia di mille frasi con quante volte ognuna, «Tieni» e «Togli» sopra ogni frase già detta (Canc la toglie); 29 file, uno per lingua (non il cinese), nella release `assets` come `kalliope-predict-20261201`, fatti da `tools/predict_data.py`.
+- **#38, «Perché Kalliope» e il regolamento sui dispositivi medici** (ricerca `design/lavoro/ricerca/scopo-e-dispositivo-medico.md`):
+  il sito presenta Kalliope come **programma di comunicazione per uso generale**, con le situazioni e non con le malattie (niente
+  ictus, afasia, SLA, laringectomia come destinatari: la guida MDCG 2019-11 rev.1 fa proprio di un'app così, rivolta ai disturbi
+  della comunicazione, l'esempio di dispositivo medico di classe I). Vale per ogni testo nuovo, del sito e del programma. Il
+  proprietario il 1/12/2026: «per me puoi pubblicare direttamente se dopo averlo visto ti piace. Usa codex anche come giudice e
+  utente deficiente per vedere se gli piace e cosa cambierebbe, ma non dargli necessariamente ragione (non essere accondiscendente)».
+  **Pubblicata il 9/12/2026** (`c24144b`), nelle 30 lingue; l'8/12 il proprietario ha tolto «dopo un intervento o un'infiammazione»
+  («per poco tempo o per sempre»).
+- **La voce propria e l'intonazione** (8/12/2026, V-6 in `benchmarks/voce-propria`): il proprietario trova il timbro della 0.9 ottimo,
+  ma la voce si perde su domande, esclamazioni ed enfasi. Misure: la musicalità segue il tratto letto (r +0,76); il passo oggi chiede
+  «con calma»; la temperatura 0,7 aiuta un poco le domande. Proposta (testo da leggere colloquiale con «?» e «!» in ogni tratto,
+  titolo «come parli», temperatura 0,7) in attesa del via.
+- **Il lavoro in corso** (dal 16/11/2026: lingue, poi le altre pagine, poi l'applicazione) è in `design/lavoro/`:
+  `STATO.md` dice fasi, decisioni prese a lavoro avviato e incarichi; `ricerca/lingue.md` i fatti con le fonti.
+- **La voce di chi usa Kalliope** (decisione del proprietario del 17/11/2026: «voglio che lo faccia già adesso (non "la
+  mia voce" ma la voce dell'utente)»): il programma parlerà con la voce della persona che lo usa. Si fa adesso, in
+  parallelo alle pagine: prima ricerca e proposta con le alternative, poi la costruzione (`design/lavoro/STATO.md`, fase V).
+  Strada scelta dal proprietario il 17/11/2026 dopo l'ascolto dei campioni: «Strada 1», un secondo motore che imita la voce
+  dalla registrazione (Pocket TTS; misure in `benchmarks/voce-propria/README.md`). La voce di oggi resta per chi non ha una registrazione. Il 17/11/2026 il proprietario ha chiesto di metterlo nel
+  programma senza ascoltare prove («ti dico già di inserire il trucco senza farmi sentire i test»); «il trucco» (pesi aperti
+  attuali più l'encoder di maggio) non regge, perché Kyutai ha riaddestrato il codec (V-3). Il 19/11/2026 il proprietario ha
+  creato l'account Hugging Face: si usa la versione attuale ufficiale con la clonazione (`kyutai/pocket-tts`), sempre senza
+  prove d'ascolto (`design/lavoro/STATO.md`, V-4). Account, condizioni e chiave li gestisce solo il proprietario.
+- **Modelli e ONNX Runtime dentro il programma** (decisioni del proprietario del 19/11/2026). Il modello di Kyutai si
+  ridistribuisce citandolo («ridistribuiamo con citazione»). ONNX Runtime non si scarica da terzi: «anche onx lo mettiamo nel
+  programma e a noi l'onere di tenerlo aggiornato così come il modello kyutai». Proposta approvata il 19/11/2026 («ok per tutto»): una release
+  di GitHub di Kalliope fa da magazzino dei file, i pacchetti contengono tutto (Giulia e Marco compresi), un controllo ogni
+  settimana segnala le versioni nuove (`design/lavoro/STATO.md`, P-2). Costruito il 19/11/2026: i file stanno in `tools/assets.json`,
+  l'aggiornamento in `docs/releasing.md`. La release `assets` va creata prima del push, perché la CI scarica da lì (caricare e
+  pubblicare: vedi «Commit, push e release senza chiedere»). Le dipendenze del programma si portano tutte all'ultima versione («si, aggiorniamo
+  tutto», P-1).
+- **Rilasci e AUR** (scelte del proprietario del 20/11/2026, fra le alternative proposte dopo la ricerca, `design/lavoro/ricerca/rilasci.md`).
+  - Le release si fanno con il nostro strumento: `tools/version.py` e `CHANGELOG.md` scritto a mano per chi usa Kalliope.
+  - Partono da sole quando la versione cambia su `main`, come in Kalipso.
+  - Niente più versioni di prova: «ogni passo è finale», e la prossima release è la 0.1, marcata latest.
+  - Su AUR va `kalliope-bin`, solo con le versioni finali, pubblicato dalla release con una chiave SSH dedicata a Kalliope. La chiave
+    sta nel secret `AUR_SSH_KEY` e in copia nel `.env`; la parte pubblica sta nel profilo AUR del proprietario.
+  - La ricetta su AUR (PKGBUILD e `.SRCINFO`) resta sotto la SANSEVIERIA 1.1 come il resto del repository, non 0BSD (scelta del
+    proprietario del 20/11/2026).
+  - La 0.1 è pubblicata su GitHub dal 20/11/2026 e su AUR dal 26/11/2026 come [kalliope-bin 0.1-1](https://aur.archlinux.org/packages/kalliope-bin).
+  - Per un repository pubblico GitHub Actions è gratuito. Una release parte con un push su `main` che cambia la versione (dal
+    26/11/2026 senza chiedere, alle condizioni di «Commit, push e release senza chiedere»).
+- **Il telefono** (17/11/2026): «non è per telefono: è solo desktop per il momento». Il sito non dice «non ancora» per
+  il telefono.
+
+**«Riprendiamo dal sito» vuol dire questo, e non altro:** rifare le altre pagine nella direzione 2, sopra
+`design-system/`, partendo dalla home nuova. Non vuol dire riprendere il lavoro del 12/11/2026.
+
+1. Leggi, in quest'ordine: `design/direzione-2/LEGGIMI.md`, `design-system/SISTEMA.md`,
+   `design/direzione-2/CONTENUTI.md`, `design/direzione-2/D2.md`.
+2. ~~Prima di rendere una pagina, i contenuti~~: superato dalla decisione del 16/11/2026 qui sotto («Pronti per
+   le traduzioni»): i testi si rifanno da capo, quindi le domande di `CONTENUTI.md` non sono il lavoro di adesso.
+   Resta vero che il sito non inventa funzioni che il programma non ha.
+3. Ogni pagina si costruisce con i token e i componenti di `design-system/`. Ciò che manca si aggiunge lì, con il
+   suo ruolo, e il catalogo cresce con la pagina: nessun valore scritto a mano nella pagina, nessun secondo
+   sistema. Il metodo è la skill `design-system-generator` del plugin vibe-next, con i suoi ruoli.
+4. Ogni pagina rifatta si mostra al proprietario prima di passare alla successiva.
+5. Quando l'ultima pagina è rifatta, `website/stile/`, `website/script/` e `website/sistema/` si tolgono.
+
+**Che cosa è superato.** Il resto di `design/` (`STATO.md`, `direzione.md`, `incarichi/`, `strumenti/`,
+`metodo.config.mjs`) e le note di memoria del 12/11/2026 descrivono il sito di prima, «Carta e voce», e nominano
+ancora `site/`. Restano come storia: non sono il punto di ripresa, e i loro strumenti generavano le pagine di
+allora. Resta valido `design/progetto.md`, il documento di progetto da cui si prendono i contenuti.
+
+## Il design system vale anche per l'applicazione
+
+Decisione del proprietario del 16/11/2026: «il nuovo sito al posto del vecchio, nella stessa cartella rinominata
+website; il design system in una cartella dedicata (dato che comunque dovrà essere applicato anche
+all'applicazione)».
+
+- `design-system/` è l'unica fonte di colori, caratteri, forme, spazi e tempi, per il sito e per l'applicazione.
+- **L'applicazione ha l'identità di Kalliope** (decisioni del proprietario del 26/11/2026, dopo aver provato la 0.2 e averla
+  giudicata «orripilante»). La finestra della 0.2, fatta con Codex, imitava GTK/libadwaita su GNOME (uno script Python lanciato dal
+  programma) e Qt altrove: è superata. Ora:
+  - un aspetto suo, dai token di `design-system/` come il sito, con tema chiaro e scuro che seguono il sistema; una sola
+    interfaccia Slint per Linux, Windows e macOS, senza Python e senza il backend Qt. Il metro di qualità è la finestra di Kalipso
+    (le idee, non il codice);
+  - il ponte approvato: la compilazione legge `design-system/token.css` e genera per Slint tutti i valori della finestra (colori
+    chiari e scuri, caratteri, raggi, spazi, tempi); la CI rifiuta colori, misure e tempi scritti a mano nei `.slint`; ciò che
+    manca al sistema (il tema chiaro, per esempio) si aggiunge al sistema con il suo ruolo;
+  - la voce propria si crea nell'app, registrandola dal microfono o importando un file audio;
+  - subito anche: una grande area di scrittura dove Invio parla (niente a capo: «ha poco senso andare a capo»), la modalità
+    riunione compatta, il testo regolabile, la cronologia salvata. Le frasi pronte, rinviate allora, sono arrivate con la 0.8 (#34).
+  - **Direzione della finestra approvata dal proprietario il 26/11/2026** («per me va tutto bene»): «La frase che si accende»
+    (`design/lavoro/4-app/direzione/direzione.md`), resa, giudicata (`design/lavoro/4-app/giudizio/giudizio.md`) e corretta una
+    volta; i video e il catalogo visti dal proprietario sono in `design/lavoro/4-app/direzione/per-il-proprietario/`. È il termine
+    di confronto della costruzione.
+  - Attribuzione a Slint (decisione del proprietario del 26/11/2026): entrambe le forme ammesse dalla licenza, il widget
+    `AboutSlint` in «Informazioni» e il distintivo ufficiale «Made with Slint» sulla pagina «installa» (issue #21).
+  - Il lavoro si segue nelle issue della milestone 0.3 (coordinamento in #20, personas e protocollo di verifica lì): ogni issue
+    si chiude solo dopo test automatico, prova e2e, giro con le personas e risultato guardato. Il proprietario vede la
+    direzione resa prima della costruzione, e la finestra finita prima del rilascio.
+- I valori condivisi hanno una sola fonte, senza copie a mano nelle finestre. Ogni nuovo valore di progetto entra nel sistema.
+- Ciò che serve all'applicazione e nel sistema manca si aggiunge al sistema, non all'applicazione.
+
+## Pronti per le traduzioni
+
+Decisione del proprietario del 16/11/2026: «chissenefrega dei testi tanto anno rifatti da capo: preoccupati solo di
+rendere predisposto sito e applicazione per essere tradotta nelle lingue dell'UE + prime dieci lingueparlate al
+mondo.»
+
+- I testi di oggi, del sito e dell'applicazione, verranno riscritti da capo: non si perde tempo a rifinirli né a
+  chiedere contenuti.
+- Il lavoro è la predisposizione: sito, applicazione e design system devono poter ricevere le traduzioni nelle
+  lingue ufficiali dell'UE e nelle dieci lingue più parlate al mondo, comprese scritture non latine e da destra a
+  sinistra. Sono 30 (ricerca del 16/11/2026: le 24 dell'UE da europa.eu; le dieci per parlanti totali da Ethnologue
+  2026, letto attraverso Wikipedia perché il sito di Ethnologue era bloccato): bg cs da de el en es et fi fr ga hr hu
+  it lt lv mt nl pl pt ro sk sl sv, più zh hi ar bn id ur. Scritture: latina, greca, cirillica (bg), cinese,
+  devanagari, bengali, araba (ar, ur; da destra a sinistra; l'urdu di solito in nastaliq).
+- Come farlo: proposto dopo la ricerca e approvato dal proprietario il 16/11/2026 (`.po` unico per sito e
+  applicazione, una cartella per lingua, design system specchiabile, applicazione con `@tr`). **Il sito è pronto**
+  (17/11/2026): struttura, specchio da destra a sinistra, un carattere per scrittura (`design-system/caratteri/LEGGIMI.md`),
+  scelta della lingua. **L'applicazione è pronta anche lei** (27/11/2026, #25): ogni testo della finestra passa dal catalogo unico
+  (`crates/i18n`), la lingua è quella del sistema, la finestra si specchia per arabo e urdu, ogni testo breve ha la nota per chi
+  traduce.
+- **Le traduzioni le fa Codex** (decisione del proprietario del 27/11/2026: «il codice lo fai tu ma tutte le traduzioni le fai
+  fare a codex»). Claude scrive il codice, i controlli e le istruzioni; Codex traduce e rilegge, con le foto della finestra
+  nella sua lingua. Come si è fatto la prima volta, con le istruzioni e le note di ogni lingua: `design/lavoro/5-traduzioni/`.
+  Le 29 lingue sono pubblicate dal 27/11/2026 con la 0.4; la voce del menu delle applicazioni con la 0.5.
+
+## Come si costruisce e si pubblica il sito
+
+- `python3 -I tools/site.py --out DIR` costruisce il sito: copia `website/`, ci mette `design-system/` e riempie i
+  segnaposto della versione (`{{kalliope.version}}` e gli altri). Le pagine non scrivono mai una versione a mano.
+- La home è completa solo nel sito costruito: i suoi stili arrivano da `design-system/`. Per vederla:
+  `docs/releasing.md`, «Website».
+- **Una cartella per lingua** (dal 16/11/2026): `/` è la scelta della lingua, `/it/`, `/en/`… le pagine; i vecchi
+  indirizzi rimandano a `/it/…`. Finché la lingua pubblicata è una sola, `/` manda a `/it/` e il selettore non si
+  mostra; tornano da soli con la seconda lingua (decisione del 17/11/2026, `tools/site.py`). Aggiungere una lingua vuol dire aggiungere `website/lingue/<xx>.po`
+  (`docs/translating.md`); una lingua con voci mancanti o da rivedere non si pubblica. I testi da tradurre si segnano
+  nell'HTML con `data-t`; `tools/translations.py check`, `tools/css_logico.py` (niente sinistra/destra nel CSS) e
+  `tools/test_translations.py` girano in CI. Le pseudo-lingue `en-XA` e `ar-XB` si costruiscono solo per le prove.
+- **Un push su `main` che tocca `website/`, `design-system/` o `tools/site.py` ripubblica il sito.** Dal 26/11/2026 il
+  push non si chiede più, alle condizioni di «Commit, push e release senza chiedere».
+
+## Come si lavora
+
+**Visione del design (decisione del proprietario del 13/11/2026).** Prima il risultato più bello e vivo possibile,
+funzionale per chi lo usa; poi l'ottimizzazione perché giri così com'è anche sui dispositivi datati, senza perdere
+l'effetto. Tutto è vivo, armonioso, pragmatico e mai fine a sé stesso. WCAG non è un obiettivo, una soglia né una
+motivazione, a nessun livello.
+
+**Ricerca e qualità della soluzione**
+- Prima di scegliere o implementare, cerca lo stato dell'arte nelle fonti ufficiali, mai a memoria.
+- Il risultato deve essere il migliore per tecnologia, modalità ed efficienza, non «funziona e basta».
+- **Sempre l'ultimissima versione di ogni dipendenza** (modelli, librerie, programmi, esportazioni; decisione del
+  proprietario del 17/11/2026: «devi sempre usare l'ultimissima versione di qualunque dipendenza usi»). Prima di usarne
+  una, verifica nelle fonti ufficiali che sia l'ultima alla data di oggi. Se l'ultima non si può avere (serve un account,
+  manca un'esportazione, una licenza lo vieta), lo si dice subito al proprietario: non si lavora in silenzio su una vecchia.
+- La prima idea non è necessariamente la migliore: almeno due alternative, smonta la preferita, poi conferma con
+  una motivazione.
+
+**Spiega prima di costruire**
+- Prima di sviluppare qualunque cosa spiega bene che cosa e perché proprio adesso, e aspetta il via.
+- Sfida lo scope: gli opzionali si rinviano, non si costruiscono di default.
+
+**Verifica**
+- Prove iterative, da capo a fondo e «come utente»: far girare davvero, non solo i test tecnici, fino al verde.
+- Ogni modifica di interfaccia: prove funzionali, simulazione dell'utente, prove estetiche, visive e di UX, e vanno
+  viste (con la finestra: video e foto degli stati chiave; dove non si può, foto di tutte le schermate,
+  analizzate). I comandi di avvio dei server per le prove li esegue l'AI.
+- Un bug si corregge alla causa, valutando gli impatti sull'intera codebase, non nell'ultimo miglio.
+- A verde → commit → fase successiva. Versioni, rilasci e controlli: `CONTRIBUTING.md`, `docs/releasing.md`.
+
+Con il proprietario si parla in italiano.
+
+codex
+Userò la skill `swissknife:writer` per mantenere il tono parlato e le scelte di lessico già fatte in ciascuna lingua.
+exec
+/bin/bash -lc 'cat design/lavoro/5-traduzioni/intonazione-brief-codex.md' in /workspace/kalliope
+exec
+/bin/bash -lc 'cat /home/dev/.codex/plugins/cache/swissknife/swissknife/0.55.0/skills/writer/SKILL.md' in /workspace/kalliope
+ succeeded in 0ms:
+# The text to read for the own voice, read the way one talks (V-6)
+
+You are translating **two texts** of Kalliope's window into **several languages**, listed at the end of the prompt as `LANGS`.
+The owner has approved this work and wants it done by you, whole, now: this brief is the go-ahead that CLAUDE.md asks for. Do not
+stop to ask; finish every language of the list.
+
+## What is new
+
+Kalliope is a free program for the computer: a person types, and a voice says the sentence into a virtual microphone for Zoom, Teams,
+Meet. A person can make a voice from their own: they read a text aloud, and the model copies the voice from twelve-second stretches
+of the recording (up to three stretches, three versions of the voice to choose from). **Its voices speak Italian only**, but the text
+to read is in the language of the window.
+
+The owner found the copied voice very close in timbre but flat on questions, exclamations and emphasis. Measures (V-6) say the model
+takes its **melody from the stretch it is given**: the old text asked to read «con calma» and was mostly calm statements. So:
+
+- `programma.crea.titolo-leggi`, the title of the reading step, is now «Leggi ad alta voce, come parli»: read aloud **the way you talk
+  every day**, not slowly, not like a news reader. Short, like a title.
+- `programma.crea.ciao-sono-io-questa`, the text to read, is new: colloquial, first person, talking to a friend, with **a question
+  and an exclamation in every three or four lines** (so that every twelve-second stretch has both), a question in quotes, and a
+  question at the end.
+
+Both entries in `website/lingue/LANG.po` are marked `#, fuzzy`, with the old Italian (`#| msgid`) and the old translation in `msgstr`.
+Rewrite them for the new Italian, then **remove the `fuzzy` flag and the `#|` lines** of those two entries only.
+
+## How
+
+For each language read `design/lavoro/5-traduzioni/note/LANG.md` (form of address, glossary, earlier notes on the text to read).
+
+**The text to read** is read aloud by the person to give the model their voice. Write it as a natural spoken text in the language, not
+word for word; another everyday scene and other names are fine if they sound more natural. Keep:
+
+- the opening (greeting, «it's me», this is my everyday voice) and the closing question;
+- questions and exclamations spread evenly through the whole text, as in the Italian (about one of each every three or four lines),
+  with the punctuation of the language (Spanish ¿ ¡, Greek «;» as question mark, Arabic and Urdu «؟», Chinese full-width marks…);
+- about the same length (about 45 seconds read at a talking pace) and many different sounds of the language;
+- **no word that tells whether the reader is a man or a woman** (participles, adjectives, verb endings: choose forms that stay the same
+  for everyone; in Italian «La sveglia non ha suonato» instead of «mi sono svegliato»);
+- no numbers in digits, no abbreviations, nothing hard to read aloud; quotes in the typographic marks of the language;
+- no word about health, conditions, illness or care: it is an everyday scene.
+
+No invisible direction marks (U+200E, U+200F, U+202A–U+202E).
+
+## The only things you may touch
+
+Only these two entries in `website/lingue/LANG.po` of the languages of `LANGS`, and a short section `## Text to read, talking pace (V-6)`
+at the end of `design/lavoro/5-traduzioni/note/LANG.md` (what scene and forms you chose and why). Nothing else, no git. Then run
+`python3 -I tools/translations.py check LANG --complete` for each language: all entries ready. End with one line per language.
+
+exec
+/bin/bash -lc "rg -B 4 -A 3 'msgctxt \"programma.crea.ciao-sono-io-questa\"' website/lingue/{hu,id,lt,lv,mt}.po" in /workspace/kalliope
+ succeeded in 0ms:
+---
+name: writer
+description: >-
+  Write or revise prose meant for other people — reports, documents, website and product page text,
+  README files, store and press descriptions, letters, blog posts — without the distortions models bring
+  to writing: the author's words replaced, everything made positive and neutral, nouns and adjectives
+  instead of people doing things, personal reasons swapped for generic ones, every text drifting the same
+  way. Use whenever such a text is produced or revised, including the text of pages built during design
+  work. Not for chat replies to the user, code, commit messages or code comments.
+---
+
+<!-- Managed by Swissknife. -->
+
+# writer
+
+When a model writes or rewrites a text, it distorts it in measurable ways (Abdulhai et al., arXiv
+2603.18161): it replaces about three times as many of the author's words as a human editor would; it
+makes the text more positive and more "trustworthy"; it removes pronouns and adds adjectives, nouns and
+conjunctions; it turns personal experience into expert and statistical arguments; it pulls the text
+towards a neutral position; and it moves every text in the same direction, until they all sound alike.
+Asking for "minimal edits" does not stop it. What did not distort was a model used for advice while the
+person kept writing: the voice stayed theirs.
+
+So writer never lets the model produce the voice. The material carries the text (the author's words, or
+the facts of the product); the model points at problems and makes the smallest local changes.
+
+Read `references/difetti.md` first.
+
+## Before anything: the tone
+
+The tone of voice is the one thing the owner chooses before the first draft. Run
+`python3 scripts/tono.py get PROJECT GENRE`. If a tone is saved, use it without asking. If not, ask the
+owner once, with the three tones of `references/toni.md` in one line each (colloquiale, diretto, sobrio),
+then save the answer with `tono.py set`. This is the only question asked before writing. If the owner
+already said the tone in the request, save it and do not ask.
+
+## Which mode
+
+- **A text exists** (the author's, a colleague's, an old model draft): **revision**. The text is not
+  rewritten; it receives local interventions.
+- **A text about the owner's own thoughts, decisions or story** (a post, a proposal, a licence's reasons,
+  a letter): **from the author's words**. The text is assembled from what the owner already said or wrote
+  about it, quoted verbatim, and from the facts in the sources.
+- **A text that presents a product or a project for what it is** (a website, a landing page, a README,
+  store pages, documentation): **from the product**. The material is the codebase and its documents: what
+  it does today, for whom, on what platforms, how it is installed, what it costs, what it does not do. The
+  owner's words are used where they exist (issues, notes, the conversation) but are not required.
+
+In every mode: do not stop to ask the owner first. Collect the material yourself (the conversation,
+issues, notes, docs, commit messages, the code) and deliver a complete, decent text straight away.
+
+## Revision
+
+1. Run `python3 scripts/controlli.py TEXT --tone TONE` (syntax, concision, prose, vocabulary).
+2. Delegate to the `editor` role (Claude Code: `swissknife:editor`; Codex: `swissknife_editor`, passing
+   the session's own model when spawning) with the text path, the reader, the tone, the sources if any,
+   the output of `controlli.py`, the path of `references/difetti.md` and an output path for the
+   proposals. It returns a JSON list of interventions: exact passage, replacement, defect, reason. Most
+   sentences get none.
+3. Run `python3 scripts/applica.py TEXT PROPOSALS.json OUT`. It applies only interventions whose passage
+   is found exactly once, that do not overlap, and whose replacement is not longer than the passage plus a
+   few words; it reports the rest.
+4. Run `python3 scripts/distorsione.py TEXT OUT`: how far the result moved from the original (word
+   distance, length, pronouns, adjectives, conjunctions, positive words). Read it; if the result moved
+   far, look at which interventions did it.
+5. Give the owner the interventions as a list (passage → replacement, why). They decide. Apply only what
+   they accept, unless they asked you to apply everything.
+
+## From the author's words, and from the product
+
+1. **Brief**, `references/brief.md`: tone; genre (`references/generi.md`); reader; goal; the owner's
+   words quoted verbatim, every passage that concerns this text, searched for in the conversation, the
+   issues, the notes and the repository; facts, each with the file it comes from; length. For a text
+   from the product, read the code and its documents yourself or with the research role, and list the
+   facts with their file: features that exist today, platforms, install and download path, price,
+   requirements, limits, what is planned (labelled as planned). `python3 scripts/brief_check.py BRIEF.md`
+   reports what is missing.
+2. **Find the gaps, without stopping.** Delegate the task `questions` to the `writer` role
+   (`swissknife:writer` / `swissknife_writer`, passing the session's model in Codex) with the brief, the
+   genre and the paths of `references/difetti.md`, `references/generi.md` and `references/toni.md`.
+   Answer every item you can from the sources yourself and add it to the brief's facts. Do not send the
+   rest to the owner now: they go with the finished text, as at most three short questions.
+3. **Assemble** with the task `assemble`: the writer role builds the text from the owner's sentences and
+   the facts, in the chosen tone and the shape of the genre, fixes typos and grammar, and writes as little
+   of its own as possible.
+4. **Check and revise.** Run `python3 scripts/controlli.py TEXT --tone TONE --max-words N` (add
+   `--owner OWNER_WORDS.txt` when there are owner's words, `--rename OLD=NEW` for names that changed),
+   then revise as above: the editor gets the findings, the brief's facts and the owner's words as the
+   original, and marks unsupported claims, departures from the owner's words and the findings worth acting
+   on. Apply with `applica.py`.
+5. **Measure and deliver.** With owner's words, run `python3 scripts/distorsione.py OWNER_WORDS.txt TEXT`.
+   For a text from the product, `distorsione.py` has no original to compare with: report the
+   `controlli.py` counts and check that every claim has a fact in the brief. Deliver the text, the list of
+   what was added that no source says (it should be empty), and the open questions (at most three, each
+   saying which passage it would change). The text is complete without the answers: a missing fact is
+   left out, not filled in or marked with a placeholder. If the owner answers, paste the answers verbatim
+   under "Owner's answers" in the brief and assemble again.
+
+## Rules that always hold
+
+- The model gives advice and makes local changes; it does not rewrite a text from top to bottom.
+- Never invent a fact, number, quote, customer or source; say exactly as much as the source.
+- Keep the author's words, examples, first person, opinions and position, adapted to the chosen tone:
+  the tone changes the register, never the content or the strength of an opinion. Do not make the text
+  more positive or more neutral, and not more formal than the tone asks.
+- An additional judge from another model family only if the user asks and it is installed; never wait
+  for one.
+
+exec
+/bin/bash -lc "rg -A 8 'Text to read, talking pace' design/lavoro/5-traduzioni/note/{hu,id,lt,lv,mt}.md" in /workspace/kalliope
+ succeeded in 0ms:
+website/lingue/mt.po-#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+website/lingue/mt.po-#: crates/app/ui/kalliope/voce-propria.slint
+website/lingue/mt.po-#, kalliope-slint, fuzzy
+website/lingue/mt.po-#| msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/mt.po:msgctxt "programma.crea.ciao-sono-io-questa"
+website/lingue/mt.po-msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/mt.po-msgstr "Bonġu, jien li qed nitkellem! Din hi l-vuċi li tisma’ kuljum meta nċempillek. Għandek minuta? Dalgħodu l-arloġġ ma daqqx! Ħadt belgħa kafè, qbadt iċ-ċwievet u ħriġt niġri. U taf min kien hemm ħdejn il-bieb? Oħti, b’żewġ basktijiet mimlijin tuffieħ! “Tiġi tiekol magħna l-Ħadd?” staqsietni. Mela le! Għedtilha li nġib it-torta tat-tuffieħ. Tiftakar l-aħħar darba li għamilnieha? Il-kċina kollha kienet tfuħ bil-kannella! U int x’se tagħmel il-Ħadd? Wara l-ikel nistgħu ninżlu ħdejn il-baħar. Ġib il-ballun miegħek! Niltaqgħu ħdejn il-gabbana?"
+website/lingue/mt.po-
+--
+website/lingue/id.po-#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+website/lingue/id.po-#: crates/app/ui/kalliope/voce-propria.slint
+website/lingue/id.po-#, kalliope-slint, fuzzy
+website/lingue/id.po-#| msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/id.po:msgctxt "programma.crea.ciao-sono-io-questa"
+website/lingue/id.po-msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/id.po-msgstr "Hai, ini aku! Begini suaraku kalau lagi ngobrol. Ada waktu sebentar? Coba tebak tadi pagi aku ketemu siapa di pasar? Nenek! Keranjangnya sudah penuh, tapi dia masih cari pisang. “Mau bikin pisang goreng di rumahku?” tanyanya. Wah, tentu saja aku mau! Aku yang bawa pisangnya, Nenek yang bawa keranjangnya. Ingat meja kayu di dapurnya? Baru saja pisangnya matang, adikku sudah duduk di situ! Untung masih ada satu buat kamu. Mau mampir sore ini? Kita duduk di teras saja sambil minum teh. Ajak adikmu juga! Kira-kira kamu bisa datang jam berapa?"
+website/lingue/id.po-
+--
+website/lingue/lt.po-#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+website/lingue/lt.po-#: crates/app/ui/kalliope/voce-propria.slint
+website/lingue/lt.po-#, kalliope-slint, fuzzy
+website/lingue/lt.po-#| msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/lt.po:msgctxt "programma.crea.ciao-sono-io-questa"
+website/lingue/lt.po-msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/lt.po-msgstr "Labas, čia aš! Taip skamba mano balsas, kai šnekuosi su tavim. Turi minutę? Įsivaizduok, šįryt žadintuvas net nesuskambo! Griebiau šaliką ir išlėkiau pro duris. Ir ką, manai, sutikau kieme? Ogi savo sesę su dviem krepšiais obuolių! „Ateisi sekmadienį pietų?“ Aišku, ateisiu! Paėmiau vieną krepšį ir pažadėjau iškepti pyragą. Pameni, kaip kvepėjo visa virtuvė, kai paskutinį kartą jį kepėm? Net kaimynas užėjo pažiūrėti, kas čia taip kvepia! O ką tu veiksi sekmadienį? Po pietų galėtume nulėkti prie ežero. Ten jau atidarė tą mažą ledainę! Susitinkam prie tilto?"
+website/lingue/lt.po-
+--
+website/lingue/hu.po-#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+website/lingue/hu.po-#: crates/app/ui/kalliope/voce-propria.slint
+website/lingue/hu.po-#, kalliope-slint, fuzzy
+website/lingue/hu.po-#| msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/hu.po:msgctxt "programma.crea.ciao-sono-io-questa"
+website/lingue/hu.po-msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/hu.po-msgstr "Szia, én vagyok! Ilyen a hangom, amikor csak úgy beszélgetünk. Van egy perced? Képzeld, reggel egy nyikkot se szólt az ébresztőm! Felkaptam a sálamat, és már szaladtam is. Tudod, kibe botlottam a kapuban? Hát a Gyuriba! Az egyik kezében két szatyor, a másikban a póráz. „Átjössz vasárnap ebédre?” Még szép, hogy átmegyek! Mondtam is neki, hogy viszek almás pitét. Emlékszel, legutóbb mekkora tepsivel sütöttem? Egy morzsa se maradt! Most teszek bele egy kicsit több fahéjat. Te ráérsz vasárnap? Ebéd után lesétálhatnánk a tóhoz. Hozd a kutyát is! Na, mit szólsz?"
+website/lingue/hu.po-
+--
+website/lingue/lv.po-#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+website/lingue/lv.po-#: crates/app/ui/kalliope/voce-propria.slint
+website/lingue/lv.po-#, kalliope-slint, fuzzy
+website/lingue/lv.po-#| msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/lv.po:msgctxt "programma.crea.ciao-sono-io-questa"
+website/lingue/lv.po-msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+website/lingue/lv.po-msgstr "Čau, te es! Tā skan mana balss, kad ar tevi pļāpāju. Zini, kas man šorīt atgadījās? Modinātājs neiezvanījās! Izdzēru kafiju, apmetu šalli ap kaklu un skrēju ārā. Un ko es satieku pie vārtiem? Māsu ar veselu grozu ābolu! „Svētdien nāksi pie mums pusdienās?” Protams, ka nākšu! Teicu, ka izcepšu ābolu plātsmaizi ar kanēli. Atceries, kā mums gāja pagājušajā reizē? Panna vēl bija karsta, bet puse plātsmaizes jau apēsta! Kādi tev plāni svētdienai? Pēc pusdienām varētu aiziet līdz ezeram. Paņem līdzi to svītraino segu! Tiekamies pie laipas?"
+website/lingue/lv.po-
+
+ succeeded in 0ms:
+design/lavoro/5-traduzioni/note/mt.md:## Text to read, talking pace (V-6)
+design/lavoro/5-traduzioni/note/mt.md-
+design/lavoro/5-traduzioni/note/mt.md-La sorella invita a pranzo e chi parla propone di scendere al mare con il pallone. «Mela le!» è una risposta spontanea all’invito. Le forme «ħriġt» e «għedtilha» raccontano ciò che ha fatto chi legge senza rivelarne il genere.
+--
+design/lavoro/5-traduzioni/note/id.md:## Text to read, talking pace (V-6)
+design/lavoro/5-traduzioni/note/id.md-
+design/lavoro/5-traduzioni/note/id.md-Al mercato chi parla incontra la nonna e accetta di cucinare le banane fritte insieme. «Aku» e «kamu» vanno bene per ogni voce. «Lagi ngobrol» e «mau mampir» sono espressioni da usare con un amico, anche quando lo si invita a passare per il tè.
+--
+design/lavoro/5-traduzioni/note/hu.md:## Text to read, talking pace (V-6)
+design/lavoro/5-traduzioni/note/hu.md-
+design/lavoro/5-traduzioni/note/hu.md-All’incontro con Gyuri al portone segue l’invito a pranzo. «Még szép, hogy átmegyek!» è la risposta che si darebbe a un amico. «Van egy perced?» e «Na, mit szólsz?» mantengono il tu informale. I verbi in prima persona vanno bene per chiunque legga.
+--
+design/lavoro/5-traduzioni/note/lv.md:## Text to read, talking pace (V-6)
+design/lavoro/5-traduzioni/note/lv.md-
+design/lavoro/5-traduzioni/note/lv.md-Chi parla incontra la sorella al cancello e si ricorda di quando metà della plātsmaize era già sparita con la teglia ancora calda. «Skrēju» e «izcepšu» si possono dire con qualsiasi voce. «Čau» e l’appuntamento alla passerella danno alla lettura il tono di una telefonata fra amici.
+--
+design/lavoro/5-traduzioni/note/lt.md:## Text to read, talking pace (V-6)
+design/lavoro/5-traduzioni/note/lt.md-
+design/lavoro/5-traduzioni/note/lt.md-Le mele che la sorella porta in cortile danno lo spunto per ricordare il profumo della torta. «Griebiau» e «pažadėjau» raccontano la mattina al passato senza indicare il genere. Le forme brevi «su tavim» e «susitinkam» suonano familiari fra amici.
+
+exec
+/bin/bash -lc 'command -v espeak || command -v espeak-ng' in /workspace/kalliope
+ exited 1 in 0ms:
+exec
+/bin/bash -lc 'cat /home/dev/.codex/plugins/cache/swissknife/swissknife/0.55.0/skills/writer/references/difetti.md' in /workspace/kalliope
+ succeeded in 0ms:
+# The defects of model prose, and what to do instead
+
+These come from measurements of model-written and model-revised text (sources at the end). Together
+they make a text recognisable and tiring; removing one while keeping the rest does not help. Use them
+when writing and when reading a draft again. They are not a list of banned words: a banned word comes
+back as a synonym.
+
+## First: what a model must not bring in
+
+These are the distortions measured when models write or revise (Abdulhai et al., arXiv 2603.18161,
+§4.2-4.7). They are the reason writer keeps the author's words and only makes local changes.
+
+- **The author's words replaced.** Word distance from the original about three times a human editor's.
+  Keep the author's terms; a synonym is not an improvement.
+- **More positive, more "trustworthy".** Positive words +37-54%, trust words +17-53%; human edits
+  change them less than 5%. Do not reassure, do not praise, do not soften.
+- **Fewer people, more nouns and adjectives.** Pronouns -31-61%, adjectives +33-87%, nouns +14-27%,
+  coordinating conjunctions up to +88%. Keep "I", "we", "you" doing things; do not chain clauses with "and".
+- **Personal reasons turned into generic ones.** More expert and statistical arguments, fewer personal
+  ones. Keep the author's experience and examples as the reason.
+- **Position pulled to neutral.** Essays without a position +69% with heavy model use. Keep the
+  author's opinion at the strength they gave it.
+- **Everything in the same direction.** Model revisions move all texts towards the same place, where no
+  human text was. The test of a revision is how much of the author is left, not how polished it reads.
+- **Longer is worse.** Completing or expanding moves meaning the most; even "minimal" requests move it.
+
+## Over-explaining
+- **Shows as:** announcing what comes next ("In this section we look at…", "Vediamo ora…"); closing
+  with a recap of what was just said ("In short…", "In sintesi…", "Insomma"); spelling out the moral
+  or the lesson; paraphrasing a sentence right after it ("in other words", "cioè"); defining terms the
+  reader uses every day; a sentence that says what the next sentence is for.
+- **Instead:** say the thing. A heading that states the point replaces the announcement; a table that
+  proves the point does not need a sentence repeating it. Ask of each sentence: does the reader lose
+  anything if it goes?
+
+## Saying more than the source
+- **Shows as:** absolute words the source does not support ("only", "every", "always", "never", "all",
+  "solo", "ogni", "sempre", "mai", "tutti"); a condition dropped so a rule looks general ("commercial use
+  requires a licence" when only selling copies does); a causal "so" or "because" joining two facts the
+  source gives separately; an interpretation written as if it were in the source.
+- **Instead:** state each claim with the scope the source gives it. A recommendation, an inference or a
+  reading of the facts is welcome in a report, but it is written as such ("I propose", "this suggests",
+  "my reading") and kept apart from the facts it rests on. Measured in the first tuning round: this was
+  the most frequent fidelity error in both arms.
+
+## No position
+- **Shows as:** "on one hand… on the other" when a decision exists; balanced lists of pros and cons
+  with no conclusion; recommendations hidden at the end.
+- **Instead:** the recommendation, decision or finding goes first, with the reasons after it. If the
+  honest answer is that there is not enough to decide, say that, and say what would decide it.
+
+## Everything positive, limits hidden
+- **Shows as:** drawbacks removed; risks softened into "challenges" or "opportunities"; features that
+  are not ready described as if they were.
+- **Instead:** limits, risks, what is not ready and open decisions stay visible, with who decides. So
+  does the reach of the evidence: what was read but not run, claimed but not checked. When a text must
+  be shorter than its source, these are the last things to cut.
+
+## Nouns instead of verbs
+- **Shows as:** "the payment takes place within a term of 60 days", "l'implementazione della
+  soluzione consente l'ottimizzazione"; strings of nouns and adjectives; few pronouns.
+- **Instead:** a subject who does something: "we pay within 60 days". An adjective stays only if it
+  carries information the reader could check.
+
+## Words of trust and feeling
+- **Shows as:** powerful, seamless, robust, effortless, transparent, simple (said of oneself),
+  fantastico, potente, in tutta tranquillità, senza pensieri.
+- **Instead:** the fact that would make the reader conclude it themselves.
+
+## Vague authorities and references
+- **Shows as:** "experts say", "studies show", "gli esperti", "many users"; allusions instead of names.
+- **Instead:** name the source (document, date, person, measurement) or drop the claim.
+
+## Everything tidy
+- **Shows as:** every thread closed, every question answered, no ambiguity left, a neat closing line.
+- **Instead:** what is not decided or not true yet is written as such. Ending on the last useful fact
+  is fine.
+
+## Signature moves
+- **Shows as:** "not only… but also"; "it's not X, it's Y"; lists of exactly three adjectives; the long
+  dash used for a dramatic pause; rhetorical questions; headings written as slogans; "imagine…";
+  "here's why"; "it is important to note"; motivational closings.
+- **Instead:** plain statements. One of these, used once with a reason, is not a defect; the pattern is.
+
+## Generic, interchangeable text
+- **Shows as:** a paragraph that could sit on any product's page; "various cases", "several
+  situations"; no names, numbers, dates.
+- **Instead:** the specific plan, the figure, the date, the clause, the example from the sources.
+
+## Italian: calques from English
+- **Shows as:** impattare, fare la differenza, giocare un ruolo, supportare (for sostenere/aiutare),
+  implementare (for fare/realizzare), "andare a + infinito" as filler, sentences built in English order.
+- **Instead:** the Italian verb a careful Italian writer would use.
+
+## Length
+- **Shows as:** a text that grows at each revision; expansions that add balance and caveats nobody asked
+  for. Completing or expanding a text is the operation that moves its meaning the most.
+- **Instead:** add only what is missing; cut what the reader does not need.
+
+## When revising someone else's text
+Model revisions push every text in the same direction and replace the author's words three times more
+than a human editor; even "minimal edits" instructions shift meaning. Keep the author's examples, terms
+and conclusion; check after revising that the conclusion is unchanged.
+
+## Sources
+Abdulhai et al., arXiv 2603.18161 (revision distorts position, sentiment, lexicon, meaning); Russell et
+al., arXiv 2604.03136 (themes over-explained, tidy plots, vague references); Chakrabarty, Laban, Wu,
+CHI 2025, arXiv 2409.14509 (unnecessary exposition among seven defect types; targeted edits help);
+Madler, arXiv 2609.15369 (commercial web text: neat, self-announcing structure); Reinhart et al., PNAS
+2025 (nominalisations, participles, signature words); Guo et al., ACL 2025 (English accent in other
+languages); Sourati et al., arXiv 2502.11266 (homogenisation). Details:
+`/workspace/RSNNC/documenti/scrittura-ricerca-2026-12-05.md` on the maintainer's machine. These studies
+cover English essays, fiction and web content; the genre rules here are editorial choices under test.
+
+exec
+/bin/bash -lc 'cat design/lavoro/5-traduzioni/note/{hu,id,lt,lv,mt}.md' in /workspace/kalliope
+ succeeded in 0ms:
+# Ungherese (hu)
+
+Ho usato l’ungherese standard contemporaneo e il *tegezés*, il «tu» al singolare. Di solito basta il verbo per rivolgersi alla persona («nyomj Entert», premi Invio). Il pronome «Te» compare nel riquadro che identifica chi scrive. Kalliope parla in prima persona negli stati in cui annuncia cosa sta facendo («Előkészítem a hangot», preparo la voce).
+
+## Glossario
+
+| Italiano | Ungherese |
+| --- | --- |
+| voce | hang |
+| voce propria | saját hang |
+| registrazione | felvétel |
+| messaggio vocale | hangüzenet |
+| tratto di una registrazione | részlet |
+| microfono virtuale | virtuális mikrofon |
+| riunione | értekezlet |
+| chiamata | hívás |
+| impostazioni audio | hangbeállítások |
+| riga di stato | állapotsor |
+| area di scrittura | írómező |
+| bolla | buborék |
+| cronologia | előzmények |
+| Pronta | Kész |
+| Sto parlando | Beszélek |
+| Nessuno ti sente | Senki sem hall |
+| Manca il microfono | Nincs mikrofon |
+| La voce non parte | Nem indul a hang |
+| Di’ | Mondd |
+| Ferma | Állj |
+| Altro | Egyéb |
+| Come si risolve | Így oldhatod meg |
+| Crea la tua voce | Saját hang létrehozása |
+| Senti anche tu la voce | Én is halljam a hangot |
+| Sempre in primo piano | Mindig felül |
+| Aiuto | Súgó |
+| pacchetto | csomag |
+| impronta SHA-256 | SHA-256 ellenőrzőösszeg |
+
+## Scelte di traduzione
+
+I campioni e le frasi digitate per la sintesi sono in italiano, compresa la frase nella figura sulla riservatezza (`st.varco.scritto`). Il breve brano in `programma.crea.ciao-sono-io-questa` è in ungherese perché è la persona a leggerlo nel microfono per registrarsi. Le voci sintetiche parlano solo italiano.
+
+L’ungherese usa il singolare dopo un numero. Per questo entrambe le forme del contatore di ricerca sono «{n} üzenet». Nella guida ogni citazione di un pulsante conserva la dicitura del programma. Quando serve una desinenza, la prende la parola che segue la citazione, come in «az „Egyéb” menüben» (nel menu «Altro»).
+
+## Seconda lettura nella finestra
+
+- «Mondd», «Állj», «Ismételd», «Töröld» e «Hallgasd meg» sono comandi rivolti a chi deve compiere l’azione. «Kezdd újra» fa ricominciare il percorso. «Vissza az íráshoz» riporta all’area di scrittura. Durante l’importazione è Kalliope a dire «Beolvasom».
+- L’installazione riporta per intero il messaggio sui file mancanti. La guida ne cita l’inizio, «Nem találom a hang fájljait». Per gli altri due errori riproduce le parole della finestra fino ai due punti, con i puntini al posto della causa variabile. «Elhangzott:» introduce la frase effettivamente pronunciata nel campione italiano.
+
+## Riscontro sui sei fogli
+
+| Foto | Scena e intervento |
+| --- | --- |
+| `hu_360x320_s1_scuro_1.png` | Nella barra principale si vede solo una parte di «100%» e A+ resta fuori. «Egyéb» accorcia «Továbbiak» di circa 31 px, ma per mostrare tutti i comandi serve ancora spazio nella barra. Le bolle compatte mostrano una porzione della frase italiana. |
+| `hu_360x320_s1_scuro_2.png` | In `voce-importa`, `voce-3` e `voce-nome` il titolo del passaggio finiva oltre il bordo destro. Le forme brevi sono «1/3 · Felvétel vagy import» e «3/3 · Lejátszás és névadás». In `voce-1` «Vedd fel most» evita che il titolo occupi tre righe. In `voce-3` «Hallgasd meg» lascia più spazio alla forma d’onda, ridotta a una barretta. In `voce-tratti` l’articolo di «a legtisztább» resta unito all’aggettivo quando il testo va a capo. |
+| `hu_360x320_s1_scuro_2.png` | Nel titolo di `info` la parola italiana «dimostrazione» esce dal riquadro. Fa parte della versione dimostrativa. In `voce-3` e `voce-nome` il bordo sfumato sopra il pulsante lascia intravedere appena la domanda sul nome. Il campo e il consenso sono più in basso nell’area scorrevole. |
+| `hu_920x640_s1.75_scuro_1.png` | I comandi e gli stati ungheresi sono leggibili. In `scrive` il testo digitato arriva al bordo inferiore dell’area di scrittura. In modalità compatta la bolla mostra solo parte della frase italiana. |
+| `hu_920x640_s1.75_scuro_2.png` | In `voce-suggerimento` la parola «kell» restava da sola sulla seconda riga. Il contatore ora mostra, per esempio, «5,2 s · még 12 s». Il numero resta unito all’unità. Qui e a 360×320 ho accorciato anche le istruzioni sul livello audio e sul microfono. Nelle foto il bordo inferiore taglia parte delle istruzioni di registrazione. |
+| `hu_920x640_s1_scuro_1.png` e `hu_920x640_s1_scuro_2.png` | A scala normale i pulsanti e le citazioni degli stati si leggono. In `voce-mic` l’istruzione sotto il comando tondo arriva oltre il bordo inferiore. «Cuffia USB», «La voce di Anna» e il nome del file importato sono dati della dimostrazione. |
+
+Le foto precedono le modifiche. Ho misurato le nuove diciture con Lexend del progetto. A corpo 15 le due intestazioni occupano circa 194 e 197 px, su circa 231 disponibili. A corpo 24 «5,2 s · még 12 s» occupa circa 172 px, contro i 282 precedenti. La resa finale di Slint e lo scorrimento restano da verificare in una nuova esecuzione.
+
+## Dubbio aperto
+
+«Mindig felül» è la dicitura presente nel catalogo ungherese di GTK. Per Zoom ho usato «Beállítások, Hang, Mikrofon». La dicitura esatta dei menu nella versione ungherese di Zoom resta da verificare.
+
+## Applications menu
+
+| Campo | Testo del menu | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | Hang videóhívásokhoz | Voice for video calls |
+| Comment | Írj, és a többiek hallani fognak a videóhívásban | Type and the others on the video call will hear you |
+| Keywords | `szövegfelolvasó;beszédszintézis;tts;hang;beszéd;mikrofon;videóhívás;augmentatív és alternatív kommunikáció;aak;nem tudok beszélni;` | text-to-speech reader; speech synthesis; TTS; voice; speech; microphone; video call; augmentative and alternative communication; AAK; I can’t speak |
+
+«Szövegfelolvasó» è il programma che legge il testo ad alta voce. «Beszédszintézis» è il nome della tecnologia.
+«Nem tudok beszélni» usa in prima persona il verbo del sito. Il nome locale della comunicazione aumentativa accompagna la sigla «aak».
+
+Review: no change. «Írj» dà del tu come la finestra e «a többiek» identifica chi ascolta. «Szövegfelolvasó» indica il programma cercato e «nem tudok beszélni» esprime il bisogno.
+
+## Personal voices (#30)
+
+*Szerkeszd*, *Mentsd* e *Töröld* seguono l’imperativo già usato nei pulsanti. Nella domanda *Törlöd ezt a hangot („{}”)?* il nome può iniziare con qualsiasi suono e conserva la sua forma.
+
+Review: Ho abbreviato l’ultima frase della conferma per lasciare spazio ai pulsanti a 360 px. *Csak a felvételből hozhatod létre újra* conserva il tu e precisa che per ricreare la voce serve la registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Útdíj* conserva l’immagine del pedaggio. *Nyilvános a forráskódja* dice che il codice sorgente del programma è pubblico.
+
+## Licence texts (30/11)
+
+*Nyilvános a forráskódja* riprende la pagina Windows e macOS. In *a fair-code modellt követi* la desinenza ungherese si lega a *modell*, lasciando intatto il nome del modello.
+
+## Quick phrases (#34)
+
+*Kész mondataid* esprime il possessivo nel sostantivo. Nell’etichetta del campo la scorciatoia segue *billentyűparancshoz*, così il numero resta senza desinenze.
+
+Review: *Írj olaszul* entra nel campo stretto. Ho accorciato la spiegazione conservando *egyszerre* per la pressione simultanea e *rögtön* per la frase pronunciata subito.
+
+## Versions of the voice (#37)
+
+«Hangváltozat» designa una versione della voce. Nelle righe numerate basta «változat». «Részlet» indica sempre il tratto della registrazione.
+
+Review: «Egy percig sem tart» esprime la durata in modo colloquiale. Nel brano si prende la cannella e si sbuccia la mela, due azioni facili da raccontare. Ho accorciato l’avviso sotto il timer e la dicitura «részlet» nella riga dei tempi.
+
+## Proposed words and history (#35, #36)
+
+«Mentsd» e «Töröld» seguono l’imperativo di «Ismételd». «Mentve» indica che la frase è già tra quelle pronte. «Nincs» segnala che le proposte sono disattivate.
+
+Review: «Mondat az előzményekből» identifica la frase della cronologia con lo stesso termine del menu. Nel foglio i tre comandi della cronologia non sono visibili.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il tegezés e i termini «értekezlet», «kész mondatok» e «szójavaslatok». «Egy pillanat, még írok» chiede un momento per finire di scrivere. «Könnyű kipróbálni» si riferisce alla facilità della prova.
+
+## Text to read, talking pace (V-6)
+
+All’incontro con Gyuri al portone segue l’invito a pranzo. «Még szép, hogy átmegyek!» è la risposta che si darebbe a un amico. «Van egy perced?» e «Na, mit szólsz?» mantengono il tu informale. I verbi in prima persona vanno bene per chiunque legga.
+# Indonesiano (id)
+
+Ho usato l’indonesiano standard contemporaneo dell’Indonesia, con il «tu» informale (*kamu*, possessivo *-mu*). Nelle istruzioni il verbo basta da solo, come in *Ketik kalimat lalu tekan Enter*. Uso *aku* quando è la persona a parlare, per esempio nella dichiarazione di consenso all’uso della voce.
+
+La voce di Kalliope parla solo italiano. Anche la frase digitata nella pagina «Stato e limiti» resta in italiano. Il breve testo che la persona legge al microfono per registrare la propria voce è invece in indonesiano. I campioni d’ascolto conservano parole, punteggiatura e spazi dell’originale.
+
+## Glossario
+
+| Italiano | Indonesiano |
+| --- | --- |
+| voce | suara |
+| voce propria | suara sendiri |
+| frase | kalimat |
+| frase della finestra, messaggio | pesan |
+| riunione | rapat |
+| app della riunione | aplikasi rapat |
+| microfono virtuale | mikrofon virtual |
+| microfono del computer | mikrofon komputer |
+| riga di stato | baris status |
+| area di scrittura | kolom teks |
+| bolla | gelembung |
+| cronologia | riwayat |
+| registrazione | rekaman |
+| messaggio vocale | pesan suara |
+| tratto di una registrazione | bagian |
+| ascolta | Dengarkan |
+| ripeti (una frase) | Ucapkan lagi |
+| Di’ | Ucapkan |
+| Ferma | Hentikan |
+| Altro | Lainnya |
+| Pronta | Siap |
+| Sto parlando | Sedang bicara |
+| Come si risolve | Cara mengatasinya |
+| Crea la tua voce | Buat suaramu sendiri |
+| installa | Pasang |
+| scarica | Unduh |
+| pacchetto | paket |
+| impronta di un file | sidik jari |
+| Invio | Enter |
+| Sempre in primo piano | Selalu Paling Atas |
+
+## Secondo passaggio
+
+Rilette le 529 voci del sito e le 175 del programma. «Kembali ke kolom teks» indica dove porta il pulsante che chiude la creazione della voce. «Diucapkan:» introduce le parole pronunciate in italiano. La pagina di installazione riproduce il messaggio sui file vocali mancanti e l’aiuto ne cita l’inizio. Nell’aiuto compaiono anche i due messaggi effettivi sugli errori di preparazione e di lettura, con i puntini al posto della causa comunicata dal sistema.
+
+### Testi accorciati nelle foto
+
+| Scena | Scelta e motivo |
+| --- | --- |
+| Avviso «nessuno» | «Suara tak terdengar» libera spazio per «Bantuan», di cui a 360 px si leggevano solo le prime lettere. Ho ripreso il nuovo stato anche nella guida, nell’indice di aiuto e nella ricostruzione della finestra. |
+| Scelta fra registrazione e importazione | «Pilih cara membuat suaramu» e «Rekam sekarang» occupano meno righe. Le due opzioni iniziano con «Jika masih bisa bicara» e «Jika sudah tidak bisa bicara». |
+| Registrazione | «7,4 dtk · 6 dtk lagi» distingue il tempo trascorso dai secondi di voce che mancano. Ho tolto «perlu» e usato la stessa unità nei due conteggi. Ho accorciato anche le indicazioni sul livello del suono e sul microfono quando la voce è troppo debole. |
+| Ascolto e nome | «3/3 · Dengar dan beri nama» mantiene entrambe le azioni nel titolo di avanzamento. Prima, a 360 px, si perdeva la fine di «beri nama». Il titolo «Dengar, beri nama» lascia più spazio al campo del nome. «Putar rekaman» e «Hentikan» occupano meno spazio accanto alla forma d’onda. |
+| Tratti, errore di importazione e informazioni | Gli intervalli dei tratti usano «{inizio}–{fine}». Ho accorciato le spiegazioni sul file lungo, sulle parti con voce, sul file non audio e sul funzionamento locale. Nei riquadri bassi servivano più righe di quelle visibili. |
+
+### Osservazioni sulla finestra
+
+- In `id_360x320_s1_scuro_1.png`, scena `vuota`, la barra superiore finisce dopo «100%» e il comando «A+» resta fuori vista. Nelle scene con la cronologia le bolle su una riga mostrano una porzione delle frasi italiane. Lo stesso accade nelle scene compatte di `id_920x640_s1_scuro_1.png` e `id_920x640_s1.75_scuro_1.png`.
+- In `id_360x320_s1_scuro_2.png`, scena `info`, il titolo della demo si interrompe dentro «dimostrazione». La demo inserisce quel testo insieme al numero di versione. Anche «Cuffia USB», «Microfono del portatile» e il nome del file importato provengono dai dati della demo.
+- In `id_360x320_s1_scuro_2.png` e `id_920x640_s1.75_scuro_2.png`, scene `voce-3` e `voce-nome`, si vede appena il campo del nome sopra il pulsante fisso in basso. Nelle scene di registrazione alcune istruzioni proseguono sotto il bordo inferiore. La finestra prevede lo scorrimento. In `id_920x640_s1_scuro_2.png`, al 100%, il campo, il consenso e i comandi di registrazione sono leggibili.
+- Le sei foto documentano la prima traduzione. Per le nuove diciture ho controllato anche la larghezza in Lexend con le misure dell’interfaccia. La resa finale resta da confermare in una nuova acquisizione della finestra.
+
+Nessun dubbio linguistico aperto. Controllo del catalogo: `id: 704/704 entries ready`.
+
+## Applications menu
+
+| Campo | Testo nel menu | Back-translation (English) |
+| --- | --- | --- |
+| GenericName | `Alat Bantu Bicara untuk Panggilan Video` | Speaking aid for video calls |
+| Comment | `Ketik pesanmu agar orang lain bisa mendengarmu saat panggilan video` | Type your message so others can hear you on a video call |
+| Keywords | `teks ke suara;text-to-speech;tts;suara;mikrofon;panggilan video;komunikasi augmentatif dan alternatif;kaa;aac;sulit bicara;` | text to voice; text-to-speech; TTS; voice; microphone; video call; augmentative and alternative communication; KAA (Indonesian acronym); AAC; difficulty speaking |
+
+«suara» e «mikrofon» riprendono la finestra. «teks ke suara» descrive il passaggio dal testo alla voce, mentre «sulit bicara» lo rende cercabile a partire da una difficoltà quotidiana.
+Il nome indonesiano della CAA si cerca anche con «kaa», dalle iniziali indonesiane, e «aac», dalle iniziali inglesi. [Corso indonesiano sulla KAA](https://www.e-learn.cae-indonesia.com/courses/komunikasi-augmentatif-dan-alternatif-kaa-bagi-individu-dengan-kesulitan-bicara-dan-berbahasa/)
+
+Review: Ho sostituito «kaa» con «berbicara» («parlare»), il verbo usato nella presentazione. KAA è anche la sigla con cui si cerca la Conferenza di Bandung (Konferensi Asia Afrika). Per la comunicazione restano il nome indonesiano esteso e «aac». [Arsip Nasional Republik Indonesia](https://anri.go.id/download/guide-tematis-arsip-presiden-sukarno-19451967-1630548715)
+
+## Personal voices (#30)
+
+«Sunting» apre la finestra di modifica. «Hapus suara» conferma l’azione e «Suara dihapus» la annuncia nella riga di stato.
+
+Review: Ho accorciato la conferma a 360 px eliminando le ripetizioni di «memakai» e «suara ini». «Terhapus permanen» esprime la cancellazione definitiva e «buat ulang dari rekaman» indica come ricreare la voce.
+
+## Windows and macOS suspended (30/11)
+
+«Biaya tol» conserva l’immagine del pedaggio. «Kami» identifica chi ha deciso la sospensione e «kodenya bisa dilihat siapa saja» indica che tutti possono vedere il codice.
+
+## Licence texts (30/11)
+
+«Kodenya bisa dilihat siapa saja» riprende la pagina su Windows e macOS. «Boleh» introduce ciò che la licenza permette e «menjualnya» indica la vendita del programma.
+
+## Quick phrases (#34)
+
+«Kalimat siap pakai» riprende «kalimat» dal glossario. «Pindahkan ke atas» e «Pindahkan ke bawah» indicano che è la frase a cambiare posto nell’elenco.
+
+Review: Ho tolto «milikmu» per far stare il titolo su una riga a 360 px. «Bahasa Italia» entra nel campo stretto e «bersamaan» chiarisce che Alt e il tasto numerico vanno premuti insieme.
+
+## Versions of the voice (#37)
+
+«Versi» è la versione da ascoltare e «bagian» il tratto della registrazione. Il brano usa «aku» per chi parla e «kamu» nella domanda finale.
+
+Review: La lista indica da dove vengono le versioni anche quando un ascolto è ancora in preparazione. Ho alleggerito l’invito a proseguire e diviso in due la frase sul profumo delle banane per dare respiro a chi legge.
+
+## Proposed words and history (#35, #36)
+
+«Simpan» aggiunge la frase ai «Kalimat siap pakai». «Tersimpan» ne indica lo stato. L’istruzione per Delete usa «riwayat», il termine della finestra per la cronologia.
+
+Review: «Kalimat yang pernah kamu ucapkan» chiarisce a chi ascolta che la frase proposta è una di quelle che ha già detto e riprende il «kamu» della finestra.
+
+## Perché Kalliope (#38)
+
+Uso «kamu» per chi legge e «aku» nelle frasi pronte della scena. «Di chat» e «Dengan Kalliope» distinguono i due modi di intervenire. «Kalimat siap pakai» e «saran kata» riprendono i nomi del programma. Nella ricerca del menu «rapat» indica la situazione d’uso.
+
+## Text to read, talking pace (V-6)
+
+Al mercato chi parla incontra la nonna e accetta di cucinare le banane fritte insieme. «Aku» e «kamu» vanno bene per ogni voce. «Lagi ngobrol» e «mau mampir» sono espressioni da usare con un amico, anche quando lo si invita a passare per il tè.
+# Lituano (lt)
+
+Ho usato il lituano standard contemporaneo della Lituania. Il sito e la finestra danno del *tu*, in minuscolo, di solito sottinteso nel verbo. Le istruzioni parlano direttamente a chi legge (*rašyk*, scrivi). I pulsanti indicano l’azione all’infinito (*Tarti*, pronunciare). Quando è Kalliope a parlare, usa la prima persona (*Ruošiu balsą*, preparo la voce).
+
+Le frasi lette dalle voci restano in italiano, compresa la frase digitata nello schema sulla riservatezza (`st.varco.scritto`). Il breve testo di `programma.crea.ciao-sono-io-questa` è in lituano perché lo legge la persona al microfono per registrare la propria voce. Nomi di tasti e scorciatoie seguono l’uso sulle tastiere: *Enter*, *Esc*, *Tab*, *Alt+tarpas* (Alt e la barra spaziatrice).
+
+## Glossario
+
+| Italiano | Lituano |
+| --- | --- |
+| voce | balsas |
+| voce propria | savas balsas |
+| frase da dire | sakinys |
+| frase della finestra (avviso o stato) | pranešimas |
+| riunione | susitikimas |
+| microfono virtuale | virtualusis mikrofonas |
+| riga di stato | būsenos eilutė |
+| campo di scrittura | rašymo laukas |
+| bolla | burbulas |
+| cronologia | istorija |
+| registrazione | įrašas |
+| registrare | įrašyti |
+| tratto di una registrazione | ištrauka |
+| messaggio vocale | balso žinutė |
+| cuffie con microfono | ausinės su mikrofonu |
+| casse | garsiakalbiai |
+| cartella | aplankas |
+| pacchetto | paketas |
+| distribuzione Linux | „Linux“ atmaina |
+| impronta di un file | kontrolinė suma |
+| preferenze | nuostatos |
+| impostazioni audio | garso nustatymai |
+| Di’ | Tarti |
+| Ferma | Stabdyti |
+| Pronta (la voce) | Paruoštas |
+| Come si risolve | Kaip sutvarkyti |
+| Senti anche tu la voce | Girdėti balsą ir čia |
+| Crea la tua voce | Sukurti savo balsą |
+
+## Seconda lettura
+
+Ho riletto le 704 voci attive, comprese le 175 del programma. *Paruoštas* concorda con *balsas*, il sostantivo maschile per «voce». La guida, le ricostruzioni della finestra e l’esempio per la ricerca usano la stessa forma. *Grįžti prie rašymo* indica già il ritorno all’area di scrittura. Nella procedura di creazione, *Keisti įrašą* fa capire che si abbandona la registrazione corrente per registrarne o sceglierne un’altra. *Pavyzdžiui, Ona* mostra nel campo un esempio di nome di persona.
+
+Le tre citazioni aggiornate riprendono il messaggio sui file mancanti e i due errori del motore. Dove il programma aggiunge la causa di sistema, la guida mostra i puntini previsti dal testo italiano. *Ištarta:* introduce le parole effettivamente pronunciate, conservate con la punteggiatura originale.
+
+### Scelte di lunghezza
+
+- In `lt_360x320_s1_scuro_2.png`, scene `voce-3` e `voce-nome`, il margine destro tagliava l’ultima parola di *Paklausyk ir suteik vardą*. La forma *Paklausyk ir pavadink* conserva entrambe le azioni. Con Lexend a 15 px e peso 600, la testata completa passa da 243 a 219 px.
+- Nello stesso foglio, in `voce-1` e `voce-errore`, *Įrašyk savo balsą dabar* occupava tre righe accanto al pulsante tondo. *Įrašyk dabar* conserva l’invito a registrare subito. La domanda appena sopra nomina già la voce. Nella spiegazione ho scritto *12* in cifre.
+- In `voce-2` e `voce-suggerimento`, il numero e la parola *sekundžių* finivano su righe diverse, con l’unità tagliata in basso. In tutte e quattro le forme uso *liko {n} s*. Lo spazio unificatore tiene insieme numero e simbolo, anche nel tempo trascorso. Ho accorciato anche l’invito a leggere (*Spausk ir skaityk balsu*), la spiegazione dell’anello e del livello, il messaggio di fine registrazione e il suggerimento sul microfono.
+- In `voce-3` e `voce-nome`, *Klausyti* e *Stabdyti* lasciano spazio alla forma d’onda e al comando distinto *Keisti įrašą*. In `voce-tratti` l’esito comincia con *Radau {n} kalbos…* e ogni riga mostra direttamente l’intervallo e i secondi di parlato, per esempio *0:12–0:24 · 12 s kalbos*. In `voce-crea` l’avviso spiega in prima persona che Kalliope selezionerà la voce appena pronta.
+- In `lt_360x320_s1_scuro_1.png`, scene `compatta` e `compatta-parla`, *Išskleisti* esprime con un solo verbo il ritorno alla finestra estesa. La descrizione completa per il lettore di schermo resta *Rodyti visą langą*.
+
+### Cosa si vede nei sei fogli
+
+| Foto | Osservazione |
+| --- | --- |
+| `lt_360x320_s1_scuro_1.png` | Nella barra si vedono A− e 100%, ma A+ resta fuori dall’inquadratura. In `scrive` il bordo dell’area di testo taglia una riga della bozza sopra i comandi. Nelle bolle più strette si vede solo una parte del testo italiano di esempio. |
+| `lt_360x320_s1_scuro_2.png` | In `info` il titolo si tronca a «Kalliope 0.4.0 · dim…». Il suffisso italiano «dimostrazione» viene aggiunto dalla demo ed è fuori catalogo. In `voce-3` e `voce-nome` la barra fissa lascia intravedere appena la domanda sul nome. In `voce-tratti` l’inquadratura comprende solo la prima scelta. |
+| `lt_920x640_s1.75_scuro_1.png` | In `scrive` l’ultima riga visibile della bozza è tagliata sopra i pulsanti. In modalità compatta la bolla mostra una sola riga della frase lunga. |
+| `lt_920x640_s1.75_scuro_2.png` | In `voce-2` e `voce-suggerimento` il consiglio sotto il tempo arriva al bordo inferiore. In `info` appare solo l’inizio dell’elenco, in `voce-3` e `voce-nome` il campo del nome arriva alla barra fissa, e in `voce-errore` si vede solo una parte della procedura. |
+| `lt_920x640_s1_scuro_1.png` | Le etichette lituane si leggono alla scala normale. La frase italiana lunga è visibile solo in parte nella bolla su una riga della modalità compatta. |
+| `lt_920x640_s1_scuro_2.png` | Si leggono i tre passi, le azioni e il conto alla rovescia. In `voce-tratti` si vedono tutte e tre le scelte, mentre il campo del nome prosegue sotto il bordo della zona scorrevole. |
+
+La procedura vocale e il corpo della finestra delle informazioni prevedono lo scorrimento. I fogli documentano la posizione mostrata prima delle correzioni. Non ho verificato lo scorrimento dal vivo né acquisito nuovi fotogrammi.
+
+## Dubbio residuo
+
+Il percorso di Zoom è reso con *Nustatymai → Garsas → Mikrofonas*. La dicitura della specifica versione di Zoom non è stata verificata nell’app. Per il comando del desktop *Visada viršuje* ho riscontrato la stessa dicitura nel catalogo lituano di GTK.
+
+## Applications menu
+
+| Campo | Testo del menu | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | Balsas vaizdo skambučiams | Voice for video calls |
+| Comment | Rašyk per vaizdo skambutį ir kiti išgirs tavo žodžius | Type during a video call and others will hear your words |
+| Keywords | `kalbos sintezė;teksto įgarsinimas;tts;balsas;kalbėti;mikrofonas;vaizdo skambutis;alternatyvioji ir augmentinė komunikacija;aak;negaliu kalbėti;` | speech synthesis; reading text aloud; TTS; voice; speak; microphone; video call; alternative and augmentative communication; AAK; I can’t speak |
+
+«Kalbos sintezė» indica la tecnologia, «teksto įgarsinimas» il risultato per chi scrive. «Vaizdo skambutis» è la dicitura della finestra.
+«Negaliu kalbėti» esprime il bisogno con il verbo del sito. Il termine lituano per la comunicazione aumentativa accompagna la sigla «aak». [Lietuvos įtraukties švietime centras](https://lisc.lt/kvieciame-i-viesaja-konsultacija-apie-alternatyviaja-ir-augmentine-komunikacija/)
+
+Review: no change. «Rašyk» e «tavo žodžius» mantengono il tu della finestra e spiegano che in chiamata si sentono le parole scritte. Il centro lituano citato usa il nome esteso e la sigla AAK.
+
+## Personal voices (#30)
+
+*Vardas* riprende il campo *Balso vardas* della creazione. Per salvare il nome ho scelto *Išsaugoti*, così *įrašyti* conserva il significato di registrare nella procedura vocale.
+
+Review: Ho accorciato la conferma per la finestra minima. *Vėl kalbės „Giulia“* indica chi tornerà a parlare e *tik iš įrašo* chiarisce che per ricreare la voce serve la registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Kelio mokestis* è il pedaggio che ferma il progetto. *Pirminis kodas viešai prieinamas* indica che il codice sorgente è pubblico.
+
+## Licence texts (30/11)
+
+*Pirminis kodas viešai prieinamas* riprende la pagina Windows e macOS. In *ja dalytis* il pronome è allo strumentale, il caso richiesto dal verbo «condividere».
+
+## Quick phrases (#34)
+
+*Paruošti sakiniai* conserva *sakinys* per la frase pronunciata. *Parašyk* si rivolge direttamente alla persona e *Pridėti sakinį* usa l’infinito dei pulsanti.
+
+Review: *Rašyk itališkai* mantiene il tu e l’indicazione della lingua anche nel campo a 360 px. La spiegazione sopra il campo precisa che la voce pronuncia la frase scelta in italiano.
+
+## Versions of the voice (#37)
+
+«Versija» è la versione del «balsas» e «ištrauka» il tratto dell’«įrašas». Il pulsante «Klausyti balso» usa l’infinito, mentre «Paklausyk» si rivolge direttamente alla persona.
+
+Review: L’invito «Perskaityk tekstą balsu» evita di chiedere velocità. Nel brano il canto della cinciallegra, lo squillo e il profumo delle mele hanno pause naturali. Ho abbreviato l’avviso e l’intervallo dell’«ištrauka».
+
+## Proposed words and history (#35, #36)
+
+«Išsaugoti» e «Pašalinti» seguono l’infinito di «Pakartoti». Lo stato «Išsaugotas» concorda con «sakinys», la frase aggiunta ai «Paruošti sakiniai».
+
+Review: «Siūlomų žodžių kalba» indica che si sceglie la lingua dei suggerimenti. Il nome della lingua e «Nėra» possono seguire direttamente i due punti.
+
+## Perché Kalliope (#38)
+
+Ho mantenuto il «tu» nel testo e l’infinito nel pulsante di ripetizione. «Žinutėse» indica dove si legge la frase in chat, «Su „Kalliope“» dove la si sente. «Paruošti sakiniai» riprende il nome delle frasi pronte nel programma.
+
+## Text to read, talking pace (V-6)
+
+Le mele che la sorella porta in cortile danno lo spunto per ricordare il profumo della torta. «Griebiau» e «pažadėjau» raccontano la mattina al passato senza indicare il genere. Le forme brevi «su tavim» e «susitinkam» suonano familiari fra amici.
+# Lettone (lv)
+
+Ho usato il lettone standard della Lettonia e il «tu» minuscolo. Le istruzioni si rivolgono direttamente alla persona con verbi come *raksti* (scrivi) e *izvēlies* (scegli). I pulsanti indicano l’azione all’infinito, come *Izrunāt* e *Apturēt*. Nei messaggi in prima persona è Kalliope a parlare. *Gatava* concorda con *balss*, «voce», che in lettone è femminile.
+
+## Glossario
+
+| Italiano | Lettone |
+| --- | --- |
+| voce | balss |
+| voce propria (nel menu, per distinguerla da una voce inclusa) | balss no ieraksta |
+| frase | frāze |
+| registrazione | ieraksts |
+| messaggio vocale | balss ziņa |
+| tratto di una registrazione | fragments |
+| microfono virtuale | virtuālais mikrofons |
+| app della riunione | sapulces lietotne |
+| riga di stato | statusa rinda |
+| cronologia | vēsture |
+| pacchetto | pakotne |
+| impronta SHA-256 | SHA-256 kontrolsumma |
+| Invio | Enter |
+| Riunione (pulsante) | Sapulce |
+| Altro | Vēl |
+| Di’ | Izrunāt |
+| Ferma | Apturēt |
+| Crea la tua voce | Izveidot savu balsi |
+| Senti anche tu la voce | Dzirdēt balsi arī šeit |
+| Preparo la voce | Gatavoju balsi |
+| Pronta | Gatava |
+| Sto parlando | Runāju |
+| La voce non parte | Balss nesāk skanēt |
+| Manca il microfono | Nav mikrofona |
+| Nessuno ti sente | Neviens tevi nedzird |
+| Attenzione | Uzmanību |
+| Come si risolve | Kā to novērst |
+
+## Esempi e diciture
+
+Le frasi digitate per essere pronunciate, compresa quella nella scena di «Stato e limiti», e i campioni sonori restano in italiano. Il breve brano di «Leggi ad alta voce» è in lettone perché lo legge la persona al microfono per registrare la propria voce. Anche la voce creata da quella registrazione parla italiano.
+
+Per Zoom ho affiancato le indicazioni lettoni ai nomi inglesi Settings, Audio e Microphone, così chi usa il menu in inglese può seguire lo stesso percorso.
+
+## Seconda lettura
+
+Ho riletto le 529 voci del sito e le 175 del programma. Per «Torna a scrivere» ho mantenuto *Atgriezties pie rakstīšanas*, che riporta alla scrittura. Per «Rifai» ho scelto *Sākt no jauna* («ricominciare»). Vale sia quando si torna al microfono sia quando si riparte dalla scelta del file. *Beigt ierakstīšanu* dice a chi usa un lettore di schermo che il pulsante termina la registrazione.
+
+La guida ora cita le stesse parole del programma per i file mancanti, l’errore di preparazione della voce e la frase che non è stato possibile pronunciare. Nel terzo campione della home, *Izrunāts:* introduce le parole registrate in italiano. Il dubbio della prima lettura sul messaggio dei file mancanti è risolto.
+
+### Testi accorciati nelle scene
+
+| Scena | Nuovo testo lettone | Motivo |
+| --- | --- | --- |
+| Finestra compatta | *Izvērst* e *Izvērst logu* | Il pulsante piccolo torna alla finestra intera con un verbo di una parola. |
+| Indicatore dei passi | *1/3 · Ieraksti vai importē*, *2/3 · Lasi skaļi*, *3/3 · Klausies un nosauc* | Nel foglio da 360 px la fine del terzo passo usciva dal bordo destro. Nel titolo esteso, *Noklausies un dod balsij vārdu* esplicita a che cosa si dà il nome. |
+| Scelta della registrazione | *Ieraksti tagad* | Nel riquadro stretto il vecchio titolo occupava tre righe. Ho accorciato anche l’istruzione sottostante, conservando la lettura ad alta voce e i 12 secondi di parlato chiaro. |
+| Registrazione | *Spied apli un lasi*, *7,4 s · vēl 6 s* | Il contatore finiva sotto il bordo. Il simbolo di unità *s* vale per tutte e tre le forme del plurale e resta unito al numero. Ho ridotto anche il testo sul livello audio, quello per finire la registrazione e il suggerimento quando il microfono non riceve la voce. |
+| Ascolto | *Klausīties*, *Apturēt*, *Sākt no jauna* | Ascolto, forma d’onda e comando per ricominciare condividono una riga. Con Lexend a 16 px il testo dei due pulsanti a riposo passa complessivamente da circa 286 a 186 px. |
+| Scelta del frammento | *Atradu 3 fragmentus ar balsi. Klausies un izvēlies.*, *1. fragments · visskaidrākais*, *0:12–0:24 · 12 s runas* | A 360 px l’annuncio occupava cinque righe e il testo della prima scheda andava a capo accanto al pulsante di ascolto. L’intervallo continua a indicare inizio e fine, distinti dai secondi di parlato. |
+
+### Osservazioni sui sei fogli
+
+- `lv_360x320_s1_scuro_1.png` — in `scrive` la fascia dei comandi interrompe l’ultima riga visibile del testo digitato. In `parla` e `compatta-parla` si vede solo un tratto della frase italiana in corso. In `cronologia-lunga` la bolla termina a metà parola. Queste frasi sono dati della dimostrazione.
+- `lv_360x320_s1_scuro_2.png` — in `info` il titolo si interrompe dentro «dimostrazione», testo inserito dalla demo. In `voce-3` e `voce-nome` del campo nome si intravede solo l’etichetta sopra il pulsante fisso. In `voce-tratti` la sfumatura in basso attraversa la prima scheda. In `voce-2` e `voce-suggerimento` il contatore e il consiglio condividono una colonna stretta accanto al tondo di registrazione.
+- `lv_920x640_s1.75_scuro_1.png` — in `scrive` l’ultima riga visibile della frase digitata incontra la fascia del pulsante. In modalità compatta le frasi lunghe restano su una sola riga e il bordo ne mostra solo una parte.
+- `lv_920x640_s1.75_scuro_2.png` — in `voce-3` e `voce-nome` il campo nome è quasi interamente fuori dalla porzione visibile sopra il comando fisso. In `voce-2` e `voce-suggerimento` il consiglio continua sotto il bordo. In `info` si vede l’inizio dell’elenco dei componenti. I pannelli sono scorrevoli.
+- `lv_920x640_s1_scuro_1.png` — alla misura normale i pulsanti e le righe di stato sono leggibili. In `compatta-parla` la bolla mostra una porzione della frase italiana su una riga sola.
+- `lv_920x640_s1_scuro_2.png` — in `voce-tratti` il campo nome inizia sotto l’ultima scheda e sfuma sopra il piè di pagina. «Cuffia USB» e «Microfono del portatile» in `voce-mic` sono nomi forniti dalla demo.
+
+La verifica visiva si riferisce alle sei immagini ricevute. Per le nuove etichette ho controllato gli ingombri con il carattere del progetto. La resa finale nella finestra ricompilata resta da verificare.
+
+Controllo del catalogo riuscito con `lv: 704/704 entries ready`. Nessun dubbio linguistico aperto.
+
+## Applications menu
+
+| Campo | Testo del menu | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | Balss videozvaniem | Voice for video calls |
+| Comment | Raksti, un tevi dzirdēs videozvanā | Type and you’ll be heard on the video call |
+| Keywords | `runas sintēze;teksta pārvēršana runā;tts;balss;runāt;mikrofons;videozvans;augmentatīvā un alternatīvā komunikācija;aak;nevaru runāt;` | speech synthesis; converting text to speech; TTS; voice; speak; microphone; video call; augmentative and alternative communication; AAK; I can’t speak |
+
+«Runas sintēze» è il nome tecnico, «teksta pārvēršana runā» descrive la conversione. «Videozvans» segue la finestra.
+«Nevaru runāt» è un modo diretto per cercare aiuto in prima persona. La denominazione lettone della comunicazione aumentativa accompagna la sua sigla. [Centro nazionale di riabilitazione Vaivari](https://www.nrcvaivari.lv/sites/default/files/augmentivas-un-alternativas-komunikacijas-kompetencu-centra-izveide-merki-vajadzibas-un-sniedzamie-pakalpojumi.pdf)
+
+Review: no change. «Raksti» riprende il tu della finestra e «tevi dzirdēs» dice che chi scrive sarà ascoltato. «Teksta pārvēršana runā» è la dicitura del portale terminologico lettone. [Portale nazionale di terminologia](https://termini.gov.lv/atrast/text-to-speech/en)
+
+## Personal voices (#30)
+
+*Nosaukums* riprende *Balss nosaukums*, l’etichetta nella creazione della voce. Nello stato *Balss izdzēsta* il participio concorda con *balss*, femminile.
+
+Review: Ho accorciato l’avviso a 360 px. *Atkal runās Giulia* anticipa lo stato finale. *No jauna tikai no ieraksta* chiarisce che la voce eliminata va ricreata dalla registrazione.
+
+## Windows and macOS suspended (30/11)
+
+*Ceļa nodeva* mantiene la metafora del pedaggio. *Pirmkods ir publiski pieejams* spiega che il codice sorgente è accessibile a chiunque.
+
+## Licence texts (30/11)
+
+*Pirmkods ir publiski pieejams* riprende la pagina Windows e macOS. *Pārdot* indica la vendita e *piedāvāt par maksu* l’offerta a pagamento.
+
+## Quick phrases (#34)
+
+*Gatavās frāzes* indica le frasi già pronte da dire. *Rediģēt* e *Dzēst* mantengono l’infinito nei pulsanti, mentre *Uzraksti* dà del tu nel campo.
+
+Review: *Raksti itāliski* mantiene il tu e l’indicazione della lingua anche nel campo a 360 px. La spiegazione sopra il campo precisa che la voce pronuncia la frase scelta in italiano.
+
+## Versions of the voice (#37)
+
+«Versija» indica la voce nell’elenco e «fragments» la parte dell’«ieraksts» da cui proviene. Il numero della versione conserva il punto dell’ordinale lettone.
+
+Review: «Nolasi tekstu skaļi» invita direttamente alla lettura. Nel brano lo squillo introduce in due frasi la telefonata della sorella. L’avviso usa «beigt ierakstīšanu» come il comando e l’intervallo del «fragments» occupa meno spazio.
+
+## Proposed words and history (#35, #36)
+
+«Saglabāt» e «Dzēst» seguono l’infinito di «Atkārtot». Lo stato «Saglabāta» concorda con «frāze», mentre l’istruzione «nospied Delete» dà del tu.
+
+Review: no change.
+
+## Perché Kalliope (#38)
+
+Uso «tu» e l’infinito nei pulsanti, come «Skatīt rakstīšanu vēlreiz». «Gatavās frāzes» e «ieteiktie vārdi» sono i termini del programma. «Kalliope sarunu neieraksta» precisa che Kalliope non registra la conversazione.
+
+## Text to read, talking pace (V-6)
+
+Chi parla incontra la sorella al cancello e si ricorda di quando metà della plātsmaize era già sparita con la teglia ancora calda. «Skrēju» e «izcepšu» si possono dire con qualsiasi voce. «Čau» e l’appuntamento alla passerella danno alla lettura il tono di una telefonata fra amici.
+# Malti · Note di traduzione
+
+Ho usato il maltese scritto standard e la seconda persona singolare. Il pronome *int* compare quando serve a distinguere chi scrive da chi ascolta. Per le istruzioni bastano imperativi come *ikteb* (scrivi) e *agħfas* (premi). Quando il programma descrive ciò che sta facendo, parla in prima persona, per esempio *Qed inħejji l-vuċi*.
+
+## Glossario
+
+| Italiano | Maltese |
+| --- | --- |
+| voce | vuċi |
+| voce propria | vuċi personali |
+| riunione | laqgħa |
+| app della riunione | l-app tal-laqgħa |
+| microfono | mikrofonu |
+| microfono virtuale | mikrofonu virtwali |
+| finestra | tieqa |
+| riga di stato | linja tal-istat |
+| frase | sentenza |
+| messaggio della finestra | messaġġ fit-tieqa |
+| bolla | bużżieqa |
+| cronologia | kronoloġija |
+| registrazione | reġistrazzjoni |
+| messaggio vocale | messaġġ bil-vuċi |
+| tratto di registrazione | parti mir-reġistrazzjoni |
+| pacchetto | pakkett |
+| file | fajl |
+| cartella | fowlder |
+| impronta del file | marka diġitali tal-fajl |
+| scarica | Niżżel |
+| ascolta | Isma’ |
+| di’ | Għid |
+| ferma | Waqqaf |
+| pronta | Lesta |
+| come si risolve | Kif issolviha |
+| crea la tua voce | Oħloq il-vuċi tiegħek |
+| ripeti una frase | Irrepeti |
+| rifai la registrazione o l’importazione | Erġa’ ibda |
+
+## Esempi e nomi dei comandi
+
+Le voci di Kalliope parlano solo italiano. Ho conservato anche il testo italiano scritto nella scena della pagina di stato e la parola “prova” del comando da terminale. Ho tradotto in maltese il brano che la persona legge al microfono per registrare la propria voce.
+
+Per la tastiera ho usato *Enter*, *Esc* e *Alt+Space*. Nel percorso di Zoom ho mantenuto *Settings → Audio → Microphone*, per chi usa l’interfaccia inglese.
+
+Resta un dubbio sulla dicitura del menu del desktop per «Sempre in primo piano». Ho usato *Dejjem fuq* sia nel sito sia nel programma. La dicitura esatta può variare con il desktop e con la lingua dei suoi menu.
+
+## Seconda lettura con la finestra
+
+Ho riletto le 529 voci del sito e le 175 del programma. *Lura għall-kitba* indica già il ritorno all’area di scrittura. Per «Ripeti» sulla frase già detta ho scelto *Irrepeti*. Per rifare una registrazione o scegliere un altro file, *Erġa’ ibda* indica che si ricomincia. *Erġa’ pprova* resta l’invito a riprovare dopo un errore.
+
+Nella guida, «Ma nsibx il-fajls tal-vuċi» riprende l’inizio dell’avviso sui file mancanti. La simulazione di installazione lo riporta per intero. Gli altri due errori citati nella guida riprendono le parole della finestra fino alla causa fornita dal sistema. Per il campione sul preventivo ho usato *Il-vuċi qalet:* prima della frase italiana pronunciata.
+
+### Diciture accorciate
+
+| Scena | Modifica e motivo |
+| --- | --- |
+| `voce-1`, `voce-errore` | *Irrekordja issa* alleggerisce il titolo della scheda. La prima parola scende da circa 186 a 149 px in Lexend a 28 px e lascia spazio accanto al pulsante tondo. Ho ridotto anche la riga sopra il titolo e le istruzioni per leggere il brano. |
+| `voce-importa`, `voce-3`, `voce-nome` | *1/3* al posto di *1 minn 3* recupera circa 38 px nella riga del passo. Nel terzo passo *Isma’ u semmiha* accorcia l’indicatore e *Isma’ u semmi l-vuċi* fa stare il titolo entro i 312 px disponibili. |
+| `voce-3`, `voce-nome`, `voce-crea` | *Isma’* al posto di *Isma’ r-reġistrazzjoni* libera circa 120 px per la forma d’onda e *Erġa’ ibda*. Durante l’ascolto il comando diventa *Waqqaf*. Ho reso più breve anche la conferma del permesso sotto il campo del nome. |
+| `voce-mic`, `voce-2`, `voce-suggerimento` | Ho accorciato il brano letto dalla persona, il suggerimento sul microfono e la spiegazione del cerchio. Nel contatore l’unità compare con il tempo registrato, poi *fadal* introduce i secondi che mancano. Si evita di spezzare il primo numero dalla sua unità. |
+| `voce-tratti` | *{inizio}–{fine}* compatta l’intervallo orario. Il dettaglio di ogni tratto e l’invito ad ascoltare e scegliere lasciano più spazio al pulsante. |
+| `parla` | *Esc iwaqqaf il-vuċi.* rende più breve l’indicazione accanto allo stato. La ricostruzione del sito e la guida riprendono la stessa frase. |
+
+### Osservazioni sui sei fogli
+
+| Foto | Cosa si vede |
+| --- | --- |
+| `mt_360x320_s1_scuro_1.png` | Nelle scene con la barra in alto, A+ esce dal bordo destro. In `scrive` l’ultima riga visibile della bozza italiana è tagliata sopra i comandi. Nelle bolle a riga singola si vede solo una parte della frase italiana, anche mentre scorre. |
+| `mt_360x320_s1_scuro_2.png` | In `info` è troncato il suffisso italiano *dimostrazione* del titolo della demo. In `voce-importa` il nome del primo passo arriva oltre il bordo destro. In `voce-3`, `voce-nome` e `voce-crea` la riga di ascolto taglia il comando a destra. Nel passaggio di registrazione il brano è già scorso e il contatore e le istruzioni proseguono sotto il bordo. In `voce-tratti` il piè di finestra lascia visibile solo il primo tratto. |
+| `mt_920x640_s1.75_scuro_1.png` | In `scrive` la bozza italiana si interrompe sopra la fila dei pulsanti. Le bolle della modalità compatta mostrano una porzione della frase. Le diciture maltesi di stato e di aiuto sono leggibili. |
+| `mt_920x640_s1.75_scuro_2.png` | In `info` parte dei crediti cade sotto l’area visibile. In `voce-mic`, `voce-2` e `voce-suggerimento` si vede la fine del brano. Nelle due scene di registrazione anche le istruzioni in basso sono parziali. In `voce-errore` il bordo superiore taglia l’indicatore del passo. In `voce-1` e `voce-tratti` le altre scelte proseguono sotto il bordo. |
+| `mt_920x640_s1_scuro_1.png` | Alla misura normale i pulsanti e gli stati maltesi risultano leggibili. La bolla compatta scorre su una sola riga. |
+| `mt_920x640_s1_scuro_2.png` | Si leggono i titoli, la riga di ascolto e i tre tratti individuati. In `voce-tratti` il campo del nome è visibile solo in parte sopra il piè di finestra. |
+
+Le misure delle nuove diciture sono state calcolate con Lexend del progetto. I fogli mostrano la versione precedente alla revisione. Le foto documentano ciò che è visibile nella posizione di scorrimento ripresa. Il suffisso *dimostrazione*, i nomi dei dispositivi, il nome di esempio *La voce di Anna* e il nome del file provengono dalla demo.
+
+## Applications menu
+
+| Campo | Testo | Retrotraduzione inglese |
+| --- | --- | --- |
+| GenericName | `Vuċi għas-sejħiet bil-vidjo` | `Voice for video calls` |
+| Comment | `Ikteb biex jisimgħuk waqt is-sejħiet bil-vidjo` | `Type so people can hear you during video calls` |
+| Keywords | `sinteżi tat-taħdit;text-to-speech;tts;vuċi;taħdit;mikrofonu;sejħa bil-vidjo;komunikazzjoni awmentattiva u alternattiva;aac;ma nistax nitkellem;` | `speech synthesis;text-to-speech;tts;voice;speaking;microphone;video call;augmentative and alternative communication;aac;I can’t speak;` |
+
+«Vuċi», «mikrofonu» e «sejħa bil-vidjo» riprendono il lessico della finestra. «Ma nistax nitkellem» permette di cercare il programma con le parole della persona stessa.
+Il nome maltese della comunicazione aumentativa segue l’uso dei servizi sanitari, mentre l’ente pubblico Aġenzija Sapport usa la sigla internazionale AAC. [Allied Health Services](https://alliedhealthservices.gov.mt/professjonijiet/diskors-u-lingwa/disturbi-tal-ispettru-tal-awtizmu/) · [Aġenzija Sapport](https://sapport.gov.mt/mt/mistoqsijiet-frekwenti/)
+«Sinteżi tat-taħdit» descrive la funzione in maltese. «Text-to-speech» è il nome usato anche dall’Università di Malta per il suo motore. [Università di Malta](https://www.um.edu.mt/newspoint/news/2020/02/maltese-speech-engine)
+
+Review: Nessuna modifica. «Ikteb biex jisimgħuk» dice con il tu della finestra che chi partecipa alla chiamata sente ciò che scrivi. «Ma nistax nitkellem» esprime il bisogno in prima persona e «aac» è la sigla usata dai servizi maltesi.
+
+## Personal voices (#30)
+
+Ho scelto *Neħħi* per la rimozione e *Vuċi mneħħija* per lo stato, con il participio al femminile come *vuċi*. *Erġa’ pprova* riprende gli altri errori.
+
+Review: Ho accorciato l’avviso per la finestra minima. «Terġa’ titkellem Giulia» indica chi parla dopo la rimozione e «oħloqha mill-ġdid» evita di ripetere «terġa’» nella stessa frase.
+
+## Windows and macOS suspended (30/11)
+
+«Pedaġġ» ricorre sia nella protesta sia in «triq bla pedaġġ», la strada gratuita che permetterebbe di riprendere il lavoro.
+
+## Licence texts (30/11)
+
+«Programm b’xejn li l-kodiċi tiegħu huwa pubbliku» riprende la pagina Windows e macOS. «Toffrih bi ħlas» comprende l’offerta del programma a pagamento.
+
+## Quick phrases (#34)
+
+«Sentenzi lesti» riprende la guida. «Neħħi» è il verbo della rimozione e «waħda» si riferisce a «sentenza», femminile.
+
+Review: «Ikteb bit-Taljan» entra nel campo stretto. «Anke waqt li tikteb» e «Il-vuċi tieqaf» rendono più diretta la spiegazione del gesto e dell’interruzione.
+
+## Versions of the voice (#37)
+
+«Verżjoni» identifica la voce da ascoltare e «parti» il tratto della registrazione. «Inħejji…» abbrevia lo stato «Qed inħejji l-vuċi…» accanto a «Isma’».
+
+Review: Il saluto identifica chi parla e la seconda frase dice in quali occasioni usa la voce. Entrambe si possono leggere senza indicare il genere di chi registra.
+
+## Proposed words and history (#35, #36)
+
+«Żomm» conserva la frase tra le «Sentenzi lesti». Il participio «Miżmuma» concorda con «sentenza». «Neħħi» riprende il comando di rimozione già presente nella finestra.
+
+Review: Nessuna modifica. «Żomm» e «Neħħi» si leggono per intero accanto a «Irrepeti». «Miżmuma» concorda con «sentenza».
+
+## Perché Kalliope (#38)
+
+Uso la seconda persona singolare, con «Int» nel riquadro di chi scrive. «Sentenzi lesti» e «kliem issuġġerit» riprendono il programma. «Sehem indaqs» richiama la home e il turno di parola in riunione.
+
+## Text to read, talking pace (V-6)
+
+La sorella invita a pranzo e chi parla propone di scendere al mare con il pallone. «Mela le!» è una risposta spontanea all’invito. Le forme «ħriġt» e «għedtilha» raccontano ciò che ha fatto chi legge senza rivelarne il genere.
+
+exec
+/bin/bash -lc "rg -n '36 second|36 s|sillab|durata' benchmarks/voce-propria | tail -35" in /workspace/kalliope
+exec
+/bin/bash -lc "ldconfig -p | rg -i 'espeak|flite|piper'; ls /usr/share | rg 'espeak|speech'" in /workspace/kalliope
+ succeeded in 0ms:
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2122:   "durata_s": 1.36,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2135:   "durata_s": 0.88,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2148:   "durata_s": 0.96,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2161:   "durata_s": 1.28,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2174:   "durata_s": 1.36,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2187:   "durata_s": 1.36,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2200:   "durata_s": 5.2,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2215:   "durata_s": 9.12,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2230:   "durata_s": 6.24,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2245:   "durata_s": 4.96,
+benchmarks/voce-propria/esiti/v1/valuta_ufficiale-24.json:2260:   "durata_s": 3.12,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:689:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:700:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:711:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:722:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:733:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:744:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:755:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:766:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:777:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:788:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:799:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:810:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:821:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:832:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:843:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:854:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:865:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:876:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:887:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:898:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:909:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:920:   "durata_ok": true,
+benchmarks/voce-propria/esiti/ricerca/M2d.json:931:   "durata_ok": true,
+benchmarks/voce-propria/esiti/v1/genera_ufficiale-6-r10.json:9: "durata_riferimento": 10.0,
+
+ succeeded in 0ms:
+speech-dispatcher
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+import re,pathlib
+for l in 'hu id lt lv mt'.split():
+ t=re.search('msgctxt \"programma.crea.ciao-sono-io-questa\"\\nmsgid \".*\"\\nmsgstr \"(.*)\"',pathlib.Path('website/lingue',l+'.po').read_text())[1];print(l,len(t.split()),len(t))
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+hu 90 562
+id 90 544
+lt 86 561
+lv 86 539
+mt 78 541
+
+exec
+/bin/bash -lc "rg --files --hidden --no-messages /usr /opt /home/dev /workspace/kalliope/materiali-locali -g '*espeak*' -g '*speech*synth*' -g '*flite*' | head -80" in /workspace/kalliope
+ succeeded in 462ms:
+/home/dev/.local/arch-prova-b/root/etc/speech-dispatcher/modules/espeak-ng-mbrola-generic.conf
+/home/dev/.local/arch-prova-b/root/etc/speech-dispatcher/modules/espeak-ng.conf
+/home/dev/.local/arch-prova-b/root/etc/speech-dispatcher/modules/espeak-ng-mbrola.conf
+/home/dev/.local/arch-prova-b/root/usr/bin/flite_cmu_us_slt
+/home/dev/.local/arch-prova-b/root/usr/bin/flite_cmu_us_kal16
+/home/dev/.local/arch-prova-b/root/usr/bin/flite
+/home/dev/.local/arch-prova-b/root/usr/include/flite/flite_version.h
+/home/dev/.local/arch-prova-b/root/usr/include/flite/flite.h
+/usr/x86_64-w64-mingw32/include/windows.media.speechsynthesis.h
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_cmu_indic_lex.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_cmu_us_slt.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_cmu_indic_lang.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_usenglish.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_cmu_us_kal16.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/speech-dispatcher/speech-dispatcher-modules/sd_espeak-ng
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite.so.2.2
+/home/dev/.local/arch-prova-b/root/usr/lib/libflite_cmulex.so.2.2
+/usr/i686-w64-mingw32/include/windows.media.speechsynthesis.h
+/usr/lib/speech-dispatcher/speech-dispatcher-modules/sd_espeak-ng
+/home/dev/.config/google-chrome/optimization_guide_model_store/25/0279B390171C24EA/67341E27C0742466/visual_model_desktop.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/25/0279B390171C24EA/67341E27C0742466/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/58/0279B390171C24EA/9AA3913D7D711B83/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/9/0279B390171C24EA/49F43B37FC15CBC5/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/43/0279B390171C24EA/DCAC3ABA1C2F7E36/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/2/0279B390171C24EA/794679B60F8293B8/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/52/0279B390171C24EA/A9F05287A919DA3A/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/45/0279B390171C24EA/3B8DDD96A63B7B70/model.tflite
+/home/dev/.config/google-chrome/optimization_guide_model_store/26/0279B390171C24EA/7C2C937E03897980/model.tflite
+/home/dev/.config/google-chrome/OptGuidePredictionModels/GeolocationPermissions/2026.11.18.1620/model.tflite
+/home/dev/.config/google-chrome/OptGuidePredictionModels/GeolocationPermissions/2026.12.2.1601/model.tflite
+/home/dev/.config/google-chrome/OptGuidePredictionModels/GeolocationPermissions/2026.12.3.1601/model.tflite
+/home/dev/.local/arch-prova-b/root/usr/share/speech-dispatcher/conf/modules/espeak.conf
+/home/dev/.local/arch-prova-b/root/usr/share/speech-dispatcher/conf/modules/espeak-ng.conf
+/home/dev/.local/arch-prova-b/root/usr/share/speech-dispatcher/conf/modules/espeak-ng-mbrola.conf
+/home/dev/.local/arch-prova-b/pkg/flite-2.2-2-x86_64.pkg.tar.zst
+/usr/share/speech-dispatcher/conf/modules/espeak.conf
+/usr/share/speech-dispatcher/conf/modules/espeak-ng.conf
+/usr/share/speech-dispatcher/conf/modules/espeak-ng-mbrola.conf
+/usr/include/wine/windows/windows.media.speechsynthesis.idl
+/usr/include/wine/windows/windows.media.speechsynthesis.h
+/home/dev/.local/arch-utente/root/etc/speech-dispatcher/modules/espeak-ng-mbrola-generic.conf
+/home/dev/.local/arch-utente/root/etc/speech-dispatcher/modules/espeak-ng.conf
+/home/dev/.local/arch-utente/root/etc/speech-dispatcher/modules/espeak-ng-mbrola.conf
+/home/dev/.local/arch-utente/root/usr/bin/flite_cmu_us_slt
+/home/dev/.local/arch-utente/root/usr/bin/flite_cmu_us_kal16
+/home/dev/.local/arch-utente/root/usr/bin/flite
+/home/dev/.local/arch-utente/root/usr/include/flite/flite_version.h
+/home/dev/.local/arch-utente/root/usr/include/flite/flite.h
+/home/dev/.local/arch-utente/root/usr/lib/libflite_cmu_indic_lex.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/libflite_cmu_us_slt.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/libflite_cmu_indic_lang.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/libflite_usenglish.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/libflite_cmu_us_kal16.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/speech-dispatcher/speech-dispatcher-modules/sd_espeak-ng
+/home/dev/.local/arch-utente/root/usr/lib/libflite.so.2.2
+/home/dev/.local/arch-utente/root/usr/lib/libflite_cmulex.so.2.2
+/home/dev/.local/arch-utente/root/usr/share/speech-dispatcher/conf/modules/espeak.conf
+/home/dev/.local/arch-utente/root/usr/share/speech-dispatcher/conf/modules/espeak-ng.conf
+/home/dev/.local/arch-utente/root/usr/share/speech-dispatcher/conf/modules/espeak-ng-mbrola.conf
+/home/dev/.local/arch-utente/pkg/flite-2.2-2-x86_64.pkg.tar.zst
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/25/0279B390171C24EA/6877B5C9A27FE4F8/visual_model_desktop.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/25/0279B390171C24EA/6877B5C9A27FE4F8/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/58/0279B390171C24EA/621391890CDC84DD/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/9/0279B390171C24EA/A5647E8A45A5BCD0/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/43/0279B390171C24EA/6274EFA125288D8B/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/2/0279B390171C24EA/515031F13EF57DDA/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/45/0279B390171C24EA/14D3446D03A16807/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/OptGuidePredictionModels/GeolocationPermissions/2026.12.3.1601/model.tflite
+/home/dev/.local/cumino-dev/chrome-whatsapp/optimization_guide_model_store/26/0279B390171C24EA/4E5171C5AD7062B3/model.tflite
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+additions = {
+    'hu': [('fahéjat.', 'Láttad már a nagymamám kockás füzetét? Onnan van a recept.'), ('tóhoz.', 'Csomagoljunk pár szeletet, a stégen majd megesszük"'!'"')],
+    'id': [('buat kamu.', 'Mau coba bikin sendiri pakai resep Nenek? Aku masih punya pisang matang di dapur.'), ('minum teh.', 'Kalau datang lebih awal, kamu bisa ikut goreng pisangnya"'!'"')],
+    'lt': [('taip kvepia"'!'"', 'O žinai, kur radau močiutės receptą? Jos senoj užrašų knygelėj, tarp dviejų sulipusių lapų.'), ('mažą ledainę"'!'"', 'Šįkart tai būtinai paragausiu tų mėlynių ledų"'!'"')],
+    'lv': [('jau apēsta"'!'"', 'Zini, kur es atradu vecmāmiņas recepti? Tā bija ielikta starp mūsu vecā albuma lapām.'), ('līdz ezeram.', 'Ja paliks kāds gabaliņš, apēdīsim to ezera krastā"'!'"')],
+    'mt': [('bil-kannella"'!'"', 'Taf fejn sibt ir-riċetta tan-nanna? Kienet fuq wara ta’ ritratt antik li kellha fil-kexxun.'), ('il-baħar.', 'Jekk ikun għad fadal xi biċċa torta, nieħduha magħna u naqsmuha bejnietna wara l-logħba"'!'"')],
+}
+pattern = re.compile(r'"'^#, kalliope-slint, fuzzy'"\\n(?:#\\|["'^'"\\n]*\\n)+(msgctxt \"programma\\.crea\\.ciao-sono-io-questa\"\\nmsgid \"["'^'"\\n]*\"\\nmsgstr \")(["'^'"\\n]*)\""'$'"', re.M)
+for lang, changes in additions.items():
+    path = Path('website/lingue', lang + '.po')
+    original = path.read_bytes().decode()
+    match, = pattern.finditer(original)
+    old = new = match[2]
+    for anchor, extra in changes:
+        assert new.count(anchor) == 1
+        new = new.replace(anchor, anchor + ' ' + extra)
+    assert new.count('?') == old.count('?') + 1 and new.count('"'!'"') == old.count('"'!'"') + 1 and new.endswith('?')
+    updated = original[:match.start()] + '#, kalliope-slint\\n' + match[1] + new + '\"' + original[match.end():]
+    path.write_bytes(updated.encode())
+    print(lang, 'words', len(old.split()), len(new.split()), 'added characters', f'{len(new)/len(old)-1:.1%}')
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+hu words 90 107 added characters 19.8%
+id words 90 113 added characters 25.7%
+lt words 86 107 added characters 24.8%
+lv words 86 108 added characters 25.4%
+mt words 78 106 added characters 33.5%
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+changes = {
+    'hu': [('Onnan van a recept.', 'Onnan van ez a recept.')],
+    'lt': [('O žinai, kur radau močiutės receptą?', 'O žinai, kur vakar radau močiutės receptą?')],
+    'mt': [('Kienet fuq wara ta’ ritratt antik li kellha fil-kexxun.', 'Fuq wara ta’ ritratt li kien hemm ġo kexxun.'),
+           ('Jekk ikun għad fadal xi biċċa torta, nieħduha magħna u naqsmuha bejnietna wara l-logħba"'!'"', 'Jekk tibqa’ xi biċċa torta, ħa nieħduha magħna u nikluha hemm wara li nilagħbu ftit"'!'"')]
+}
+for lang, items in changes.items():
+    p = Path('website/lingue', lang + '.po')
+    data = p.read_bytes()
+    for old,new in items:
+        assert data.count(old.encode()) == 1
+        data = data.replace(old.encode(), new.encode())
+    p.write_bytes(data)
+PY" in /workspace/kalliope
+ succeeded in 0ms:
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check lt --complete' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check hu --complete' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check id --complete' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check lv --complete' in /workspace/kalliope
+exec
+/bin/bash -lc 'python3 -I tools/translations.py check mt --complete' in /workspace/kalliope
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+import re
+for lang in 'hu id lt lv mt'.split():
+    entry, = [e for e in Path('website/lingue', lang + '.po').read_text().split('\\n\\n') if 'msgctxt \"programma.crea.ciao-sono-io-questa\"' in e]
+    assert '#, kalliope-slint\\n' in entry and '#|' not in entry and 'fuzzy' not in entry
+    text = re.search(r'"'^msgstr "(.*)"$'"', entry, re.M)[1]
+    assert not re.search(r'[\\d\\u200e\\u200f\\u202a-\\u202e]', text) and text.endswith('?')
+    print(lang, len(text.split()), len(text), round(len(text.split()) / 180 * 60,1))
+PY" in /workspace/kalliope
+ succeeded in 40ms:
+hu 108 676 36.0
+id 113 684 37.7
+lt 108 706 36.0
+lv 108 676 36.0
+mt 107 707 35.7
+
+ succeeded in 854ms:
+hu: 807/807 entries ready
+
+ succeeded in 858ms:
+id: 807/807 entries ready
+
+ succeeded in 902ms:
+lt: 807/807 entries ready
+
+ succeeded in 1104ms:
+mt: 807/807 entries ready
+
+ succeeded in 1134ms:
+lv: 807/807 entries ready
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+p = Path('website/lingue/mt.po')
+original = p.read_bytes()
+old = 'Fuq wara ta’ ritratt li kien hemm ġo kexxun.'.encode()
+new = 'Fuq wara ta’ ritratt antik li kien hemm ġo kexxun.'.encode()
+assert original.count(old) == 1
+p.write_bytes(original.replace(old, new))
+text = p.read_text().split('msgctxt \"programma.crea.ciao-sono-io-questa\"\\n')[1].split('msgstr \"', 1)[1].split('\"\\n',1)[0]
+assert len(text.split()) == 108
+PY
+python3 -I tools/translations.py check mt --complete" in /workspace/kalliope
+ succeeded in 717ms:
+mt: 807/807 entries ready
+
+codex
+Ogni brano conserva la scena e la domanda finale, con una domanda e un’esclamazione in più. Le durate sono stime a 180 parole al minuto. La verifica con una registrazione reale resta aperta.
+
+- **hu · Ungherese** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **id · Indonesiano** — 113 parole, 37,7 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **lt · Lituano** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **lv · Lettone** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **mt · Maltese** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+hook: Stop
+hook: Stop Completed
+tokens used
+39.285
+Ogni brano conserva la scena e la domanda finale, con una domanda e un’esclamazione in più. Le durate sono stime a 180 parole al minuto. La verifica con una registrazione reale resta aperta.
+
+- **hu · Ungherese** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **id · Indonesiano** — 113 parole, 37,7 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **lt · Lituano** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **lv · Lettone** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.
+- **mt · Maltese** — 108 parole, 36 secondi stimati. Controllo completo superato, 807/807 voci pronte.

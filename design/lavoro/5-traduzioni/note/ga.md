@@ -115,3 +115,7 @@ Review: Nessuna modifica. «Coinnigh», «Bain» e «Abair arís» si rivolgono 
 ## Perché Kalliope (#38)
 
 Uso «tú» per chi legge e «Tusa» nel riquadro. «Focail mholta» e «abairtí réamhdhéanta» riprendono il programma. «Tá» e «Níl» sono le due risposte brevi della scena. «Ní thaifeadann Kalliope an comhrá» si riferisce alla conversazione durante la chiamata.
+
+## Text to read, talking pace (V-6)
+
+Al cancello la sorella invita chi racconta al pranzo di domenica. «Tiocfaidh mé cinnte!» riprende il verbo dell’invito, come si fa rispondendo di sì in irlandese. «D’ól mé» e «rinne mé» valgono per ogni lettore. «Tar linn!» porta nella scena anche l’amico in ascolto.

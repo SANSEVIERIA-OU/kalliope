@@ -117,3 +117,7 @@ Review: «Satz aus dem Verlauf» annuncia da dove viene la frase e riprende «Ve
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «du», «Meeting», «fertige Sätze» e «Wortvorschläge». «Auf Augenhöhe» descrive il turno di parola. I tasti seguono la finestra, con «Strg» per Control e «Enter» per Invio.
+
+## Text to read, talking pace (V-6)
+
+Felix invita a pranzo mentre il cane porta la baguette in bocca. Il passaggio al presente in «Und wer steht vor der Tür?» fa sentire la sorpresa. «Ich hab» e «Wie wär’s» seguono il parlato e lasciano aperto il genere di chi legge.

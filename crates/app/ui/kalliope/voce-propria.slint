@@ -675,8 +675,8 @@ component PassoAscolta inherits VerticalLayout {
 export component CreaVoce inherits Rectangle {
     // the steps exist only while the screen is on: each takes the keyboard focus when it comes, so it never falls into the void
     in property <bool> attiva: true;
-    // TRANSLATORS: The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
-    in property <string> da-leggere: @tr("programma.crea.ciao-sono-io-questa" => "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?");
+    // TRANSLATORS: The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
+    in property <string> da-leggere: @tr("programma.crea.ciao-sono-io-questa" => "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?");
     // the three steps with their names need about 730 px at 100%: below that, only the step one is on, with «n di 3»
     property <bool> stretta: root.width < Token.soglia-minima * 1.3 * Aspetto.scala;
     background: Token.fondo;
@@ -711,8 +711,8 @@ export component CreaVoce inherits Rectangle {
         Text { transform-scale-x: Token.verso; horizontal-alignment: Aspetto.inizio; line-height-factor: Aspetto.interlinea;
             // TRANSLATORS(programma.crea.titolo-scegli): The title of the first step of creating a voice: how the person wants to create it.
             text: Creazione.passo == 0 ? @tr("programma.crea.titolo-scegli" => "Come vuoi creare la tua voce?")
-                // TRANSLATORS(programma.crea.titolo-leggi): The title of the step where the person reads a text aloud, calmly.
-                : Creazione.passo == 1 ? @tr("programma.crea.titolo-leggi" => "Leggi ad alta voce, con calma")
+                // TRANSLATORS(programma.crea.titolo-leggi): The title of the step where the person reads a text aloud the way they talk every day, with the questions and exclamations heard as such (not slowly, not like a news reader).
+                : Creazione.passo == 1 ? @tr("programma.crea.titolo-leggi" => "Leggi ad alta voce, come parli")
                 // TRANSLATORS(programma.crea.titolo-nome): The title of the last step: listen to the voice and give it a name («la» is the voice).
                 : @tr("programma.crea.titolo-nome" => "Ascoltala e dalle un nome");
             font-size: Token.corpo-titolo * Aspetto.scala;

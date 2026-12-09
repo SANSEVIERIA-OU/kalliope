@@ -112,3 +112,7 @@ Review: «Fără sugestii» spiega cosa succede scegliendo la voce e si legge be
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tu», «întâlnire» per la riunione e «fraze pregătite» per le frasi pronte. «De la egal la egal» riprende la home. Nell’avvertenza «de uz general» precisa lo scopo del programma.
+
+## Text to read, talking pace (V-6)
+
+Sulle scale c’è Radu con il cane. Le forme «ce-am pățit» e «am zbughit-o» danno alla corsa del mattino il ritmo di un racconto fra amici e si possono leggere indipendentemente dal genere. L’invito «Hai și tu la masă!» si rivolge direttamente a chi ascolta.

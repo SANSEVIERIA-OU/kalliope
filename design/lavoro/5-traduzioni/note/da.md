@@ -111,3 +111,7 @@ Review: no change.
 ## Perché Kalliope (#38)
 
 Uso «du» nel testo e «Dig» sulla tessera, come nella riunione del sito. Ho scelto «På lige fod» per il turno di parola e «Et øjeblik, jeg skriver lige» per la breve pausa mentre si scrive. «Faste sætninger» e «ordforslag» riprendono i nomi del programma.
+
+## Text to read, talking pace (V-6)
+
+Una mela sfugge a Mads e rotola fino alla scarpa di chi racconta. «Jeg hev jakken på» e «Det kan du tro!» danno al racconto il tono di una chiacchierata. I verbi in prima persona vanno bene per chiunque legga e l’invito a pranzo usa le virgolette danesi »…«.

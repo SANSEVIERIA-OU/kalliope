@@ -1,0 +1,4 @@
+- **sl · Sloveno** — 807/807 voci pronte. Lettura stimata a 190 parole al minuto: **36,0 secondi**.
+- **sv · Svedese** — 807/807 voci pronte. Lettura stimata a 190 parole al minuto: **39,8 secondi**.
+- **ur · Urdu** — 807/807 voci pronte. Lettura stimata a 190 parole al minuto: **37,9 secondi**.
+- **zh · Cinese** — 807/807 voci pronte. Lettura stimata a 6 caratteri al secondo: **36,5 secondi**.

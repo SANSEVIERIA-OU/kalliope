@@ -1,0 +1,5 @@
+- **fi · Finlandese** — 99 parole (+22%), 36 s stimati a 165 parole/min. Verifica superata, 807/807 voci pronte.
+- **fr · Francese** — 125 parole (+26%), 36 s stimati a 208 parole/min. Verifica superata, 807/807 voci pronte.
+- **ga · Irlandese** — 129 parole (+22%), 36 s stimati a 215 parole/min. Verifica superata, 807/807 voci pronte.
+- **hi · Hindi** — 130 parole (+21%), 36 s stimati a 217 parole/min. Verifica superata, 807/807 voci pronte.
+- **hr · Croato** — 122 parole (+23%), 36 s stimati a 203 parole/min. Verifica superata, 807/807 voci pronte.

@@ -873,6 +873,7 @@ fn load(config: &Config, id: &VoiceId) -> Result<Box<dyn Speaker>, String> {
             }
             let options = PocketOptions {
                 ort_lib: config.ort_lib.clone(),
+                temperature: Some(kalliope_voice::pocket::OWN_VOICE_TEMPERATURE),
                 ..PocketOptions::default()
             };
             let model = Pocket::load(&config.pocket_dir, &options).map_err(|e| e.to_string())?;

@@ -1060,7 +1060,7 @@ mod tests {
 
     #[test]
     fn the_sentence_to_listen_to_is_not_in_the_text_to_read() {
-        let read = "Ciao, sono io. Questa è la mia voce";
+        let read = "Ciao, sono io! Questa è la mia voce";
         assert!(!TRIAL_SENTENCE.contains(read));
         assert!(
             TRIAL_SENTENCE

@@ -107,3 +107,7 @@ Review: «Klávesou Delete odstraníte tuto větu z historie» nomina subito il 
 ## Perché Kalliope (#38)
 
 Mantengo il *vykání* e l’infinito sui pulsanti, come in *Přehrát psaní znovu*. *V chatu* e *na schůzce* distinguono i due momenti della scena. *Připravené věty* e *navrhovaná slova* sono le diciture del programma.
+
+## Text to read, talking pace (V-6)
+
+Davanti a casa Jirka perde i panini dalla sporta e invita a pranzo chi lo aiuta. «Popadnu» e «chytím» danno ritmo alla scena e lasciano aperto il genere di chi parla. Il titolo usa il *vykání*, fra amici si passa a «Máš chvilku?».

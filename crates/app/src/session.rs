@@ -669,6 +669,7 @@ impl Session {
             pocket_dir: catalog::pocket_dir(),
             options: kalliope_voice::pocket::PocketOptions {
                 ort_lib: kalliope_voice::find_runtime(),
+                temperature: Some(kalliope_voice::pocket::OWN_VOICE_TEMPERATURE),
                 ..Default::default()
             },
         }

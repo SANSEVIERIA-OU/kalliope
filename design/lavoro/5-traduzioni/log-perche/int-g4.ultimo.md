@@ -1,0 +1,5 @@
+- Ungherese (`hu`) — titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- Indonesiano (`id`) — titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- Lituano (`lt`) — titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- Lettone (`lv`) — titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- Maltese (`mt`) — titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.

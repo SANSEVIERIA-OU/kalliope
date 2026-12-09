@@ -108,3 +108,7 @@ Review: Nessuna modifica. «احفظ» e «احذف» sono brevi come «كرّر
 ## Perché Kalliope (#38)
 
 Uso il singolare diretto dell’interfaccia. «خارج الحوار» descrive chi resta fuori dalla conversazione anche quando è presente nella chiamata. «الجمل الجاهزة» e «الكلمات المقترحة» riprendono la finestra, così come «Ctrl مع 2» e «Alt مع 1».
+
+## Text to read, talking pace (V-6)
+
+La mattina comincia con il richiamo del venditore di verdure e una mela che rotola per le scale. «شربت» e «التقطتها» lasciano aperto il genere di chi racconta. Anche l’invito del vicino, «ما رأيك أن نتغدى معًا يوم الأحد؟», funziona per chiunque legga.

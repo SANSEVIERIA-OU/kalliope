@@ -103,3 +103,7 @@ Review: no change. «Bewaar», «Verwijder» e «Herhaal» sono tre imperativi b
 ## Perché Kalliope (#38)
 
 Uso «je» nel testo e «Jij» sulla tessera della riunione. «In de chat» e «Met Kalliope» distinguono i due modi di intervenire. Per i comandi riprendo «kant-en-klare zinnen», «woordsuggesties» e il collegamento «Wat werkt er al?» già presenti sul sito.
+
+## Text to read, talking pace (V-6)
+
+Il narratore corre fuori e incontra Bram con il cane. «En ik maar denken» fa sentire la sorpresa per la sveglia, mentre «Schuif toch aan!» è un invito a tavola fra amici. «Ik pak» e «ik neem» vanno bene per chiunque legga.

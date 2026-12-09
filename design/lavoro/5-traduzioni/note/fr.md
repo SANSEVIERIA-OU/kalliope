@@ -112,3 +112,7 @@ Review: no change. «Garder» e «Répéter» usano entrambi l’infinito. «Auc
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «vous» e gli infiniti sui pulsanti. «Phrases prêtes à dire» e «suggestions de mots» riprendono la finestra. «En marge de la conversation» descrive dove resta la frase scritta in chat.
+
+## Text to read, talking pace (V-6)
+
+«Lisez» conserva il *vous* della finestra. Nel racconto si dà del *tu* a un amico che conosce già la torta di pere. La sorpresa sulle scale e il ricordo dell’ultima fetta fanno cambiare tono. «J’ai pris» e «je tombe» lasciano aperto il genere di chi parla.

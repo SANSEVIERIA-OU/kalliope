@@ -113,3 +113,7 @@ Review: no change.
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tu» e ripreso «наравно с другите» dalla home. Nella finestra «И аз мисля така» rende «Sono d’accordo» senza indicare il genere di chi parla.
+
+## Text to read, talking pace (V-6)
+
+Davanti al portone Жоро ha le borse piene e il cane tira il guinzaglio. Il racconto passa da «грабнах» a «кого виждам» quando compare Жоро. Entrambe le forme lasciano aperto il genere di chi legge. L’invito a pranzo usa il «tu».

@@ -116,3 +116,7 @@ Review: «آپ نے پہلے کہا تھا» introduce la frase già detta con l
 ## Perché Kalliope (#38)
 
 Uso «آپ» e gli imperativi cortesi del sito. «تیار جملے» e «تجویز کردہ الفاظ» sono le diciture della finestra. Nella prima frase pronta, «مجھے لکھ لینے دیں» chiede il tempo di scrivere senza indicare il genere di chi parla. «Alt اور 1» segue la scorciatoia del programma.
+
+## Text to read, talking pace (V-6)
+
+La sorella invita a pranzo e chi parla offre il *kheer* al cardamomo. In *میں نے جھٹ پٹ چائے پی* il verbo concorda con il tè. La domanda finale sulle mandorle e i pistacchi usa *آپ*, la forma di cortesia della finestra.

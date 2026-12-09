@@ -1,0 +1,5 @@
+- **de · Tedesco** — «Lies so vor, wie du sprichst». Brano e note V-6 aggiornati. 807/807 voci pronte.
+- **el · Greco** — «Διάβασε δυνατά, όπως μιλάς». Brano e note V-6 aggiornati. 807/807 voci pronte.
+- **en · Inglese** — «Read out loud the way you talk». Brano e note V-6 aggiornati. 807/807 voci pronte.
+- **es · Spagnolo** — «Lee en voz alta como hablas». Brano e note V-6 aggiornati. 807/807 voci pronte.
+- **et · Estone** — «Loe ette nii, nagu sa räägid». Brano e note V-6 aggiornati. 807/807 voci pronte.

@@ -112,3 +112,7 @@ Review: «Brez predlogov» completa «Brez» e chiarisce cosa si disattiva anche
 ## Perché Kalliope (#38)
 
 Mantengo il *tikanje*, anche nel pulsante *Znova prikaži pisanje*. *V klepetu* indica la chat scritta, *na sestanku* la riunione. Le frasi del disegno sono in sloveno e si chiamano *pripravljene povedi*, come nella finestra.
+
+## Text to read, talking pace (V-6)
+
+La sveglia che tace, le chiavi nella scarpa e il cane del vicino danno al racconto tre piccoli soprassalti. Il presente narrativo di *pogledam* e *najdem* lascia aperto il genere di chi legge. *Greš tudi ti z nami?* invita direttamente chi ascolta, con il tu della finestra.

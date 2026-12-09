@@ -4955,12 +4955,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "Dit is mijn stem of ik heb toestemming van de spreker om deze stem te gebruiken."
 
-#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
+#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
-msgstr "Hoi, ik ben het. Dit is mijn stem, voor vergaderingen en voor de mensen van wie ik hou. Vanmorgen deed ik het keukenraam open terwijl ik wachtte tot het water kookte. De bakker op de hoek had net brood gebakken. Wat rook dat lekker! Even later belde mijn zus. ‘Kom je zondag bij me lunchen?’ vroeg ze. Ik zei meteen ja. Ik zou iets lekkers meenemen. Ik dacht aan een rond brood, een stuk oude kaas en wat rijpe peren. Ik vind het fijn als we na het eten nog even blijven zitten. Waar heb jij trek in?"
+msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+msgstr "Hoi, ik ben het! Zo klinkt mijn stem als ik met je praat. Heb je even? Mijn wekker ging vanmorgen niet af. En ik maar denken dat het nog vroeg was! Jas aan en naar buiten! En wie staat daar op de stoep? Bram, met zijn hond. ‘Kom je zondag bij ons eten?’ vraagt hij. Ja, natuurlijk kom ik! Ik neem appeltaart mee. Met een flinke snuf kaneel, weet je nog? Daar ruikt straks het hele huis naar! Mijn oma deed er altijd rozijnen in. Vind jij die ook zo lekker? En jij, heb je zondag al iets te doen? Schuif toch aan! Dan snij ik voor jou ook een stuk af. En de slagroom klop ik pas op als we er zijn! Bel je me vanavond even?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4969,12 +4969,12 @@ msgctxt "programma.crea.titolo-scegli"
 msgid "Come vuoi creare la tua voce?"
 msgstr "Hoe wil je je stem maken?"
 
-#. The title of the step where the person reads a text aloud, calmly.
+#. The title of the step where the person reads a text aloud the way they talk every day, with the questions and exclamations heard as such (not slowly, not like a news reader).
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.titolo-leggi"
-msgid "Leggi ad alta voce, con calma"
-msgstr "Lees rustig hardop"
+msgid "Leggi ad alta voce, come parli"
+msgstr "Lees hardop zoals je praat"
 
 #. The title of the last step: listen to the voice and give it a name («la» is the voice).
 #: crates/app/ui/kalliope/voce-propria.slint

@@ -4955,12 +4955,12 @@ msgctxt "programma.crea.mia-voce-oppure-persona"
 msgid "È la mia voce, oppure la persona che parla mi ha dato il permesso di usarla."
 msgstr "यह मेरी आवाज़ है या जिसकी आवाज़ है, उनसे मैंने इसे इस्तेमाल करने की इजाज़त ली है।"
 
-#. The text the person reads aloud to make a voice from: about 45 seconds read calmly, in the first person, with a question, an exclamation, a quote and a list, so that every sound of the language comes in; keep it natural and about as long, and do not translate word for word if another everyday scene sounds more natural
+#. The text the person reads aloud to make a voice from: about 50 seconds read the way one talks to a friend (it must give at least 36 seconds of voice to a fast talker), in the first person, so that every sound of the language comes in. The voice learns its melody from it: keep a question and an exclamation in every three or four lines, as here, keep it as long (not shorter), avoid words that say whether the reader is a man or a woman, and do not translate word for word if another everyday scene sounds more natural
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.ciao-sono-io-questa"
-msgid "Ciao, sono io. Questa è la mia voce, per le riunioni e per le persone a cui voglio bene. La leggo con calma, come parlo ogni giorno. Stamattina, prima di uscire, ho aperto la finestra: c'era un sole bellissimo! Poi ho chiamato mia sorella. «Vieni a pranzo domenica?», mi ha chiesto. Le ho detto di sì, e che il dolce lo porto io: una torta di mele, con lo zucchero e un pizzico di cannella. Mi piacciono le cose semplici: un libro, una passeggiata in campagna, gli amici che ridono a tavola, il profumo del pane appena sfornato. E a te, che cosa piace?"
-msgstr "नमस्ते, ये मैं हूँ। ये मेरी आवाज़ है, मीटिंग के लिए और अपनों से बात करने के लिए। आज सुबह मैंने खिड़की खोली तो मिट्टी की खुशबू आई। क्या सुहानी हवा थी! मैंने चाय का पानी चढ़ाया ही था कि मेरी बहन का फ़ोन आया। उसने पूछा, “रविवार को दोपहर का खाना साथ खाएँ?” मैंने कहा, “हाँ, और मीठा मेरी तरफ़ से।” मैंने रसोई में झाँककर देखा। चावल, दूध और इलायची तो घर में ही थे। बस थोड़ी चीनी लानी थी। खीर की खुशबू से मुझे बचपन के दिन याद आते हैं। आपको किस चीज़ की खुशबू सबसे अच्छी लगती है?"
+msgid "Ciao, sono io! Questa è la mia voce, quella di tutti i giorni. Hai un minuto? Ti racconto la mia mattina. La sveglia non ha suonato, figurati! Ho bevuto il caffè in piedi, ho preso la sciarpa e via, di corsa. E sai chi ho incontrato sotto casa? Giorgio, con il cane e due borse della spesa. «Vieni a pranzo domenica?», mi ha chiesto. Ma certo che vengo! Porto io il dolce: una torta di mele, con lo zucchero e un pizzico di cannella. Che buona! La ricetta è quella di mia nonna, te la ricordi? E tu, che cosa fai nel fine settimana? Esci, leggi, guardi un film? Io sogno una gita al lago, con gli amici che ridono a tavola. Che ne dici, ci stai? Prendiamo il primo treno, così abbiamo tutta la giornata! Dai, organizziamo! Ci sentiamo presto, va bene?"
+msgstr "अरे, मैं हूँ! यही है मेरी रोज़ की आवाज़। ज़रा सुनिए, आज सुबह क्या हुआ, पता है? अलार्म बजा ही नहीं! मैंने जल्दी से चाय पी और दरवाज़ा खोला। बाहर कौन था? मेरी बहन, दोनों हाथों में आम के थैले! उसने पूछा, “रविवार को हमारे यहाँ खाना खाएँ?” मैंने कहा, “हाँ, और खीर मेरी तरफ़ से!” आपको याद है पिछली बार क्या हुआ था? कटोरा भरकर खीर थी और मेरे लिए एक चम्मच भी नहीं बची! इस बार थोड़ा ज़्यादा दूध ले लूँ? हाँ, और इलायची भी! नानी इलायची सिल पर पीसती थीं, याद है आपको? खाने के बाद झील के किनारे बैठें? वहाँ की चाय भी कमाल की है! चटाई भी रख लें, फिर पेड़ की छाँव में जितनी देर मन करे, बैठें! तो रविवार का दिन पक्का समझूँ?"
 
 #. The title of the first step of creating a voice: how the person wants to create it.
 #: crates/app/ui/kalliope/voce-propria.slint
@@ -4969,12 +4969,12 @@ msgctxt "programma.crea.titolo-scegli"
 msgid "Come vuoi creare la tua voce?"
 msgstr "अपनी आवाज़ कैसे बनाएँ?"
 
-#. The title of the step where the person reads a text aloud, calmly.
+#. The title of the step where the person reads a text aloud the way they talk every day, with the questions and exclamations heard as such (not slowly, not like a news reader).
 #: crates/app/ui/kalliope/voce-propria.slint
 #, kalliope-slint
 msgctxt "programma.crea.titolo-leggi"
-msgid "Leggi ad alta voce, con calma"
-msgstr "आराम से बोलकर पढ़ें"
+msgid "Leggi ad alta voce, come parli"
+msgstr "बातचीत के अंदाज़ में बोलकर पढ़ें"
 
 #. The title of the last step: listen to the voice and give it a name («la» is the voice).
 #: crates/app/ui/kalliope/voce-propria.slint

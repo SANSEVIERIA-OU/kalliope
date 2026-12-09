@@ -120,3 +120,7 @@ Review: «候选词语言» nomina la lingua che si sceglie nella lista. Con «�
 ## Perché Kalliope (#38)
 
 Uso «你» e, per la scena della chiamata, «聊天窗口» per il riquadro dei messaggi e «插不上话» per chi non riesce a intervenire. «快捷短语» e «候选词» riprendono il lessico della finestra. «会议» è la parola per cercare una riunione nel menu.
+
+## Text to read, talking pace (V-6)
+
+Il sole sul cuscino e le borse di mele sulle scale danno due occasioni per alzare la voce con sorpresa. *我* va bene per chiunque legga. All’incontro con la sorella, *你猜* invita chi ascolta a indovinare e *那当然啦* risponde di slancio alla domanda citata.

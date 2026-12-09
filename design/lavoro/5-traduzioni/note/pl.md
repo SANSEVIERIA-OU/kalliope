@@ -115,3 +115,7 @@ Review: «Zdanie z historii» fa riconoscere all’ascolto la provenienza della 
 ## Perché Kalliope (#38)
 
 Il lettore riceve il *ty* informale. *Na czacie* indica la frase visibile in chat, *na spotkaniu* quella che gli altri sentono. *Gotowe zdania* e *proponowane słowa* riprendono la finestra. Per la ricerca ho mantenuto *syntezator mowy* e aggiunto *spotkanie*.
+
+## Text to read, talking pace (V-6)
+
+Sulle scale chi legge incontra Kaśka con il cane e la spesa. «Piję», «łapię» e «widzę» raccontano la mattina al presente. In «budzik dziś nie zadzwonił» il passato concorda con la sveglia. «No pewnie!» è la risposta all’invito.

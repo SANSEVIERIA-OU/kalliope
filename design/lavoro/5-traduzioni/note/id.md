@@ -110,3 +110,7 @@ Review: «Kalimat yang pernah kamu ucapkan» chiarisce a chi ascolta che la fras
 ## Perché Kalliope (#38)
 
 Uso «kamu» per chi legge e «aku» nelle frasi pronte della scena. «Di chat» e «Dengan Kalliope» distinguono i due modi di intervenire. «Kalimat siap pakai» e «saran kata» riprendono i nomi del programma. Nella ricerca del menu «rapat» indica la situazione d’uso.
+
+## Text to read, talking pace (V-6)
+
+Al mercato chi parla incontra la nonna e accetta di cucinare le banane fritte insieme. «Aku» e «kamu» vanno bene per ogni voce. «Lagi ngobrol» e «mau mampir» sono espressioni da usare con un amico, anche quando lo si invita a passare per il tè.

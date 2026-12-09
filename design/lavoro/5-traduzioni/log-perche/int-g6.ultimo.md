@@ -1,0 +1,4 @@
+- `sl` — Sloveno: titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- `sv` — Svedese: titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- `ur` — Urdu: titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.
+- `zh` — Cinese semplificato: titolo e brano aggiornati, nota V-6 aggiunta. 807/807 voci pronte.

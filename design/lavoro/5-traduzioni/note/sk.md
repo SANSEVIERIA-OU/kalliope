@@ -114,3 +114,7 @@ Review: no change.
 ## Perché Kalliope (#38)
 
 Uso il *vykanie* nelle istruzioni e l’infinito sul pulsante *Znova prehrať písanie*. *V čete* indica dove si legge la frase, *na stretnutí* dove la si sente. *Pripravené vety* e *navrhované slová* riprendono la finestra.
+
+## Text to read, talking pace (V-6)
+
+Il titolo usa la forma di cortesia «čítajte», mentre nel racconto fra amici si passa a «Máš chvíľku?». Chi legge incontra Mišo al cancello. «Schmatnem» e «bežím» rendono la fretta senza indicare il genere di chi parla.

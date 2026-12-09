@@ -2248,7 +2248,7 @@ dependencies = [
 
 [[package]]
 name = "kalliope-app"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "i-slint-backend-testing",
  "kalliope-i18n",
@@ -2267,7 +2267,7 @@ dependencies = [
 
 [[package]]
 name = "kalliope-cli"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "kalliope-phonemes",
  "kalliope-sample",
@@ -2277,7 +2277,7 @@ dependencies = [
 
 [[package]]
 name = "kalliope-i18n"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "i-slint-compiler",
  "sys-locale",
@@ -2285,19 +2285,19 @@ dependencies = [
 
 [[package]]
 name = "kalliope-mic"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "kalliope-phonemes"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "kalliope-predict"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "kalliope-sample"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "kalliope-i18n",
  "kalliope-voice",
@@ -2306,15 +2306,15 @@ dependencies = [
 
 [[package]]
 name = "kalliope-text"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "kalliope-tokens"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "kalliope-voice"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "keyboard-types"

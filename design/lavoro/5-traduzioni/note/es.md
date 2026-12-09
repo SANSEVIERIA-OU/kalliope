@@ -103,3 +103,7 @@ Review: no change. «Guardar», «Eliminar» e «Repetir» si leggono per intero
 ## Perché Kalliope (#38)
 
 Ho mantenuto il «tú» e i termini della finestra «frases preparadas», «palabras sugeridas» e «Intro». «Te quedas fuera» descrive cosa succede nella chiamata. Nell’avvertenza ho conservato «producto sanitario», in uso in Spagna.
+
+## Text to read, talking pace (V-6)
+
+Il breve «¡A Jorge!» risponde alla domanda di chi racconta e dà enfasi all’incontro. «He salido» e «he visto» raccontano la mattina senza indicare il genere. Il «tú» torna nell’invito finale.

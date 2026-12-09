@@ -113,3 +113,7 @@ Review: Il menu e il titolo usano «প্রস্তাবিত শব্দ�
 ## Perché Kalliope (#38)
 
 Mantengo «আপনি» e gli imperativi cortesi. «তৈরি বাক্য» e «প্রস্তাবিত শব্দ» riprendono la finestra. Le scorciatoie come «Ctrl+2» conservano le cifre stampate sui tasti. «লিখছি» è il breve “sto scrivendo” della prima frase pronta.
+
+## Text to read, talking pace (V-6)
+
+Il profumo delle জিলিপি porta chi racconta alla bancarella, dove la sorella invita a pranzo. Il titolo usa il cortese «বলেন», mentre tra amici viene spontaneo «শোনো». Verbi come «ছুটলাম» e «বললাম» valgono per chiunque legga.

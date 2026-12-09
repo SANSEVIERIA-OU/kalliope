@@ -4,6 +4,17 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
+## 1.1 — not yet released
+
+A voice of your own that asks and exclaims.
+
+- **A new text to read.** The voice learns its melody from the recording, and the old text asked
+  you to read it calmly. The new one is a chat with a friend, with a question and an exclamation
+  every few lines, and the step says «Leggi ad alta voce, come parli»: read it the way you talk.
+  Voices made from it sound more alive on questions, exclamations and emphasis.
+- **Questions rise more.** Every voice of your own, the ones you already have too, now ends a
+  question a little higher, with the same words understood.
+
 ## 1.0 — 1 December 2026
 
 Write less, with fewer mistakes.

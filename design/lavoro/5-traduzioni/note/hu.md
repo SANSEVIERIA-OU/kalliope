@@ -111,3 +111,7 @@ Review: «Mondat az előzményekből» identifica la frase della cronologia con 
 ## Perché Kalliope (#38)
 
 Ho mantenuto il tegezés e i termini «értekezlet», «kész mondatok» e «szójavaslatok». «Egy pillanat, még írok» chiede un momento per finire di scrivere. «Könnyű kipróbálni» si riferisce alla facilità della prova.
+
+## Text to read, talking pace (V-6)
+
+All’incontro con Gyuri al portone segue l’invito a pranzo. «Még szép, hogy átmegyek!» è la risposta che si darebbe a un amico. «Van egy perced?» e «Na, mit szólsz?» mantengono il tu informale. I verbi in prima persona vanno bene per chiunque legga.

@@ -35,6 +35,12 @@ pub use tokenizer::Tokenizer;
 /// are 7 to 12 s (benchmarks/voce-propria, V-4).
 pub const MAX_VOICE_SECONDS: f32 = 12.0;
 
+/// Sampling temperature of the program's own voices, over the model's 0.3. On Italian readers cloned
+/// from real readings, 0.7 lifts the end of questions by about 1 semitone (95% interval 0.2-1.8;
+/// better in 69% of pairs) with the same words understood (86% against 85%); the melody of
+/// statements and exclamations stays the stretch's (benchmarks/voce-propria, V-6).
+pub const OWN_VOICE_TEMPERATURE: f32 = 0.7;
+
 #[derive(Debug, Clone)]
 pub struct PocketOptions {
     /// Intra-op threads per graph.
