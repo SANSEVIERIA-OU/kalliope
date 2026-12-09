@@ -4,7 +4,7 @@ Kalliope's versions go up one step at a time (0.1, 0.2 … 0.9, 1.0, 1.1 …). E
 published for every supported system (see [docs/releasing.md](docs/releasing.md)). This file lists
 what each version brings, for the people who use it.
 
-## 1.1 — not yet released
+## 1.1 — 9 December 2026
 
 A voice of your own that asks and exclaims.
 
